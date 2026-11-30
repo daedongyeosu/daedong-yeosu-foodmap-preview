@@ -2868,6 +2868,8 @@ async function initialize() {
     const remainingStores = await normalizeStoresInBatches(safeRawStores.slice(firstPaintCount), 48, firstPaintCount);
     applyNormalizedCatalog([...firstStores, ...remainingStores], safeRawStores.length, true, {refresh: false});
   }
+  // The bootstrap fallback keeps the home page usable but cannot complete a search.
+  return Array.isArray(rawStores) && rawStores !== safeBootstrapStores;
 }
 function resetFilters() {
   state.query = ''; state.category = '전체'; state.brandId = '';
