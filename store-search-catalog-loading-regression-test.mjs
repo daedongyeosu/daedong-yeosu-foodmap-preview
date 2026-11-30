@@ -29,22 +29,23 @@ catalogLoadState = 'error';
 assert.equal(search()[0], '전체 가게 목록을 불러오지 못했습니다');
 assert.match(search()[1], /다시 불러와/);
 
-const readyStart = source.indexOf('  catalogReadyPromise = settleWithin(');
+const readyStart = source.indexOf('  const fullCatalogReady =');
 const readyEnd = source.indexOf('  settleWithin(window.daedongLocationRankingReady', readyStart);
 const refreshCalls = [];
-const handleCatalog = new Function('promise', 'notify', `
-  const window = {daedongCatalogReady: promise};
-  const settleWithin = async completion => ({status: 'fulfilled', value: await completion});
+const handleCatalog = new Function('catalogBootPromise', 'notify', `
+  const window = {daedongCatalogReady: Promise.resolve([])};
+  const settleWithin = () => Promise.resolve({status: 'timeout'});
   const refreshOverviewQueryResults = () => notify(catalogLoadState, overviewQuery);
   const refreshServiceSurfaces = () => {};
   let catalogReadyPromise;
   let catalogLoadState = 'loading';
   let overviewQuery = '삼마';
   ${source.slice(readyStart, readyEnd)}
-  return catalogReadyPromise;
+  return refreshAfterCatalog;
 `);
 const refresh = (state, query) => refreshCalls.push([state, query]);
 await handleCatalog(Promise.resolve(true), refresh);
 await handleCatalog(Promise.resolve(false), refresh);
-assert.deepEqual(refreshCalls, [['ready', '삼마'], ['error', '삼마']]);
+await handleCatalog(Promise.reject(new Error('Catalog failed')), refresh);
+assert.deepEqual(refreshCalls, [['ready', '삼마'], ['error', '삼마'], ['error', '삼마']]);
 assert.match(app, /return Array\.isArray\(rawStores\) && rawStores !== safeBootstrapStores/);

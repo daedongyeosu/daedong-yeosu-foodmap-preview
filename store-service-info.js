@@ -1754,13 +1754,16 @@ function overviewMenuContextText(entry) {
     window.daedongCatalogReady || Promise.resolve([]),
     wait(4000)
   ]).then(() => wait(SERVICE_BOOT_DELAY_MS)).then(() => beginServiceLoad());
-  catalogReadyPromise = settleWithin(window.daedongCatalogReady || Promise.resolve([]), 26000)
-    .then(result => {
-      catalogLoadState = result.status === 'fulfilled' && result.value === true ? 'ready' : 'error';
+  // Search waits for the actual catalog, even if the home page opens early.
+  const fullCatalogReady = typeof catalogBootPromise === 'undefined' ? window.daedongCatalogReady : catalogBootPromise;
+  const refreshAfterCatalog = Promise.resolve(fullCatalogReady)
+    .then(complete => complete === true, () => false)
+    .then(complete => {
+      catalogLoadState = complete ? 'ready' : 'error';
       if (overviewQuery.trim()) refreshOverviewQueryResults();
       refreshServiceSurfaces();
-      return result;
     });
+  catalogReadyPromise = settleWithin(refreshAfterCatalog, 26000);
   settleWithin(window.daedongLocationRankingReady || Promise.resolve(false), 36000)
     .then(() => refreshServiceSurfaces());
 
