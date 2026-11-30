@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import {createHash} from 'node:crypto';
 import fs from 'node:fs';
 
 const app = fs.readFileSync('app.js', 'utf8');
@@ -28,12 +29,15 @@ assert.equal(new PhotoResolver({
   entries: [{storeId: restoredStoreId, source: 'notion', src: 'existing-approved.jpg'}]
 }, {}).resolve(withoutPhoto).src, 'existing-approved.jpg');
 
+const usedImages = new Set();
 for (const [id, paths] of Object.entries(manifest.verifiedMenuFallbacks)) {
   assert.match(id, /^[a-f0-9]{16}$/);
   assert.ok(paths.length >= 1 && paths.length <= 3);
   assert.equal(paths.length, new Set(paths).size);
   for (const path of paths) {
     assert.match(path, new RegExp(`^assets/reviewed-menu-photos/${id}/[a-f0-9]{24}\\.(?:jpg|webp|png)$`));
-    assert.ok(fs.existsSync(path), path);
+    const digest = createHash('sha256').update(fs.readFileSync(path)).digest('hex');
+    assert.ok(!usedImages.has(digest), `Repeated image content: ${path}`);
+    usedImages.add(digest);
   }
 }
