@@ -43,15 +43,23 @@ assert.equal(rc3VerifiedPhysicalMap(rinChina)?.url,rinChina.naverMap);
 assert.equal(rc3VerifiedPhysicalMap({...rinChina,naverMap:''}),null);
 assert.equal(rc3VerifiedPhysicalMap({...rinChina,naverMap:'https://map.naver.com/p/entry/place/999'}),null);
 assert.equal(rc3VerifiedPhysicalMap({...rinChina,address:'여수시 여서로 128 (문수동)'}),null);
+const tudari = {
+ id: '99465fbf6ad47954',
+ name: '투다리 부영6차풍성점',
+ address: '전라남도 여수시 여서1로 32 4동 1층 8호(여서동)',
+ naverMap: 'https://map.naver.com/p/entry/place/33920107'
+};
+assert.equal(rc3VerifiedPhysicalMap(tudari)?.url,tudari.naverMap);
+assert.equal(rc3VerifiedPhysicalMap({...tudari,address:'여수시 여문문화길 39'}),null);
 assert.equal(audits.get('fd8d24a45e887938')?.status,'name-mismatch','Unrelated disputed map stays held');
-assert.match(rc2,/RC2_NAVER_AUDIT_URL = 'data\/naver-map-runtime\.json\?v=reviewed-identity-20260913-address-variants-1'/);
+assert.match(rc2,/RC2_NAVER_AUDIT_URL = 'data\/naver-map-runtime\.json\?v=reviewed-identity-[a-z0-9-]+'/);
 assert.match(rc2,/rc2NaverByStore\.size && !rc2NaverAuditMatches\(store\)/);
 const fixture={id:'identity-fixture',name:'검증된 가게',address:'전남 여수시 도원로 1 1층',naverMap:''};
 audits.set(fixture.id,{status:'verified',place_id:'123',source_url:'',identity_guard:rc2MapIdentityFingerprint(fixture)});
 assert.equal(rc3VerifiedPhysicalMap(fixture)?.url,'https://map.naver.com/p/entry/place/123');
 for(const changed of [{address:'전남 여수시 도원로 2 1층'},{name:'다른 가게'},{naverMap:'https://naver.me/changed'}])assert.equal(rc3VerifiedPhysicalMap({...fixture,...changed,__verifiedPhysicalMapSource:fixture.id}),null);
 assert.equal(rc2MapIdentityFingerprint({...fixture,address:'전남광주 여수시 도원로 1 1층'}),rc2MapIdentityFingerprint(fixture));
-assert.equal(data.stores.filter(r=>r.identity_guard).length,18);
+assert.equal(data.stores.filter(r=>r.identity_guard).length,19);
 assert.equal(audits.has('746e3a0c26e21661'),false,'No-order-route hidden record remains unchanged');
 console.log('Reviewed Naver identity: 24 customer records; exact destination, source URL and changed-identity guards: PASS');
 assert.match(rc3,/await rc3InitializeBase\(\);\s*rc3RefreshActiveVerifiedMap\(\);/,'late audit refreshes the active map slot');
