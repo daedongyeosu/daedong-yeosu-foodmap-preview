@@ -33,6 +33,16 @@ assert.equal(audits.get(alternateId)?.source_url,alternateSource);
 assert.equal(rc3VerifiedPhysicalMap({id:alternateId,naverMap:alternateSource,phone:''})?.url,'https://map.naver.com/p/entry/place/2033356705');
 assert.equal(rc3VerifiedPhysicalMap({id:alternateId,naverMap:new URL(alternateSource).href})?.url,'https://map.naver.com/p/entry/place/2033356705');
 assert.equal(rc3VerifiedPhysicalMap({id:alternateId,naverMap:'https://bit.ly/changed',__verifiedPhysicalMapSource:alternateId}),null);
+const rinChina = {
+ id: 'b89fe40efdb1a364',
+ name: '린차이나',
+ address: '여수시 여서로 129 (문수동)',
+ naverMap: 'https://map.naver.com/p/entry/place/1531309409'
+};
+assert.equal(rc3VerifiedPhysicalMap(rinChina)?.url,rinChina.naverMap);
+assert.equal(rc3VerifiedPhysicalMap({...rinChina,naverMap:''}),null);
+assert.equal(rc3VerifiedPhysicalMap({...rinChina,naverMap:'https://map.naver.com/p/entry/place/999'}),null);
+assert.equal(rc3VerifiedPhysicalMap({...rinChina,address:'여수시 여서로 128 (문수동)'}),null);
 assert.equal(audits.get('fd8d24a45e887938')?.status,'name-mismatch','Unrelated disputed map stays held');
 assert.match(rc2,/RC2_NAVER_AUDIT_URL = 'data\/naver-map-runtime\.json\?v=reviewed-identity-20260913-address-variants-1'/);
 assert.match(rc2,/rc2NaverByStore\.size && !rc2NaverAuditMatches\(store\)/);
