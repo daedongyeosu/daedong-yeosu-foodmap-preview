@@ -352,7 +352,7 @@ const REGION_CITY_NAME = ACTIVE_REGION.cityName;
 const REGION_MAP_NAME = ACTIVE_REGION.mapName;
 const REGION_DEFAULT_AREA = ACTIVE_REGION.defaultArea;
 const regionStorageKey = key => typeof ACTIVE_REGION.storageKey === 'function' ? ACTIVE_REGION.storageKey(key) : key;
-const PHOTO_MANIFEST_URL = 'data/photo-manifest.json';
+const PHOTO_MANIFEST_URL = 'data/photo-manifest.json?v=verified-menu-fallbacks-20261201';
 const MOBILE_PHOTO_SUFFIX = '.mobile.webp';
 const INITIAL_STORE_BATCH_SIZE = 16;
 const PHOTO_POLICY_URL = 'data/photo-policy.json';
@@ -1015,7 +1015,8 @@ function hydrateDeferredHomeImages() {
 
 function mobilePhotoPath(path) {
   const value = String(path || '').trim();
-  if (!value || /^(?:data:|https?:)/i.test(value) || /\.(?:webp|avif)(?:\?|$)/i.test(value)) return value;
+  if (!value || /^(?:data:|https?:|\/?assets\/reviewed-menu-photos\/)/i.test(value)
+      || /\.(?:webp|avif)(?:\?|$)/i.test(value)) return value;
   return value.replace(/\.(?:png|jpe?g|gif)(\?.*)?$/i, `${MOBILE_PHOTO_SUFFIX}$1`);
 }
 
@@ -1653,6 +1654,7 @@ class PhotoResolver {
   constructor(manifest, policy) {
     this.manifest = manifest || {entries: []};
     this.policy = policy || {};
+    this.verifiedMenuFallbacks = this.manifest.verifiedMenuFallbacks || {};
     this.byId = new Map();
     this.byName = new Map();
     for (const entry of this.manifest.entries || []) {
@@ -1697,7 +1699,10 @@ class PhotoResolver {
     }
     const legacy = this.usablePaths(store.legacyImages || [store.legacyImage], store);
     if (legacy.length) return legacy.map(src => ({src, source: 'verified-legacy-direct-file', classification: this.reviewedLegacyFood(store, src) ? 'food' : 'legacy_unclassified'}));
-    return this.usablePaths(store.__menuPhotoFallbacks || [], store)
+    const verifiedMenuPaths = Object.hasOwn(this.verifiedMenuFallbacks, store.id)
+      ? this.verifiedMenuFallbacks[store.id]
+      : [];
+    return this.usablePaths([...(store.__menuPhotoFallbacks || []), ...verifiedMenuPaths], store)
       .map(src => ({src, source: 'verified-menu-fallback', classification: 'menu'}));
   }
   resolve(store) { return this.resolveGallery(store)[0] || null; }
