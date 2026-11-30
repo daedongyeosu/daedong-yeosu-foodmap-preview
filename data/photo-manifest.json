@@ -2402,12 +2402,14 @@
     },
     {
       "storeId": "da8665eac406cc04",
-      "src": "assets/notion-recovery-180/da8665eac406cc04/01.jpg",
+      "src": "https://dwdwaxgahvp6i.cloudfront.net/shbimg/biz/img/2022/11/54d94a91-bd47-4dd3-888d-af56681e5420.jpg",
       "additionalSrcs": [],
       "gallery": [
-        "assets/notion-recovery-180/da8665eac406cc04/01.jpg"
+        "https://dwdwaxgahvp6i.cloudfront.net/shbimg/biz/img/2022/11/54d94a91-bd47-4dd3-888d-af56681e5420.jpg",
+        "https://dwdwaxgahvp6i.cloudfront.net/shbimg/biz/img/2022/11/5a9994c3-3bde-4d59-be18-b6fcd79c9189.jpg",
+        "https://dwdwaxgahvp6i.cloudfront.net/shbimg/biz/img/2022/11/0e4ffd58-f02e-4179-86bb-5a20a89f6050.jpg"
       ],
-      "source": "notion-page-cover-recovery-180",
+      "source": "ddangyo-store-gallery-1364511",
       "classification": "food",
       "blocked": false
     },
