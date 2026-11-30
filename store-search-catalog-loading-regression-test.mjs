@@ -47,4 +47,4 @@ const refresh = (state, query) => refreshCalls.push([state, query]);
 await handleCatalog(Promise.resolve(true), refresh);
 await handleCatalog(Promise.resolve(false), refresh);
 assert.deepEqual(refreshCalls, [['ready', '삼마'], ['error', '삼마']]);
-assert.match(app, /return Array\.isArray\(rawStores\) && rawStores\.length > 0/);
+assert.match(app, /return Array\.isArray\(rawStores\) && rawStores !== safeBootstrapStores/);
