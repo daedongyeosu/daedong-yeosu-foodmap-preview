@@ -2857,9 +2857,9 @@ async function initialize() {
   }
   const rawStores = await (window.daedongDataApi?.catalog?.({timeoutMs: 20000}).catch(error => {
     console.error('보안 데이터 API에서 전체 가게목록을 불러오지 못했습니다.', error);
-    return safeBootstrapStores;
-  }) || Promise.resolve(safeBootstrapStores));
-  const safeRawStores = Array.isArray(rawStores) ? rawStores : [];
+    return null;
+  }) || Promise.resolve(null));
+  const safeRawStores = Array.isArray(rawStores) ? rawStores : safeBootstrapStores;
   const firstPaintCount = Math.min(32, safeRawStores.length);
   const firstStores = await normalizeStoresInBatches(safeRawStores.slice(0, firstPaintCount), 16);
   applyNormalizedCatalog(firstStores, safeRawStores.length, firstPaintCount === safeRawStores.length, {refresh: !bootstrapPainted});
@@ -2868,6 +2868,7 @@ async function initialize() {
     const remainingStores = await normalizeStoresInBatches(safeRawStores.slice(firstPaintCount), 48, firstPaintCount);
     applyNormalizedCatalog([...firstStores, ...remainingStores], safeRawStores.length, true, {refresh: false});
   }
+  return Array.isArray(rawStores) && rawStores.length > 0;
 }
 function resetFilters() {
   state.query = ''; state.category = '전체'; state.brandId = '';

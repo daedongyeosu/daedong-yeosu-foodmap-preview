@@ -1357,6 +1357,8 @@ function overviewMenuContextText(entry) {
   function overviewResultLabel(entries) {
     const query = String(overviewQuery || '').trim();
     if (query) {
+      if (catalogLoadState === 'loading') return '검색 중';
+      if (catalogLoadState === 'error') return '전체 가게 목록을 불러오지 못했습니다';
       const benefit = benefitDefinitionForQuery(query);
       return benefit
         ? `${benefit.label} 사용 가능 ${entries.length}곳`
@@ -1373,6 +1375,10 @@ function overviewMenuContextText(entry) {
   }
 
   function overviewListMarkup(entries) {
+    const searching = Boolean(String(overviewQuery || '').trim());
+    if (searching && catalogLoadState === 'loading') {
+      return '<p class="store-service-menu-loading">전체 가게 목록을 불러오고 있습니다…</p>';
+    }
     const visibleEntries = entries.slice(0, overviewVisibleCount);
     const loadMore = entries.length > visibleEntries.length
       ? `<button type="button" class="store-service-overview-more" data-store-service-load-more>가게 ${Math.min(OVERVIEW_RENDER_BATCH_SIZE, entries.length - visibleEntries.length)}곳 더 보기 <small>전체 ${entries.length}곳</small></button>`
@@ -1381,6 +1387,9 @@ function overviewMenuContextText(entry) {
       return `${visibleEntries.map(overviewCardMarkup).join('')}${loadMore}<p class="store-service-menu-loading">등록된 메뉴판을 함께 검색하고 있습니다…</p>`;
     }
     if (entries.length) return `${visibleEntries.map(overviewCardMarkup).join('')}${loadMore}`;
+    if (searching && catalogLoadState === 'error') {
+      return '<p class="store-service-overview-empty">연결을 확인한 뒤 다시 불러와 주세요.</p>';
+    }
     return '<p class="store-service-overview-empty">이 조건으로 확인되는 가게가 아직 없습니다.<small>다른 검색어·영업상태·혜택·지역범위를 선택해 보세요.</small></p>';
   }
 
@@ -1747,7 +1756,8 @@ function overviewMenuContextText(entry) {
   ]).then(() => wait(SERVICE_BOOT_DELAY_MS)).then(() => beginServiceLoad());
   catalogReadyPromise = settleWithin(window.daedongCatalogReady || Promise.resolve([]), 26000)
     .then(result => {
-      catalogLoadState = result.status === 'fulfilled' && sourceStores().length ? 'ready' : 'error';
+      catalogLoadState = result.status === 'fulfilled' && result.value === true ? 'ready' : 'error';
+      if (overviewQuery.trim()) refreshOverviewQueryResults();
       refreshServiceSurfaces();
       return result;
     });
