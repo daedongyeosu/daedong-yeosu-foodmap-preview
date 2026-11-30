@@ -2024,6 +2024,13 @@
       "place_id": "1230839526",
       "source_url": "",
       "identity_guard": "6162de1b7be29bbf"
+    },
+    {
+      "store_id": "99465fbf6ad47954",
+      "status": "verified",
+      "place_id": "33920107",
+      "source_url": "https://map.naver.com/p/entry/place/33920107",
+      "identity_guard": "ce1099cfa87e337d"
     }
   ]
 }

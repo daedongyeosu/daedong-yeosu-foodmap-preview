@@ -873,7 +873,10 @@ function rc3EnhanceStoreDetail(store) {
   if (utilities) gallery?.insertAdjacentHTML('afterend', `<div class="detail-quick-links">${utilities}</div>`);
   const menuEntry = detail.querySelector('[data-store-menu-preview]');
   const orderAnchor = menuEntry || detail.querySelector('.detail-meta-row') || gallery;
-  orderAnchor?.insertAdjacentHTML('afterend', `<div class="detail-routes local-detail-routes">${direct}${apps}${community}${phone || (!direct && !apps && !community ? '<p class="muted">등록된 주문방법을 확인 중입니다.</p>' : '')}</div>${other}`);
+  const orderStatus = !direct && !apps && !community && !phone && !orderMethodsMode.hasExternal
+    ? '<p class="muted">등록된 주문방법을 확인 중입니다.</p>'
+    : '';
+  orderAnchor?.insertAdjacentHTML('afterend', `<div class="detail-routes local-detail-routes">${direct}${apps}${community}${phone}${orderStatus}</div>${other}`);
   rc3BindOrderMethodsTrigger(detail);
   rc3BindExternalOrderRoutes(detail);
 }
