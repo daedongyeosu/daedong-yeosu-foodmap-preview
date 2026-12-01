@@ -75,6 +75,7 @@ try {
   const searchPage = await context.newPage();
   searchPage.on('pageerror', error => errors.push(error.message));
   await searchPage.goto(new URL('?qa=detail-order-summary-finder', base).href, {waitUntil: 'domcontentloaded'});
+  await searchPage.locator('#heroTrack [data-hero-index]').first().waitFor({timeout: 20000});
   await searchPage.waitForFunction(() => window.daedongStoreServiceInfo);
   await searchPage.evaluate(async () => {
     await window.daedongStoreServiceInfo.ready;
@@ -95,6 +96,9 @@ try {
   await searchSummary.waitFor();
   assert.match(await searchSummary.innerText(), new RegExp(hours));
   assert.equal(await searchDetail.locator('.store-service-status').count(), 1, 'Duplicate hours status');
+  await searchPage.goBack();
+  await result.waitFor({timeout: 5000});
+  assert.equal(await searchPage.locator('[data-store-service-query]').inputValue(), '뿌링클');
   assert.deepEqual(errors, []);
   console.log('BHC search and detail agree at 390×844:', hours);
 } finally {
