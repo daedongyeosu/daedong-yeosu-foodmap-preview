@@ -2031,6 +2031,27 @@
       "place_id": "33920107",
       "source_url": "https://map.naver.com/p/entry/place/33920107",
       "identity_guard": "ce1099cfa87e337d"
+    },
+    {
+      "store_id": "9ba1147cfb5358cb",
+      "status": "verified",
+      "place_id": "1271189319",
+      "source_url": "https://map.naver.com/p/entry/place/1271189319",
+      "identity_guard": "1d804c6d8fa90e69"
+    },
+    {
+      "store_id": "0dd9204a137dd968",
+      "status": "verified",
+      "place_id": "35806975",
+      "source_url": "https://map.naver.com/p/entry/place/35806975",
+      "identity_guard": "1c83aa64576a7628"
+    },
+    {
+      "store_id": "dbe9ee1ec53d6b31",
+      "status": "verified",
+      "place_id": "13569325",
+      "source_url": "https://map.naver.com/p/entry/place/13569325",
+      "identity_guard": "5eb5bc3376dfa4f3"
     }
   ]
 }

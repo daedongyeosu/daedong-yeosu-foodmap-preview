@@ -131,7 +131,8 @@
     '2da10529e7fb987c', // 탐나는피자 여수점 — 수집 가게
     '421ecef35a879687', // 탐나는피자 여수점 — 전용 지도
     'c59a5a8f5a91ce24', // 수해복마라탕 여수미평점
-    '9e0a2da7ddfa3d93'  // 다정아구 미평
+    '9e0a2da7ddfa3d93', // 다정아구 미평
+    '40673a86169d791f'  // 노랑통닭 여수밤바다점 폐업 확인
   ]);
   const cache = new Map();
   const requestFailures = new Map();
