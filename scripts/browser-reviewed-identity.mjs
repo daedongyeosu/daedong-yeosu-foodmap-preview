@@ -29,9 +29,17 @@ async function verify(id,place,entry) {
  // full catalog. The bootstrap catalog is intentionally replaced in stages;
  // wait for that replacement to finish before selecting a record so a later
  // stage cannot invalidate the element chosen by this identity-only test.
- await page.waitForFunction(id=>window.__daedongCatalogProgress?.complete===true&&typeof allStores!=='undefined'&&allStores.some(s=>String(s.id)===id)&&typeof rc3VerifiedPhysicalMap==='function',id,{timeout:45000});
- if(!entry.includes('store=')) await page.evaluate(id=>openStore(allStores.find(s=>String(s.id)===id)),id);
- const detail=page.locator('#modal:not([hidden]) .store-detail[data-store-id="'+id+'"]:not(.store-detail-loading)');
+ const match=await page.waitForFunction(requestedId=>{
+  if(window.__daedongCatalogProgress?.complete!==true||typeof allStores==='undefined'||typeof rc3VerifiedPhysicalMap!=='function')return false;
+  return allStores.find(store=>String(store.id)===requestedId||store.mergedStoreIds?.includes(requestedId))?.id||false;
+ },id,{timeout:45000});
+ const storefrontId=String(await match.jsonValue());
+ await match.dispose();
+ if(storefrontId!==id&&!entry.includes('store=')){
+  entry='/?hero='+encodeURIComponent(id)+'&store='+encodeURIComponent(id);
+  await page.goto(base+entry,{waitUntil:'domcontentloaded'});
+ } else if(!entry.includes('store=')) await page.evaluate(id=>openStore(allStores.find(s=>String(s.id)===id)),storefrontId);
+ const detail=page.locator('#modal:not([hidden]) .store-detail[data-store-id="'+storefrontId+'"]:not(.store-detail-loading)');
  await detail.waitFor({timeout:30000});
  const link=detail.locator('a[data-detail-only="naver"]');
  await link.waitFor({timeout:30000});
@@ -41,12 +49,12 @@ async function verify(id,place,entry) {
  const data=await page.evaluate(id=>{
   const s=allStores.find(s=>String(s.id)===id),c=resolveStoreChannels(s);
   return {id:s.id,name:s.name,phone:s.phone||'',naverMap:s.naverMap,orders:[...Object.values(c.primaryOrder),...Object.values(c.externalOrder)].filter(Boolean).map(x=>({key:x.key,url:x.url})),photoCount:document.querySelectorAll('#modal .detail-photo').length};
- },id);
+ },storefrontId);
  assert(data.orders.length>0,'order routes retained');
  // The second Godwaeji record already has no photos in the saved baseline.
  if(id!=='24f321d28eec1c6a'&&crossId[id]?.hadPhotos!==false) assert(data.photoCount>0,'existing store photo retained');
  else if(id==='24f321d28eec1c6a') assert.equal(await detail.locator('.detail-photo-placeholder').count(),1,'existing no-photo placeholder retained');
- report.checks.push({...data,entry,passed:true});
+ report.checks.push({...data,requestedId:id,entry,passed:true});
  await page.screenshot({path:path.join(out,id+(entry.includes('hero=')?'-hero':'')+'.png')});
 }
 try {
