@@ -248,8 +248,76 @@ body.store-service-overview-open {
 }
 
 .store-service-top-status {
-  width: fit-content;
-  margin: 0 3px 9px;
+  margin: 8px 0 10px;
+  padding: 10px 12px;
+  color: #14294b;
+  background: #f7faff;
+  border: 1px solid #d7e1ee;
+  border-radius: 13px;
+}
+
+.store-service-summary-hours {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 8px;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.store-service-summary-hours > span:nth-child(2) {
+  font-weight: 750;
+  overflow-wrap: anywhere;
+}
+
+.store-service-summary-hours .store-service-status {
+  margin-inline-start: auto;
+}
+
+.store-service-summary-resume {
+  margin: 3px 0 0;
+  color: #43536b;
+  font-size: 12px;
+}
+
+.store-service-fulfillment {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 18px;
+  margin: 6px 0 0;
+  color: #43536b;
+  font-size: 12px;
+}
+
+.store-service-fulfillment > div {
+  display: flex;
+  align-items: baseline;
+  gap: 5px;
+}
+
+.store-service-fulfillment dt {
+  color: #14294b;
+  font-weight: 750;
+}
+
+.store-service-fulfillment dd {
+  margin: 0;
+}
+
+.store-detail-order-heading {
+  grid-column: 1 / -1;
+  margin: 4px 0 0;
+  color: #14294b;
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+@media (max-width: 520px) {
+  .store-modal .store-detail .detail-photo-slide,
+  .store-modal .store-detail .detail-photo-slide .detail-photo,
+  .store-modal .store-detail .detail-single-photo .detail-photo {
+    aspect-ratio: 16 / 9;
+  }
 }
 
 .store-service-card-hours {
@@ -306,28 +374,10 @@ body.store-service-overview-open {
   letter-spacing: -.03em;
 }
 
-.store-service-detail-today {
-  margin: 12px 0 8px;
-  padding: 10px 11px;
-  display: grid;
-  gap: 3px;
-  background: rgba(255, 255, 255, .78);
-  border: 1px solid #e1e7ef;
-  border-radius: 12px;
-}
-
-.store-service-detail-today b {
-  font-size: 13px;
-}
-
-.store-service-detail-today span {
-  color: #68758a;
-  font-size: 11px;
-}
-
 .store-service-detail-hours {
   display: grid;
   gap: 3px;
+  margin-top: 6px;
   color: #53627a;
   font-size: 11px;
   line-height: 1.45;
@@ -338,10 +388,6 @@ body.store-service-overview-open {
   margin-right: 6px;
   color: #f04a22;
   font-weight: 900;
-}
-
-.store-service-detail-hours .is-unknown {
-  color: #697386;
 }
 
 .store-service-detail-benefits {

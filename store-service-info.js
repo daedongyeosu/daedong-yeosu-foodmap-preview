@@ -301,6 +301,11 @@
           today: '현재 영업 여부는 주문앱에서 확인'
         };
       }
+      if (!info?.hours && serviceLoadState !== 'ready') {
+        const pending = serviceLoadState === 'loading';
+        const message = pending ? '영업시간 확인 중' : '정보 연결 지연';
+        return {state: 'unknown', label: message, detail: message, today: message};
+      }
       return {
         state: 'unknown',
         label: '시간 미확인',
@@ -462,21 +467,22 @@
     const storeId = storeIdOf(store) || String(storeOrId || '');
     const ids = [...new Set([storeId, ...(store?.mergedStoreIds || [])].map(String).filter(Boolean))];
     let rows = ids.map(id => serviceData.stores?.[id]).filter(Boolean);
+    const detailService = store?.detailService;
     // Free-text hours must not inherit an obsolete open/closed calculation.
     if (store?.nativeHoursSet === true) {
       const hours = {displayLines: String(store.nativeHours || '').split(/\r?\n/).filter(Boolean)};
       rows = rows.length ? rows.map(row => ({...row, hours})) : [{hours}];
     }
-    if (!rows.length) return null;
-    if (rows.length === 1) return rows[0];
-    const weeklyHours = rows.find(row => row?.hours?.weekly)?.hours;
-    const confirmedHours = rows.find(row => Array.isArray(row?.hours?.displayLines) && row.hours.displayLines.length)?.hours;
-    return {
+    if (!rows.length) return detailService || null;
+    const bulk = rows.length === 1 ? rows[0] : {
       ...Object.assign({}, ...rows.slice().reverse()),
-      hours: weeklyHours || confirmedHours || rows.find(row => row?.hours)?.hours,
+      hours: rows.find(row => row?.hours?.weekly)?.hours
+        || rows.find(row => Array.isArray(row?.hours?.displayLines) && row.hours.displayLines.length)?.hours
+        || rows.find(row => row?.hours)?.hours,
       payments: mergeServiceCollections(rows, 'payments'),
       delivery: mergeServiceCollections(rows, 'delivery')
     };
+    return detailService ? {...detailService, ...bulk, hours: bulk.hours ?? detailService.hours} : bulk;
   }
 
   function readRecentSearchStores() {
@@ -684,6 +690,37 @@
     return `<span class="store-service-status is-${escapeHtml(status.state)}"><i aria-hidden="true"></i>${escapeHtml(status.label)}</span>`;
   }
 
+  function customerHoursSummary(status) {
+    return formatCustomerHours24(status.label === '영업시간 확인' ? status.detail : status.today);
+  }
+
+  function fulfillmentLabel(available) {
+    if (available === true) return '가능';
+    if (available === false) return '불가';
+    return '확인 필요';
+  }
+
+  function storeDetailSummaryMarkup(info, status) {
+    const fulfillment = info?.fulfillment;
+    const hasFreeDelivery = info?.delivery?.some?.(benefit =>
+      benefit?.key === 'free-delivery' && benefit.status === 'available');
+    const delivery = fulfillment?.delivery ?? (hasFreeDelivery ? true : undefined);
+    const hours = customerHoursSummary(status);
+    return `
+      <div class="store-service-summary-hours">
+        <strong>영업시간</strong>
+        <span>${escapeHtml(hours)}</span>
+        ${hours === status.label ? '' : cardStatusMarkup(status)}
+      </div>
+      ${status.label === '브레이크 타임'
+        ? `<p class="store-service-summary-resume">${escapeHtml(formatCustomerHours24(status.detail))}</p>` : ''}
+      <dl class="store-service-fulfillment">
+        <div><dt>포장</dt><dd>${fulfillmentLabel(fulfillment?.pickup)}</dd></div>
+        <div><dt>배달</dt><dd>${fulfillmentLabel(delivery)}</dd></div>
+      </dl>
+    `;
+  }
+
   function detailBenefitItems(info) {
     const payments = new Map((info?.payments || []).map(payment => [payment.key, payment]));
     const delivery = new Map((info?.delivery || []).map(benefit => [benefit.key, benefit]));
@@ -746,9 +783,8 @@
     `;
   }
 
-  function detailPanelMarkup(info, status, giftRoute) {
+  function detailPanelMarkup(info, giftRoute, availableBenefits) {
     const displayLines = Array.isArray(info?.hours?.displayLines) ? info.hours.displayLines : [];
-    const availableBenefits = detailBenefitItems(info).filter(item => item.state === 'available');
     const giftAvailable = availableBenefits.some(item => item.key === 'yeosu-seomseom-pay');
     return `
       <header>
@@ -757,15 +793,9 @@
           <h3>영업시간·주문앱별 혜택</h3>
         </div>
       </header>
-      <p class="store-service-detail-today">
-        <b>${escapeHtml(formatCustomerHours24(status.detail))}</b>
-        <span>${escapeHtml(formatCustomerHours24(status.today))}</span>
-      </p>
-      <div class="store-service-detail-hours">
-        ${displayLines.length
-          ? displayLines.map(line => `<span>${escapeHtml(formatCustomerHours24(line))}</span>`).join('')
-          : '<span class="is-unknown">확인된 영업시간이 없습니다.</span>'}
-      </div>
+      ${displayLines.length ? `<div class="store-service-detail-hours">
+        ${displayLines.map(line => `<span>${escapeHtml(formatCustomerHours24(line))}</span>`).join('')}
+      </div>` : ''}
       ${availableBenefits.length ? `
         <div class="store-service-detail-benefits" aria-label="현재 이용 가능한 주문앱별 혜택">
           ${availableBenefits.map(detailBenefitMarkup).join('')}
@@ -844,12 +874,11 @@
   function decorateStoreDetails() {
     document.querySelectorAll('#modalContent .store-detail[data-store-id]').forEach(detail => {
       const storeId = String(detail.dataset.storeId || '');
-      const info = serviceInfoForStore(storeId);
-      const status = storeStatus(info);
       const store = storeById(storeId);
+      const info = serviceInfoForStore(store || storeId);
+      const status = storeStatus(info);
       const giftRoute = typeof routeFor === 'function' ? routeFor(store, 'chak') : null;
       const signature = JSON.stringify({
-        status,
         info: info || null,
         giftUrl: giftRoute?.url || '',
         programs: serviceData.programs || [],
@@ -862,20 +891,23 @@
         panel.dataset.storeServiceDetail = '';
       }
       if (panel.dataset.storeServiceSignature !== signature) {
+        const availableBenefits = detailBenefitItems(info).filter(item => item.state === 'available');
         panel.dataset.storeServiceSignature = signature;
-        panel.innerHTML = detailPanelMarkup(info, status, giftRoute);
+        panel.innerHTML = detailPanelMarkup(info, giftRoute, availableBenefits);
+        panel.hidden = !info?.hours?.displayLines?.length && !availableBenefits.length;
       }
 
       let topStatus = detail.querySelector('[data-store-service-top-status]');
       if (!topStatus) {
-        topStatus = document.createElement('span');
+        topStatus = document.createElement('section');
         topStatus.dataset.storeServiceTopStatus = '';
+        topStatus.className = 'store-service-top-status';
+        topStatus.setAttribute('aria-label', '가게 이용 정보');
       }
-      const topStatusSignature = `${status.state}:${status.label}`;
+      const topStatusSignature = storeDetailSummaryMarkup(info, status);
       if (topStatus.dataset.storeServiceStatusSignature !== topStatusSignature) {
         topStatus.dataset.storeServiceStatusSignature = topStatusSignature;
-        topStatus.className = `store-service-status store-service-top-status is-${status.state}`;
-        topStatus.innerHTML = `<i aria-hidden="true"></i>${escapeHtml(status.label)}`;
+        topStatus.innerHTML = topStatusSignature;
       }
       const topStatusTarget = detail.querySelector('[data-store-menu-preview]')
         || detail.querySelector('.detail-routes')
@@ -1299,7 +1331,7 @@ function overviewMenuContextText(entry) {
     const storeImageSource = storeImage === matchedMenuImage
       ? 'verified-menu-search-fallback'
       : String(resolvedPhoto?.source || (rawImage ? 'verified-legacy-direct-file' : '')).trim();
-    const hoursSummary = entry.status.label === '영업시간 확인' ? entry.status.detail : entry.status.today;
+    const hoursSummary = customerHoursSummary(entry.status);
     const menuMarkup = menuMatches.length ? `
       <section class="store-service-menu-matches" aria-label="${escapeHtml(formatStoreDisplayName(entry.store?.name || '가게'))} 일치 메뉴">
         <header>
@@ -1334,7 +1366,7 @@ function overviewMenuContextText(entry) {
           </span>
           <span class="store-service-overview-card-main">
             <strong>${escapeHtml(formatStoreDisplayName(entry.store?.name))}</strong>
-            <small>${escapeHtml(entry.area)} · ${escapeHtml(formatCustomerHours24(hoursSummary))}</small>
+            <small>${escapeHtml(entry.area)} · ${escapeHtml(hoursSummary)}</small>
           </span>
           <span class="store-service-status is-${escapeHtml(entry.status.state)}">
             <i aria-hidden="true"></i>${escapeHtml(entry.status.label)}
@@ -1707,6 +1739,7 @@ function overviewMenuContextText(entry) {
         serviceData = data;
         serviceLoadState = 'ready';
         refreshServiceSurfaces();
+        refreshOverviewQueryResults();
         if (typeof window.CustomEvent === 'function') {
           window.dispatchEvent(new window.CustomEvent('daedong-store-service-ready'));
         }
@@ -1723,6 +1756,7 @@ function overviewMenuContextText(entry) {
         serviceLoadState = 'error';
         console.warn(error);
         refreshServiceSurfaces();
+        refreshOverviewQueryResults();
         return serviceData;
       })
       .finally(() => {

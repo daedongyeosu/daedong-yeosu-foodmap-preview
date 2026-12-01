@@ -98,8 +98,14 @@
         if (missingRouteKeys.length) {
           throw new Error(`가게 주문경로가 일부 누락되었습니다: ${missingRouteKeys.join(', ')}`);
         }
+        const detailService = details[0]?.service;
+        // These stores use corrected hours from the bulk service endpoint.
+        const resolvedService = detailService && window.daedongDataApi.isDirectOrderStoreId?.(id)
+          ? {...detailService, hours: undefined}
+          : detailService;
         Object.assign(store, normalized, {
           hasMenu: Boolean(store.hasMenu),
+          detailService: resolvedService || null,
           __verifiedPhysicalMapSource: trustedPhysicalMapDetail
             ? String(trustedPhysicalMapDetail.id || trustedPhysicalMapDetail.store_id || id)
             : store.__verifiedPhysicalMapSource,
