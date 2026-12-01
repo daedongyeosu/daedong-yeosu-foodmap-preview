@@ -876,7 +876,7 @@ function rc3EnhanceStoreDetail(store) {
   const orderStatus = !direct && !apps && !community && !phone && !orderMethodsMode.hasExternal
     ? '<p class="muted">등록된 주문방법을 확인 중입니다.</p>'
     : '';
-  orderAnchor?.insertAdjacentHTML('afterend', `<div class="detail-routes local-detail-routes">${direct}${apps}${community}${phone}${orderStatus}</div>${other}`);
+  orderAnchor?.insertAdjacentHTML('afterend', `<div class="detail-routes local-detail-routes"><h3 class="store-detail-order-heading">주문 방법</h3>${direct}${apps}${community}${phone}${orderStatus}</div>${other}`);
   rc3BindOrderMethodsTrigger(detail);
   rc3BindExternalOrderRoutes(detail);
 }
