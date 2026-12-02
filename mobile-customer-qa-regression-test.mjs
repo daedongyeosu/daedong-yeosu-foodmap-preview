@@ -44,7 +44,7 @@ for (const [key, packageName] of Object.entries({
   mukkebi: 'mukkebi.user.app.android',
   yogiyo: 'com.fineapp.yogiyo',
   coupang: 'com.coupang.mobile.eats',
-  baemin: 'com.woowahan.bros',
+  baemin: 'com.sampleapp',
   naver: 'com.nhn.android.nmap'
 })) {
   assert.match(app, new RegExp(`${key}: '${packageName.replaceAll('.', '\\.')}'`));
