@@ -26,6 +26,14 @@ const FX_WEATHER_CACHE='daedongYeosuWeatherV1';
 const FX_HOME_SHARE_URL=FX_REGION.code==='yeosu'?'https://daedongmap.com'+(location.pathname==='/s'?'/s':'/'):new URL(window.daedongRegionUrl?.(FX_REGION.code)||window.location.href,window.location.origin).href;
 const FX_HOME_SHARE_TEXT=`${FX_REGION_NAME} 음식점과 이용 가능한 주문방법을 한눈에 확인해보세요.`;
 const FX_STORE_SHARE_PARAM='store';
+const FX_REVIEWED_UNAVAILABLE_QR_NAMES = new Map([
+ ['26a8605762368b09','빵빵김밥 중앙동점'],
+ ['49944d5d5737e20e','유현삼계탕 여수학동점'],
+ ['63a3625c9017e0fe','볶음밥도사 여수점'],
+ ['857e5046918a8364','김치찜 팝니다 여수시청점'],
+ ['42fca45ce3504113','미친 짜글이 여수시청점'],
+ ['af0d0941ba493f24','오므라이스 팝니다 여수점']
+]);
 const FX_ORDER_METHOD_REENTRY='daedongOrderMethodReentryV1';
 const FX_ORDER_METHOD_REENTRY_PARAM='__ddom';
 const FX_APP_BROWSER_RETURN='daedongAppBrowserReturnV1';
@@ -580,6 +588,7 @@ async function fxOpenSharedStoreFromUrl(){
  sharedUrl.searchParams.set(FX_STORE_SHARE_PARAM,storeId);
  if(campaignStoreId)sharedUrl.searchParams.set('hero',campaignStoreId);
  const sharedStoreUrl=`${sharedUrl.pathname}${sharedUrl.search}${sharedUrl.hash}`;
+ const noOrderName=FX_REGION.code==='yeosu'&&FX_REVIEWED_UNAVAILABLE_QR_NAMES.get(storeId);
  for(let attempt=0;attempt<50;attempt+=1){
   const store=fxStoreById(storeId);
   if(store&&fxVisible(store)){
@@ -590,14 +599,15 @@ async function fxOpenSharedStoreFromUrl(){
    fxFinishOrderMethodReentry(orderMethodReentry,{restorePosition:true});
    return true;
   }
+  if(noOrderName&&window.__daedongCatalogProgress?.complete===true)break;
   await new Promise(resolve=>setTimeout(resolve,100));
  }
- if(FX_REGION.code==='yeosu'&&storeId==='26a8605762368b09'){
+ if(noOrderName){
   const detail=await window.daedongDataApi.detail(storeId,{timeoutMs:2500}).catch(()=>null);
-  if(detail?.name==='빵빵김밥 중앙동점'&&Array.isArray(detail.routes)&&
+  if(detail?.name===noOrderName&&Array.isArray(detail.routes)&&
      !detail.routes.some(route=>route.enabled!==false&&route.url)){
    history.replaceState(history.state,'',fxSharedStoreHomeUrl(requestedStoreId));
-   openModal('<section data-unavailable-store-id="26a8605762368b09"><h2 id="modalTitle">빵빵김밥 중앙동점</h2><p>현재 연결된 주문 방법이 없습니다.</p></section>');
+   openModal(`<section data-unavailable-store-id="${escapeHtml(storeId)}"><h2 id="modalTitle">${escapeHtml(noOrderName)}</h2><p>현재 연결된 주문 방법이 없습니다.</p></section>`);
    if(history.state?.daedongModal)history.replaceState(history.state,'',sharedStoreUrl);
    fxFinishOrderMethodReentry(orderMethodReentry);
    return true;
@@ -736,7 +746,7 @@ window.installDaedongTapAction?.({
 });
 
 const fxRc2Script=document.createElement('script');
-fxRc2Script.src='rc2-fixes.js?v=selected-category-label-2-store-share-deep-link-1-multi-category-1-hamburger-priority-1-pizza-priority-2-external-app-text-1-rail-cross-section-dedupe-1-yogiyo-same-tab-return-1-rail-local-repeat-fallback-3-rail-adjacent-visual-dedupe-1-photo-qualified-new-store-1-secure-detail-await-1-app-list-direct-order-1-all-app-return-state-1-location-stable-newest-1-simple-app-return-1-direct-return-no-home-1-nearby-status-final-1-external-return-fast-1-instant-store-snapshot-1-all-order-app-exact-return-1-managed-region-priority-3-goheung-isolation-2-goheung-launch-1-sequential-app-return-1-instant-external-interaction-1-daylight-effects-cleanup-1-mobile-photo-delivery-1-brand-key-cache-1-ranked-input-1-order-methods-return-stable-dom-1-yogiyo-history-return-2-mobile-customer-qa-1-kakao-fresh-entry-token-1-order-app-confirmed-resume-1-kakao-external-history-guard-1-android-distinct-history-guard-1-back-forward-departure-marker-1-durable-return-cookie-1-store-card-intent-2-store-card-back-home-1-android-system-back-return-1-repeated-selected-app-return-1-selected-original-direct-launch-1-single-entry-return-1-anchor-lease-1-return-first-tap-2-return-activation-atomic-1-return-intent-cancel-1-return-early-tap-bridge-1-restored-button-direct-touch-1-visible-return-rebind-1-visible-return-detail-rebuild-1-visible-return-modal-reset-1-return-document-reload-1-return-document-navigation-1-reentered-order-method-surface-1-physical-order-reentry-document-1-stable-separated-order-return-1-direct-order-app-one-tap-1-detached-kakao-order-return-1-yogiyo-live-preview-task-1-yogiyo-kakao-https-return-1-yogiyo-kakao-web-return-1-yogiyo-native-bypass-form-1-yogiyo-android-browser-form-1-restored-open-order-methods-1-restored-open-order-methods-ready-1-catalog-refresh-route-fallback-1-yogiyo-native-app-return-1-manual-carousels-1-shared-referral-2-installed-qr-history-20260913-reviewed-identity-20260913-address-variants-1-late-audit-1-store-entry-status-20260913-photo-address-priority-20260913-photo-tier-runtime-1-norang-return-20260914-tudari-33920107-1-december-store-repair-1';
+fxRc2Script.src='rc2-fixes.js?v=selected-category-label-2-store-share-deep-link-1-multi-category-1-hamburger-priority-1-pizza-priority-2-external-app-text-1-rail-cross-section-dedupe-1-yogiyo-same-tab-return-1-rail-local-repeat-fallback-3-rail-adjacent-visual-dedupe-1-photo-qualified-new-store-1-secure-detail-await-1-app-list-direct-order-1-all-app-return-state-1-location-stable-newest-1-simple-app-return-1-direct-return-no-home-1-nearby-status-final-1-external-return-fast-1-instant-store-snapshot-1-all-order-app-exact-return-1-managed-region-priority-3-goheung-isolation-2-goheung-launch-1-sequential-app-return-1-instant-external-interaction-1-daylight-effects-cleanup-1-mobile-photo-delivery-1-brand-key-cache-1-ranked-input-1-order-methods-return-stable-dom-1-yogiyo-history-return-2-mobile-customer-qa-1-kakao-fresh-entry-token-1-order-app-confirmed-resume-1-kakao-external-history-guard-1-android-distinct-history-guard-1-back-forward-departure-marker-1-durable-return-cookie-1-store-card-intent-2-store-card-back-home-1-android-system-back-return-1-repeated-selected-app-return-1-selected-original-direct-launch-1-single-entry-return-1-anchor-lease-1-return-first-tap-2-return-activation-atomic-1-return-intent-cancel-1-return-early-tap-bridge-1-restored-button-direct-touch-1-visible-return-rebind-1-visible-return-detail-rebuild-1-visible-return-modal-reset-1-return-document-reload-1-return-document-navigation-1-reentered-order-method-surface-1-physical-order-reentry-document-1-stable-separated-order-return-1-direct-order-app-one-tap-1-detached-kakao-order-return-1-yogiyo-live-preview-task-1-yogiyo-kakao-https-return-1-yogiyo-kakao-web-return-1-yogiyo-native-bypass-form-1-yogiyo-android-browser-form-1-restored-open-order-methods-1-restored-open-order-methods-ready-1-catalog-refresh-route-fallback-1-yogiyo-native-app-return-1-manual-carousels-1-shared-referral-2-installed-qr-history-20260913-reviewed-identity-20260913-address-variants-1-late-audit-1-store-entry-status-20260913-photo-address-priority-20260913-photo-tier-runtime-1-norang-return-20260914-tudari-33920107-1-december-store-repair-1-verified-venue-maps-3';
 fxRc2Script.src+='-order-channel-search-1';
 fxRc2Script.async=false;
 fxRc2Script.onload=()=>{

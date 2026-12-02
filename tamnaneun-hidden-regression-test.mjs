@@ -123,6 +123,7 @@ vm.runInContext(between(preview, '  async function openMenuPreview(', '  functio
 for (const id of [...HIDDEN, ALIAS]) assert.equal(await context.openMenuPreview(id, null, {menuId: 'cached-menu'}), null);
 
 const noOrderId = '26a8605762368b09';
+const archivedKitchenId = '857e5046918a8364';
 let displayedNotice = '';
 let detailRequests = 0;
 let availableRoutes = [];
@@ -136,25 +137,31 @@ Object.assign(context, {
   fxPrepareOrderMethodReentryUrl() {},
   fxSharedStoreEntryWasDismissed: () => false,
   fxFinishOrderMethodReentry() {},
+  escapeHtml: value => value,
   setTimeout: resolve => resolve(),
   openModal: html => { displayedNotice = html; }
 });
-context.window.daedongDataApi = {...api, async detail() {
+context.window.daedongDataApi = {...api, async detail(id) {
   detailRequests++;
-  return {name: '빵빵김밥 중앙동점', routes: availableRoutes};
+  return {name: id === noOrderId ? '빵빵김밥 중앙동점' : '김치찜 팝니다 여수시청점', routes: availableRoutes};
 }};
+vm.runInContext(between(fx, 'const FX_REVIEWED_UNAVAILABLE_QR_NAMES =', 'const FX_ORDER_METHOD_REENTRY='), context);
 vm.runInContext(between(fx, 'async function fxOpenSharedStoreFromUrl(', 'function fxHandleHomeShareClick('), context);
 assert.equal(await context.fxOpenSharedStoreFromUrl(), true);
 assert.match(displayedNotice, /빵빵김밥 중앙동점/);
 assert.match(displayedNotice, /현재 연결된 주문 방법이 없습니다/);
 assert.doesNotMatch(displayedNotice, /href=/);
 assert.equal(context.fxStoreById(noOrderId), undefined);
+context.fxRequestedSharedStoreId = () => archivedKitchenId;
+context.window.__daedongCatalogProgress = {complete: true};
+assert.equal(await context.fxOpenSharedStoreFromUrl(), true);
+assert.match(displayedNotice, /김치찜 팝니다 여수시청점/);
 availableRoutes = [{key: 'phone', url: 'tel:0615550191', enabled: true}];
 displayedNotice = '';
 assert.equal(await context.fxOpenSharedStoreFromUrl(), false);
 assert.equal(displayedNotice, '');
 context.fxRequestedSharedStoreId = () => HIDDEN[5];
 assert.equal(await context.fxOpenSharedStoreFromUrl(), false);
-assert.equal(detailRequests, 2, 'A known closed branch must not use the no-order notice');
+assert.equal(detailRequests, 3, 'A known closed branch must not use the no-order notice');
 
 console.log('PASS: shared hidden policy; API lists/detail/menu/route; trusted cache; visibility/aliases; virtual campaigns; menu early guard; old QR with unavailable ordering.');
