@@ -41,7 +41,7 @@ const context = vm.createContext({
 });
 vm.runInContext([
   normalizer, families, ...[
-    'menuSearchSpec', 'menuSearchQueries', 'specificFamilyQuery', 'menuNameMatchesQuery',
+    'menuSearchSpec', 'menuSearchQueries', 'normalizeMenuName', 'specificMenuQuery', 'menuNameMatchesQuery',
     'menuItemMatches', 'menuMatchesForStore', 'entryMatchesQuery', 'overviewIdentityPriority'
   ].map(extract), 'function searchTextValues(value) { return value.flat(Infinity).filter(Boolean); }'
 ].join('\n'), context);
@@ -51,7 +51,7 @@ const exact = ['exact', title, '활어회', ''];
 const related = ['related', '광어회', '활어회', 'photo.jpg'];
 context.menuSearchData = {stores: {target: {i: [related, exact]}}};
 
-for (const query of [title, `${store.name} ${title}`]) {
+for (const query of [title, `${store.name} ${title}`, '광어회 해산물', '광어회+해산물', `${store.name} 광어회 해산물`]) {
   assert.deepEqual(Array.from(context.menuSearchQueries(query)), [query, '회']);
   context.overviewQuery = context.menuSearchQuery = query;
   const matches = context.menuMatchesForStore('target', query, store);
@@ -64,6 +64,13 @@ for (const query of [title, `${store.name} ${title}`]) {
 assert.deepEqual(Array.from(context.menuSearchQueries('회')), ['회']);
 assert.deepEqual(Array.from(context.menuSearchQueries('설빙')), ['설빙', '빙수']);
 const standalone = '모듬회 + 해산물';
-assert.deepEqual(Array.from(context.menuSearchQueries(standalone)), [standalone]);
+context.menuSearchData = {stores: {target: {i: [related, ['assortment', standalone, '활어회', '']]}}};
+for (const query of [standalone, '모듬회 해산물', '모듬회+해산물']) {
+  assert.deepEqual(Array.from(context.menuSearchQueries(query)), [query]);
+  context.overviewQuery = context.menuSearchQuery = query;
+  const matches = context.menuMatchesForStore('target', query, store);
+  assert.equal(matches[0]?.name, standalone, 'Menu-name matching ignores punctuation as the API does');
+  assert.equal(context.entryMatchesQuery({store, menuMatches: matches}), true);
+}
 
 console.log('grounded menu search regression: PASS');
