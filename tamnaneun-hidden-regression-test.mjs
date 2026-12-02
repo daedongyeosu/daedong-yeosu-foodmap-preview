@@ -126,7 +126,9 @@ const noOrderId = '26a8605762368b09';
 const archivedKitchenId = '857e5046918a8364';
 const newlyUnavailable = new Map([
   ['41b25554a03f5d75', '청솔김밥'],
-  ['51123971e6fd37c3', '친절한 떡곰씨 떡볶이 여수점']
+  ['51123971e6fd37c3', '친절한 떡곰씨 떡볶이 여수점'],
+  ['40bb88b8a7cda455', '로이스푼'],
+  ['952003af52cbc75f', '더비빔 여수학동점']
 ]);
 let displayedNotice = '';
 let detailRequests = 0;
@@ -172,8 +174,9 @@ availableRoutes = [{key: 'phone', url: 'tel:0615550191', enabled: true}];
 displayedNotice = '';
 assert.equal(await context.fxOpenSharedStoreFromUrl(), false);
 assert.equal(displayedNotice, '');
+const detailRequestsBeforeClosedStore = detailRequests;
 context.fxRequestedSharedStoreId = () => HIDDEN[5];
 assert.equal(await context.fxOpenSharedStoreFromUrl(), false);
-assert.equal(detailRequests, 5, 'A known closed branch must not use the no-order notice');
+assert.equal(detailRequests, detailRequestsBeforeClosedStore, 'A known closed branch must not use the no-order notice');
 
 console.log('PASS: shared hidden policy; API lists/detail/menu/route; trusted cache; visibility/aliases; virtual campaigns; menu early guard; old QR with unavailable ordering.');
