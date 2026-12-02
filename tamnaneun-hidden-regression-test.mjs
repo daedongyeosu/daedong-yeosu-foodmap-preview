@@ -7,7 +7,8 @@ import {execFileSync} from 'node:child_process';
 const read = name => process.env.SOURCE_REF
   ? execFileSync('git', ['show', `${process.env.SOURCE_REF}:${name}`], {encoding: 'utf8'})
   : fs.readFileSync(new URL(name, import.meta.url), 'utf8');
-const HIDDEN = ['732120ab53b3f457', '8d21bc80dd49679e', '19ebb8a649b24af5', '2da10529e7fb987c', '421ecef35a879687'];
+const HIDDEN = ['732120ab53b3f457', '8d21bc80dd49679e', '19ebb8a649b24af5', '2da10529e7fb987c', '421ecef35a879687',
+  '0938581ca9387225', '7b545b383a5c2bce'];
 const NORMAL = '67a9e4f14c8c7ea4', ALIAS = 'aaaaaaaaaaaaaaaa';
 const plain = value => JSON.parse(JSON.stringify(value));
 const calls = [];
