@@ -61,7 +61,10 @@ for(const changed of [{address:'전남 여수시 도원로 2 1층'},{name:'다�
 assert.equal(rc2MapIdentityFingerprint({...fixture,address:'전남광주 여수시 도원로 1 1층'}),rc2MapIdentityFingerprint(fixture));
 const newlyRestoredMaps = [
  {id:'330be72902860f52',name:'아웃백 여수웅천점',address:'전라남도 여수시 웅천남7로 24 롯데캐슬 마리나 a동 203호',naverMap:'https://map.naver.com/p/entry/place/1771696781'},
- {id:'eab2d355d83a8a96',name:'죽이야기 여수학동점',address:'전라남도 여수시 학동1길 12 1층',naverMap:'https://map.naver.com/p/entry/place/1836302011'}
+ {id:'eab2d355d83a8a96',name:'죽이야기 여수학동점',address:'전라남도 여수시 학동1길 12 1층',naverMap:'https://map.naver.com/p/entry/place/1836302011'},
+ {id:'d46246ef666e6f23',name:'호수장어마당',address:'전남광주통합특별시 여수시 성산로 55 1층 호수장어마당',naverMap:'https://map.naver.com/p/entry/place/16997657'},
+ {id:'d1cf34e413ac68e4',name:'남해안참숯장어',address:'전남광주통합특별시 여수시 성산6길 53-1 1층',naverMap:'https://map.naver.com/p/entry/place/16996741'},
+ {id:'96d8f6fecc1b2773',name:'서울깍두기 죽림점',address:'전라남도 여수시 소라면 죽림2길 33-3 1층',naverMap:'https://map.naver.com/p/entry/place/1237623202'}
 ];
 for(const store of newlyRestoredMaps){
  assert.equal(rc2NaverAuditMatches(store),true);
@@ -93,7 +96,7 @@ for (const store of restoredStoreMaps) {
  assert.equal(rc3VerifiedPhysicalMap(store)?.url, store.naverMap);
  assert.equal(rc3VerifiedPhysicalMap({...store, address: store.address + ' 2층'}), null);
 }
-assert.equal(data.stores.filter(r=>r.identity_guard).length,24);
+assert.equal(data.stores.filter(r=>r.identity_guard).length,27);
 assert.equal(audits.has('746e3a0c26e21661'),false,'No-order-route hidden record remains unchanged');
 console.log('Reviewed Naver identity: exact destination, source URL and changed-identity guards: PASS');
 assert.match(rc3,/await rc3InitializeBase\(\);\s*rc3RefreshActiveVerifiedMap\(\);/,'late audit refreshes the active map slot');

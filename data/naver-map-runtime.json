@@ -1,6 +1,27 @@
 {
   "stores": [
     {
+      "store_id": "d46246ef666e6f23",
+      "status": "verified",
+      "place_id": "16997657",
+      "source_url": "https://map.naver.com/p/entry/place/16997657",
+      "identity_guard": "68d8b310100af606"
+    },
+    {
+      "store_id": "d1cf34e413ac68e4",
+      "status": "verified",
+      "place_id": "16996741",
+      "source_url": "https://map.naver.com/p/entry/place/16996741",
+      "identity_guard": "92239308c52027f8"
+    },
+    {
+      "store_id": "96d8f6fecc1b2773",
+      "status": "verified",
+      "place_id": "1237623202",
+      "source_url": "https://map.naver.com/p/entry/place/1237623202",
+      "identity_guard": "4e43cd027cdc330e"
+    },
+    {
       "store_id": "330be72902860f52",
       "status": "verified",
       "place_id": "1771696781",
