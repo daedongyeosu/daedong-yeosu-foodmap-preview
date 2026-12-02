@@ -124,6 +124,10 @@ for (const id of [...HIDDEN, ALIAS]) assert.equal(await context.openMenuPreview(
 
 const noOrderId = '26a8605762368b09';
 const archivedKitchenId = '857e5046918a8364';
+const newlyUnavailable = new Map([
+  ['41b25554a03f5d75', '청솔김밥'],
+  ['51123971e6fd37c3', '친절한 떡곰씨 떡볶이 여수점']
+]);
 let displayedNotice = '';
 let detailRequests = 0;
 let availableRoutes = [];
@@ -143,7 +147,7 @@ Object.assign(context, {
 });
 context.window.daedongDataApi = {...api, async detail(id) {
   detailRequests++;
-  return {name: id === noOrderId ? '빵빵김밥 중앙동점' : '김치찜 팝니다 여수시청점', routes: availableRoutes};
+  return {name: newlyUnavailable.get(id) || (id === noOrderId ? '빵빵김밥 중앙동점' : '김치찜 팝니다 여수시청점'), routes: availableRoutes};
 }};
 vm.runInContext(between(fx, 'const FX_REVIEWED_UNAVAILABLE_QR_NAMES =', 'const FX_ORDER_METHOD_REENTRY='), context);
 vm.runInContext(between(fx, 'async function fxOpenSharedStoreFromUrl(', 'function fxHandleHomeShareClick('), context);
@@ -156,12 +160,20 @@ context.fxRequestedSharedStoreId = () => archivedKitchenId;
 context.window.__daedongCatalogProgress = {complete: true};
 assert.equal(await context.fxOpenSharedStoreFromUrl(), true);
 assert.match(displayedNotice, /김치찜 팝니다 여수시청점/);
+for (const [id, name] of newlyUnavailable) {
+  context.fxRequestedSharedStoreId = () => id;
+  assert.equal(await context.fxOpenSharedStoreFromUrl(), true);
+  assert.ok(displayedNotice.includes(name));
+  assert.match(displayedNotice, /현재 연결된 주문 방법이 없습니다/);
+  assert.doesNotMatch(displayedNotice, /href=/);
+}
+context.fxRequestedSharedStoreId = () => archivedKitchenId;
 availableRoutes = [{key: 'phone', url: 'tel:0615550191', enabled: true}];
 displayedNotice = '';
 assert.equal(await context.fxOpenSharedStoreFromUrl(), false);
 assert.equal(displayedNotice, '');
 context.fxRequestedSharedStoreId = () => HIDDEN[5];
 assert.equal(await context.fxOpenSharedStoreFromUrl(), false);
-assert.equal(detailRequests, 3, 'A known closed branch must not use the no-order notice');
+assert.equal(detailRequests, 5, 'A known closed branch must not use the no-order notice');
 
 console.log('PASS: shared hidden policy; API lists/detail/menu/route; trusted cache; visibility/aliases; virtual campaigns; menu early guard; old QR with unavailable ordering.');
