@@ -5,6 +5,7 @@
   const DEFAULT_AREA = window.DAEDONG_REGION?.defaultArea || '여수시 전체';
   const CLOSING_SOON_MINUTES = 60;
   const MENU_MATCH_PREVIEW_LIMIT = 2;
+  const MENU_FAMILY_QUERY_MAX_LENGTH = 40;
   const OVERVIEW_RENDER_BATCH_SIZE = 36;
   const OVERVIEW_QUERY_DEBOUNCE_MS = 180;
   const RECENT_SEARCH_LIMIT = 10;
@@ -108,10 +109,14 @@
   ];
 
   function menuSearchSpec(query) {
-    const value = normalize(query);
+    const label = String(query || '').trim();
+    const value = normalize(label);
+    if (!value) return null;
+    // The API matches long queries against the full indexed store and item text.
+    if (label.length > MENU_FAMILY_QUERY_MAX_LENGTH) return {key: value, label, exact: true};
     const family = MENU_FAMILIES.find(item => item.matches(value));
     if (family) return family;
-    return value ? {key: value, label: String(query || '').trim(), matches: () => true, terms: [value]} : null;
+    return {key: value, label, matches: () => true, terms: [value]};
   }
 
   function menuSearchQueries(query) {
@@ -155,7 +160,7 @@
     const spec = menuSearchSpec(query);
     if (!record || !spec) return [];
     const matches = (record.i || [])
-      .filter(item => menuItemMatches(item, spec, store))
+      .filter(item => spec.exact || menuItemMatches(item, spec, store))
       .map(item => ({
         id: String(item[0] || ''),
         name: String(item[1] || ''),
@@ -1148,6 +1153,7 @@ function overviewMenuContextText(entry) {
     const spec = menuSearchSpec(raw);
     const compact = normalize(raw);
     const rawTokens = raw.split(/\s+/).map(normalize).filter(Boolean);
+    if (spec?.exact && entry.menuMatches.length > 0) return true;
     if (spec && MENU_FAMILIES.includes(spec)) {
       const isExactFamilyQuery = compact === normalize(spec.key);
       if (!isExactFamilyQuery && identityText.includes(compact)) return true;
@@ -1162,7 +1168,7 @@ function overviewMenuContextText(entry) {
       ? rawTokens.filter(token => !spec.matches(token))
       : [];
     const contextTokens = familyTokens.length ? familyTokens : rawTokens;
-    const contextMatched = contextTokens.every(token => text.includes(token) || spec?.matches(token));
+    const contextMatched = contextTokens.every(token => text.includes(token) || spec?.matches?.(token));
     return contextMatched && (entry.menuMatches.length > 0 || rawTokens.every(token => text.includes(token)));
   }
 

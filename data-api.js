@@ -6,6 +6,7 @@
   const IS_OWNER_HOST = typeof location !== 'undefined' && location.origin === 'https://daedong-yeosu-admin.sisakim.chatgpt.site';
   const BASE_URL = IS_GOHEUNG ? '' : 'https://daedong-yeosu-data-api-preview.sisakim.workers.dev';
   const GOHEUNG_CATALOG_URL = 'data/goheung-catalog.json';
+  const MAX_MENU_SEARCH_QUERY_LENGTH = 160;
   const CLIENT_HEADER = 'daedong-preview-web-v1-20260804';
   // Customer entries verified in the provider UI. Legacy preparing pages stay closed.
   const VERIFIED_DIRECT_ORDER_MERCHANTS = Object.freeze({
@@ -478,7 +479,7 @@
   };
   const menuSearch = (query, options = {}) => {
     const value = String(query || '').trim();
-    if (!value || value.length > 40 || /[%_]/.test(value)) return Promise.resolve({stores: {}});
+    if (!value || value.length > MAX_MENU_SEARCH_QUERY_LENGTH || /[%_]/.test(value)) return Promise.resolve({stores: {}});
     const key = value.normalize('NFKC').toLowerCase();
     if (IS_GOHEUNG) return Promise.resolve({stores: {}});
     return request(`/api/menu-search?q=${encodeURIComponent(value)}`, {cacheKey: `search:${key}`, ...options})
