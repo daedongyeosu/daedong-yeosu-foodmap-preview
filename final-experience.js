@@ -26,6 +26,14 @@ const FX_WEATHER_CACHE='daedongYeosuWeatherV1';
 const FX_HOME_SHARE_URL=FX_REGION.code==='yeosu'?'https://daedongmap.com'+(location.pathname==='/s'?'/s':'/'):new URL(window.daedongRegionUrl?.(FX_REGION.code)||window.location.href,window.location.origin).href;
 const FX_HOME_SHARE_TEXT=`${FX_REGION_NAME} 음식점과 이용 가능한 주문방법을 한눈에 확인해보세요.`;
 const FX_STORE_SHARE_PARAM='store';
+const FX_REVIEWED_UNAVAILABLE_QR_NAMES = new Map([
+ ['26a8605762368b09','빵빵김밥 중앙동점'],
+ ['49944d5d5737e20e','유현삼계탕 여수학동점'],
+ ['63a3625c9017e0fe','볶음밥도사 여수점'],
+ ['857e5046918a8364','김치찜 팝니다 여수시청점'],
+ ['42fca45ce3504113','미친 짜글이 여수시청점'],
+ ['af0d0941ba493f24','오므라이스 팝니다 여수점']
+]);
 const FX_ORDER_METHOD_REENTRY='daedongOrderMethodReentryV1';
 const FX_ORDER_METHOD_REENTRY_PARAM='__ddom';
 const FX_APP_BROWSER_RETURN='daedongAppBrowserReturnV1';
@@ -580,6 +588,7 @@ async function fxOpenSharedStoreFromUrl(){
  sharedUrl.searchParams.set(FX_STORE_SHARE_PARAM,storeId);
  if(campaignStoreId)sharedUrl.searchParams.set('hero',campaignStoreId);
  const sharedStoreUrl=`${sharedUrl.pathname}${sharedUrl.search}${sharedUrl.hash}`;
+ const noOrderName=FX_REGION.code==='yeosu'&&FX_REVIEWED_UNAVAILABLE_QR_NAMES.get(storeId);
  for(let attempt=0;attempt<50;attempt+=1){
   const store=fxStoreById(storeId);
   if(store&&fxVisible(store)){
@@ -590,14 +599,15 @@ async function fxOpenSharedStoreFromUrl(){
    fxFinishOrderMethodReentry(orderMethodReentry,{restorePosition:true});
    return true;
   }
+  if(noOrderName&&window.__daedongCatalogProgress?.complete===true)break;
   await new Promise(resolve=>setTimeout(resolve,100));
  }
- if(FX_REGION.code==='yeosu'&&storeId==='26a8605762368b09'){
+ if(noOrderName){
   const detail=await window.daedongDataApi.detail(storeId,{timeoutMs:2500}).catch(()=>null);
-  if(detail?.name==='빵빵김밥 중앙동점'&&Array.isArray(detail.routes)&&
+  if(detail?.name===noOrderName&&Array.isArray(detail.routes)&&
      !detail.routes.some(route=>route.enabled!==false&&route.url)){
    history.replaceState(history.state,'',fxSharedStoreHomeUrl(requestedStoreId));
-   openModal('<section data-unavailable-store-id="26a8605762368b09"><h2 id="modalTitle">빵빵김밥 중앙동점</h2><p>현재 연결된 주문 방법이 없습니다.</p></section>');
+   openModal(`<section data-unavailable-store-id="${escapeHtml(storeId)}"><h2 id="modalTitle">${escapeHtml(noOrderName)}</h2><p>현재 연결된 주문 방법이 없습니다.</p></section>`);
    if(history.state?.daedongModal)history.replaceState(history.state,'',sharedStoreUrl);
    fxFinishOrderMethodReentry(orderMethodReentry);
    return true;
