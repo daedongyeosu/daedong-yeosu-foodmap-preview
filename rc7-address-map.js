@@ -486,9 +486,10 @@
           <header class="rc7-address-head"><span>배달 위치</span><h2 id="modalTitle">어디로 배달할까요?</h2><p>저장한 주소를 누르면 바로 적용됩니다.</p></header>
           ${inAppBrowserNoticeMarkup()}
           <section class="rc7-saved-section rc7-saved-first"><div class="address-section-title"><div><small>빠른 주소 선택</small><h3>저장된 주소</h3></div><span>한 번 눌러 바로 적용</span></div><div id="rc7SavedAddressList" class="rc7-saved-list">${savedAddressMarkup()}</div></section>
+          <p class="rc7-postcode-help" id="rc7LocationGuide">주소 검색으로도 가까운 가게를 볼 수 있습니다. <a href="/location-guide/" target="_blank" rel="noopener">위치기반서비스 안내</a></p>
           <div class="rc7-address-actions">
             <button class="rc7-new-address" type="button" data-rc5-postcode-open><span aria-hidden="true">＋</span><span><b>새 주소 등록</b><small>주소 검색부터 시작</small></span><strong>›</strong></button>
-            <button id="gpsLocationBtn" class="current-location-btn rc7-current-location" type="button"><span class="rc7-gps-symbol" aria-hidden="true">⌖</span><span>현재 위치 다시 확인</span></button>
+            <button id="gpsLocationBtn" class="current-location-btn rc7-current-location" type="button" aria-describedby="rc7LocationGuide"><span class="rc7-gps-symbol" aria-hidden="true">⌖</span><span>현재 위치 다시 확인</span></button>
           </div>
           <section id="rc7LocationRecovery" class="rc7-location-recovery" hidden role="status">
             <span class="rc7-location-recovery-symbol" aria-hidden="true">!</span>
@@ -502,6 +503,7 @@
           <div class="address-selected-preview rc7-selected-preview" data-rc7-selected-preview></div>
           <section class="rc7-map-section" aria-labelledby="rc7MapTitle">
             <header><div><small>선택사항</small><h3 id="rc7MapTitle">필요할 때만 위치를 조정하세요</h3></div><button type="button" data-rc7-map-current aria-label="현재 위치로 지도 이동">⌖</button></header>
+            <p class="rc7-postcode-help"><a href="/location-guide/" target="_blank" rel="noopener">위치기반서비스 안내</a></p>
             <div class="rc7-map-wrap"><div id="deliveryAddressMap" aria-label="배달 위치 선택 지도"></div><div class="rc7-center-pin" aria-hidden="true"><span></span></div></div>
             <div class="rc7-map-copy"><b id="rc7MapAddress"></b><small id="rc7MapHint">지도를 움직이거나 원하는 곳을 눌러 위치를 선택하세요.</small></div>
           </section>
