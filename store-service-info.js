@@ -120,9 +120,26 @@
   }
 
   function menuSearchQueries(query) {
-    const spec = menuSearchSpec(query);
-    if (!spec || !MENU_FAMILIES.includes(spec)) return [String(query || '').trim()].filter(Boolean);
-    return [...new Set((spec.queries || [spec.key]).map(String).map(value => value.trim()).filter(Boolean))];
+    const original = String(query || '').trim();
+    const spec = menuSearchSpec(original);
+    if (!spec || !MENU_FAMILIES.includes(spec)) return original ? [original] : [];
+    const alternatives = [...new Set((spec.queries || [spec.key]).map(String).map(value => value.trim()).filter(Boolean))];
+    return [original, ...alternatives.filter(term => normalize(term) !== normalize(original))];
+  }
+
+  function specificFamilyQuery(query, spec) {
+    if (!MENU_FAMILIES.includes(spec)) return '';
+    const compact = normalize(query);
+    return compact !== normalize(spec.key) ? compact : '';
+  }
+
+  function menuNameMatchesQuery(name, storeName, compact) {
+    if (!compact) return false;
+    const dish = normalize(name);
+    if (dish.includes(compact)) return true;
+    const store = normalize(storeName);
+    return Boolean(store && compact.startsWith(store) && compact.length > store.length
+      && dish.startsWith(compact.slice(store.length)));
   }
 
   function mergeMenuSearchResults(results) {
@@ -159,8 +176,10 @@
     const record = menuSearchData.stores?.[String(storeId)];
     const spec = menuSearchSpec(query);
     if (!record || !spec) return [];
+    const directQuery = specificFamilyQuery(query, spec);
     const matches = (record.i || [])
-      .filter(item => spec.exact || menuItemMatches(item, spec, store))
+      .filter(item => spec.exact || menuNameMatchesQuery(item[1], store?.name, directQuery)
+        || menuItemMatches(item, spec, store))
       .map(item => ({
         id: String(item[0] || ''),
         name: String(item[1] || ''),
@@ -170,7 +189,11 @@
       .map(item => ({...item, storeId: String(storeId)}));
     const grouped = window.daedongMenuFamilies?.groupSearchRows
       ? window.daedongMenuFamilies.groupSearchRows(matches) : matches;
-    return grouped.sort((a, b) => Number(Boolean(b.image)) - Number(Boolean(a.image)));
+    return grouped.sort((a, b) => {
+      const nameOrder = Number(menuNameMatchesQuery(b.name, store?.name, directQuery))
+        - Number(menuNameMatchesQuery(a.name, store?.name, directQuery));
+      return nameOrder || Number(Boolean(b.image)) - Number(Boolean(a.image));
+    });
   }
 
   function ensureMenuSearchData(query = overviewQuery) {
@@ -1157,6 +1180,8 @@ function overviewMenuContextText(entry) {
     if (spec && MENU_FAMILIES.includes(spec)) {
       const isExactFamilyQuery = compact === normalize(spec.key);
       if (!isExactFamilyQuery && identityText.includes(compact)) return true;
+      const directQuery = specificFamilyQuery(raw, spec);
+      if (entry.menuMatches.some(item => menuNameMatchesQuery(item.name, entry.store?.name, directQuery))) return true;
       const context = normalize(overviewMenuContextText(entry));
       const contextTokens = rawTokens.filter(token => !spec.matches(token));
       return entry.menuMatches.length > 0
@@ -1190,7 +1215,9 @@ function overviewMenuContextText(entry) {
       store.searchAliases
     ]).join(' '));
     if (identity.includes(compact)) return 3;
-    return 4;
+    const directQuery = specificFamilyQuery(overviewQuery, menuSearchSpec(overviewQuery));
+    if (entry.menuMatches?.some(item => menuNameMatchesQuery(item.name, store.name, directQuery))) return 4;
+    return 5;
   }
 
   function overviewStatusPriority(entry) {
