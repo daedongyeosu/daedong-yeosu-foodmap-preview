@@ -2052,6 +2052,20 @@
       "place_id": "13569325",
       "source_url": "https://map.naver.com/p/entry/place/13569325",
       "identity_guard": "5eb5bc3376dfa4f3"
+    },
+    {
+      "store_id": "b96584b44f7199af",
+      "status": "verified",
+      "place_id": "1129261001",
+      "source_url": "https://map.naver.com/p/entry/place/1129261001",
+      "identity_guard": "0180c1f05a6dd5be"
+    },
+    {
+      "store_id": "448041e6db706188",
+      "status": "verified",
+      "place_id": "1183268406",
+      "source_url": "https://map.naver.com/p/entry/place/1183268406",
+      "identity_guard": "5bbf962a4111db94"
     }
   ]
 }
