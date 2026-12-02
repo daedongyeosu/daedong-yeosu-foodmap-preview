@@ -77,7 +77,12 @@ const newlyRestoredMaps = [
  {"id":"21b3e441ef8fd6b1","name":"이디야커피 여수엑스포점","address":"전라남도 여수시 오동도로 61-18 1층","naverMap":"https://map.naver.com/p/entry/place/1355313978"},
  {"id":"7c6f027ad39d1628","name":"롯데리아 롯데마트여천점","address":"전남 여수시 무선로 187 롯데마트1층 롯데리아","naverMap":"https://map.naver.com/p/entry/place/35609477"},
  {"id":"df497a62c432ec46","name":"롯데리아 여수죽림점","address":"전남 여수시 소라면 죽림로 3 1층","naverMap":"https://map.naver.com/p/entry/place/1851029386"},
- {"id":"22a7c39f837fe1f9","name":"죽림장수 회포차","address":"전라남도 여수시 소라면 죽림중앙로 13-8 .","naverMap":"https://map.naver.com/p/entry/place/1401408776"}
+ {"id":"22a7c39f837fe1f9","name":"죽림장수 회포차","address":"전라남도 여수시 소라면 죽림중앙로 13-8 .","naverMap":"https://map.naver.com/p/entry/place/1401408776"},
+ {"id":"b31f9b80f6b71b9f","name":"낭만한잔 79포차","address":"전남광주통합특별시 여수시 하멜로 64-1 1층","naverMap":"https://map.naver.com/p/entry/place/1042420890"},
+ {"id":"eea9350ab2b6b14e","name":"꼬지사께 웅천점","address":"전라남도 여수시 웅천남4로 17 A동 1층 126호","naverMap":"https://map.naver.com/p/entry/place/1485779500"},
+ {"id":"a15417221ce43036","name":"육해공주 학동점","address":"전라남도 여수시 시청동5길 15 학동","naverMap":"https://map.naver.com/p/entry/place/16957876"},
+ {"id":"de8f50cdff330d6a","name":"갱순이포차","address":"전남광주통합특별시 여수시 봉산남7길 23 1층","naverMap":"https://map.naver.com/p/entry/place/1898854516"},
+ {"id":"84daa57f650bbaf3","name":"고흥분식백반","address":"전남 여수시 봉산1로 43 , 1층(봉산동)","naverMap":"https://map.naver.com/p/entry/place/3854704605"}
 ];
 for(const store of newlyRestoredMaps){
  assert.equal(rc2NaverAuditMatches(store),true);
@@ -109,7 +114,7 @@ for (const store of restoredStoreMaps) {
  assert.equal(rc3VerifiedPhysicalMap(store)?.url, store.naverMap);
  assert.equal(rc3VerifiedPhysicalMap({...store, address: store.address + ' 2층'}), null);
 }
-assert.equal(data.stores.filter(r=>r.identity_guard).length,40);
+assert.equal(data.stores.filter(r=>r.identity_guard).length,45);
 assert.equal(audits.has('746e3a0c26e21661'),false,'No-order-route hidden record remains unchanged');
 console.log('Reviewed Naver identity: exact destination, source URL and changed-identity guards: PASS');
 assert.match(rc3,/await rc3InitializeBase\(\);\s*rc3RefreshActiveVerifiedMap\(\);/,'late audit refreshes the active map slot');
