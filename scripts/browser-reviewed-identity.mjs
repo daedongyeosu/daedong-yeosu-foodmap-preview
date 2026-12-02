@@ -51,9 +51,22 @@ async function verify(id,place,entry) {
   return {id:s.id,name:s.name,phone:s.phone||'',naverMap:s.naverMap,orders:[...Object.values(c.primaryOrder),...Object.values(c.externalOrder)].filter(Boolean).map(x=>({key:x.key,url:x.url})),photoCount:document.querySelectorAll('#modal .detail-photo').length};
  },storefrontId);
  assert(data.orders.length>0,'order routes retained');
- // The second Godwaeji record already has no photos in the saved baseline.
- if(id!=='24f321d28eec1c6a'&&crossId[id]?.hadPhotos!==false) assert(data.photoCount>0,'existing store photo retained');
- else if(id==='24f321d28eec1c6a') assert.equal(await detail.locator('.detail-photo-placeholder').count(),1,'existing no-photo placeholder retained');
+ if(id==='24f321d28eec1c6a'){
+  // This storefront may receive a verified cover independently of the site release.
+  const cover=await page.evaluate(async id=>{
+   const row=await window.daedongDataApi.detail(id);
+   return row?.image||row?.img||'';
+  },storefrontId);
+  if(cover){
+   const image=detail.locator('img.detail-photo').first();
+   await image.waitFor({state:'visible'});
+   const source=await image.evaluate(img=>img.currentSrc||img.src);
+   assert.equal(new URL(source).pathname,new URL(cover,base).pathname,'verified store cover retained');
+   assert.equal(await detail.locator('.detail-photo-placeholder').count(),0);
+  }else{
+   assert.equal(await detail.locator('.detail-photo-placeholder').count(),1,'placeholder retained while the store has no verified cover');
+  }
+ }else if(crossId[id]?.hadPhotos!==false) assert(data.photoCount>0,'existing store photo retained');
  report.checks.push({...data,requestedId:id,entry,passed:true});
  await page.screenshot({path:path.join(out,id+(entry.includes('hero=')?'-hero':'')+'.png')});
 }

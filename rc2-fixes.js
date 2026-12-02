@@ -1394,6 +1394,13 @@ async function rc2LaunchComparedExternal(link, href) {
   );
   const routeKey = rawKey === 'coupang-eats' ? 'coupang' : rawKey;
   const androidBrowser = /Android/i.test(String(globalThis.navigator?.userAgent || ''));
+  if (androidBrowser && routeKey === 'baemin' && typeof androidPackageIntent === 'function') {
+    const intent = androidPackageIntent('baemin', href);
+    if (intent) {
+      window.location.assign(intent);
+      return true;
+    }
+  }
   if (routeKey === 'yogiyo' && androidBrowser) {
     // The Preview return snapshot was already persisted by
     // rc2RememberExternalReturn. Keep that document alive, but hand the

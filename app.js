@@ -1265,7 +1265,7 @@ const ANDROID_ROUTE_PACKAGES = Object.freeze({
   mukkebi: 'mukkebi.user.app.android',
   yogiyo: 'com.fineapp.yogiyo',
   coupang: 'com.coupang.mobile.eats',
-  baemin: 'com.woowahan.bros',
+  baemin: 'com.sampleapp',
   naver: 'com.nhn.android.nmap'
 });
 const KAKAO_APP_FALLBACK_PARAM = '__ddappfallback';
@@ -1307,10 +1307,28 @@ function mukkebiDirectStoreIntent(url, browserFallbackUrl) {
   // Google Play even when the app is installed.
   return `intent://params?twinny=${encodeURIComponent(shopId)}&isShop=Y#Intent;scheme=mkb;action=android.intent.action.VIEW;category=android.intent.category.BROWSABLE;package=${ANDROID_ROUTE_PACKAGES.mukkebi};S.browser_fallback_url=${encodeURIComponent(browserFallbackUrl)};end;`;
 }
+const VERIFIED_BAEMIN_SHORT_SHOPS = new Map([
+  // Existing QR destination for 정국 국찌개전문점, verified on the installed Baemin app.
+  ['/y3000MZCYXj75', '14508282']
+]);
+
+function baeminAndroidStoreUrl(url) {
+  if (url.username || url.password) return null;
+  let shopNo = '';
+  if (url.origin === 'https://www.baemin.com' && url.pathname === '/shopDetail') {
+    const numbers = url.searchParams.getAll('shopDetail_shopNo');
+    if (numbers.length === 1) shopNo = numbers[0];
+  } else if (url.origin === 'https://s.baemin.com') {
+    shopNo = VERIFIED_BAEMIN_SHORT_SHOPS.get(url.pathname) || '';
+  }
+  if (!/^\d{1,12}$/.test(shopNo)) return null;
+  return new URL('https://www.baemin.com/shopDetail?shopDetail_shopNo=' + shopNo);
+}
+
 function androidPackageIntent(key, href) {
   if (!isAndroidBrowser() || !ANDROID_ROUTE_PACKAGES[key]) return '';
   try {
-    const url = new URL(href, location.href);
+    let url = new URL(href, location.href);
     if (!['http:', 'https:'].includes(url.protocol)) return '';
     // Kakao on Samsung can retain the fallback page as an extra browser
     // history entry even after Coupang Eats opens successfully. Returning
@@ -1318,6 +1336,10 @@ function androidPackageIntent(key, href) {
     // but unable to deliver taps. Keep the fallback in the already-tokenized
     // Preview document so Android Back returns to a fresh first-party surface.
     const browserFallbackUrl = kakaoPreviewFallbackUrl(key) || url.href;
+    if (key === 'baemin') {
+      url = baeminAndroidStoreUrl(url);
+      if (!url) return '';
+    }
     if (key === 'coupang') {
       const directStoreIntent = coupangDirectStoreIntent(url, browserFallbackUrl);
       if (directStoreIntent) return directStoreIntent;
