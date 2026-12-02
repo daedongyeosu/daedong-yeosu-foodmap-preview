@@ -1,6 +1,13 @@
 {
   "stores": [
     {
+      "store_id": "22a7c39f837fe1f9",
+      "status": "verified",
+      "place_id": "1401408776",
+      "source_url": "https://map.naver.com/p/entry/place/1401408776",
+      "identity_guard": "d47aab6dbab09b3b"
+    },
+    {
       "store_id": "df497a62c432ec46",
       "status": "verified",
       "place_id": "1851029386",
