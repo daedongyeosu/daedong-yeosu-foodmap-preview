@@ -192,6 +192,43 @@ await assert.rejects(
 );
 assert.notEqual(incompleteStore.__secureDetailReady, true, 'incomplete detail must never be marked ready');
 
+const reviewedPlaceId = '1897021604';
+const reviewedStoreId = '5c836a9910524d7c';
+const reviewedPlaceUrl = 'https://map.naver.com/p/entry/place/' + reviewedPlaceId;
+const reviewedMapDetail = {
+  id: reviewedStoreId, name: '낭만상회포차 33번', address: '여수시 하멜로 64-1 1층',
+  phone: '', naverMap: reviewedPlaceUrl, verifiedNaverPlaceId: reviewedPlaceId, routes: []
+};
+let detailToHydrate = reviewedMapDetail;
+runtimeContext.window.daedongDataApi.detail = async id =>
+  id === reviewedStoreId ? detailToHydrate : reviewedMapDetail;
+const hydrateReviewedMap = (overrides = {}) => runtimeContext.window.daedongSecureStoreDetail.enrich(
+  {id: reviewedStoreId, name: reviewedMapDetail.name, ...overrides}, normalizeDetail
+);
+const reviewedMapStore = await hydrateReviewedMap();
+assert.equal(reviewedMapStore.__verifiedPhysicalMapSource, reviewedStoreId, 'a data-reviewed storefront can show its exact map without a public phone');
+assert.equal(reviewedMapStore.naverMap, reviewedPlaceUrl);
+assert.equal(reviewedMapStore.phone, '');
+for (const changedDetail of [
+  {verifiedNaverPlaceId: undefined},
+  {id: 'c'.repeat(16)},
+  {name: '낭만한잔 79포차'},
+  {address: ''},
+  {naverMap: 'https://map.naver.com/p/entry/place/1042420890'},
+  {naverMap: 'https://example.com/p/entry/place/' + reviewedPlaceId},
+  {nativeOverrideFields: ['address']},
+  {nativeOverrideFields: ['name']},
+  {nativeOverrideFields: ['naverMap']}
+]) {
+  detailToHydrate = {...reviewedMapDetail, ...changedDetail};
+  assert.equal((await hydrateReviewedMap()).__verifiedPhysicalMapSource, undefined,
+    'unconfirmed place, mismatched identity or override must not authorize a map');
+}
+detailToHydrate = {...reviewedMapDetail, verifiedNaverPlaceId: undefined};
+assert.equal((await hydrateReviewedMap({mergedStoreIds: ['d'.repeat(16)]})).__verifiedPhysicalMapSource, undefined,
+  'a reviewed place identity must not transfer from an alias');
+
+
 const fallbackStart = rc3.indexOf('function rc3CardChannelFallback');
 const primaryStart = rc3.indexOf('function rc3PrimaryCardChannels');
 const primaryEnd = rc3.indexOf('function rc3PrimaryChannelIcon');
