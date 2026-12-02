@@ -127,17 +127,20 @@
     return [original, ...alternatives.filter(term => normalize(term) !== normalize(original))];
   }
 
-  function specificFamilyQuery(query, spec) {
-    if (!MENU_FAMILIES.includes(spec)) return '';
-    const compact = normalize(query);
-    return compact !== normalize(spec.key) ? compact : '';
+  function normalizeMenuName(value) {
+    return normalize(value).replace(/[^\p{L}\p{N}]/gu, '');
+  }
+
+  function specificMenuQuery(query, spec) {
+    const compact = normalizeMenuName(query);
+    return MENU_FAMILIES.includes(spec) && compact === normalizeMenuName(spec.key) ? '' : compact;
   }
 
   function menuNameMatchesQuery(name, storeName, compact) {
     if (!compact) return false;
-    const dish = normalize(name);
+    const dish = normalizeMenuName(name);
     if (dish.includes(compact)) return true;
-    const store = normalize(storeName);
+    const store = normalizeMenuName(storeName);
     return Boolean(store && compact.startsWith(store) && compact.length > store.length
       && dish.startsWith(compact.slice(store.length)));
   }
@@ -176,7 +179,7 @@
     const record = menuSearchData.stores?.[String(storeId)];
     const spec = menuSearchSpec(query);
     if (!record || !spec) return [];
-    const directQuery = specificFamilyQuery(query, spec);
+    const directQuery = specificMenuQuery(query, spec);
     const matches = (record.i || [])
       .filter(item => spec.exact || menuNameMatchesQuery(item[1], store?.name, directQuery)
         || menuItemMatches(item, spec, store))
@@ -1177,11 +1180,11 @@ function overviewMenuContextText(entry) {
     const compact = normalize(raw);
     const rawTokens = raw.split(/\s+/).map(normalize).filter(Boolean);
     if (spec?.exact && entry.menuMatches.length > 0) return true;
+    const directQuery = specificMenuQuery(raw, spec);
+    if (entry.menuMatches.some(item => menuNameMatchesQuery(item.name, entry.store?.name, directQuery))) return true;
     if (spec && MENU_FAMILIES.includes(spec)) {
       const isExactFamilyQuery = compact === normalize(spec.key);
       if (!isExactFamilyQuery && identityText.includes(compact)) return true;
-      const directQuery = specificFamilyQuery(raw, spec);
-      if (entry.menuMatches.some(item => menuNameMatchesQuery(item.name, entry.store?.name, directQuery))) return true;
       const context = normalize(overviewMenuContextText(entry));
       const contextTokens = rawTokens.filter(token => !spec.matches(token));
       return entry.menuMatches.length > 0
@@ -1215,7 +1218,7 @@ function overviewMenuContextText(entry) {
       store.searchAliases
     ]).join(' '));
     if (identity.includes(compact)) return 3;
-    const directQuery = specificFamilyQuery(overviewQuery, menuSearchSpec(overviewQuery));
+    const directQuery = specificMenuQuery(overviewQuery, menuSearchSpec(overviewQuery));
     if (entry.menuMatches?.some(item => menuNameMatchesQuery(item.name, store.name, directQuery))) return 4;
     return 5;
   }
