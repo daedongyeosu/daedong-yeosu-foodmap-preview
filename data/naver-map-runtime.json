@@ -1,6 +1,48 @@
 {
   "stores": [
     {
+      "store_id": "84daa57f650bbaf3",
+      "status": "verified",
+      "place_id": "3854704605",
+      "source_url": "https://map.naver.com/p/entry/place/3854704605",
+      "identity_guard": "c4c0f60002d303bc"
+    },
+    {
+      "store_id": "de8f50cdff330d6a",
+      "status": "verified",
+      "place_id": "1898854516",
+      "source_url": "https://map.naver.com/p/entry/place/1898854516",
+      "identity_guard": "ceed3c5d9a68b62d"
+    },
+    {
+      "store_id": "a15417221ce43036",
+      "status": "verified",
+      "place_id": "16957876",
+      "source_url": "https://map.naver.com/p/entry/place/16957876",
+      "identity_guard": "b08e2fde8dc89a7e"
+    },
+    {
+      "store_id": "eea9350ab2b6b14e",
+      "status": "verified",
+      "place_id": "1485779500",
+      "source_url": "https://map.naver.com/p/entry/place/1485779500",
+      "identity_guard": "a9a7d1a84a4684bc"
+    },
+    {
+      "store_id": "b31f9b80f6b71b9f",
+      "status": "verified",
+      "place_id": "1042420890",
+      "source_url": "https://map.naver.com/p/entry/place/1042420890",
+      "identity_guard": "ab3ce5ae1a1671c2"
+    },
+    {
+      "store_id": "22a7c39f837fe1f9",
+      "status": "verified",
+      "place_id": "1401408776",
+      "source_url": "https://map.naver.com/p/entry/place/1401408776",
+      "identity_guard": "d47aab6dbab09b3b"
+    },
+    {
       "store_id": "df497a62c432ec46",
       "status": "verified",
       "place_id": "1851029386",
