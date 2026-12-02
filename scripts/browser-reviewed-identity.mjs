@@ -8,7 +8,7 @@ fs.mkdirSync(out,{recursive:true});
 const expected = {'43384f472418faec':'1042642943','23e36eb3741524aa':'4277888320','c76dbc66a4867b84':'2005576147','3cd502d3432e2118':'1526738731','24f321d28eec1c6a':'2005576147'};
 const crossId = {"a93abf2f62c2dd79":{"placeId":"1273918555","hadPhotos":true},"fff5de01a570153c":{"placeId":"36122157","hadPhotos":true},"ec2cdfacfd81dccf":{"placeId":"1456650931","hadPhotos":false},"b89fe40efdb1a364":{"placeId":"1531309409","hadPhotos":false},"cd4a2445681f96ae":{"placeId":"36122157","hadPhotos":false},"f8448e8bb425acd5":{"placeId":"1557373600","hadPhotos":false},"87cc23220d97784d":{"placeId":"1230839526","hadPhotos":false}};
 const report = {base,viewport:'390x844',checks:[],errors:[],success:false};
-Object.assign(crossId,{"4b8ea4cbc481a3ee":{"placeId":"4263611764","hadPhotos":true},"89cc7771439aed75":{"placeId":"34013665","hadPhotos":true},"cd0c75618679aa6f":{"placeId":"2027081829","hadPhotos":true},"329f29791a4729cb":{"placeId":"1531309409","hadPhotos":true},"e1f719daeb7e71f6":{"placeId":"1627413284","hadPhotos":true},"b852080328339616":{"placeId":"1745434136","hadPhotos":true},"3cd9b1196d74ca8d":{"placeId":"16944393","hadPhotos":true},"70930337df231ca5":{"placeId":"38543812","hadPhotos":true},"bb61af3c48a4a5cc":{"placeId":"1503909875","hadPhotos":false},"cb7fecc41682d9c1":{"placeId":"2036342495","hadPhotos":false},"01ac329758f8848c":{"placeId":"37531073","hadPhotos":false}});
+Object.assign(crossId,{"4b8ea4cbc481a3ee":{"placeId":"4263611764","hadPhotos":true},"89cc7771439aed75":{"placeId":"34013665","hadPhotos":true},"cd0c75618679aa6f":{"placeId":"2027081829","hadPhotos":true},"e1f719daeb7e71f6":{"placeId":"1627413284","hadPhotos":true},"b852080328339616":{"placeId":"1745434136","hadPhotos":true},"3cd9b1196d74ca8d":{"placeId":"16944393","hadPhotos":true},"70930337df231ca5":{"placeId":"38543812","hadPhotos":true},"bb61af3c48a4a5cc":{"placeId":"1503909875","hadPhotos":false},"cb7fecc41682d9c1":{"placeId":"2036342495","hadPhotos":false},"01ac329758f8848c":{"placeId":"37531073","hadPhotos":false}});
 const browser = await chromium.launch({headless:true,...(process.env.CODEX_BROWSER_EXECUTABLE_PATH ? {executablePath:process.env.CODEX_BROWSER_EXECUTABLE_PATH}:{})});
 const context = await browser.newContext({viewport:{width:390,height:844},isMobile:true,hasTouch:true,locale:'ko-KR',serviceWorkers:'block'});
 const proxy = process.env.PERF_PROXY_API_ORIGIN;
@@ -29,9 +29,17 @@ async function verify(id,place,entry) {
  // full catalog. The bootstrap catalog is intentionally replaced in stages;
  // wait for that replacement to finish before selecting a record so a later
  // stage cannot invalidate the element chosen by this identity-only test.
- await page.waitForFunction(id=>window.__daedongCatalogProgress?.complete===true&&typeof allStores!=='undefined'&&allStores.some(s=>String(s.id)===id)&&typeof rc3VerifiedPhysicalMap==='function',id,{timeout:45000});
- if(!entry.includes('store=')) await page.evaluate(id=>openStore(allStores.find(s=>String(s.id)===id)),id);
- const detail=page.locator('#modal:not([hidden]) .store-detail[data-store-id="'+id+'"]:not(.store-detail-loading)');
+ const match=await page.waitForFunction(requestedId=>{
+  if(window.__daedongCatalogProgress?.complete!==true||typeof allStores==='undefined'||typeof rc3VerifiedPhysicalMap!=='function')return false;
+  return allStores.find(store=>String(store.id)===requestedId||store.mergedStoreIds?.includes(requestedId))?.id||false;
+ },id,{timeout:45000});
+ const storefrontId=String(await match.jsonValue());
+ await match.dispose();
+ if(storefrontId!==id&&!entry.includes('store=')){
+  entry='/?hero='+encodeURIComponent(id)+'&store='+encodeURIComponent(id);
+  await page.goto(base+entry,{waitUntil:'domcontentloaded'});
+ } else if(!entry.includes('store=')) await page.evaluate(id=>openStore(allStores.find(s=>String(s.id)===id)),storefrontId);
+ const detail=page.locator('#modal:not([hidden]) .store-detail[data-store-id="'+storefrontId+'"]:not(.store-detail-loading)');
  await detail.waitFor({timeout:30000});
  const link=detail.locator('a[data-detail-only="naver"]');
  await link.waitFor({timeout:30000});
@@ -41,12 +49,12 @@ async function verify(id,place,entry) {
  const data=await page.evaluate(id=>{
   const s=allStores.find(s=>String(s.id)===id),c=resolveStoreChannels(s);
   return {id:s.id,name:s.name,phone:s.phone||'',naverMap:s.naverMap,orders:[...Object.values(c.primaryOrder),...Object.values(c.externalOrder)].filter(Boolean).map(x=>({key:x.key,url:x.url})),photoCount:document.querySelectorAll('#modal .detail-photo').length};
- },id);
+ },storefrontId);
  assert(data.orders.length>0,'order routes retained');
  // The second Godwaeji record already has no photos in the saved baseline.
  if(id!=='24f321d28eec1c6a'&&crossId[id]?.hadPhotos!==false) assert(data.photoCount>0,'existing store photo retained');
  else if(id==='24f321d28eec1c6a') assert.equal(await detail.locator('.detail-photo-placeholder').count(),1,'existing no-photo placeholder retained');
- report.checks.push({...data,entry,passed:true});
+ report.checks.push({...data,requestedId:id,entry,passed:true});
  await page.screenshot({path:path.join(out,id+(entry.includes('hero=')?'-hero':'')+'.png')});
 }
 try {
@@ -72,6 +80,8 @@ try {
  for(const [id,place] of Object.entries(expected)) await verify(id,place,'/');
  await verify('a8218795099e637e','2033356705','/');
  for(const [id,record] of Object.entries(crossId)) await verify(id,record.placeId,'/');
+ // The old Rin China link now opens the single merged storefront.
+ await verify('b89fe40efdb1a364','1531309409','/?hero=329f29791a4729cb&store=329f29791a4729cb');
  await verify('43384f472418faec',expected['43384f472418faec'],'/?hero=43384f472418faec&store=43384f472418faec');
  const guards=await page.evaluate(()=>{
   const id='43384f472418faec',wrong=rc3VerifiedPhysicalMap({id,naverMap:'https://map.naver.com/p/entry/place/999',__verifiedPhysicalMapSource:id});

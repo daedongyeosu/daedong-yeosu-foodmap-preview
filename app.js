@@ -352,7 +352,7 @@ const REGION_CITY_NAME = ACTIVE_REGION.cityName;
 const REGION_MAP_NAME = ACTIVE_REGION.mapName;
 const REGION_DEFAULT_AREA = ACTIVE_REGION.defaultArea;
 const regionStorageKey = key => typeof ACTIVE_REGION.storageKey === 'function' ? ACTIVE_REGION.storageKey(key) : key;
-const PHOTO_MANIFEST_URL = 'data/photo-manifest.json';
+const PHOTO_MANIFEST_URL = 'data/photo-manifest.json?v=verified-menu-fallbacks-20261201';
 const MOBILE_PHOTO_SUFFIX = '.mobile.webp';
 const INITIAL_STORE_BATCH_SIZE = 16;
 const PHOTO_POLICY_URL = 'data/photo-policy.json';
@@ -1020,7 +1020,8 @@ function hydrateDeferredHomeImages() {
 
 function mobilePhotoPath(path) {
   const value = String(path || '').trim();
-  if (!value || /^(?:data:|https?:)/i.test(value) || /\.(?:webp|avif)(?:\?|$)/i.test(value)) return value;
+  if (!value || /^(?:data:|https?:|\/?assets\/reviewed-menu-photos\/)/i.test(value)
+      || /\.(?:webp|avif)(?:\?|$)/i.test(value)) return value;
   return value.replace(/\.(?:png|jpe?g|gif)(\?.*)?$/i, `${MOBILE_PHOTO_SUFFIX}$1`);
 }
 
@@ -1617,6 +1618,7 @@ function routeFor(store, key) {
   return (Array.isArray(store?.routes) ? store.routes : []).find(route => route?.key === key && route?.customerUsable !== false);
 }
 function storeHasChannel(store, key) {
+  if (key === 'direct' && window.daedongDataApi?.isDirectOrderStoreId?.(store?.id || store?.store_id) !== true) return false;
   if (storeRouteIsBlocked(store, key)) return false;
   if (routeFor(store, key)) return true;
   if (store?.__secureDetailReady === true && EXTERNAL_APP_KEYS.includes(key)) return false;
@@ -1657,6 +1659,7 @@ class PhotoResolver {
   constructor(manifest, policy) {
     this.manifest = manifest || {entries: []};
     this.policy = policy || {};
+    this.verifiedMenuFallbacks = this.manifest.verifiedMenuFallbacks || {};
     this.byId = new Map();
     this.byName = new Map();
     for (const entry of this.manifest.entries || []) {
@@ -1701,7 +1704,10 @@ class PhotoResolver {
     }
     const legacy = this.usablePaths(store.legacyImages || [store.legacyImage], store);
     if (legacy.length) return legacy.map(src => ({src, source: 'verified-legacy-direct-file', classification: this.reviewedLegacyFood(store, src) ? 'food' : 'legacy_unclassified'}));
-    return this.usablePaths(store.__menuPhotoFallbacks || [], store)
+    const verifiedMenuPaths = Object.hasOwn(this.verifiedMenuFallbacks, store.id)
+      ? this.verifiedMenuFallbacks[store.id]
+      : [];
+    return this.usablePaths([...(store.__menuPhotoFallbacks || []), ...verifiedMenuPaths], store)
       .map(src => ({src, source: 'verified-menu-fallback', classification: 'menu'}));
   }
   resolve(store) { return this.resolveGallery(store)[0] || null; }
@@ -2672,7 +2678,7 @@ function myPage() {
   openModal(`<h2 id="modalTitle">마이페이지</h2><p>로그인 없이 이 기기에 저장된 정보입니다.</p><div class="my-list"><button type="button" data-open-favorites>♡ 찜한 가게</button><button type="button" data-open-recent>◷ 최근 방문 가게</button><button type="button" data-open-address>📍 저장 지역 — ${escapeHtml(state.location)}</button><button type="button" data-location-settings>위치 동의 관리</button><a href="/location-terms/">위치기반서비스 이용약관</a><button type="button" data-open-guide>❓ 주문방법 안내</button><button type="button" data-open-ad-inquiry>✉ 광고 문의</button></div>`);
 }
 function routeLink(route, extraClass = '') {
-  if (route.key === 'direct') {
+  if (route.key === 'direct' && route.directOrderVerified !== true) {
     return `<button class="detail-route ${extraClass} detail-route-coming-soon" type="button" disabled data-route-key="direct" aria-label="가게바로주문 준비중">${appIcon(route.key, 'detail-route-icon')}<span>${escapeHtml(route.name)}<small>(준비중)</small></span><b aria-hidden="true">준비중</b></button>`;
   }
   return `<a class="detail-route ${extraClass}" href="${escapeHtml(route.url)}" ${String(route.url).startsWith('http') ? 'target="_blank" rel="noopener"' : ''} data-route-key="${escapeHtml(route.key)}">${appIcon(route.key, 'detail-route-icon')}<span>${escapeHtml(route.name)}</span><b>›</b></a>`;
@@ -2870,6 +2876,8 @@ async function initialize() {
     const remainingStores = await normalizeStoresInBatches(safeRawStores.slice(firstPaintCount), 48, firstPaintCount);
     applyNormalizedCatalog([...firstStores, ...remainingStores], safeRawStores.length, true, {refresh: false});
   }
+  // The bootstrap fallback keeps the home page usable but cannot complete a search.
+  return Array.isArray(rawStores) && rawStores !== safeBootstrapStores;
 }
 function resetFilters() {
   state.query = ''; state.category = '전체'; state.brandId = '';

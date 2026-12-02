@@ -47,6 +47,8 @@ button,a,input{font:inherit}button{cursor:pointer}img{max-width:100%}a{color:inh
 .store-modal .modal-close{position:absolute;right:12px;top:12px;width:48px;height:48px;border:1px solid #e2e6eb;border-radius:50%;background:#fff;box-shadow:0 8px 24px #0002;font-size:31px;display:grid;place-items:center;margin:0;z-index:30}
 .store-detail>h2{margin:5px 56px 10px 3px;padding:0;font-size:clamp(20px,5.5vw,28px);line-height:1.18;letter-spacing:-.035em;word-break:keep-all;overflow-wrap:anywhere}
 .store-modal .detail-photo-carousel,.store-modal .detail-single-photo,.store-modal .detail-photo-placeholder{margin:0 -2px 7px;width:calc(100% + 4px)}
+.store-modal .store-detail .detail-photo-placeholder{min-height:84px;gap:3px}
+.store-modal .store-detail .detail-photo-placeholder span{font-size:25px}
 .store-modal .detail-photo-frame{border-radius:19px}.store-modal .detail-photo-slide{height:auto;aspect-ratio:5/4}.store-modal .detail-photo-slide .detail-photo,.store-modal .detail-single-photo .detail-photo{width:100%;height:100%;max-height:none;aspect-ratio:5/4;object-fit:cover;border-radius:19px}
 .store-modal .detail-photo-carousel .carousel-arrow{width:42px;height:42px;background:#0008}.store-modal .detail-photo-carousel .carousel-arrow.prev{left:14px}.store-modal .detail-photo-carousel .carousel-arrow.next{right:14px}
 .store-modal .detail-photo-carousel .carousel-dots{padding:5px 0}.detail-meta-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center;margin:3px 3px 9px}.detail-meta-row .detail-meta{margin:0}.detail-meta-row .detail-quick-links{display:block;margin:0}.detail-meta-row .detail-quick-link{min-height:38px;padding:6px 10px;border-radius:12px;font-size:13px;white-space:nowrap}.detail-meta-row .quick-icon{font-size:18px}.detail-meta{margin:3px 3px 9px;font-size:14px}
@@ -415,63 +417,4 @@ html.modal-open,body.modal-open{overflow:hidden!important;overscroll-behavior:no
 @media(max-width:340px){.yeosu-life-gateways{grid-template-columns:repeat(2,minmax(0,1fr))}.yeosu-life-gateway{min-height:142px;padding:11px}.yeosu-life-gateway-copy small{font-size:12px}.yeosu-life-gateway-copy strong{font-size:18px}.yeosu-life-gateway.is-accident .yeosu-life-gateway-copy strong{font-size:14px}}
 @media(prefers-reduced-motion:reduce){.brand-logo-piece{animation:none;opacity:0}}
 
-/* Preview: compact civic support message above the Yeosu Taste Map header. */
-.island-expo-support-banner{
-  min-height:52px;
-  display:grid;
-  grid-template-columns:auto minmax(0,1fr) auto;
-  align-items:center;
-  gap:8px 12px;
-  padding:9px 16px;
-  border-bottom:3px solid #ffd34e;
-  background:#07396a;
-  color:#fff;
-  text-decoration:none;
-}
-.island-expo-support-kicker{
-  color:#98e4ff;
-  font-size:12px;
-  font-weight:900;
-  letter-spacing:0;
-  white-space:nowrap;
-}
-.island-expo-support-banner>strong{
-  min-width:0;
-  font-size:18px;
-  line-height:1.3;
-  letter-spacing:0;
-  word-break:keep-all;
-}
-.island-expo-support-action{
-  min-height:34px;
-  display:inline-flex;
-  align-items:center;
-  justify-content:center;
-  gap:4px;
-  padding:0 10px;
-  border-radius:6px;
-  background:#ffd34e;
-  color:#082f59;
-  font-size:12px;
-  font-weight:900;
-  letter-spacing:0;
-  white-space:nowrap;
-}
-.island-expo-support-action span{font-size:19px;line-height:1}
-.island-expo-support-banner:focus-visible{outline:3px solid #fff;outline-offset:-5px}
-@media(max-width:520px){
-  .island-expo-support-banner{
-    min-height:55px;
-    grid-template-columns:minmax(0,1fr) auto;
-    gap:2px 8px;
-    padding:8px 12px;
-  }
-  .island-expo-support-kicker{grid-column:1;grid-row:1}
-  .island-expo-support-banner>strong{grid-column:1;grid-row:2;font-size:15px}
-  .island-expo-support-action{grid-column:2;grid-row:1/3}
-}
-@media(max-width:350px){
-  .island-expo-support-banner>strong{font-size:14px}
-  .island-expo-support-action{padding:0 7px;font-size:11px}
-}
 .online-shop-owner-link{display:block;padding:16px 8px;color:#44605a;font-size:14px;line-height:1.5}.online-shop-public-link{display:grid!important;grid-template-columns:28px minmax(0,1fr) 16px!important;gap:10px;background:#126952;color:white!important;font-weight:800;margin:14px 0;padding:18px 14px!important;min-height:58px}.online-shop-public-link>span:nth-child(2){width:auto!important;min-width:0;font-size:18px!important;line-height:1.4;word-break:keep-all}

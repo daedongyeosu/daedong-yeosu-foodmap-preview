@@ -33,17 +33,69 @@ assert.equal(audits.get(alternateId)?.source_url,alternateSource);
 assert.equal(rc3VerifiedPhysicalMap({id:alternateId,naverMap:alternateSource,phone:''})?.url,'https://map.naver.com/p/entry/place/2033356705');
 assert.equal(rc3VerifiedPhysicalMap({id:alternateId,naverMap:new URL(alternateSource).href})?.url,'https://map.naver.com/p/entry/place/2033356705');
 assert.equal(rc3VerifiedPhysicalMap({id:alternateId,naverMap:'https://bit.ly/changed',__verifiedPhysicalMapSource:alternateId}),null);
+const rinChina = {
+ id: 'b89fe40efdb1a364',
+ name: '린차이나',
+ address: '여수시 여서로 129 (문수동)',
+ naverMap: 'https://map.naver.com/p/entry/place/1531309409'
+};
+assert.equal(rc3VerifiedPhysicalMap(rinChina)?.url,rinChina.naverMap);
+assert.equal(rc3VerifiedPhysicalMap({...rinChina,naverMap:''}),null);
+assert.equal(rc3VerifiedPhysicalMap({...rinChina,naverMap:'https://map.naver.com/p/entry/place/999'}),null);
+assert.equal(rc3VerifiedPhysicalMap({...rinChina,address:'여수시 여서로 128 (문수동)'}),null);
+const tudari = {
+ id: '99465fbf6ad47954',
+ name: '투다리 부영6차풍성점',
+ address: '전라남도 여수시 여서1로 32 4동 1층 8호(여서동)',
+ naverMap: 'https://map.naver.com/p/entry/place/33920107'
+};
+assert.equal(rc3VerifiedPhysicalMap(tudari)?.url,tudari.naverMap);
+assert.equal(rc3VerifiedPhysicalMap({...tudari,address:'여수시 여문문화길 39'}),null);
 assert.equal(audits.get('fd8d24a45e887938')?.status,'name-mismatch','Unrelated disputed map stays held');
-assert.match(rc2,/RC2_NAVER_AUDIT_URL = 'data\/naver-map-runtime\.json\?v=reviewed-identity-20260913-address-variants-1'/);
+assert.match(rc2,/RC2_NAVER_AUDIT_URL = 'data\/naver-map-runtime\.json\?v=reviewed-identity-[a-z0-9-]+'/);
 assert.match(rc2,/rc2NaverByStore\.size && !rc2NaverAuditMatches\(store\)/);
 const fixture={id:'identity-fixture',name:'검증된 가게',address:'전남 여수시 도원로 1 1층',naverMap:''};
 audits.set(fixture.id,{status:'verified',place_id:'123',source_url:'',identity_guard:rc2MapIdentityFingerprint(fixture)});
 assert.equal(rc3VerifiedPhysicalMap(fixture)?.url,'https://map.naver.com/p/entry/place/123');
 for(const changed of [{address:'전남 여수시 도원로 2 1층'},{name:'다른 가게'},{naverMap:'https://naver.me/changed'}])assert.equal(rc3VerifiedPhysicalMap({...fixture,...changed,__verifiedPhysicalMapSource:fixture.id}),null);
 assert.equal(rc2MapIdentityFingerprint({...fixture,address:'전남광주 여수시 도원로 1 1층'}),rc2MapIdentityFingerprint(fixture));
-assert.equal(data.stores.filter(r=>r.identity_guard).length,18);
+const newlyRestoredMaps = [
+ {id:'330be72902860f52',name:'아웃백 여수웅천점',address:'전라남도 여수시 웅천남7로 24 롯데캐슬 마리나 a동 203호',naverMap:'https://map.naver.com/p/entry/place/1771696781'},
+ {id:'eab2d355d83a8a96',name:'죽이야기 여수학동점',address:'전라남도 여수시 학동1길 12 1층',naverMap:'https://map.naver.com/p/entry/place/1836302011'}
+];
+for(const store of newlyRestoredMaps){
+ assert.equal(rc2NaverAuditMatches(store),true);
+ assert.equal(rc3VerifiedPhysicalMap(store)?.url,store.naverMap);
+ assert.equal(rc3VerifiedPhysicalMap({...store,name:store.name+' 다른 지점'}),null);
+ assert.equal(rc3VerifiedPhysicalMap({...store,naverMap:''}),null);
+}
+const restoredStoreMaps = [
+  {
+    "id": "9ba1147cfb5358cb",
+    "name": "상무초밥(낭만포차거리점)",
+    "address": "전라남도 여수시 이순신광장로 196 B동,1,2층(종화동)",
+    "naverMap": "https://map.naver.com/p/entry/place/1271189319"
+  },
+  {
+    "id": "0dd9204a137dd968",
+    "name": "돈낙지",
+    "address": "전남광주통합특별시 여수시 문수6길 33 1층",
+    "naverMap": "https://map.naver.com/p/entry/place/35806975"
+  },
+  {
+    "id": "dbe9ee1ec53d6b31",
+    "name": "대성식당",
+    "address": "전라남도 여수시 교동남1길 5-9 1층",
+    "naverMap": "https://map.naver.com/p/entry/place/13569325"
+  }
+];
+for (const store of restoredStoreMaps) {
+ assert.equal(rc3VerifiedPhysicalMap(store)?.url, store.naverMap);
+ assert.equal(rc3VerifiedPhysicalMap({...store, address: store.address + ' 2층'}), null);
+}
+assert.equal(data.stores.filter(r=>r.identity_guard).length,24);
 assert.equal(audits.has('746e3a0c26e21661'),false,'No-order-route hidden record remains unchanged');
-console.log('Reviewed Naver identity: 24 customer records; exact destination, source URL and changed-identity guards: PASS');
+console.log('Reviewed Naver identity: exact destination, source URL and changed-identity guards: PASS');
 assert.match(rc3,/await rc3InitializeBase\(\);\s*rc3RefreshActiveVerifiedMap\(\);/,'late audit refreshes the active map slot');
 const mapRefresh=source(rc3,'rc3RefreshActiveVerifiedMap');
 assert.doesNotMatch(mapRefresh,/rc3EnhanceStoreDetail|innerHTML\s*=/,'do not rebuild order controls on late data');

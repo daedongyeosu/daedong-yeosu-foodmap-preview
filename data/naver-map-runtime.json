@@ -1,6 +1,20 @@
 {
   "stores": [
     {
+      "store_id": "330be72902860f52",
+      "status": "verified",
+      "place_id": "1771696781",
+      "source_url": "https://map.naver.com/p/entry/place/1771696781",
+      "identity_guard": "f6fbda84c5e30c56"
+    },
+    {
+      "store_id": "eab2d355d83a8a96",
+      "status": "verified",
+      "place_id": "1836302011",
+      "source_url": "https://map.naver.com/p/entry/place/1836302011",
+      "identity_guard": "9d98d54876156f9c"
+    },
+    {
       "store_id": "4b8ea4cbc481a3ee",
       "status": "verified",
       "place_id": "4263611764",
@@ -2001,7 +2015,7 @@
       "store_id": "b89fe40efdb1a364",
       "status": "verified",
       "place_id": "1531309409",
-      "source_url": "",
+      "source_url": "https://map.naver.com/p/entry/place/1531309409",
       "identity_guard": "c20df367f4f7aaed"
     },
     {
@@ -2015,15 +2029,43 @@
       "store_id": "f8448e8bb425acd5",
       "status": "verified",
       "place_id": "1557373600",
-      "source_url": "",
+      "source_url": "https://map.naver.com/p/entry/place/1557373600",
       "identity_guard": "e37775fff63f20ff"
     },
     {
       "store_id": "87cc23220d97784d",
       "status": "verified",
       "place_id": "1230839526",
-      "source_url": "",
+      "source_url": "https://map.naver.com/p/entry/place/1230839526",
       "identity_guard": "6162de1b7be29bbf"
+    },
+    {
+      "store_id": "99465fbf6ad47954",
+      "status": "verified",
+      "place_id": "33920107",
+      "source_url": "https://map.naver.com/p/entry/place/33920107",
+      "identity_guard": "ce1099cfa87e337d"
+    },
+    {
+      "store_id": "9ba1147cfb5358cb",
+      "status": "verified",
+      "place_id": "1271189319",
+      "source_url": "https://map.naver.com/p/entry/place/1271189319",
+      "identity_guard": "1d804c6d8fa90e69"
+    },
+    {
+      "store_id": "0dd9204a137dd968",
+      "status": "verified",
+      "place_id": "35806975",
+      "source_url": "https://map.naver.com/p/entry/place/35806975",
+      "identity_guard": "1c83aa64576a7628"
+    },
+    {
+      "store_id": "dbe9ee1ec53d6b31",
+      "status": "verified",
+      "place_id": "13569325",
+      "source_url": "https://map.naver.com/p/entry/place/13569325",
+      "identity_guard": "5eb5bc3376dfa4f3"
     }
   ]
 }

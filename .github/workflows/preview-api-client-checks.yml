@@ -16,8 +16,9 @@ permissions:
 
 jobs:
   verify-preview-api-client:
-    runs-on: ubuntu-latest
-    timeout-minutes: 15
+    # Playwright 1.55 supports Ubuntu 24.04, not the rolling ubuntu-latest image.
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -56,6 +57,8 @@ jobs:
           npx playwright install --with-deps chromium
       - name: Verify location consent and withdrawal on small and large screens
         run: node scripts/browser-location-consent.mjs
+      - name: Verify four approved direct-order stores and operating hours
+        run: node scripts/browser-four-store-direct-order.mjs
       - name: Verify reviewed Naver identities on mobile
         run: |
           python3 -m http.server 4173 >/tmp/daedong-reviewed-identity-server.log 2>&1 &
@@ -66,6 +69,8 @@ jobs:
           PERF_REQUEST_ORIGIN=https://preview.daedongmap.com \
           node scripts/browser-reviewed-identity.mjs
       - name: Verify studio cart quantity controls on mobile
+        env:
+          MARKET_TEST_IMAGE_DELAY_MS: "500"
         run: |
           python3 -m http.server 4173 >/tmp/daedong-studio-cart-quantity-server.log 2>&1 &
           SERVER_PID=$!
@@ -251,6 +256,7 @@ jobs:
             browser-neighbor-market-resize-faces/
             browser-neighbor-market-trash/
             browser-home-commerce-market/
+            artifacts/four-direct/
             browser-reviewed-identity/
             browser-installed-qr/
             static-validation-report.json

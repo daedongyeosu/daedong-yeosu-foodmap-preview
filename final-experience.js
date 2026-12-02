@@ -182,7 +182,7 @@ function fxRestoreAppBrowserReturn(){
  if(!['direct','mukkebi','ddangyo','ondongne','yogiyo','coupang','baemin'].includes(saved.key)){window.daedongClearExternalReturnState?.(FX_APP_BROWSER_RETURN,saved);return false;}
  const visibleSameApp=!modal?.hidden&&modal.dataset.appBrowserKey===saved.key;
  const restoredCards=visibleSameApp?modal.querySelectorAll('[data-app-store-order]').length:0;
- if(visibleSameApp&&restoredCards>0){window.daedongStabilizeReturnPosition?.(saved);window.daedongArmRestoredReturnLease?.(FX_APP_BROWSER_RETURN,saved);return true;}
+ if(visibleSameApp&&restoredCards>0){fxRestoreRegisteredAppButtons();window.daedongStabilizeReturnPosition?.(saved);window.daedongArmRestoredReturnLease?.(FX_APP_BROWSER_RETURN,saved);return true;}
  // Kakao may recreate this page after the order app was opened. In that cold
  // return, pageshow/focus can run before the catalog has finished loading. Do
  // not replace a missing snapshot with a false "no stores" result or consume
@@ -192,6 +192,7 @@ function fxRestoreAppBrowserReturn(){
  window.scrollTo(0,Number(saved.pageScroll||0));
  openAppBrowser(saved.key,saved.category||'추천');
  if(modal?.hidden||modal.dataset.appBrowserKey!==saved.key)return false;
+ fxRestoreRegisteredAppButtons();
  window.daedongStabilizeReturnPosition?.(saved);
  window.daedongArmRestoredReturnLease?.(FX_APP_BROWSER_RETURN,saved);return true;
 }
@@ -205,8 +206,9 @@ async function fxOpenRegisteredAppOrder(button){
   if(!route||href==='#')throw new Error('order route unavailable');
   if(EXTERNAL_APP_KEYS.includes(key))rememberSelectedExternal(store,key);
   sendAnalyticsEvent('order_click',{storeId:store.id,storeName:store.name,channel:key,surface:'app_store_list'});
-  fxRememberAppBrowserReturn(key,store.id);
+  // Save a clickable return screen, not the transient departure lock.
   delete button.dataset.routeBusy;button.removeAttribute('aria-busy');
+  fxRememberAppBrowserReturn(key,store.id);
   if(typeof window.daedongLaunchMobileRoute==='function')await window.daedongLaunchMobileRoute(key,href);else if(key==='ddangyo')await openDdangyoRoute(href);else location.assign(href);
  }catch{window.alert(`${APP_META[key]?.label||'주문앱'} 주문주소를 불러오지 못했습니다. 잠시 후 다시 눌러 주세요.`);}finally{delete button.dataset.routeBusy;button.removeAttribute('aria-busy');}
 }
@@ -590,6 +592,17 @@ async function fxOpenSharedStoreFromUrl(){
   }
   await new Promise(resolve=>setTimeout(resolve,100));
  }
+ if(FX_REGION.code==='yeosu'&&storeId==='26a8605762368b09'){
+  const detail=await window.daedongDataApi.detail(storeId,{timeoutMs:2500}).catch(()=>null);
+  if(detail?.name==='빵빵김밥 중앙동점'&&Array.isArray(detail.routes)&&
+     !detail.routes.some(route=>route.enabled!==false&&route.url)){
+   history.replaceState(history.state,'',fxSharedStoreHomeUrl(requestedStoreId));
+   openModal('<section data-unavailable-store-id="26a8605762368b09"><h2 id="modalTitle">빵빵김밥 중앙동점</h2><p>현재 연결된 주문 방법이 없습니다.</p></section>');
+   if(history.state?.daedongModal)history.replaceState(history.state,'',sharedStoreUrl);
+   fxFinishOrderMethodReentry(orderMethodReentry);
+   return true;
+  }
+ }
  console.warn('공유된 가게를 찾지 못했습니다.',storeId);
  fxFinishOrderMethodReentry(orderMethodReentry);
  return false;
@@ -723,20 +736,20 @@ window.installDaedongTapAction?.({
 });
 
 const fxRc2Script=document.createElement('script');
-fxRc2Script.src='rc2-fixes.js?v=selected-category-label-2-store-share-deep-link-1-multi-category-1-hamburger-priority-1-pizza-priority-2-external-app-text-1-rail-cross-section-dedupe-1-yogiyo-same-tab-return-1-rail-local-repeat-fallback-3-rail-adjacent-visual-dedupe-1-photo-qualified-new-store-1-secure-detail-await-1-app-list-direct-order-1-all-app-return-state-1-location-stable-newest-1-simple-app-return-1-direct-return-no-home-1-nearby-status-final-1-external-return-fast-1-instant-store-snapshot-1-all-order-app-exact-return-1-managed-region-priority-3-goheung-isolation-2-goheung-launch-1-sequential-app-return-1-instant-external-interaction-1-daylight-effects-cleanup-1-mobile-photo-delivery-1-brand-key-cache-1-ranked-input-1-order-methods-return-stable-dom-1-yogiyo-history-return-2-mobile-customer-qa-1-kakao-fresh-entry-token-1-order-app-confirmed-resume-1-kakao-external-history-guard-1-android-distinct-history-guard-1-back-forward-departure-marker-1-durable-return-cookie-1-store-card-intent-2-store-card-back-home-1-android-system-back-return-1-repeated-selected-app-return-1-selected-original-direct-launch-1-single-entry-return-1-anchor-lease-1-return-first-tap-2-return-activation-atomic-1-return-intent-cancel-1-return-early-tap-bridge-1-restored-button-direct-touch-1-visible-return-rebind-1-visible-return-detail-rebuild-1-visible-return-modal-reset-1-return-document-reload-1-return-document-navigation-1-reentered-order-method-surface-1-physical-order-reentry-document-1-stable-separated-order-return-1-direct-order-app-one-tap-1-detached-kakao-order-return-1-yogiyo-live-preview-task-1-yogiyo-kakao-https-return-1-yogiyo-kakao-web-return-1-yogiyo-native-bypass-form-1-yogiyo-android-browser-form-1-restored-open-order-methods-1-restored-open-order-methods-ready-1-catalog-refresh-route-fallback-1-yogiyo-native-app-return-1-manual-carousels-1-shared-referral-2-installed-qr-history-20260913-reviewed-identity-20260913-address-variants-1-late-audit-1-store-entry-status-20260913-photo-address-priority-20260913-photo-tier-runtime-1-norang-return-20260914';
+fxRc2Script.src='rc2-fixes.js?v=selected-category-label-2-store-share-deep-link-1-multi-category-1-hamburger-priority-1-pizza-priority-2-external-app-text-1-rail-cross-section-dedupe-1-yogiyo-same-tab-return-1-rail-local-repeat-fallback-3-rail-adjacent-visual-dedupe-1-photo-qualified-new-store-1-secure-detail-await-1-app-list-direct-order-1-all-app-return-state-1-location-stable-newest-1-simple-app-return-1-direct-return-no-home-1-nearby-status-final-1-external-return-fast-1-instant-store-snapshot-1-all-order-app-exact-return-1-managed-region-priority-3-goheung-isolation-2-goheung-launch-1-sequential-app-return-1-instant-external-interaction-1-daylight-effects-cleanup-1-mobile-photo-delivery-1-brand-key-cache-1-ranked-input-1-order-methods-return-stable-dom-1-yogiyo-history-return-2-mobile-customer-qa-1-kakao-fresh-entry-token-1-order-app-confirmed-resume-1-kakao-external-history-guard-1-android-distinct-history-guard-1-back-forward-departure-marker-1-durable-return-cookie-1-store-card-intent-2-store-card-back-home-1-android-system-back-return-1-repeated-selected-app-return-1-selected-original-direct-launch-1-single-entry-return-1-anchor-lease-1-return-first-tap-2-return-activation-atomic-1-return-intent-cancel-1-return-early-tap-bridge-1-restored-button-direct-touch-1-visible-return-rebind-1-visible-return-detail-rebuild-1-visible-return-modal-reset-1-return-document-reload-1-return-document-navigation-1-reentered-order-method-surface-1-physical-order-reentry-document-1-stable-separated-order-return-1-direct-order-app-one-tap-1-detached-kakao-order-return-1-yogiyo-live-preview-task-1-yogiyo-kakao-https-return-1-yogiyo-kakao-web-return-1-yogiyo-native-bypass-form-1-yogiyo-android-browser-form-1-restored-open-order-methods-1-restored-open-order-methods-ready-1-catalog-refresh-route-fallback-1-yogiyo-native-app-return-1-manual-carousels-1-shared-referral-2-installed-qr-history-20260913-reviewed-identity-20260913-address-variants-1-late-audit-1-store-entry-status-20260913-photo-address-priority-20260913-photo-tier-runtime-1-norang-return-20260914-tudari-33920107-1-december-store-repair-1';
 fxRc2Script.src+='-order-channel-search-1';
 fxRc2Script.async=false;
 fxRc2Script.onload=()=>{
  fxInstallEvents();
  const fxRc3Script=document.createElement('script');
- fxRc3Script.src='rc3-fixes.js?v=direct-feedback-admin-1-selected-category-label-1-phone-route-restoration-3-phone-card-markers-2-physical-map-recovery-2-multi-category-1-hamburger-priority-1-pizza-priority-2-external-app-text-1-popup-utility-links-1-selected-store-top-1-rail-use-counts-1-secure-detail-await-1-card-channel-keys-1-store-popup-native-order-1-recommend-status-final-1-release-readiness-1-managed-region-priority-3-goheung-isolation-2-other-order-method-touch-1-order-methods-return-touch-5-mobile-photo-delivery-1-single-rank-per-rail-1-progressive-rails-1-single-yogiyo-cta-1-trusted-naver-place-1-direct-phone-link-1-mobile-order-selection-ghost-2-order-method-copy-1-restored-inline-fallback-1-inline-order-methods-1-external-route-return-touch-1-stable-separated-order-return-2-direct-order-app-one-tap-1-keep-order-app-list-on-return-1-restored-open-order-methods-1-restored-open-order-methods-ready-1-catalog-refresh-route-fallback-1-current-contact-phone-1-reviewed-identity-20260913-address-variants-1-late-audit-1-local-services-preview-20260913';
+ fxRc3Script.src='rc3-fixes.js?v=direct-feedback-admin-1-selected-category-label-1-phone-route-restoration-3-phone-card-markers-2-physical-map-recovery-2-multi-category-1-hamburger-priority-1-pizza-priority-2-external-app-text-1-popup-utility-links-1-selected-store-top-1-rail-use-counts-1-secure-detail-await-1-card-channel-keys-1-store-popup-native-order-1-recommend-status-final-1-release-readiness-1-managed-region-priority-3-goheung-isolation-2-other-order-method-touch-1-order-methods-return-touch-5-mobile-photo-delivery-1-single-rank-per-rail-1-progressive-rails-1-single-yogiyo-cta-1-trusted-naver-place-1-direct-phone-link-1-mobile-order-selection-ghost-2-order-method-copy-1-restored-inline-fallback-1-inline-order-methods-1-external-route-return-touch-1-stable-separated-order-return-2-direct-order-app-one-tap-1-keep-order-app-list-on-return-1-restored-open-order-methods-1-restored-open-order-methods-ready-1-catalog-refresh-route-fallback-1-current-contact-phone-1-reviewed-identity-20260913-address-variants-1-late-audit-1-local-services-preview-20260913-store-detail-no-photo-20261130-1';
  fxRc3Script.src+='-atomic-rail-refresh-1-store-card-intent-2-return-activation-atomic-1-return-intent-cancel-1-return-early-tap-bridge-1-order-sheet-before-history-1-restored-button-direct-touch-1';
  fxRc3Script.src+='-restored-external-route-direct-touch-1';
  fxRc3Script.src+='-order-channel-search-1';
  fxRc3Script.async=false;
  fxRc3Script.onload=()=>{
   const fxRc4Script=document.createElement('script');
-  fxRc4Script.src='rc4-fixes.js?v=category-first-paint-1-postcode-on-demand-1-brand-key-cache-1';
+  fxRc4Script.src='rc4-fixes.js?v=category-first-paint-1-postcode-on-demand-1-brand-key-cache-1-postcode-cdn-20261110';
   fxRc4Script.async=false;
   fxRc4Script.onload=()=>{
    const fxRc5Script=document.createElement('script');
