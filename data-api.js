@@ -126,6 +126,8 @@
   // Customer-facing temporary visibility controls. Store detail/menu blobs remain
   // intact so a hidden store can be restored without rebuilding its data.
   const CUSTOMER_HIDDEN_STORE_IDS = new Set([
+    '54f2213e2351b94c', // 오늘도분식: 무선2길 34 폐업
+    '1ab061afcae3d295', // 같은 지점의 요기요 수집 ID
     '732120ab53b3f457', // 여수분식 문수점
     '8d21bc80dd49679e', // 빵위에치즈 여수점
     '19ebb8a649b24af5', // 1인피자 빵위에치즈 미니8 여수점
