@@ -740,6 +740,7 @@ function rc2ScrubCustomerCounts(root = document) {
   const nodes = [];
   while (walker.nextNode()) nodes.push(walker.currentNode);
   for (const node of nodes) {
+    if (node.parentElement?.id === 'storePagerStatus') continue;
     const next = node.nodeValue.replace(/\s*\d[\d,]*\s*곳(?=\s|$|[·/()])/g, '');
     if (next !== node.nodeValue) node.nodeValue = next;
   }
