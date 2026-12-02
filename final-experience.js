@@ -34,7 +34,9 @@ const FX_REVIEWED_UNAVAILABLE_QR_NAMES = new Map([
  ['42fca45ce3504113','미친 짜글이 여수시청점'],
  ['af0d0941ba493f24','오므라이스 팝니다 여수점'],
  ['41b25554a03f5d75','청솔김밥'],
- ['51123971e6fd37c3','친절한 떡곰씨 떡볶이 여수점']
+ ['51123971e6fd37c3','친절한 떡곰씨 떡볶이 여수점'],
+ ['40bb88b8a7cda455','로이스푼'],
+ ['952003af52cbc75f','더비빔 여수학동점']
 ]);
 const FX_ORDER_METHOD_REENTRY='daedongOrderMethodReentryV1';
 const FX_ORDER_METHOD_REENTRY_PARAM='__ddom';
