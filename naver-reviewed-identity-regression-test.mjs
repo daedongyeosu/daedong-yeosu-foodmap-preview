@@ -59,6 +59,16 @@ audits.set(fixture.id,{status:'verified',place_id:'123',source_url:'',identity_g
 assert.equal(rc3VerifiedPhysicalMap(fixture)?.url,'https://map.naver.com/p/entry/place/123');
 for(const changed of [{address:'전남 여수시 도원로 2 1층'},{name:'다른 가게'},{naverMap:'https://naver.me/changed'}])assert.equal(rc3VerifiedPhysicalMap({...fixture,...changed,__verifiedPhysicalMapSource:fixture.id}),null);
 assert.equal(rc2MapIdentityFingerprint({...fixture,address:'전남광주 여수시 도원로 1 1층'}),rc2MapIdentityFingerprint(fixture));
+const newlyRestoredMaps = [
+ {id:'330be72902860f52',name:'아웃백 여수웅천점',address:'전라남도 여수시 웅천남7로 24 롯데캐슬 마리나 a동 203호',naverMap:'https://map.naver.com/p/entry/place/1771696781'},
+ {id:'eab2d355d83a8a96',name:'죽이야기 여수학동점',address:'전라남도 여수시 학동1길 12 1층',naverMap:'https://map.naver.com/p/entry/place/1836302011'}
+];
+for(const store of newlyRestoredMaps){
+ assert.equal(rc2NaverAuditMatches(store),true);
+ assert.equal(rc3VerifiedPhysicalMap(store)?.url,store.naverMap);
+ assert.equal(rc3VerifiedPhysicalMap({...store,name:store.name+' 다른 지점'}),null);
+ assert.equal(rc3VerifiedPhysicalMap({...store,naverMap:''}),null);
+}
 const restoredStoreMaps = [
   {
     "id": "9ba1147cfb5358cb",
@@ -83,7 +93,7 @@ for (const store of restoredStoreMaps) {
  assert.equal(rc3VerifiedPhysicalMap(store)?.url, store.naverMap);
  assert.equal(rc3VerifiedPhysicalMap({...store, address: store.address + ' 2층'}), null);
 }
-assert.equal(data.stores.filter(r=>r.identity_guard).length,22);
+assert.equal(data.stores.filter(r=>r.identity_guard).length,24);
 assert.equal(audits.has('746e3a0c26e21661'),false,'No-order-route hidden record remains unchanged');
 console.log('Reviewed Naver identity: exact destination, source URL and changed-identity guards: PASS');
 assert.match(rc3,/await rc3InitializeBase\(\);\s*rc3RefreshActiveVerifiedMap\(\);/,'late audit refreshes the active map slot');
