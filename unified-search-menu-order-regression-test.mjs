@@ -47,8 +47,8 @@ assert.match(service,
 assert.match(service, /const MENU_MATCH_PREVIEW_LIMIT = 2/,
   '모바일에서 가게별 일치 메뉴는 대표 2개씩 먼저 보여줘야 합니다.');
 assert.match(service,
-  /\.sort\(\(a, b\) => Number\(Boolean\(b\.image\)\) - Number\(Boolean\(a\.image\)\)\)/,
-  '일치 메뉴 안에서도 사진 있는 메뉴를 먼저 보여줘야 합니다.');
+  /return nameOrder \|\| Number\(Boolean\(b\.image\)\) - Number\(Boolean\(a\.image\)\)/,
+  '정확한 메뉴명 일치부터 표시하고, 같은 단계에서는 사진이 있는 메뉴를 먼저 보여줘야 합니다.');
 assert.match(service,
   /\['closing-soon', '곧 종료',[\s\S]*\['unknown', '시간 미확인',[\s\S]*\['closed', '영업 종료'/,
   '영업상태 필터도 곧 종료, 시간 미확인, 영업 종료 순이어야 합니다.');
