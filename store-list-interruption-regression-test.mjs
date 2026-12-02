@@ -7,7 +7,30 @@ const intro = fs.readFileSync('turtle-ship-hero.js', 'utf8');
 const event = fs.readFileSync('mukkebi-summer-event.js', 'utf8');
 const ranking = fs.readFileSync('rc6-fixes.js', 'utf8');
 const experience = fs.readFileSync('final-experience.js', 'utf8');
+const countScrubber = fs.readFileSync('rc2-fixes.js', 'utf8')
+  .match(/function rc2ScrubCustomerCounts\([\s\S]*?\n\}/)?.[0];
 const html = fs.readFileSync('index.html', 'utf8');
+
+assert.ok(countScrubber);
+const statusText = {parentElement: {id: 'storePagerStatus'}, nodeValue: '가게 3–4 / 전체 36곳'};
+const decorativeText = {parentElement: {id: 'recommendCount'}, nodeValue: '추천 36곳'};
+const textNodes = [statusText, decorativeText].values();
+const documentFixture = {
+  createTreeWalker() {
+    return {
+      nextNode() {
+        const {value, done} = textNodes.next();
+        this.currentNode = value;
+        return !done;
+      }
+    };
+  }
+};
+const scrubCustomerCounts = new Function('document', 'NodeFilter',
+  countScrubber + '\nreturn rc2ScrubCustomerCounts;')(documentFixture, {SHOW_TEXT: 4});
+scrubCustomerCounts();
+assert.equal(statusText.nodeValue, '가게 3–4 / 전체 36곳');
+assert.equal(decorativeText.nodeValue, '추천');
 
 assert.match(pager, /grid\.scrollLeft=left;[\s\S]*requestAnimationFrame\(\(\)=>\{[\s\S]*storeListPagerProgrammatic=false/,
   '다음 가게 버튼은 긴 부드러운 스크롤 대기 없이 같은 프레임에 이동해야 합니다.');
