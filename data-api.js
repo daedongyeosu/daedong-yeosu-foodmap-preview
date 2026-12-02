@@ -6,6 +6,7 @@
   const IS_OWNER_HOST = typeof location !== 'undefined' && location.origin === 'https://daedong-yeosu-admin.sisakim.chatgpt.site';
   const BASE_URL = IS_GOHEUNG ? '' : 'https://daedong-yeosu-data-api-preview.sisakim.workers.dev';
   const GOHEUNG_CATALOG_URL = 'data/goheung-catalog.json';
+  const MAX_MENU_SEARCH_QUERY_LENGTH = 160;
   const CLIENT_HEADER = 'daedong-preview-web-v1-20260804';
   // Customer entries verified in the provider UI. Legacy preparing pages stay closed.
   const VERIFIED_DIRECT_ORDER_MERCHANTS = Object.freeze({
@@ -125,6 +126,8 @@
   // Customer-facing temporary visibility controls. Store detail/menu blobs remain
   // intact so a hidden store can be restored without rebuilding its data.
   const CUSTOMER_HIDDEN_STORE_IDS = new Set([
+    '54f2213e2351b94c', // 오늘도분식: 무선2길 34 폐업
+    '1ab061afcae3d295', // 같은 지점의 요기요 수집 ID
     '732120ab53b3f457', // 여수분식 문수점
     '8d21bc80dd49679e', // 빵위에치즈 여수점
     '19ebb8a649b24af5', // 1인피자 빵위에치즈 미니8 여수점
@@ -478,7 +481,7 @@
   };
   const menuSearch = (query, options = {}) => {
     const value = String(query || '').trim();
-    if (!value || value.length > 40 || /[%_]/.test(value)) return Promise.resolve({stores: {}});
+    if (!value || value.length > MAX_MENU_SEARCH_QUERY_LENGTH || /[%_]/.test(value)) return Promise.resolve({stores: {}});
     const key = value.normalize('NFKC').toLowerCase();
     if (IS_GOHEUNG) return Promise.resolve({stores: {}});
     return request(`/api/menu-search?q=${encodeURIComponent(value)}`, {cacheKey: `search:${key}`, ...options})

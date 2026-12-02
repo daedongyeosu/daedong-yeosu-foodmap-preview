@@ -8,11 +8,11 @@ const read = name => process.env.SOURCE_REF
   ? execFileSync('git', ['show', `${process.env.SOURCE_REF}:${name}`], {encoding: 'utf8'})
   : fs.readFileSync(new URL(name, import.meta.url), 'utf8');
 const HIDDEN = ['732120ab53b3f457', '8d21bc80dd49679e', '19ebb8a649b24af5', '2da10529e7fb987c', '421ecef35a879687',
-  '0938581ca9387225', '7b545b383a5c2bce'];
-const NORMAL = '67a9e4f14c8c7ea4', ALIAS = 'aaaaaaaaaaaaaaaa';
+  '0938581ca9387225', '7b545b383a5c2bce', '54f2213e2351b94c', '1ab061afcae3d295'];
+const NORMAL = '5e4ae977b50c21cb', ALIAS = 'aaaaaaaaaaaaaaaa';
 const plain = value => JSON.parse(JSON.stringify(value));
 const calls = [];
-const rows = [...HIDDEN.map(id => ({id, name: '탐나는피자 여수점'})), {id: NORMAL, name: '정상 가게'}, {id: ALIAS, name: '탐나는 이름의 다른 가게'}];
+const rows = [...HIDDEN.map(id => ({id, name: '탐나는피자 여수점'})), {id: NORMAL, name: '밥풀릭스 여수선원점'}, {id: ALIAS, name: '탐나는 이름의 다른 가게'}];
 const original = JSON.stringify(rows);
 const context = vm.createContext({
   console, URL, AbortController, setTimeout, clearTimeout,
@@ -123,6 +123,13 @@ vm.runInContext(between(preview, '  async function openMenuPreview(', '  functio
 for (const id of [...HIDDEN, ALIAS]) assert.equal(await context.openMenuPreview(id, null, {menuId: 'cached-menu'}), null);
 
 const noOrderId = '26a8605762368b09';
+const archivedKitchenId = '857e5046918a8364';
+const newlyUnavailable = new Map([
+  ['41b25554a03f5d75', '청솔김밥'],
+  ['51123971e6fd37c3', '친절한 떡곰씨 떡볶이 여수점'],
+  ['40bb88b8a7cda455', '로이스푼'],
+  ['952003af52cbc75f', '더비빔 여수학동점']
+]);
 let displayedNotice = '';
 let detailRequests = 0;
 let availableRoutes = [];
@@ -136,25 +143,56 @@ Object.assign(context, {
   fxPrepareOrderMethodReentryUrl() {},
   fxSharedStoreEntryWasDismissed: () => false,
   fxFinishOrderMethodReentry() {},
+  escapeHtml: value => value,
   setTimeout: resolve => resolve(),
   openModal: html => { displayedNotice = html; }
 });
-context.window.daedongDataApi = {...api, async detail() {
+context.window.daedongDataApi = {...api, async detail(id) {
   detailRequests++;
-  return {name: '빵빵김밥 중앙동점', routes: availableRoutes};
+  return {name: newlyUnavailable.get(id) || (id === noOrderId ? '빵빵김밥 중앙동점' : '김치찜 팝니다 여수시청점'), routes: availableRoutes};
 }};
+vm.runInContext(between(fx, 'const FX_REVIEWED_CLOSED_QR_NAMES =', 'const FX_ORDER_METHOD_REENTRY='), context);
 vm.runInContext(between(fx, 'async function fxOpenSharedStoreFromUrl(', 'function fxHandleHomeShareClick('), context);
 assert.equal(await context.fxOpenSharedStoreFromUrl(), true);
 assert.match(displayedNotice, /빵빵김밥 중앙동점/);
 assert.match(displayedNotice, /현재 연결된 주문 방법이 없습니다/);
 assert.doesNotMatch(displayedNotice, /href=/);
 assert.equal(context.fxStoreById(noOrderId), undefined);
+context.fxRequestedSharedStoreId = () => archivedKitchenId;
+context.window.__daedongCatalogProgress = {complete: true};
+assert.equal(await context.fxOpenSharedStoreFromUrl(), true);
+assert.match(displayedNotice, /김치찜 팝니다 여수시청점/);
+for (const [id, name] of newlyUnavailable) {
+  context.fxRequestedSharedStoreId = () => id;
+  assert.equal(await context.fxOpenSharedStoreFromUrl(), true);
+  assert.ok(displayedNotice.includes(name));
+  assert.match(displayedNotice, /현재 연결된 주문 방법이 없습니다/);
+  assert.doesNotMatch(displayedNotice, /href=/);
+}
+context.fxRequestedSharedStoreId = () => archivedKitchenId;
 availableRoutes = [{key: 'phone', url: 'tel:0615550191', enabled: true}];
 displayedNotice = '';
 assert.equal(await context.fxOpenSharedStoreFromUrl(), false);
 assert.equal(displayedNotice, '');
+const detailRequestsBeforeClosedStore = detailRequests;
 context.fxRequestedSharedStoreId = () => HIDDEN[5];
 assert.equal(await context.fxOpenSharedStoreFromUrl(), false);
-assert.equal(detailRequests, 2, 'A known closed branch must not use the no-order notice');
+assert.equal(detailRequests, detailRequestsBeforeClosedStore, 'A known closed branch must not use the no-order notice');
+
+for (const id of ['54f2213e2351b94c', '1ab061afcae3d295']) {
+  for (const entry of ['hero', 'store']) {
+    context.location.href = 'https://preview.daedongmap.com/?' + entry + '=' + id + '&keep=1';
+    context.fxRequestedSharedStoreId = () => id;
+    let homePath;
+    context.history.replaceState = (_state, _unused, path) => { homePath = path; };
+    displayedNotice = '';
+    assert.equal(await context.fxOpenSharedStoreFromUrl(), true);
+    assert.match(displayedNotice, /오늘도분식/);
+    assert.match(displayedNotice, /폐업한 매장입니다/);
+    assert.doesNotMatch(displayedNotice, /href=/);
+    assert.equal(homePath, '/?keep=1');
+    assert.equal(detailRequests, detailRequestsBeforeClosedStore, 'Closed QR should not request store details');
+  }
+}
 
 console.log('PASS: shared hidden policy; API lists/detail/menu/route; trusted cache; visibility/aliases; virtual campaigns; menu early guard; old QR with unavailable ordering.');

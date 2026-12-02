@@ -1,5 +1,6 @@
 import fs from 'node:fs';
 import assert from 'node:assert/strict';
+import vm from 'node:vm';
 
 const source = fs.readFileSync(new URL('./store-service-info.js', import.meta.url), 'utf8');
 const html = fs.readFileSync(new URL('./index.html', import.meta.url), 'utf8');
@@ -18,5 +19,58 @@ assert.ok(matcher.indexOf('MENU_FAMILIES.includes(spec)') < matcher.lastIndexOf(
 assert.ok(matcher.indexOf('MENU_FAMILIES.includes(spec)') < matcher.indexOf('if (text.includes(compact)) return true'),
   '카테고리·태그의 문자열 일치가 메뉴 근거 검증을 우회하면 안 됩니다.');
 assert.match(html, /store-service-info\.js\?v=[^"\s]*grounded-menu-search-2/);
+
+const extract = name => {
+  const start = source.indexOf(`  function ${name}(`);
+  assert.notEqual(start, -1, name);
+  const end = source.indexOf('\n  }', start);
+  assert.notEqual(end, -1, name);
+  return source.slice(start, end + '\n  }'.length);
+};
+const normalizer = source.slice(source.indexOf('  const normalize ='), source.indexOf(';', source.indexOf('  const normalize =')) + 1);
+const families = source.slice(source.indexOf('  const MENU_FAMILIES ='), source.indexOf('  function menuSearchSpec('));
+const context = vm.createContext({
+  MENU_FAMILY_QUERY_MAX_LENGTH: 40,
+  window: {},
+  overviewQuery: '',
+  overviewSearchText: entry => entry.store.name,
+  overviewIdentitySearchText: entry => entry.store.name,
+  overviewMenuContextText: () => '',
+  menuSearchData: {stores: {}},
+  menuSearchQuery: '',
+});
+vm.runInContext([
+  normalizer, families, ...[
+    'menuSearchSpec', 'menuSearchQueries', 'normalizeMenuName', 'specificMenuQuery', 'menuNameMatchesQuery',
+    'menuItemMatches', 'menuMatchesForStore', 'entryMatchesQuery', 'overviewIdentityPriority'
+  ].map(extract), 'function searchTextValues(value) { return value.flat(Infinity).filter(Boolean); }'
+].join('\n'), context);
+const store = {name: '궁전횟집'};
+const title = '광어회 + 해산물 (2~3인추천)';
+const exact = ['exact', title, '활어회', ''];
+const related = ['related', '광어회', '활어회', 'photo.jpg'];
+context.menuSearchData = {stores: {target: {i: [related, exact]}}};
+
+for (const query of [title, `${store.name} ${title}`, '광어회 해산물', '광어회+해산물', `${store.name} 광어회 해산물`]) {
+  assert.deepEqual(Array.from(context.menuSearchQueries(query)), [query, '회']);
+  context.overviewQuery = context.menuSearchQuery = query;
+  const matches = context.menuMatchesForStore('target', query, store);
+  assert.equal(matches[0]?.name, title, 'A photograph on another item cannot displace the typed menu');
+  const entry = {store, menuMatches: matches};
+  assert.equal(context.entryMatchesQuery(entry), true, 'Keep the exact dish despite the remaining family context words');
+  const unrelated = {store: {name: '다른 횟집'}, menuMatches: [{name: '광어회'}]};
+  assert.ok(context.overviewIdentityPriority(entry) < context.overviewIdentityPriority(unrelated));
+}
+assert.deepEqual(Array.from(context.menuSearchQueries('회')), ['회']);
+assert.deepEqual(Array.from(context.menuSearchQueries('설빙')), ['설빙', '빙수']);
+const standalone = '모듬회 + 해산물';
+context.menuSearchData = {stores: {target: {i: [related, ['assortment', standalone, '활어회', '']]}}};
+for (const query of [standalone, '모듬회 해산물', '모듬회+해산물']) {
+  assert.deepEqual(Array.from(context.menuSearchQueries(query)), [query]);
+  context.overviewQuery = context.menuSearchQuery = query;
+  const matches = context.menuMatchesForStore('target', query, store);
+  assert.equal(matches[0]?.name, standalone, 'Menu-name matching ignores punctuation as the API does');
+  assert.equal(context.entryMatchesQuery({store, menuMatches: matches}), true);
+}
 
 console.log('grounded menu search regression: PASS');

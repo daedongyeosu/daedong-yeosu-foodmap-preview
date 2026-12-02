@@ -5,6 +5,7 @@
   const DEFAULT_AREA = window.DAEDONG_REGION?.defaultArea || '여수시 전체';
   const CLOSING_SOON_MINUTES = 60;
   const MENU_MATCH_PREVIEW_LIMIT = 2;
+  const MENU_FAMILY_QUERY_MAX_LENGTH = 40;
   const OVERVIEW_RENDER_BATCH_SIZE = 36;
   const OVERVIEW_QUERY_DEBOUNCE_MS = 180;
   const RECENT_SEARCH_LIMIT = 10;
@@ -108,16 +109,40 @@
   ];
 
   function menuSearchSpec(query) {
-    const value = normalize(query);
+    const label = String(query || '').trim();
+    const value = normalize(label);
+    if (!value) return null;
+    // The API matches long queries against the full indexed store and item text.
+    if (label.length > MENU_FAMILY_QUERY_MAX_LENGTH) return {key: value, label, exact: true};
     const family = MENU_FAMILIES.find(item => item.matches(value));
     if (family) return family;
-    return value ? {key: value, label: String(query || '').trim(), matches: () => true, terms: [value]} : null;
+    return {key: value, label, matches: () => true, terms: [value]};
   }
 
   function menuSearchQueries(query) {
-    const spec = menuSearchSpec(query);
-    if (!spec || !MENU_FAMILIES.includes(spec)) return [String(query || '').trim()].filter(Boolean);
-    return [...new Set((spec.queries || [spec.key]).map(String).map(value => value.trim()).filter(Boolean))];
+    const original = String(query || '').trim();
+    const spec = menuSearchSpec(original);
+    if (!spec || !MENU_FAMILIES.includes(spec)) return original ? [original] : [];
+    const alternatives = [...new Set((spec.queries || [spec.key]).map(String).map(value => value.trim()).filter(Boolean))];
+    return [original, ...alternatives.filter(term => normalize(term) !== normalize(original))];
+  }
+
+  function normalizeMenuName(value) {
+    return normalize(value).replace(/[^\p{L}\p{N}]/gu, '');
+  }
+
+  function specificMenuQuery(query, spec) {
+    const compact = normalizeMenuName(query);
+    return MENU_FAMILIES.includes(spec) && compact === normalizeMenuName(spec.key) ? '' : compact;
+  }
+
+  function menuNameMatchesQuery(name, storeName, compact) {
+    if (!compact) return false;
+    const dish = normalizeMenuName(name);
+    if (dish.includes(compact)) return true;
+    const store = normalizeMenuName(storeName);
+    return Boolean(store && compact.startsWith(store) && compact.length > store.length
+      && dish.startsWith(compact.slice(store.length)));
   }
 
   function mergeMenuSearchResults(results) {
@@ -154,8 +179,10 @@
     const record = menuSearchData.stores?.[String(storeId)];
     const spec = menuSearchSpec(query);
     if (!record || !spec) return [];
+    const directQuery = specificMenuQuery(query, spec);
     const matches = (record.i || [])
-      .filter(item => menuItemMatches(item, spec, store))
+      .filter(item => spec.exact || menuNameMatchesQuery(item[1], store?.name, directQuery)
+        || menuItemMatches(item, spec, store))
       .map(item => ({
         id: String(item[0] || ''),
         name: String(item[1] || ''),
@@ -165,7 +192,11 @@
       .map(item => ({...item, storeId: String(storeId)}));
     const grouped = window.daedongMenuFamilies?.groupSearchRows
       ? window.daedongMenuFamilies.groupSearchRows(matches) : matches;
-    return grouped.sort((a, b) => Number(Boolean(b.image)) - Number(Boolean(a.image)));
+    return grouped.sort((a, b) => {
+      const nameOrder = Number(menuNameMatchesQuery(b.name, store?.name, directQuery))
+        - Number(menuNameMatchesQuery(a.name, store?.name, directQuery));
+      return nameOrder || Number(Boolean(b.image)) - Number(Boolean(a.image));
+    });
   }
 
   function ensureMenuSearchData(query = overviewQuery) {
@@ -1148,6 +1179,9 @@ function overviewMenuContextText(entry) {
     const spec = menuSearchSpec(raw);
     const compact = normalize(raw);
     const rawTokens = raw.split(/\s+/).map(normalize).filter(Boolean);
+    if (spec?.exact && entry.menuMatches.length > 0) return true;
+    const directQuery = specificMenuQuery(raw, spec);
+    if (entry.menuMatches.some(item => menuNameMatchesQuery(item.name, entry.store?.name, directQuery))) return true;
     if (spec && MENU_FAMILIES.includes(spec)) {
       const isExactFamilyQuery = compact === normalize(spec.key);
       if (!isExactFamilyQuery && identityText.includes(compact)) return true;
@@ -1162,7 +1196,7 @@ function overviewMenuContextText(entry) {
       ? rawTokens.filter(token => !spec.matches(token))
       : [];
     const contextTokens = familyTokens.length ? familyTokens : rawTokens;
-    const contextMatched = contextTokens.every(token => text.includes(token) || spec?.matches(token));
+    const contextMatched = contextTokens.every(token => text.includes(token) || spec?.matches?.(token));
     return contextMatched && (entry.menuMatches.length > 0 || rawTokens.every(token => text.includes(token)));
   }
 
@@ -1184,7 +1218,9 @@ function overviewMenuContextText(entry) {
       store.searchAliases
     ]).join(' '));
     if (identity.includes(compact)) return 3;
-    return 4;
+    const directQuery = specificMenuQuery(overviewQuery, menuSearchSpec(overviewQuery));
+    if (entry.menuMatches?.some(item => menuNameMatchesQuery(item.name, store.name, directQuery))) return 4;
+    return 5;
   }
 
   function overviewStatusPriority(entry) {
