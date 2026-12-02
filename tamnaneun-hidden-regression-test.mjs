@@ -7,7 +7,8 @@ import {execFileSync} from 'node:child_process';
 const read = name => process.env.SOURCE_REF
   ? execFileSync('git', ['show', `${process.env.SOURCE_REF}:${name}`], {encoding: 'utf8'})
   : fs.readFileSync(new URL(name, import.meta.url), 'utf8');
-const HIDDEN = ['732120ab53b3f457', '8d21bc80dd49679e', '19ebb8a649b24af5', '2da10529e7fb987c', '421ecef35a879687'];
+const HIDDEN = ['732120ab53b3f457', '8d21bc80dd49679e', '19ebb8a649b24af5', '2da10529e7fb987c', '421ecef35a879687',
+  '0938581ca9387225', '7b545b383a5c2bce'];
 const NORMAL = '67a9e4f14c8c7ea4', ALIAS = 'aaaaaaaaaaaaaaaa';
 const plain = value => JSON.parse(JSON.stringify(value));
 const calls = [];
@@ -121,4 +122,39 @@ Object.assign(context, {
 vm.runInContext(between(preview, '  async function openMenuPreview(', '  function closeMenuPreview('), context);
 for (const id of [...HIDDEN, ALIAS]) assert.equal(await context.openMenuPreview(id, null, {menuId: 'cached-menu'}), null);
 
-console.log('PASS: shared hidden policy; API lists/detail/menu/route; trusted cache; visibility/aliases; virtual campaigns; menu early guard.');
+const noOrderId = '26a8605762368b09';
+let displayedNotice = '';
+let detailRequests = 0;
+let availableRoutes = [];
+Object.assign(context, {
+  FX_STORE_SHARE_PARAM: 'store',
+  location: {href: 'https://preview.daedongmap.com/?hero=' + noOrderId},
+  history: {state: {}, replaceState() {}},
+  fxRequestedSharedStoreId: () => noOrderId,
+  fxSharedStoreHomeUrl: () => '/',
+  fxPendingOrderMethodReentry: () => null,
+  fxPrepareOrderMethodReentryUrl() {},
+  fxSharedStoreEntryWasDismissed: () => false,
+  fxFinishOrderMethodReentry() {},
+  setTimeout: resolve => resolve(),
+  openModal: html => { displayedNotice = html; }
+});
+context.window.daedongDataApi = {...api, async detail() {
+  detailRequests++;
+  return {name: '빵빵김밥 중앙동점', routes: availableRoutes};
+}};
+vm.runInContext(between(fx, 'async function fxOpenSharedStoreFromUrl(', 'function fxHandleHomeShareClick('), context);
+assert.equal(await context.fxOpenSharedStoreFromUrl(), true);
+assert.match(displayedNotice, /빵빵김밥 중앙동점/);
+assert.match(displayedNotice, /현재 연결된 주문 방법이 없습니다/);
+assert.doesNotMatch(displayedNotice, /href=/);
+assert.equal(context.fxStoreById(noOrderId), undefined);
+availableRoutes = [{key: 'phone', url: 'tel:0615550191', enabled: true}];
+displayedNotice = '';
+assert.equal(await context.fxOpenSharedStoreFromUrl(), false);
+assert.equal(displayedNotice, '');
+context.fxRequestedSharedStoreId = () => HIDDEN[5];
+assert.equal(await context.fxOpenSharedStoreFromUrl(), false);
+assert.equal(detailRequests, 2, 'A known closed branch must not use the no-order notice');
+
+console.log('PASS: shared hidden policy; API lists/detail/menu/route; trusted cache; visibility/aliases; virtual campaigns; menu early guard; old QR with unavailable ordering.');
