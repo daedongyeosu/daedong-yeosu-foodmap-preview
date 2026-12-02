@@ -1183,6 +1183,20 @@ function ddangyoShortCode(value) {
     return String(url.search || '').replace(/^\?/, '').split('&')[0].trim();
   } catch { return ''; }
 }
+function ddangyoDirectOrigin(value) {
+  let url;
+  try { url = new URL(String(value || '')); } catch { return ''; }
+  if (url.origin !== `https://${DDANGYO_SHORT_HOST}` || url.pathname !== '/index.html' ||
+      url.username || url.password || url.hash) return '';
+  const query = url.searchParams;
+  const storeId = query.get('patsto_no') || '';
+  const storeName = query.get('patsto_nm') || '';
+  if (query.size !== 5 || query.get('w2xPath') !== '/cm/xml/main.xml' ||
+      query.get('menuUrl') !== '/otc/sh/SH010M01.xml' || !/^\d{1,12}$/.test(storeId) ||
+      !storeName.trim() || query.get('service_type') !== '0') return '';
+  const nameParam = new URLSearchParams({patsto_nm: storeName}).toString().replace(/\+/g, '%20').replace(/\*/g, '%2A');
+  return `menuUrl=/otc/sh/SH010M01.xml&patsto_no=${storeId}&${nameParam}&service_type=0`;
+}
 function ddangyoHelpUrl(originUrl = '', routeUrl = '') {
   const url = new URL('ddangyo-open-help.html', location.href);
   url.searchParams.set('v', 'ddangyo-retry-touch-1');
@@ -1191,6 +1205,8 @@ function ddangyoHelpUrl(originUrl = '', routeUrl = '') {
   return url.href;
 }
 async function resolveDdangyoOriginUrl(routeUrl) {
+  const directOrigin = ddangyoDirectOrigin(routeUrl);
+  if (directOrigin) return directOrigin;
   const shortCode = ddangyoShortCode(routeUrl);
   if (!shortCode) throw new Error('invalid ddangyo short link');
   const controller = new AbortController();
