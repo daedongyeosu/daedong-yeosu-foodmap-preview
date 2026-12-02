@@ -607,7 +607,9 @@ async function fxOpenSharedStoreFromUrl(){
   fxFinishOrderMethodReentry(orderMethodReentry);
   return true;
  }
- const noOrderName=FX_REGION.code==='yeosu'&&FX_REVIEWED_UNAVAILABLE_QR_NAMES.get(storeId);
+ const reviewedNoOrderName=FX_REGION.code==='yeosu'&&FX_REVIEWED_UNAVAILABLE_QR_NAMES.get(storeId);
+ let noOrderName=reviewedNoOrderName;
+ let checkedCatalog=false;
  for(let attempt=0;attempt<50;attempt+=1){
   const store=fxStoreById(storeId);
   if(store&&fxVisible(store)){
@@ -618,12 +620,26 @@ async function fxOpenSharedStoreFromUrl(){
    fxFinishOrderMethodReentry(orderMethodReentry,{restorePosition:true});
    return true;
   }
-  if(noOrderName&&window.__daedongCatalogProgress?.complete===true)break;
+  if(window.__daedongCatalogProgress?.complete===true){
+   if(noOrderName)break;
+   if(!checkedCatalog&&FX_REGION.code==='yeosu'&&/^[a-f0-9]{16}$/.test(storeId)&&
+      !FX_HIDDEN_STORE_IDS.has(storeId)&&!window.daedongDataApi?.isCustomerHiddenStoreId?.(storeId)){
+    checkedCatalog=true;
+    const catalogStore=allStores.find(row=>String(row.id||row.store_id)===storeId);
+    const name=normalize(catalogStore?.name);
+    if(catalogStore?.customerVisible===false&&catalogStore.channelKeys?.length===0&&
+       name&&name!=='제목없음'&&name!=='이름없는가게'){
+     noOrderName=catalogStore.name;
+     break;
+    }
+   }
+  }
   await new Promise(resolve=>setTimeout(resolve,100));
  }
  if(noOrderName){
   const detail=await window.daedongDataApi.detail(storeId,{timeoutMs:2500}).catch(()=>null);
-  if(detail?.name===noOrderName&&Array.isArray(detail.routes)&&
+  if(detail?.name===noOrderName&&(reviewedNoOrderName||String(detail.id||detail.store_id)===storeId)&&
+     Array.isArray(detail.routes)&&
      !detail.routes.some(route=>route.enabled!==false&&route.url)){
    history.replaceState(history.state,'',fxSharedStoreHomeUrl(requestedStoreId));
    openModal(`<section data-unavailable-store-id="${escapeHtml(storeId)}"><h2 id="modalTitle">${escapeHtml(noOrderName)}</h2><p>현재 연결된 주문 방법이 없습니다.</p></section>`);

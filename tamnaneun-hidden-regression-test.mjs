@@ -134,6 +134,7 @@ let displayedNotice = '';
 let detailRequests = 0;
 let availableRoutes = [];
 Object.assign(context, {
+  allStores: [],
   FX_STORE_SHARE_PARAM: 'store',
   location: {href: 'https://preview.daedongmap.com/?hero=' + noOrderId},
   history: {state: {}, replaceState() {}},
@@ -194,5 +195,40 @@ for (const id of ['54f2213e2351b94c', '1ab061afcae3d295']) {
     assert.equal(detailRequests, detailRequestsBeforeClosedStore, 'Closed QR should not request store details');
   }
 }
+
+const baekhoId = '4bdb010dcf824c5e';
+const baekhoName = '백호횟집';
+let currentBaekhoDetail = {id: baekhoId, name: baekhoName, routes: []};
+const baekhoCatalogRow = {id: baekhoId, name: baekhoName, customerVisible: false, channelKeys: []};
+context.allStores = [baekhoCatalogRow];
+const previousDetail = context.window.daedongDataApi.detail;
+context.window.daedongDataApi.detail = async id => id === baekhoId ? currentBaekhoDetail : previousDetail(id);
+for (const entry of ['hero', 'store']) {
+  context.location.href = 'https://preview.daedongmap.com/?' + entry + '=' + baekhoId + '&keep=1';
+  context.fxRequestedSharedStoreId = () => baekhoId;
+  displayedNotice = '';
+  assert.equal(await context.fxOpenSharedStoreFromUrl(), true, 'A known QR with no remaining route opens an availability notice');
+  assert.match(displayedNotice, /백호횟집/);
+  assert.match(displayedNotice, /현재 연결된 주문 방법이 없습니다/);
+  assert.doesNotMatch(displayedNotice, /href=|폐업한 매장/);
+}
+
+for (const detail of [
+  {...currentBaekhoDetail, id: noOrderId},
+  {...currentBaekhoDetail, name: '동명이점'},
+  {...currentBaekhoDetail, routes: [{key: 'phone', url: 'tel:0615550191', enabled: true}]},
+  null
+]) {
+  currentBaekhoDetail = detail;
+  displayedNotice = '';
+  assert.equal(await context.fxOpenSharedStoreFromUrl(), false, 'Detail identity and absence of active routes are required');
+  assert.equal(displayedNotice, '');
+}
+currentBaekhoDetail = {id: baekhoId, name: baekhoName, routes: []};
+context.allStores = [{...baekhoCatalogRow, channelKeys: ['phone']}];
+assert.equal(await context.fxOpenSharedStoreFromUrl(), false, 'A catalog record with a known channel is not unavailable');
+context.allStores = [];
+assert.equal(await context.fxOpenSharedStoreFromUrl(), false, 'Unknown QR IDs remain unresolved');
+
 
 console.log('PASS: shared hidden policy; API lists/detail/menu/route; trusted cache; visibility/aliases; virtual campaigns; menu early guard; old QR with unavailable ordering.');
