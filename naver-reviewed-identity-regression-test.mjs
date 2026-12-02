@@ -76,7 +76,8 @@ const newlyRestoredMaps = [
  {"id":"5ac6b8298db64acf","name":"투썸플레이스 여수시청로점","address":"전라남도 여수시 시청로 119 1,2층(선원동)","naverMap":"https://map.naver.com/p/entry/place/1497290371"},
  {"id":"21b3e441ef8fd6b1","name":"이디야커피 여수엑스포점","address":"전라남도 여수시 오동도로 61-18 1층","naverMap":"https://map.naver.com/p/entry/place/1355313978"},
  {"id":"7c6f027ad39d1628","name":"롯데리아 롯데마트여천점","address":"전남 여수시 무선로 187 롯데마트1층 롯데리아","naverMap":"https://map.naver.com/p/entry/place/35609477"},
- {"id":"df497a62c432ec46","name":"롯데리아 여수죽림점","address":"전남 여수시 소라면 죽림로 3 1층","naverMap":"https://map.naver.com/p/entry/place/1851029386"}
+ {"id":"df497a62c432ec46","name":"롯데리아 여수죽림점","address":"전남 여수시 소라면 죽림로 3 1층","naverMap":"https://map.naver.com/p/entry/place/1851029386"},
+ {"id":"22a7c39f837fe1f9","name":"죽림장수 회포차","address":"전라남도 여수시 소라면 죽림중앙로 13-8 .","naverMap":"https://map.naver.com/p/entry/place/1401408776"}
 ];
 for(const store of newlyRestoredMaps){
  assert.equal(rc2NaverAuditMatches(store),true);
@@ -108,7 +109,7 @@ for (const store of restoredStoreMaps) {
  assert.equal(rc3VerifiedPhysicalMap(store)?.url, store.naverMap);
  assert.equal(rc3VerifiedPhysicalMap({...store, address: store.address + ' 2층'}), null);
 }
-assert.equal(data.stores.filter(r=>r.identity_guard).length,39);
+assert.equal(data.stores.filter(r=>r.identity_guard).length,40);
 assert.equal(audits.has('746e3a0c26e21661'),false,'No-order-route hidden record remains unchanged');
 console.log('Reviewed Naver identity: exact destination, source URL and changed-identity guards: PASS');
 assert.match(rc3,/await rc3InitializeBase\(\);\s*rc3RefreshActiveVerifiedMap\(\);/,'late audit refreshes the active map slot');
