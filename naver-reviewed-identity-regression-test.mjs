@@ -83,7 +83,26 @@ for (const store of restoredStoreMaps) {
  assert.equal(rc3VerifiedPhysicalMap(store)?.url, store.naverMap);
  assert.equal(rc3VerifiedPhysicalMap({...store, address: store.address + ' 2층'}), null);
 }
-assert.equal(data.stores.filter(r=>r.identity_guard).length,22);
+const verifiedFoodStoreMaps = [
+  {
+    "id": "b96584b44f7199af",
+    "name": "코다리하우스",
+    "address": "전라남도 여수시 웅천남6로 21 3층 301호 (웅천동, 마리나타워)",
+    "naverMap": "https://map.naver.com/p/entry/place/1129261001"
+  },
+  {
+    "id": "448041e6db706188",
+    "name": "서시장포차 26번",
+    "address": "전남광주통합특별시 여수시 충무연등천길 2 1층(교동포차 26번)",
+    "naverMap": "https://map.naver.com/p/entry/place/1183268406"
+  }
+];
+for (const store of verifiedFoodStoreMaps) {
+ assert.equal(rc3VerifiedPhysicalMap(store)?.url, store.naverMap);
+ assert.equal(rc3VerifiedPhysicalMap({...store, address: store.address + ' 2층'}), null);
+}
+assert.equal(audits.has('892b487e3431e645'), false, 'Shared-address food brand has no verified visitor place');
+assert.equal(data.stores.filter(r=>r.identity_guard).length,24);
 assert.equal(audits.has('746e3a0c26e21661'),false,'No-order-route hidden record remains unchanged');
 console.log('Reviewed Naver identity: exact destination, source URL and changed-identity guards: PASS');
 assert.match(rc3,/await rc3InitializeBase\(\);\s*rc3RefreshActiveVerifiedMap\(\);/,'late audit refreshes the active map slot');
