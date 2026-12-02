@@ -4,6 +4,17 @@
   if (!window.daedongDataApi) return;
   const pendingDetails = new Map();
 
+  function detailHasReviewedNaverPlace(detail, store, id) {
+    const placeId = detail?.verifiedNaverPlaceId;
+    const overrides = Array.isArray(detail?.nativeOverrideFields) ? detail.nativeOverrideFields : [];
+    return typeof placeId === 'string' && /^\d+$/.test(placeId)
+      && String(detail.id || detail.store_id || '') === id
+      && Boolean(store.name && detail.name === store.name && String(detail.address || '').trim())
+      && detail.naverMap === 'https://map.naver.com/p/entry/place/' + placeId
+      && !overrides.some(field => ['name', 'address', 'naverMap'].includes(field));
+  }
+
+
   function detailHasTrustedNaverPlace(detail) {
     const phone = String(detail?.phone || '').replace(/\D/g, '');
     const validPhone = /^02\d{7,8}$/.test(phone)
@@ -81,7 +92,9 @@
         }))
       ]).then(details => {
         const detail = mergeStoreDetails(details[0], details.slice(1));
-        const trustedPhysicalMapDetail = details.find(detailHasTrustedNaverPlace);
+        const trustedPhysicalMapDetail = detailHasReviewedNaverPlace(details[0], store, id)
+          ? details[0]
+          : details.find(detailHasTrustedNaverPlace);
         const expectedRouteKeys = [...new Set(
           (Array.isArray(store.channelKeys) ? store.channelKeys : [])
             .map(value => String(value || '').trim())
