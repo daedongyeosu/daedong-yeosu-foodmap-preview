@@ -13,7 +13,7 @@ const fxRegionFetchJsonBase=fetchJson;
 if(FX_REGION.code==='goheung'){
  fetchJson=async(url,fallback)=>FX_YEOSU_ONLY_DATA_PATHS.has(String(url||'').split('?')[0])?fallback:fxRegionFetchJsonBase(url,fallback);
 }
-const FX_PHONE_URL='data/phone-order-runtime.json?v=channel-recovery-07-card-markers';
+const FX_PHONE_URL='data/phone-order-runtime.json?v=channel-recovery-07-card-markers-verified-munsu-phone-1';
 const FX_BRAND_URL='data/brand-app-mapping.json';
 const FX_BRAND_SUPPLEMENT_URL='data/brand-app-missing-nine-supplement.json';
 const FX_HAPPY_URL='data/happyorder-channel-research.json';
@@ -27,6 +27,7 @@ const FX_HOME_SHARE_URL=FX_REGION.code==='yeosu'?'https://daedongmap.com'+(locat
 const FX_HOME_SHARE_TEXT=`${FX_REGION_NAME} 음식점과 이용 가능한 주문방법을 한눈에 확인해보세요.`;
 const FX_STORE_SHARE_PARAM='store';
 const FX_REVIEWED_CLOSED_QR_NAMES = new Map([
+ ['40673a86169d791f', '노랑통닭 여수밤바다점'],
  ['54f2213e2351b94c', '오늘도분식'],
  ['1ab061afcae3d295', '오늘도분식'],
 ]);
