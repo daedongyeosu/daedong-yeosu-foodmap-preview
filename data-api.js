@@ -481,8 +481,10 @@
   };
   const menuSearch = (query, options = {}) => {
     const value = String(query || '').trim();
-    if (!value || value.length > MAX_MENU_SEARCH_QUERY_LENGTH || /[%_]/.test(value)) return Promise.resolve({stores: {}});
-    const key = value.normalize('NFKC').toLowerCase();
+    const normalized = value.normalize('NFKC');
+    // Use the same letter-or-number guard as the API before forwarding punctuation.
+    if (value.length > MAX_MENU_SEARCH_QUERY_LENGTH || !/[\p{L}\p{N}]/u.test(normalized)) return Promise.resolve({stores: {}});
+    const key = normalized.toLowerCase();
     if (IS_GOHEUNG) return Promise.resolve({stores: {}});
     return request(`/api/menu-search?q=${encodeURIComponent(value)}`, {cacheKey: `search:${key}`, ...options})
       .then(customerVisibleMenuSearch)

@@ -91,8 +91,17 @@ assert.equal(
   `store-menu-content/${alienStoreId}/pepperoni.jpg`,
   'menu-search cards must use the same curated photo fallback'
 );
+for (const query of ['(재주문300%) 묵은지 매콤갈비찜', '고구마_치즈피자']) {
+  const path = `/api/menu-search?q=${encodeURIComponent(query)}`;
+  responses.set(path, {stores: {[alienStoreId]: {i: [['exact-item', query, '메뉴', '']]}}});
+  const result = plain(await api.menuSearch(query));
+  assert.equal(result.stores[alienStoreId].i[0][1], query);
+  assert.equal(calls.at(-1).path, path, 'literal punctuation must survive request encoding');
+}
 const beforeInvalid = calls.length;
-assert.deepEqual(plain(await api.menuSearch('%')), {stores: {}});
+for (const query of ['%', '_', '％＿', '(%_)']) {
+  assert.deepEqual(plain(await api.menuSearch(query)), {stores: {}});
+}
 assert.equal(calls.length, beforeInvalid, 'wildcard search must not leave the browser');
 assert.throws(() => api.detail('../private'), /식별자/);
 
