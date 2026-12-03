@@ -1587,8 +1587,11 @@ function normalizedStore(raw, index) {
   const routes = sourceRoutes
     .filter(route => route && route.enabled !== false && route.url && safeHref(route.url) !== '#')
     .map(route => {
-      const key = routeKey(route.name);
       const url = safeHref(route.url);
+      const placeId = String(raw.verifiedNaverPlaceId || '');
+      const reviewedMap = route.key === 'naver' && /^\d+$/.test(placeId) &&
+        url === raw.naverMap && url === 'https://map.naver.com/p/entry/place/' + placeId;
+      const key = reviewedMap ? 'naver' : routeKey(route.name);
       return {...route, key, url, customerUsable: isCustomerUsableExternalRoute(key, url)};
     });
   const rawArea = String(raw.district || raw.area || '').trim();
