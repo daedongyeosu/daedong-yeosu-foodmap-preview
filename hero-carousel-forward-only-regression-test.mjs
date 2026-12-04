@@ -15,11 +15,17 @@ assert.match(source, /constructor\(root, \{interval = 0, onChange = null\} = \{\
 assert.match(source, /Math\.abs\(deltaX\) > Math\.abs\(deltaY\) \* 1\.15/, 'vertical scrolling must not become a slide swipe');
 assert.match(source, /removeEventListener\(type, handler, options\)/, 'destroy must detach all carousel listeners');
 assert.match(indexSource, /app\.js\?v=[^"]*hero-forward-only-1/, 'app.js cache version must expose the fix');
+assert.match(indexSource, /final-experience\.js\?v=[^"]*main-hero-touch-autoplay-20261204-1/, 'the page must load the updated script loader');
+assert.match(finalSource, /rc6-fixes\.js\?v=[^']*main-hero-touch-autoplay-20261204-1/, 'the loader must fetch the updated autoplay script');
 assert.match(indexSource, /app\.js\?v=[^"]*manual-carousels-1/, 'customers must receive the manual-only carousel build');
 assert.match(indexSource, /app\.css\?v=[^"]*stable-scroll-position-1/, 'customers must receive the stable scroll build');
 assert.match(cssSource, /html,body\{[^}]*overflow-anchor:none/, 'browser scroll anchoring must not move the customer viewport');
 assert.doesNotMatch(finalSource, /scrollWindowInstant\(window\.scrollY\+delta\)/, 'late recommendation rendering must not force the customer viewport');
-assert.match(rc6Source, /interval:0/, 'main slides must move only after customer input');
+assert.match(rc6Source, /const RC6_HERO_AUTOPLAY_MS=5500/, 'the main slider must rotate every 5.5 seconds');
+assert.match(rc6Source, /new InfiniteCarousel\(document\.querySelector\('#heroCarousel'\),\{interval:0\}\)/,
+  'the main slider must use the shared autoplay clock');
+assert.match(rc6Source, /const previousHeroIndex=Number\(heroCarousel\?\.logicalIndex\?\.\(\)\|\|0\)[\s\S]*?previousHeroIndex\+1/,
+  'a refresh must preserve the visible main slide');
 assert.doesNotMatch(source, /new InfiniteCarousel\([^\n]+interval:\s*3500/, 'app carousel autoplay remained');
 assert.match(rc6Source, /neighborhoodFor\(state\.location\)\|\|neighborhoodFor\(state\.addressLabel\)/, 'customer neighborhood priority must remain connected');
 assert.match(rc6Source, /RC6_DAILY_STORE_HERO_LIMIT=12/, 'the 12 location-ranked store banners must remain unchanged');
@@ -161,9 +167,59 @@ gestures.shell.emit('pointerdown', {clientX: 200, clientY: 100, pointerId: 3});
 gestures.shell.emit('pointerup', {clientX: 130, clientY: 105, pointerId: 3});
 assert.equal(gestureCarousel.logicalIndex(), stoppedIndex, 'destroyed carousel still reacted to gestures');
 
+const timerStart = rc6Source.indexOf('function rc6EnsureHeroAutoplay()');
+const timerEnd = rc6Source.indexOf('\nfunction rc6ReadNotionHeroReturn()', timerStart);
+assert.ok(timerStart >= 0 && timerEnd > timerStart, 'The main slider autoplay function was not found');
+const focusInside = {
+  keyboard: false,
+  matches(selector) {
+    assert.equal(selector, ':focus-visible');
+    return this.keyboard;
+  },
+};
+const root = { contains: element => element === focusInside };
+const document = { hidden: false, activeElement: focusInside, querySelector: () => root };
+const advances = [];
+const carousel = {
+  count: 15,
+  dragStart: null,
+  destroyed: false,
+  move: direction => advances.push(direction),
+};
+const timers = [];
+const heroContext = vm.createContext({
+  document,
+  heroCarousel: carousel,
+  rc6HeroAutoplayTimer: null,
+  RC6_HERO_AUTOPLAY_MS: 5500,
+  setInterval(callback, delay) {
+    assert.equal(delay, 5500);
+    return timers.push(callback);
+  },
+});
+vm.runInContext(rc6Source.slice(timerStart, timerEnd) + '\nrc6EnsureHeroAutoplay(); rc6EnsureHeroAutoplay();', heroContext);
+assert.equal(timers.length, 1, 'Refreshing the main carousel must keep a single timer');
+const tick = timers[0];
+tick();
+assert.deepEqual(advances, [1], 'A touched slide control must not block automatic rotation');
+focusInside.keyboard = true;
+tick();
+assert.deepEqual(advances, [1], 'Keyboard focus within the carousel must pause rotation');
+document.activeElement = null;
+carousel.dragStart = { x: 20, y: 40 };
+tick();
+carousel.dragStart = null;
+document.hidden = true;
+tick();
+assert.deepEqual(advances, [1], 'Dragging and hidden pages must pause rotation');
+document.hidden = false;
+tick();
+assert.deepEqual(advances, [1, 1], 'Returning to the active carousel must resume forward rotation');
+
 console.log(JSON.stringify({
   staysStillWithoutInput: true,
-  intervalMs: 0,
+  heroAutoplayAfterTouch: true,
+  heroIntervalMs: 5500,
   verticalScrollIgnored: true,
   oldListenersRemoved: true,
   neighborhoodRankingUntouched: true,
