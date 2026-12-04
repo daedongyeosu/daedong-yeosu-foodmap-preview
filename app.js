@@ -1711,8 +1711,15 @@ class PhotoResolver {
     return !(this.policy.requireExplicitAllowForPackageEntries !== false && entry.source !== 'notion' && !(this.policy.allowedClassifications || []).includes(classification));
   }
   suspiciousPath(path, store) {
-    const hay = normalize([path, store?.name, store?.realBusinessName].join(' '));
-    return (this.policy.blockedPathKeywords || []).some(keyword => hay.includes(normalize(keyword)));
+    const names = [store?.name, store?.realBusinessName];
+    const hay = normalize([path, ...names].join(' '));
+    return (this.policy.blockedPathKeywords || []).some(keyword => {
+      const blocked = normalize(keyword);
+      if (blocked !== '통장' || !hay.includes('통장어탕')) return hay.includes(blocked);
+      // In a restaurant name, 통장어탕 means whole-eel soup.
+      const namesWithoutEelSoup = names.map(name => normalize(name).replaceAll('통장어탕', ''));
+      return normalize([path, ...namesWithoutEelSoup].join(' ')).includes(blocked);
+    });
   }
   validPath(path, store) {
     const value = String(path || '').trim();
