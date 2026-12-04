@@ -1222,7 +1222,10 @@ function rc2NaverAuditMatches(store) {
   if (audit?.status !== 'verified') return false;
   if (audit.identity_guard && audit.identity_guard !== rc2MapIdentityFingerprint(store)) return false;
   if (!audit.place_id) return true;
-  if (audit.source_url === '') return !store?.naverMap || store.naverMap === '#';
+  if (audit.source_url === '') {
+    const url = store?.naverMap;
+    return !url || url === '#' || url === 'https://map.naver.com/p/entry/place/' + audit.place_id;
+  }
   try {
     const url = new URL(store?.naverMap || '');
     if (audit.source_url) return url.href === new URL(audit.source_url).href;

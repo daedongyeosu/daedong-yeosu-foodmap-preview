@@ -54,6 +54,12 @@ assert.equal(rc3VerifiedPhysicalMap({...tudari,address:'여수시 여문문화�
 assert.equal(audits.get('fd8d24a45e887938')?.status,'name-mismatch','Unrelated disputed map stays held');
 assert.match(rc2,/RC2_NAVER_AUDIT_URL = 'data\/naver-map-runtime\.json\?v=reviewed-identity-[a-z0-9-]+'/);
 assert.match(rc2,/rc2NaverByStore\.size && !rc2NaverAuditMatches\(store\)/);
+const ginn = {id:'ec2cdfacfd81dccf',name:'긴자료코 여수웅천점',address:'전라남도 여수시 웅천남5로 37 101호',naverMap:'https://map.naver.com/p/entry/place/1456650931'};
+assert.equal(rc2NaverAuditMatches(ginn),true);
+assert.equal(rc3VerifiedPhysicalMap(ginn)?.url,ginn.naverMap);
+assert.equal(rc3VerifiedPhysicalMap({...ginn,naverMap:''})?.url,ginn.naverMap);
+assert.equal(rc3VerifiedPhysicalMap({...ginn,naverMap:'https://map.naver.com/p/entry/place/999'}),null);
+assert.equal(rc3VerifiedPhysicalMap({...ginn,address:'전라남도 여수시 웅천남5로 39'}),null);
 const fixture={id:'identity-fixture',name:'검증된 가게',address:'전남 여수시 도원로 1 1층',naverMap:''};
 audits.set(fixture.id,{status:'verified',place_id:'123',source_url:'',identity_guard:rc2MapIdentityFingerprint(fixture)});
 assert.equal(rc3VerifiedPhysicalMap(fixture)?.url,'https://map.naver.com/p/entry/place/123');
