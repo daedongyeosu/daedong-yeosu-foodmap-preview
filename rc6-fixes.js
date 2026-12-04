@@ -55,6 +55,7 @@ const RC6_MAIN_SPECIAL_HERO_KEYS=new Set(['18','19','20']);
 const RC6_CAMPAIGN_STORE_HERO_LIMIT=14;
 const RC6_CAMPAIGN_SPECIAL_HERO_KEYS=['18','19','20'];
 const RC6_HERO_LOW_FEE_CHANNEL_KEYS=['direct','ondongne','mukkebi','ddangyo','phone'];
+const RC6_HERO_REQUIRED_CHANNEL_KEYS=['mukkebi','ddangyo','phone'];
 const RC6_NOTION_HERO_RETURN='daedongNotionHeroReturnV1';
 function rc6ReadNotionHeroReturn(){
  try{const saved=JSON.parse(sessionStorage.getItem(RC6_NOTION_HERO_RETURN)||'null'),age=Date.now()-Number(saved?.savedAt||0);if(!saved?.notionUrl||!saved?.image||age<0||age>=30*60*1000){sessionStorage.removeItem(RC6_NOTION_HERO_RETURN);return null;}return saved;}catch{sessionStorage.removeItem(RC6_NOTION_HERO_RETURN);return null;}
@@ -103,15 +104,18 @@ function rc6StaticHeroBannersByStore(){
  HERO_BANNERS.forEach((banner,index)=>{const key=String(index+1).padStart(2,'0'),target=rc6BannerTargets[key]||{};if(target.status==='mapped'&&target.storeId)byId.set(String(target.storeId),{banner,key,target});});
  return byId;
 }
-function rc6HeroRequiredChannelKeys(){
+function rc6HeroEnabledChannelKeys(){
  return RC6_HERO_LOW_FEE_CHANNEL_KEYS.filter(key=>{
   const serviceButton=document.querySelector(`[data-order-key="${key}"]`);
   return !serviceButton?.disabled;
  });
 }
+function rc6HeroRequiredChannelKeys(){
+ return rc6HeroEnabledChannelKeys().filter(key=>RC6_HERO_REQUIRED_CHANNEL_KEYS.includes(key));
+}
 function rc6HeroHasRequiredChannels(store){return rc6HeroRequiredChannelKeys().every(key=>storeHasChannel(store,key));}
 function rc6HeroOrderFooter(store){
- const methods=rc6HeroRequiredChannelKeys().filter(key=>storeHasChannel(store,key)).map(key=>({key,label:APP_META[key]?.label||key}));
+ const methods=rc6HeroEnabledChannelKeys().filter(key=>storeHasChannel(store,key)).map(key=>({key,label:APP_META[key]?.label||key}));
  const brand=fxBrandByStore.get(String(store.id));
  if(brand)methods.push({key:'brand',label:'브랜드앱',icon:brand.icon});
  const labels=methods.map(item=>item.label).join(' · ');

@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
+import vm from 'node:vm';
 
 const app = fs.readFileSync('app.js', 'utf8');
 const rc6 = fs.readFileSync('rc6-fixes.js', 'utf8');
@@ -26,6 +27,30 @@ assert.match(rc6, /class="rc6-hero-order-footer"/);
 assert.match(rc6, /function rc6HeroSpecialFooter\(\)/);
 assert.match(rc6, /여수 지역 소식 · 자세히 보기/);
 assert.match(rc6, /class="rc6-hero-order-method"/);
+const allMethods = ['direct', 'ondongne', 'mukkebi', 'ddangyo', 'phone'];
+const disabledMethods = new Set();
+const heroContext = vm.createContext({
+  document: {querySelector: selector => ({disabled: disabledMethods.has(selector.split('"')[1])})},
+  storeHasChannel: (store, key) => store.channels.includes(key),
+  APP_META: Object.fromEntries(allMethods.map(key => [key, {label: key}])),
+  fxBrandByStore: new Map(),
+  appIcon: () => '',
+  escapeHtml: value => value
+});
+const channelRules = rc6.match(/^const RC6_HERO_(?:LOW_FEE|REQUIRED)_CHANNEL_KEYS=.*$/gm);
+assert.equal(channelRules?.length, 2);
+const eligibility = rc6.slice(rc6.indexOf('function rc6HeroEnabledChannelKeys()'), rc6.indexOf('function rc6HeroSpecialFooter()'));
+vm.runInContext(channelRules.join('\n') + '\n' + eligibility, heroContext);
+const localStore = {id: 'local', channels: ['mukkebi', 'ddangyo', 'phone']};
+assert.equal(heroContext.rc6HeroHasRequiredChannels(localStore), true);
+assert.doesNotMatch(heroContext.rc6HeroOrderFooter(localStore), /direct|ondongne/);
+const registeredStore = {id: 'registered', channels: allMethods};
+assert.match(heroContext.rc6HeroOrderFooter(registeredStore), /<b>direct<\/b>.*<b>ondongne<\/b>/);
+assert.equal(heroContext.rc6HeroHasRequiredChannels({channels: []}), false);
+assert.equal(heroContext.rc6HeroHasRequiredChannels({channels: ['mukkebi', 'phone']}), false);
+disabledMethods.add('ddangyo');
+assert.equal(heroContext.rc6HeroHasRequiredChannels({channels: ['mukkebi', 'phone']}), true);
+assert.doesNotMatch(heroContext.rc6HeroOrderFooter(registeredStore), /<b>ddangyo<\/b>/);
 assert.match(rc6, /<b>\$\{escapeHtml\(item\.label\)\}<\/b>/);
 assert.match(css, /\.rc6-hero-order-footer/);
 assert.match(css, /\.rc6-hero-info-footer/);
