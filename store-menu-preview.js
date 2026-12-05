@@ -250,7 +250,7 @@
   }
 
   function channelIcon(key, channel) {
-    if (key === 'direct') {
+    if (key === 'direct' || key === 'naver_order') {
       return storeIconMarkup();
     }
     if (key === 'brand') {
@@ -394,6 +394,7 @@
       ['mukkebi', channels.primaryOrder?.mukkebi, '먹깨비', '먹깨비로 주문'],
       ['ddangyo', channels.primaryOrder?.ddangyo, '땡겨요', '땡겨요로 주문'],
       ['ondongne', channels.primaryOrder?.ondongne, '온동네', '온동네로 주문'],
+      ['naver_order', channels.primaryOrder?.naverOrder, '네이버 주문', '이 매장의 네이버 주문 페이지로 이동'],
       ['phone', channels.primaryOrder?.phoneOrder, '전화주문하기', '통화 중에도 이 메뉴를 계속 볼 수 있어요']
     ];
     const available = definitions.filter(([, channel]) => Boolean(channel && (channelUrl(channel) || channel.phone)));
@@ -457,6 +458,7 @@
       ['mukkebi', channels.primaryOrder?.mukkebi, '먹깨비'],
       ['ddangyo', channels.primaryOrder?.ddangyo, '땡겨요'],
       ['ondongne', channels.primaryOrder?.ondongne, '온동네'],
+      ['naver_order', channels.primaryOrder?.naverOrder, '네이버 주문'],
       ['phone', channels.primaryOrder?.phoneOrder, '전화주문']
     ].map(([key, channel, label]) => {
       const rawHref = key === 'phone' ? phoneHref(channel) : channelUrl(channel);
