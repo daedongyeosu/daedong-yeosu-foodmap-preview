@@ -1631,6 +1631,7 @@ function normalizedStore(raw, index) {
     notionPageId: raw.notionPageId || '', notionUrl: raw.notionUrl || '', brandName, branchName, searchAliases, searchIndex,
     shopInShopNames: raw.shopInShopNames || [], area, cat: primaryCategory, categories: categoryValues,
     address: raw.address || '', phone: raw.phone || '', naverMap: safeHref(raw.naverMap || ''),
+    inquiryPhone: typeof raw.inquiryPhone === 'string' ? raw.inquiryPhone : '',
     nativeHours: String(raw.nativeHours || ''), nativeDescription: String(raw.nativeDescription || ''),
     nativeHoursSet: raw.nativeHoursSet === true, nativePhotos: Array.isArray(raw.nativePhotos) ? raw.nativePhotos : [],
     legacyImage: legacyImages[0] || '', legacyImages,
@@ -1646,8 +1647,15 @@ function normalizedStore(raw, index) {
 }
 function storeText(store) { return store.searchIndex || normalize([store.name, store.realBusinessName, ...store.shopInShopNames, store.area, store.cat, ...store.tags].join(' ')); }
 function nativeStoreInformation(store) {
-  if (!store.nativeDescription && !store.nativeHours) return '';
-  return `<section class="store-native-information" aria-label="가게에서 등록한 안내">${store.nativeDescription?`<h3>가게 소개 · 메뉴 안내</h3><p style="white-space:pre-line">${escapeHtml(store.nativeDescription)}</p>`:''}${store.nativeHours?`<h3>영업시간 · 쉬는 날</h3><p style="white-space:pre-line">${escapeHtml(store.nativeHours)}</p>`:''}</section>`;
+  const phone = store.inquiryPhone || '';
+  const validPhone = /^(?:02\d{7,8}|0(?:3[1-3]|4[1-4]|5[1-5]|6[1-4])\d{7,8}|010\d{8}|070\d{8}|080\d{7,8}|050\d{8,9}|1[568]\d{6})$/.test(phone);
+  const phoneHref = 'tel:' + phone;
+  const hasSameOrderNumber = String(store.phone || '').replace(/\D/g, '') === phone || routeFor(store, 'phone')?.url === phoneHref;
+  const inquiry = validPhone && !hasSameOrderNumber
+    ? `<a class="detail-quick-link" data-store-inquiry-phone href="${phoneHref}"><span>매장 문의</span><span>${phone}</span></a>`
+    : '';
+  if (!store.nativeDescription && !store.nativeHours && !inquiry) return '';
+  return `<section class="store-native-information" aria-label="매장 안내">${store.nativeDescription?`<h3>가게 소개 · 메뉴 안내</h3><p style="white-space:pre-line">${escapeHtml(store.nativeDescription)}</p>`:''}${store.nativeHours?`<h3>영업시간 · 쉬는 날</h3><p style="white-space:pre-line">${escapeHtml(store.nativeHours)}</p>`:''}${inquiry}</section>`;
 }
 function storeRouteIsBlocked(store, key) {
   return Boolean(BLOCKED_STORE_ROUTE_KEYS[String(store?.id || store?.store_id || '')]?.has(String(key || '')));

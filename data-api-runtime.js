@@ -51,6 +51,7 @@
       ...primary,
       address: primary?.address || additions.find(detail => detail?.address)?.address || '',
       phone: primary?.phone || additions.find(detail => detail?.phone)?.phone || '',
+      inquiryPhone: primary?.inquiryPhone || '',
       naverMap: primary?.naverMap || additions.find(detail => detail?.naverMap)?.naverMap || '',
       image: primary?.image || additions.find(detail => detail?.image)?.image || '',
       img: primary?.img || primary?.image || additions.find(detail => detail?.img || detail?.image)?.img || additions.find(detail => detail?.image)?.image || '',
