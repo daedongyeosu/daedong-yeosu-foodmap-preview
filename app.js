@@ -428,6 +428,7 @@ const APP_META = {
   phone: {label: '전화주문', icon: '☎'},
   chak: {label: 'CHAK 지역상품권', icon: '💳'},
   naver: {label: '네이버지도', icon: '🗺️'},
+  naver_order: {label: '네이버 주문', icon: '🏪'},
   yogiyo: {label: '요기요'},
   coupang: {label: '쿠팡이츠'},
   baemin: {label: '배달의민족'}
@@ -1583,6 +1584,12 @@ function isPlaceholderAreaLabel(value) {
   const normalized = normalize(value);
   return !normalized || /^(?:홈화면|전체|전체동네|동네미확인|미확인|없음)$/i.test(normalized);
 }
+function isReviewedNaverOrderRoute(route, storefront, url) {
+  const placeId = String(storefront.verifiedNaverPlaceId || '');
+  return route.key === 'naver_order' && /^\d+$/.test(placeId)
+    && storefront.naverMap === 'https://map.naver.com/p/entry/place/' + placeId
+    && /^https:\/\/m\.booking\.naver\.com\/order\/bizes\/[1-9]\d*\/items\/[1-9]\d*(?:\?theme=place&lang=ko&area=ple)?$/.test(url);
+}
 function normalizedStore(raw, index) {
   const activeCityName = typeof REGION_CITY_NAME !== 'undefined' ? REGION_CITY_NAME : '여수시';
   const activeShortName = typeof REGION_SHORT_NAME !== 'undefined' ? REGION_SHORT_NAME : '여수';
@@ -1591,12 +1598,17 @@ function normalizedStore(raw, index) {
     .filter(route => route && route.enabled !== false && route.url && safeHref(route.url) !== '#')
     .map(route => {
       const url = safeHref(route.url);
+      if (route.key === 'naver_order') {
+        return isReviewedNaverOrderRoute(route, raw, url)
+          ? {...route, name: APP_META.naver_order.label, url, customerUsable: true}
+          : null;
+      }
       const placeId = String(raw.verifiedNaverPlaceId || '');
       const reviewedMap = route.key === 'naver' && /^\d+$/.test(placeId) &&
         url === raw.naverMap && url === 'https://map.naver.com/p/entry/place/' + placeId;
       const key = reviewedMap ? 'naver' : routeKey(route.name);
       return {...route, key, url, customerUsable: isCustomerUsableExternalRoute(key, url)};
-    });
+    }).filter(Boolean);
   const rawArea = String(raw.district || raw.area || '').trim();
   const rawLat = parseCoordinate(raw.latitude ?? raw.lat);
   const rawLng = parseCoordinate(raw.longitude ?? raw.lng);

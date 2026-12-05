@@ -387,6 +387,7 @@ function resolveStoreChannels(store) {
       mukkebi: route('mukkebi'),
       ddangyo: route('ddangyo'),
       ondongne: route('ondongne'),
+      naverOrder: route('naver_order'),
       phoneOrder
     },
     externalOrder: {
@@ -474,7 +475,7 @@ window.daedongCloseInlineOrderMethods = rc3CloseInlineOrderMethods;
 function rc3OrderMethodsMode(channels) {
   const primary = channels?.primaryOrder || {};
   const external = channels?.externalOrder || {};
-  const hasLocalOrderApp = [primary.directOrder, primary.mukkebi, primary.ddangyo, primary.ondongne].some(Boolean);
+  const hasLocalOrderApp = [primary.directOrder, primary.mukkebi, primary.ddangyo, primary.ondongne, primary.naverOrder].some(Boolean);
   const externalKeys = [
     ['yogiyo', external.yogiyo],
     ['coupang', external.coupangEats],
@@ -855,7 +856,7 @@ function rc3EnhanceStoreDetail(store) {
   const gallery = detail.querySelector('.detail-meta');
   const utilities = [channels.utilities.naverMap].filter(Boolean).map(item => `<a class="detail-quick-link" data-detail-only="${escapeHtml(item.key)}" href="${escapeHtml(item.url)}" target="_blank" rel="noopener"><span class="quick-icon">🗺️</span><span>${escapeHtml(item.name)}</span></a>`).join('');
   const direct = [channels.primaryOrder.directOrder].filter(Boolean).map(route => routeLink(route, 'local-order-route')).join('');
-  const community = [channels.primaryOrder.mukkebi, channels.primaryOrder.ddangyo, channels.primaryOrder.ondongne].filter(Boolean).map(route => routeLink(route, 'local-order-route')).join('');
+  const community = [channels.primaryOrder.mukkebi, channels.primaryOrder.ddangyo, channels.primaryOrder.ondongne, channels.primaryOrder.naverOrder].filter(Boolean).map(route => routeLink(route, 'local-order-route')).join('');
   const phoneOrder = channels.primaryOrder.phoneOrder;
   const phone = phoneOrder?.url
     ? routeLink(phoneOrder, 'local-order-route')

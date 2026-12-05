@@ -43,7 +43,7 @@
       }
       for (const route of Array.isArray(detail.routes) ? detail.routes : []) {
         const key = String(route?.key || route?.name || '').trim();
-        if (key) routeMap.set(key, route);
+        if (key && (key !== 'naver_order' || detail === primary)) routeMap.set(key, route);
       }
     }
     const result = {
