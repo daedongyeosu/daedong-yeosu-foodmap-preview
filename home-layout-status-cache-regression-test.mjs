@@ -64,7 +64,7 @@ const statusCtx = vm.createContext({Date, serviceLoadState: 'ready', formatter: 
   STATUS_SORT_PRIORITY: {open:0,'closing-soon':1,unknown:2,closed:3}, storeIdOf: store=>store.id,
   serviceInfoForStore: () => info});
 vm.runInContext('let calendarMinute=NaN,calendarValue=null;const statusPriorityCache=new WeakMap();\n' +
-  ['timeMinutes','calendarParts','shiftCalendar','calendarDateKey','customerHoursLines','closureFor','breakFor','periodLabel','openStatus','storeStatus','statusPriorityForStore']
+  ['timeMinutes','calendarParts','shiftCalendar','calendarDateKey','formatCustomerHours24','customerHoursLine','customerHoursLines','closureFor','breakFor','periodLabel','openStatus','storeStatus','statusPriorityForStore']
     .map(name=>fn(service,name)).join('\n'), statusCtx);
 const rank = iso => statusCtx.statusPriorityForStore({id:'test'}, new Date(iso));
 assert.equal(rank('2026-09-11T10:59:59+09:00'), 3);
