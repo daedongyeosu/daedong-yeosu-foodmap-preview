@@ -610,6 +610,7 @@ async function fxOpenSharedStoreFromUrl(){
  }
  const reviewedNoOrderName=FX_REGION.code==='yeosu'&&FX_REVIEWED_UNAVAILABLE_QR_NAMES.get(storeId);
  let noOrderName=reviewedNoOrderName;
+ let noOrderMenuStore;
  let checkedCatalog=false;
  for(let attempt=0;attempt<50;attempt+=1){
   const store=fxStoreById(storeId);
@@ -631,6 +632,7 @@ async function fxOpenSharedStoreFromUrl(){
     if(catalogStore?.customerVisible===false&&catalogStore.channelKeys?.length===0&&
        name&&name!=='제목없음'&&name!=='이름없는가게'){
      noOrderName=catalogStore.name;
+     if(catalogStore.hasMenu===true)noOrderMenuStore=catalogStore;
      break;
     }
    }
@@ -643,7 +645,8 @@ async function fxOpenSharedStoreFromUrl(){
      Array.isArray(detail.routes)&&
      !detail.routes.some(route=>route.enabled!==false&&route.url)){
    history.replaceState(history.state,'',fxSharedStoreHomeUrl(requestedStoreId));
-   openModal(`<section data-unavailable-store-id="${escapeHtml(storeId)}"><h2 id="modalTitle">${escapeHtml(noOrderName)}</h2><p>현재 연결된 주문 방법이 없습니다.</p></section>`);
+   const menuEntry=noOrderMenuStore?storeMenuPreviewEntryMarkup(noOrderMenuStore):'';
+   openModal(`<section data-unavailable-store-id="${escapeHtml(storeId)}"><h2 id="modalTitle">${escapeHtml(noOrderName)}</h2><p>현재 연결된 주문 방법이 없습니다.</p>${menuEntry}</section>`);
    if(history.state?.daedongModal)history.replaceState(history.state,'',sharedStoreUrl);
    fxFinishOrderMethodReentry(orderMethodReentry);
    return true;

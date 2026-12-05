@@ -227,6 +227,34 @@ for (const detail of [
 currentBaekhoDetail = {id: baekhoId, name: baekhoName, routes: []};
 context.allStores = [{...baekhoCatalogRow, channelKeys: ['phone']}];
 assert.equal(await context.fxOpenSharedStoreFromUrl(), false, 'A catalog record with a known channel is not unavailable');
+const catalogWithMenu = {...baekhoCatalogRow, hasMenu: true};
+let openedMenuStore;
+context.storeMenuPreviewEntryMarkup = store => {
+  openedMenuStore = store;
+  return '<button data-store-menu-preview>음식보기</button>';
+};
+context.allStores = [catalogWithMenu];
+for (const entry of ['hero', 'store']) {
+  context.location.href = 'https://preview.daedongmap.com/?' + entry + '=' + baekhoId;
+  displayedNotice = '';
+  openedMenuStore = undefined;
+  assert.equal(await context.fxOpenSharedStoreFromUrl(), true);
+  assert.equal(openedMenuStore, catalogWithMenu, 'A verified published menu opens through both QR formats');
+  assert.match(displayedNotice, /현재 연결된 주문 방법이 없습니다/);
+  assert.match(displayedNotice, /data-store-menu-preview>음식보기/);
+  assert.equal(context.fxStoreById(baekhoId), undefined, 'An unavailable store stays out of search');
+}
+for (const rejectedDetail of [
+  {...currentBaekhoDetail, id: noOrderId},
+  {...currentBaekhoDetail, routes: [{key: 'phone', url: 'tel:0615550191', enabled: true}]}
+]) {
+  const validDetail = currentBaekhoDetail;
+  currentBaekhoDetail = rejectedDetail;
+  openedMenuStore = undefined;
+  assert.equal(await context.fxOpenSharedStoreFromUrl(), false);
+  assert.equal(openedMenuStore, undefined);
+  currentBaekhoDetail = validDetail;
+}
 context.allStores = [];
 assert.equal(await context.fxOpenSharedStoreFromUrl(), false, 'Unknown QR IDs remain unresolved');
 
