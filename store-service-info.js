@@ -287,9 +287,16 @@
     return `${String(year).padStart(4, '0')}-${String(month).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
   }
 
+  function customerHoursLine(line) {
+    const match = /^(매일|평일|주말|[월화수목금토일]요일)\s+-\s+((?:오전|오후|낮|밤)\s*(?:0?[1-9]|1[0-2]):[0-5]\d)\s*[~～–—-]\s*(?:0?[1-9]|1[0-2]):[0-5]\d$/u.exec(line);
+    if (!match) return line;
+    const [, day, opening] = match;
+    return `${day} - ${formatCustomerHours24(opening)} 시작 · 종료 시각 미확인`;
+  }
+
   function customerHoursLines(hours, parts = calendarParts()) {
     if (!Array.isArray(hours?.displayLines)) return [];
-    const lines = hours.displayLines.map(line => String(line || '').trim()).filter(Boolean);
+    const lines = hours.displayLines.map(line => String(line || '').trim()).filter(Boolean).map(customerHoursLine);
     const today = calendarDateKey(parts);
     const expired = (hours.closures || []).filter(closure => closure.type === 'date-range' && closure.end < today);
     if (!expired.length) return lines;
