@@ -283,8 +283,28 @@
     };
   }
 
+  function calendarDateKey({year, month, day}) {
+    return `${String(year).padStart(4, '0')}-${String(month).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
+  }
+
+  function customerHoursLines(hours, parts = calendarParts()) {
+    if (!Array.isArray(hours?.displayLines)) return [];
+    const lines = hours.displayLines.map(line => String(line || '').trim()).filter(Boolean);
+    const today = calendarDateKey(parts);
+    const expired = (hours.closures || []).filter(closure => closure.type === 'date-range' && closure.end < today);
+    if (!expired.length) return lines;
+    return lines.filter(line => {
+      if (!line.startsWith('임시휴무')) return true;
+      const dates = Array.from(line.matchAll(/(\d{4})\s*(?:년|[.-])\s*(\d{1,2})\s*(?:월|[.-])\s*(\d{1,2})(?:\s*일)?/gu),
+        ([, year, month, day]) => calendarDateKey({year, month, day}));
+      if (dates.length > 2) return true;
+      const [start, end = start] = dates;
+      return !expired.some(closure => line === closure.label || (closure.start === start && closure.end === end));
+    });
+  }
+
   function closureFor(hours, parts) {
-    const dateKey = `${String(parts.year).padStart(4, '0')}-${String(parts.month).padStart(2, '0')}-${String(parts.day).padStart(2, '0')}`;
+    const dateKey = calendarDateKey(parts);
     return (hours?.closures || []).find(rule => {
       if (rule.type === 'weekly') return rule.weekday === parts.weekday;
       if (rule.type === 'monthly-weekday') {
@@ -328,9 +348,7 @@
 
   function storeStatus(info, date = new Date()) {
     if (!info?.hours?.weekly) {
-      const displayLines = Array.isArray(info?.hours?.displayLines)
-        ? info.hours.displayLines.map(line => String(line || '').trim()).filter(Boolean)
-        : [];
+      const displayLines = customerHoursLines(info?.hours, calendarParts(date));
       if (displayLines.length) {
         const hoursLine = displayLines.find(line => /\d{1,2}:\d{2}/.test(line)) || displayLines[0];
         const confirmedHours = hoursLine.replace(/^\d{4}-\d{2}-\d{2}\s*확인\s*/, '').trim();
@@ -389,9 +407,7 @@
     }
 
     if (isPartialWeekly && !observedWeekdays.includes(now.weekday)) {
-      const displayLines = Array.isArray(info.hours.displayLines)
-        ? info.hours.displayLines.map(line => String(line || '').trim()).filter(Boolean)
-        : [];
+      const displayLines = customerHoursLines(info.hours, now);
       return {
         state: 'unknown',
         label: '영업시간 확인',
@@ -787,7 +803,7 @@
   }
 
   function detailPanelMarkup(info, status, giftRoute) {
-    const displayLines = Array.isArray(info?.hours?.displayLines) ? info.hours.displayLines : [];
+    const displayLines = customerHoursLines(info?.hours);
     const availableBenefits = detailBenefitItems(info).filter(item => item.state === 'available');
     const giftAvailable = availableBenefits.some(item => item.key === 'yeosu-seomseom-pay');
     return `
@@ -882,6 +898,7 @@
   }
 
   function decorateStoreDetails() {
+    const hoursDate = calendarDateKey(calendarParts());
     document.querySelectorAll('#modalContent .store-detail[data-store-id]').forEach(detail => {
       const storeId = String(detail.dataset.storeId || '');
       const info = serviceInfoForStore(storeId);
@@ -891,6 +908,7 @@
       const signature = JSON.stringify({
         status,
         info: info || null,
+        hoursDate,
         giftUrl: giftRoute?.url || '',
         programs: serviceData.programs || [],
         deliveryBenefits: serviceData.deliveryBenefits || []
