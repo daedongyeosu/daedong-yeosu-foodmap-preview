@@ -1330,6 +1330,9 @@ function androidPackageIntent(key, href) {
   try {
     let url = new URL(href, location.href);
     if (!['http:', 'https:'].includes(url.protocol)) return '';
+    // The Yogiyo Android package handles the store redirect, not this short-link host.
+    if (key === 'yogiyo' && url.origin === 'https://ws.yogiyo.co.kr' &&
+        /^\/[a-z0-9]+$/i.test(url.pathname) && !url.username && !url.password && !url.search && !url.hash) return '';
     // Kakao on Samsung can retain the fallback page as an extra browser
     // history entry even after Coupang Eats opens successfully. Returning
     // through that third-party page leaves the old Preview Activity visible
