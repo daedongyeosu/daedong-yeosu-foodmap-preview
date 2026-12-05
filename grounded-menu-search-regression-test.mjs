@@ -73,4 +73,21 @@ for (const query of [standalone, '모듬회 해산물', '모듬회+해산물']) 
   assert.equal(context.entryMatchesQuery({store, menuMatches: matches}), true);
 }
 
+const bakery = {name: '베이커리 카페 힐론'};
+const bakeryDish = '살구잠봉뵈르 소금빵';
+context.menuSearchData = {stores: {bakery: {i: [
+  ['other', '소금빵', '베이커리', 'other.jpg'],
+  ['exact-bread', bakeryDish, '베이커리', ''],
+]}}};
+for (const query of [bakeryDish, `${bakery.name} ${bakeryDish}`, `힐론 ${bakeryDish}`, `카페 힐론 ${bakeryDish}`]) {
+  context.overviewQuery = context.menuSearchQuery = query;
+  const matches = context.menuMatchesForStore('bakery', query, bakery);
+  assert.equal(matches[0]?.id, 'exact-bread', 'The requested dish stays first when the complete short store name is typed');
+  assert.ok(context.entryMatchesQuery({store: bakery, menuMatches: matches}));
+}
+for (const query of ['론 살구잠봉뵈르 소금빵', '힐론 다른 빵', '다른매장 살구잠봉뵈르 소금빵']) {
+  assert.equal(context.menuNameMatchesQuery(bakeryDish, bakery.name, context.normalizeMenuName(query)), false);
+}
+assert.match(html, /store-service-info\.js\?v=[^"\s]*menu-store-short-name-1/);
+
 console.log('grounded menu search regression: PASS');

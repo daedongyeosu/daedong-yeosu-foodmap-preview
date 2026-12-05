@@ -141,8 +141,17 @@
     const dish = normalizeMenuName(name);
     if (dish.includes(compact)) return true;
     const store = normalizeMenuName(storeName);
-    return Boolean(store && compact.startsWith(store) && compact.length > store.length
-      && dish.startsWith(compact.slice(store.length)));
+    if (store && compact.startsWith(store) && compact.length > store.length
+        && dish.startsWith(compact.slice(store.length))) return true;
+
+    // Match complete trailing words of a store name, such as "힐론" in "베이커리 카페 힐론".
+    const words = String(storeName || '').trim().split(/\s+/u);
+    for (let start = 1; start < words.length; start += 1) {
+      const shortName = normalizeMenuName(words.slice(start).join(''));
+      if (shortName.length >= 2 && compact.startsWith(shortName)
+          && compact.length > shortName.length && dish.startsWith(compact.slice(shortName.length))) return true;
+    }
+    return false;
   }
 
   function mergeMenuSearchResults(results) {
