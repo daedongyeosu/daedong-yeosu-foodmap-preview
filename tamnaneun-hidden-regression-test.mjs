@@ -8,11 +8,11 @@ const read = name => process.env.SOURCE_REF
   ? execFileSync('git', ['show', `${process.env.SOURCE_REF}:${name}`], {encoding: 'utf8'})
   : fs.readFileSync(new URL(name, import.meta.url), 'utf8');
 const HIDDEN = ['732120ab53b3f457', '8d21bc80dd49679e', '19ebb8a649b24af5', '2da10529e7fb987c', '421ecef35a879687',
-  '0938581ca9387225', '7b545b383a5c2bce', '54f2213e2351b94c', '1ab061afcae3d295', '5effc0df14254c10', '182fb256017eecf2', '65b83763aa42cb28', 'a2701759862b4189'];
-const NORMAL = 'a4849ba3686e2719', ALIAS = 'aaaaaaaaaaaaaaaa';
+  '0938581ca9387225', '7b545b383a5c2bce', '54f2213e2351b94c', '1ab061afcae3d295', '5effc0df14254c10', '182fb256017eecf2', '65b83763aa42cb28', 'a2701759862b4189', '878076bcf0ada520'];
+const NORMAL = 'c4906c67947366b6', ALIAS = 'aaaaaaaaaaaaaaaa';
 const plain = value => JSON.parse(JSON.stringify(value));
 const calls = [];
-const rows = [...HIDDEN.map(id => ({id, name: '탐나는피자 여수점'})), {id: NORMAL, name: '이디야커피 여수선소점', address: '여수시 소호로 614 1층 101호'}, {id: ALIAS, name: '탐나는 이름의 다른 가게'}];
+const rows = [...HIDDEN.map(id => ({id, name: '탐나는피자 여수점'})), {id: NORMAL, name: '앙호두 여수웅천점', address: '여수시 예울마루로 37-16 1층'}, {id: ALIAS, name: '탐나는 이름의 다른 가게'}];
 const original = JSON.stringify(rows);
 const context = vm.createContext({
   console, URL, AbortController, setTimeout, clearTimeout,
