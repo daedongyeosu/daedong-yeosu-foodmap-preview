@@ -21,10 +21,10 @@ jobs:
           BASE_URL: https://preview.daedongmap.com
         run: |
           mkdir -p artifacts baseline candidate
-          git fetch --depth=1 origin 006e2d395b57eb7ccbf5590712aa50daccdfe273 7dec12a2dc031c22fc1dc97b2858101f239d2d9f
-          for file in index.html app.js final-experience.js rc6-fixes.js store-service-info.js; do
-            git show 7dec12a2dc031c22fc1dc97b2858101f239d2d9f:"$file" > "baseline/$file"
-            git show 006e2d395b57eb7ccbf5590712aa50daccdfe273:"$file" > "candidate/$file"
+          git fetch --depth=1 origin dc76b3d7c9da6c14a834eaf34b04fa56c71e137b 519f2a39d3d1b5c5977cfc6341d0989705046d99
+          for file in index.html app.js final-experience.js rc3-fixes.js rc6-fixes.js store-service-info.js; do
+            git show 519f2a39d3d1b5c5977cfc6341d0989705046d99:"$file" > "baseline/$file"
+            git show dc76b3d7c9da6c14a834eaf34b04fa56c71e137b:"$file" > "candidate/$file"
           done
           for variant in baseline candidate; do
             if node --version >/dev/null; then

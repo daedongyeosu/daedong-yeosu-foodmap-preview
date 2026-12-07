@@ -119,7 +119,7 @@ await context.addInitScript(() => {
 await context.route('**/api/events', (route) => route.fulfill({status: 204, body: ''}));
 
 if (process.env.MATJIDO_PROFILE_ASSETS) {
-  const files = new Set(['index.html','app.js','final-experience.js','rc6-fixes.js','store-service-info.js']);
+  const files = new Set(['index.html','app.js','final-experience.js','rc3-fixes.js','rc6-fixes.js','store-service-info.js']);
   await context.route(url => url.origin === new URL(baseURL).origin &&
     (url.pathname === '/' || files.has(url.pathname.slice(1))), async route => {
     const pathname = new URL(route.request().url()).pathname;
