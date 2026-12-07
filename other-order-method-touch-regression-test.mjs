@@ -40,6 +40,13 @@ assert.match(rc3, /trigger\.addEventListener\('touchstart'[\s\S]*?trigger\.addEv
 assert.match(rc2, /function rc2RestoreSnapshot\(snapshot\) \{[\s\S]*?daedongRebindOrderMethodsTrigger\?\.\(\)/, 'HTML 스냅샷 복원 직후 버튼 직접 이벤트를 다시 연결하지 않습니다.');
 assert.match(rc3, /orderAnchor\?\.insertAdjacentHTML[\s\S]*?rc3BindOrderMethodsTrigger\(detail\);/, '가게 상세를 그린 뒤 위임 터치 표식이 연결되지 않습니다.');
 assert.match(rc3, /data-rc3-inline-order-methods=[\s\S]*?hidden[\s\S]*?data-rc3-order-methods-close/, '외부 주문방법은 가게 상세 DOM 안에 처음부터 숨김 상태로 렌더링되어야 합니다.');
+const detailMarkup = rc3.match(/function rc3EnhanceStoreDetail\(store\) \{[\s\S]*?\n\}/)?.[0] || '';
+assert.match(detailMarkup, /<div class="detail-routes local-detail-routes"><h3 class="detail-order-store-name">\$\{escapeHtml\(store\.name\)\}<\/h3>\$\{direct\}\$\{apps\}\$\{community\}\$\{phone\}/, '가게 상호는 주문 목록의 첫 줄에서 가게바로주문·브랜드앱·지역 주문앱·전화주문보다 앞에 있어야 합니다.');
+const inlineMarkup = detailMarkup.match(/data-rc3-inline-order-methods=[^\n]+/)?.[0] || '';
+assert.ok(inlineMarkup, '인라인 외부 주문방법을 찾을 수 없습니다.');
+assert.doesNotMatch(inlineMarkup, /선택한 가게|store\.name/, '펼친 주문방법은 가게 상호를 다시 표시하면 안 됩니다.');
+assert.match(rc3Css, /\.detail-order-store-name\s*\{[\s\S]*?grid-column:\s*1\s*\/\s*-1/, '상호가 첫 주문버튼과 같은 행에 놓이면 안 됩니다.');
+assert.match(rc3Css, /@media \(max-width: 520px\)\s*\{\s*\.store-detail \.local-detail-routes\s*\{\s*grid-template-columns:\s*minmax\(0, 1fr\)/, '휴대폰의 기본 주문방법은 한 줄에 하나씩 표시해야 합니다.');
 const inlineOpenFunction = rc3.match(/function rc3OpenOrderMethods\(store, trigger\) \{[\s\S]*?\n\}/)?.[0] || '';
 assert.match(inlineOpenFunction, /rc3SetInlineOrderMethods\(trigger, panel\.hidden\)/, '주문방법 버튼은 같은 상세 DOM의 hidden 상태만 전환해야 합니다.');
 assert.doesNotMatch(inlineOpenFunction, /openModal|history\.|location\./, '주문방법 보기에서 모달·히스토리·문서를 교체하면 실기기 두 번째 터치가 다시 죽습니다.');
