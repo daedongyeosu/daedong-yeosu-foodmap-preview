@@ -44,3 +44,48 @@ const link=JSON.parse(fs.readFileSync('data/store-campaign-links.json')).campaig
 assert.equal(link.url,'https://daedongmap.com/?hero=e57c51a4f6294349');
 assert.ok(fs.existsSync(link.qrAsset));
 console.log('PASS: all store-entry surfaces, unhydrated multi-app copy, Gyegunsang 14-photo campaign and permanent QR');
+
+const homepage = fs.readFileSync('final-experience.js','utf8');
+const app = fs.readFileSync('app.js','utf8');
+const qrEntry = homepage.slice(homepage.indexOf('async function fxOpenSharedStoreFromUrl()'),homepage.indexOf('function fxHandleHomeShareClick'));
+const inquiryRenderer = app.slice(app.indexOf('function nativeStoreInformation('),app.indexOf('function storeRouteIsBlocked'));
+const qrId = '1234567812345678';
+const routeLessStore = {id:qrId,name:'가게',customerVisible:false,channelKeys:[],hasMenu:true};
+let rendered;
+let detail;
+const qrContext = vm.createContext({
+  URL,
+  window:{__daedongCatalogProgress:{complete:true},daedongDataApi:{detail:async()=>detail}},
+  location:{href:'https://daedongmap.com/?store='+qrId},
+  history:{replaceState(){}},
+  FX_REGION:{code:'yeosu'},
+  FX_STORE_SHARE_PARAM:'store',
+  FX_HIDDEN_STORE_IDS:new Set(),
+  FX_REVIEWED_CLOSED_QR_NAMES:new Map(),
+  FX_REVIEWED_UNAVAILABLE_QR_NAMES:new Map(),
+  fxRequestedSharedStoreId:()=>qrId,
+  fxSharedStoreEntryWasDismissed:()=>false,
+  fxPendingOrderMethodReentry:()=>null,
+  fxPrepareOrderMethodReentryUrl:()=>{},
+  fxFinishOrderMethodReentry:()=>{},
+  fxSharedStoreHomeUrl:()=>'/',
+  fxStoreById:()=>null,
+  allStores:[routeLessStore],
+  normalize:value=>value,
+  escapeHtml:value=>String(value),
+  routeFor:()=>null,
+  storeMenuPreviewEntryMarkup:()=>'<button data-store-menu-preview>음식보기</button>',
+  openModal:markup=>{rendered=markup;},
+});
+vm.runInContext(inquiryRenderer+qrEntry,qrContext);
+detail={...routeLessStore,routes:[],inquiryPhone:'0611234567'};
+assert.equal(await qrContext.fxOpenSharedStoreFromUrl(),true);
+assert.match(rendered,/data-store-inquiry-phone href="tel:0611234567"><span>매장 문의/);
+assert.match(rendered,/현재 연결된 주문 방법이 없습니다/);
+assert.match(rendered,/data-store-menu-preview/);
+assert.doesNotMatch(rendered,/전화주문|data-route-key="phone"/);
+detail={...detail,inquiryPhone:'wrong'};
+assert.equal(await qrContext.fxOpenSharedStoreFromUrl(),true);
+assert.doesNotMatch(rendered,/data-store-inquiry-phone/);
+assert.match(rendered,/data-store-menu-preview/);
+console.log('PASS: legacy QR keeps the menu and verified inquiry separate from phone ordering');
