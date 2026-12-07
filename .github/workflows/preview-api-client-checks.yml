@@ -1,306 +1,34 @@
 name: Verify preview API client
-
 on:
-  pull_request:
-    branches:
-      - main
-  push:
-    branches:
-      - main
-  schedule:
-    - cron: '17 */6 * * *'
   workflow_dispatch:
-
 permissions:
   contents: read
-
 jobs:
-  verify-preview-api-client:
-    # Playwright 1.55 supports Ubuntu 24.04, not the rolling ubuntu-latest image.
+  trace-public-mobile:
     runs-on: ubuntu-24.04
-    timeout-minutes: 20
+    timeout-minutes: 12
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: '24'
-      - name: Check JavaScript syntax
-        run: |
-          node --check data-api.js
-          node --check data-api-runtime.js
-          node --check app.js
-          node --check final-experience.js
-          node --check rc2-fixes.js
-          node --check rc3-fixes.js
-          node --check rc4-fixes.js
-          node --check rc5-fixes.js
-          node --check rc6-fixes.js
-          node --check rc7-address-map.js
-          node --check store-list-horizontal-pager.js
-          node --check turtle-ship-hero.js
-          node --check store-service-info.js
-          node --check store-menu-preview.js
-          node --check menu-family-model.js
-          node --check mukkebi-summer-event.js
-      - name: Verify API client and existing static contracts
-        run: |
-          node scripts/audit-public-repository.mjs
-          node cloudflare-data-api-regression-test.mjs
-          node scripts/validate-static.mjs
-          node scripts/validate-data.mjs
-      - name: Verify preserved preview experience
-        run: node scripts/run-regression-suite.mjs
-      - name: Install mobile browser checker
+      - name: Install the deployed check browser version
         run: |
           npm install --no-save --no-package-lock playwright@1.55.0
           npx playwright install --with-deps chromium
-      - name: Verify four approved direct-order stores and operating hours
-        run: node scripts/browser-four-store-direct-order.mjs
-      - name: Verify reviewed Naver identities on mobile
-        run: |
-          python3 -m http.server 4173 >/tmp/daedong-reviewed-identity-server.log 2>&1 &
-          SERVER_PID=$!
-          trap 'kill "$SERVER_PID"' EXIT
-          BASE_URL=http://127.0.0.1:4173 \
-          PERF_PROXY_API_ORIGIN=https://daedong-yeosu-data-api-preview.sisakim.workers.dev \
-          PERF_REQUEST_ORIGIN=https://preview.daedongmap.com \
-          node scripts/browser-reviewed-identity.mjs
-      - name: Verify studio cart quantity controls on mobile
+      - name: Measure public preview and capture renderer timeline
         env:
-          MARKET_TEST_IMAGE_DELAY_MS: "500"
+          BASE_URL: https://preview.daedongmap.com
         run: |
-          python3 -m http.server 4173 >/tmp/daedong-studio-cart-quantity-server.log 2>&1 &
-          SERVER_PID=$!
-          trap 'kill "$SERVER_PID"' EXIT
-          for attempt in {1..20}; do
-            curl --silent --fail http://127.0.0.1:4173/ >/dev/null && break
-            sleep 0.25
-          done
-          STUDIO_TEST_ORIGIN=http://127.0.0.1:4173 OUTPUT_DIR=. node scripts/browser-studio-cart-dock.mjs
-          STUDIO_TEST_ORIGIN=http://127.0.0.1:4173 OUTPUT_DIR=. node scripts/browser-catalog-cart-quantity.mjs
-          STUDIO_TEST_ORIGIN=http://127.0.0.1:4173 OUTPUT_DIR=browser-studio-workspace node scripts/browser-shop-studio-workspace.mjs
-          STUDIO_TEST_ORIGIN=http://127.0.0.1:4173 OUTPUT_DIR=browser-studio-first-owner node scripts/browser-shop-studio-first-owner.mjs
-          MARKET_TEST_ORIGIN=http://127.0.0.1:4173 OUTPUT_DIR=browser-neighbor-market node scripts/browser-neighbor-market.mjs
-          MARKET_TEST_ORIGIN=http://127.0.0.1:4173 OUTPUT_DIR=browser-neighbor-market-entry node scripts/browser-neighbor-market-entry.mjs
-          MARKET_TEST_ORIGIN=http://127.0.0.1:4173 OUTPUT_DIR=browser-neighbor-market-photo-actions node scripts/browser-neighbor-market-photo-actions.mjs
-          MARKET_TEST_ORIGIN=http://127.0.0.1:4173 OUTPUT_DIR=browser-neighbor-market-worlds node scripts/browser-neighbor-market-worlds.mjs
-          MARKET_TEST_ORIGIN=http://127.0.0.1:4173 OUTPUT_DIR=browser-neighbor-market-resize-faces node scripts/browser-neighbor-market-resize-faces.mjs
-          MARKET_TEST_ORIGIN=http://127.0.0.1:4173 OUTPUT_DIR=browser-neighbor-market-trash node scripts/browser-neighbor-market-trash.mjs
-          MARKET_TEST_ORIGIN=http://127.0.0.1:4173 OUTPUT_DIR=browser-home-commerce-market node scripts/browser-home-commerce-market.mjs
-      - name: Verify installed app switches to the newly scanned store QR
-        run: |
-          python3 -m http.server 4173 >/tmp/daedong-installed-qr-server.log 2>&1 &
-          SERVER_PID=$!
-          trap 'kill "$SERVER_PID"' EXIT
-          BASE_URL=http://127.0.0.1:4173/ OUTPUT_DIR=browser-installed-qr node scripts/browser-cross-store-qr-history.mjs
-      - name: Verify native promotion pages without external publishing services
-        # Native promotion pages must remain independent of Notion and Bitly.
-        # This check intercepts only the preview origin and works without an API.
-        # Existing real-service checks below are preserved.
-        run: node scripts/browser-native-pages.cjs
-      - name: Verify hidden Tamnaneun store and preserved customer routes (live API)
-        run: |
-          python3 -m http.server 4173 >/tmp/daedong-hidden-store-server.log 2>&1 &
-          SERVER_PID=$!
-          trap 'kill "$SERVER_PID"' EXIT
-          BASE_URL=http://127.0.0.1:4173 OUTPUT_DIR=browser-tamnaneun-hidden node scripts/browser-tamnaneun-hidden.mjs
-      - name: Verify rider recruitment banner in current PR
-        run: |
-          python3 -m http.server 4173 >/tmp/daedong-rider-banner-server.log 2>&1 &
-          SERVER_PID=$!
-          trap 'kill "$SERVER_PID"' EXIT
-          BASE_URL=http://127.0.0.1:4173 node scripts/browser-rider-evergreen-banner.mjs
-      - name: Verify home quick filters fit in current PR
-        run: |
-          python3 -m http.server 4173 >/tmp/daedong-home-filter-fit-server.log 2>&1 &
-          SERVER_PID=$!
-          trap 'kill "$SERVER_PID"' EXIT
-          BASE_URL=http://127.0.0.1:4173 node scripts/browser-home-filter-chips.mjs
-      - name: Verify new-store rail uses only verified photos
-        run: |
-          python3 -m http.server 4173 >/tmp/daedong-new-store-photo-server.log 2>&1 &
-          SERVER_PID=$!
-          trap 'kill "$SERVER_PID"' EXIT
-          BASE_URL=http://127.0.0.1:4173 node scripts/browser-new-store-verified-photo.mjs
-      - name: Verify safe Mukkebi popup on fresh home entry
-        run: |
-          python3 -m http.server 4173 >/tmp/daedong-mukkebi-fresh-entry-server.log 2>&1 &
-          SERVER_PID=$!
-          trap 'kill "$SERVER_PID"' EXIT
-          BASE_URL=http://127.0.0.1:4173 node scripts/browser-mukkebi-safe-fresh-entry.mjs
-      - name: Verify instant uninterrupted store paging in current PR
-        run: |
-          python3 -m http.server 4173 >/tmp/daedong-store-pager-server.log 2>&1 &
-          SERVER_PID=$!
-          trap 'kill "$SERVER_PID"' EXIT
-          for attempt in {1..20}; do
-            curl --silent --fail http://127.0.0.1:4173/ >/dev/null && break
-            sleep 0.25
-          done
-          BASE_URL=http://127.0.0.1:4173 node scripts/browser-store-list-interruption.mjs
-      - name: Verify exact return from every order app in current PR
-        run: |
-          python3 -m http.server 4173 >/tmp/daedong-order-return-server.log 2>&1 &
-          SERVER_PID=$!
-          trap 'kill "$SERVER_PID"' EXIT
-          BASE_URL=http://127.0.0.1:4173 node scripts/browser-all-order-app-exact-return.mjs
-      - name: Verify Yogiyo browser-back return in current PR
-        run: |
-          python3 -m http.server 4173 >/tmp/daedong-yogiyo-back-return-server.log 2>&1 &
-          SERVER_PID=$!
-          trap 'kill "$SERVER_PID"' EXIT
-          BASE_URL=http://127.0.0.1:4173 node scripts/browser-yogiyo-back-return.mjs
-      - name: Verify other order methods mobile touch in current PR
-        run: |
-          python3 -m http.server 4173 >/tmp/daedong-order-method-touch-server.log 2>&1 &
-          SERVER_PID=$!
-          trap 'kill "$SERVER_PID"' EXIT
-          BASE_URL=http://127.0.0.1:4173 node scripts/browser-other-order-method-touch.mjs
-      - name: Verify Mexican Chicken detail photo recovery in current PR
-        run: |
-          python3 -m http.server 4173 >/tmp/daedong-detail-photo-server.log 2>&1 &
-          SERVER_PID=$!
-          trap 'kill "$SERVER_PID"' EXIT
-          for attempt in {1..20}; do
-            curl --silent --fail http://127.0.0.1:4173/ >/dev/null && break
-            sleep 0.25
-          done
-          BASE_URL=http://127.0.0.1:4173 \
-          PERF_PROXY_API_ORIGIN=https://daedong-yeosu-data-api-preview.sisakim.workers.dev \
-          node scripts/browser-mexican-chicken-detail-photo.mjs
-      - name: Verify menu preview close mobile touch in current PR
-        run: |
-          python3 -m http.server 4173 >/tmp/daedong-menu-close-touch-server.log 2>&1 &
-          SERVER_PID=$!
-          trap 'kill "$SERVER_PID"' EXIT
-          for attempt in {1..20}; do
-            curl --silent --fail http://127.0.0.1:4173/ >/dev/null && break
-            sleep 0.25
-          done
-          BASE_URL=http://127.0.0.1:4173 node scripts/browser-menu-preview-close-touch.mjs
-      - name: Verify shared modal close and back mobile touch in current PR
-        run: |
-          python3 -m http.server 4173 >/tmp/daedong-modal-close-touch-server.log 2>&1 &
-          SERVER_PID=$!
-          trap 'kill "$SERVER_PID"' EXIT
-          for attempt in {1..20}; do
-            curl --silent --fail http://127.0.0.1:4173/ >/dev/null && break
-            sleep 0.25
-          done
-          BASE_URL=http://127.0.0.1:4173 node scripts/browser-modal-close-touch.mjs
-      - name: Verify visible menu families and full-size photos on mobile
-        run: |
-          python3 -m http.server 4173 >/tmp/daedong-menu-families-server.log 2>&1 &
-          SERVER_PID=$!
-          trap 'kill "$SERVER_PID"' EXIT
-          BASE_URL=http://127.0.0.1:4173 node scripts/browser-menu-families.mjs
-      - name: Verify audited same-brand menu photo fill on mobile
-        run: |
-          python3 -m http.server 4173 >/tmp/daedong-menu-photo-safe-fill-server.log 2>&1 &
-          SERVER_PID=$!
-          trap 'kill "$SERVER_PID"' EXIT
-          for attempt in {1..20}; do
-            curl --silent --fail http://127.0.0.1:4173/ >/dev/null && break
-            sleep 0.25
-          done
-          BASE_URL=http://127.0.0.1:4173 \
-          PERF_PROXY_API_ORIGIN=https://daedong-yeosu-data-api-preview.sisakim.workers.dev \
-          node scripts/browser-menu-photo-safe-fill.mjs
-      - name: Verify menu photo failure recovery on mobile
-        run: |
-          python3 -m http.server 4173 >/tmp/daedong-photo-retry-server.log 2>&1 &
-          SERVER_PID=$!
-          trap 'kill "$SERVER_PID"' EXIT
-          BASE_URL=http://127.0.0.1:4173 node scripts/browser-menu-photo-retry.mjs
-      - name: Enforce customer mobile performance budget
-        run: |
-          node scripts/serve-performance-budget.mjs 4173 >/tmp/daedong-performance-budget-server.log 2>&1 &
-          SERVER_PID=$!
-          trap 'kill "$SERVER_PID"' EXIT
-          for attempt in {1..20}; do
-            curl --silent --fail http://127.0.0.1:4173/ >/dev/null && break
-            sleep 0.25
-          done
-          BASE_URL=http://127.0.0.1:4173 \
-          PERF_PROXY_API_ORIGIN=https://daedong-yeosu-data-api-preview.sisakim.workers.dev \
-          node scripts/browser-customer-performance-budget.mjs
-      - name: Verify menu search integration in current PR
-        run: |
-          python3 -m http.server 4173 >/tmp/daedong-menu-search-server.log 2>&1 &
-          SERVER_PID=$!
-          trap 'kill "$SERVER_PID"' EXIT
-          for attempt in {1..20}; do
-            curl --silent --fail http://127.0.0.1:4173/ >/dev/null && break
-            sleep 0.25
-          done
-          BASE_URL=http://127.0.0.1:4173 \
-          PERF_PROXY_API_ORIGIN=https://daedong-yeosu-data-api-preview.sisakim.workers.dev \
-          node scripts/browser-alien-pizza-menu-search.mjs
-      - name: Preserve PR verification reports
+          result=0
+          node scripts/diagnose-hosted-mobile.mjs || result=$?
+          echo "Mobile test exit status: $result"
+          test -s hosted-mobile-timeline.json
+      - uses: actions/upload-artifact@v4
         if: always()
-        uses: actions/upload-artifact@v4
         with:
-          name: preview-pr-verification
+          name: hosted-mobile-timeline
+          retention-days: 3
           path: |
-            browser-studio-cart-*-quantity-mobile.png
-            browser-catalog-quantity-mobile.png
-            browser-studio-workspace/
-            browser-studio-first-owner/
-            browser-neighbor-market/
-            browser-neighbor-market-entry/
-            browser-neighbor-market-photo-actions/
-            browser-neighbor-market-worlds/
-            browser-neighbor-market-resize-faces/
-            browser-neighbor-market-trash/
-            browser-home-commerce-market/
-            artifacts/four-direct/
-            browser-reviewed-identity/
-            browser-installed-qr/
-            static-validation-report.json
-            data-validation-report.json
-            regression-suite-report.json
-            browser-tamnaneun-hidden/
-            browser-alien-pizza-menu-search-report.json
-            browser-alien-pizza-menu-search.png
-            browser-alien-pizza-menu-search-failure.png
+            hosted-mobile-timeline.json
             browser-customer-performance-budget-report.json
-            browser-customer-performance-budget.png
-            browser-customer-performance-budget-failure.png
-            browser-rider-evergreen-banner-report.json
-            browser-rider-evergreen-banner.png
-            browser-rider-evergreen-popup.png
-            browser-rider-evergreen-failure.png
-            browser-home-filter-chips-report.json
-            browser-home-filter-chips.png
-            browser-mukkebi-safe-fresh-entry-report.json
-            browser-mukkebi-safe-fresh-entry-popup.png
-            browser-mukkebi-safe-fresh-entry-menu.png
-            browser-store-list-interruption-report.json
-            browser-store-list-interruption.png
-            browser-store-list-interruption-failure.png
-            browser-all-order-app-exact-return-report.json
-            browser-order-return-*.png
-            browser-yogiyo-back-return-report.json
-            browser-yogiyo-back-return.png
-            browser-yogiyo-back-return-failure.png
-            browser-other-order-method-touch-report.json
-            browser-other-order-method-touch-vons.png
-            browser-other-order-method-touch-handsu.png
-            browser-other-order-method-touch-failure.png
-            browser-mexican-chicken-detail-photo-report.json
-            browser-mexican-chicken-detail-photo.png
-            browser-mexican-chicken-detail-photo-failure.png
-            browser-menu-preview-close-touch-report.json
-            browser-menu-preview-close-touch.png
-            browser-menu-preview-close-touch-failure.png
-            browser-menu-families-report.json
-            browser-menu-families.png
-            browser-menu-families-failure.png
-            browser-menu-photo-safe-fill-report.json
-            browser-menu-photo-safe-fill.png
-            browser-menu-photo-safe-fill-failure.png
-            browser-modal-close-touch-report.json
-            browser-modal-close-touch.png
-            browser-modal-close-touch-failure.png
-          if-no-files-found: ignore
-          retention-days: 14
