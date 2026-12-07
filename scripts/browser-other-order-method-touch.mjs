@@ -193,6 +193,12 @@ async function checkStore(storeName, screenshotName, {nativeResume = false} = {}
 
   const trigger = page.locator('#modal:not([hidden]) [data-rc3-other-methods]');
   await trigger.waitFor({state: 'visible', timeout: 10000});
+  const heading = page.locator('#modal:not([hidden]) .local-detail-routes > .detail-order-store-name');
+  await check(
+    heading.evaluate((element, expectedName) => element.textContent.trim() === expectedName
+      && element === element.parentElement.firstElementChild, storeName),
+    `${storeName} 주문 경로의 첫 항목 위에 해당 가게 상호 표시`
+  );
   const layout = await trigger.evaluate(element => {
     const span = element.querySelector('span');
     const style = getComputedStyle(element);
@@ -224,9 +230,17 @@ async function checkStore(storeName, screenshotName, {nativeResume = false} = {}
     page.locator('#modal:not([hidden]) .order-methods-sheet').isVisible(),
     `${storeName} 첫 번째 터치로 다른 주문방법 선택창 열림`
   );
+  const expanded = page.locator('#modal:not([hidden]) [data-rc3-inline-order-methods]');
+  const routes = await expanded.locator('[data-rc3-external-route]').evaluateAll(
+    elements => elements.map(element => element.getAttribute('data-rc3-external-route'))
+  );
   await check(
-    page.locator('.order-methods-sheet [data-rc3-external-route]').count().then(count => count > 0),
-    `${storeName} 실제 등록된 외부 주문앱 선택지 표시`
+    Promise.resolve(routes.join(',') === 'yogiyo,coupang,baemin'),
+    `${storeName} 요기요·쿠팡이츠·배달의민족 순서대로 표시`
+  );
+  await check(
+    expanded.textContent().then(text => !text.includes(storeName) && !text.includes('선택한 가게')),
+    `${storeName} 펼친 주문방법에는 가게 상호가 없음`
   );
   const inlineDocumentStartedAt = await page.evaluate(() => performance.timeOrigin);
   const inlineDocumentUrl = page.url();

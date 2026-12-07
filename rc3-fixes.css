@@ -84,13 +84,21 @@
   background: #fff8f4;
   box-shadow: 0 8px 22px rgba(24, 55, 78, .08);
 }
-.rc3-order-methods-inline-head { position: relative; padding-right: 48px; }
-.rc3-order-methods-inline-head > span { color: #657080; font-size: 12px; font-weight: 800; }
-.rc3-order-methods-inline .selected-store-name { margin-bottom: 5px; }
+.detail-order-store-name {
+  grid-column: 1 / -1;
+  margin: 0;
+  color: #102f49;
+  font-size: clamp(18px, 5vw, 23px);
+  line-height: 1.3;
+  font-weight: 900;
+  overflow-wrap: anywhere;
+}
+.rc3-order-methods-inline-head {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 8px;
+}
 .rc3-order-methods-inline-close {
-  position: absolute;
-  right: 0;
-  top: 0;
   width: 42px;
   height: 42px;
   border: 1px solid #e3e7eb;
@@ -103,7 +111,6 @@
   touch-action: manipulation;
   -webkit-tap-highlight-color: rgba(255, 90, 31, .12);
 }
-.order-methods-sheet .selected-store-name,
 .community-guide .selected-store-name {
   display: block;
   margin: 5px 0 14px;
