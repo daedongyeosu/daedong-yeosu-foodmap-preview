@@ -1233,6 +1233,15 @@
     lastMenuSelection = card;
     lastMenuVariantId = variant ? String(requestedVariantId) : '';
     sheet.hidden = false;
+    const baeminLink = sheet.querySelector('[data-menu-external-key="baemin"]');
+    if (baeminLink) {
+      const storefrontUrl = channelUrl(orderChannels(activeStore).externalOrder?.baemin);
+      // A grouped card needs an explicit variant before it can use a dish link.
+      const linkItem = variant || (family.__variants?.length === 1 ? family.__variants[0] :
+        family.__variants?.length ? null : item);
+      const selectedUrl = window.daedongBaeminSelectedMenus?.href(activeStore?.id, linkItem, storefrontUrl);
+      baeminLink.setAttribute('href', selectedUrl || storefrontUrl);
+    }
     preview.classList.add('menu-order-sheet-open');
     if (!history.state?.[MENU_HISTORY.order]) pushMenuHistory('order');
     window.requestAnimationFrame(() => {
