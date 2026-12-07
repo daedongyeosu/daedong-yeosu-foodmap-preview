@@ -54,7 +54,8 @@ const hiddenCampaignStoreIds = new Set([
   'c59a5a8f5a91ce24',
   '9e0a2da7ddfa3d93',
   '338efafbb9ecf571', // 귀한김치찜 여수웅천점: 확인된 폐업
-  '66e43657703c868c'  // 국밥관 여수웅천점: 동일한 폐업 사업자
+  '66e43657703c868c', // 국밥관 여수웅천점: 동일한 폐업 사업자
+  'ff4065c9a9506f66'  // 짚신매운갈비찜 여수봉산점: 주문앱 사진 확인 불가
 ]);
 for (const storeId of hiddenCampaignStoreIds) {
   assert.equal(isCustomerHiddenStoreId(storeId), true, '숨김 요청 가게는 캠페인 자료가 남아 있어도 고객 화면에서 열리지 않아야 합니다.');
