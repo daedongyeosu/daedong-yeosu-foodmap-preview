@@ -1155,7 +1155,14 @@
         if (card) window.requestAnimationFrame(() => openMenuOrderSheet(card, requestedMenuId));
       }
       if (options.returnState) applyMenuReturnState(preview, options.returnState);
-      overlay.querySelector('[data-menu-preview-close]')?.focus();
+      const previousFocus = document.activeElement;
+      window.requestAnimationFrame(() => {
+        window.requestAnimationFrame(() => {
+          if (overlay.hidden || !preview?.isConnected ||
+              document.activeElement !== previousFocus || preview.contains(previousFocus)) return;
+          preview.querySelector('[data-menu-preview-close]')?.focus({preventScroll: true});
+        });
+      });
       return preview;
     } catch (error) {
       overlay.innerHTML = `

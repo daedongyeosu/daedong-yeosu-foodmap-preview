@@ -38,7 +38,7 @@ assert.doesNotMatch(pager, /behavior:[^\n]*smooth|setTimeout\([^\n]*460|visibleC
   '다음 가게 버튼에 460ms 애니메이션이나 40개 일괄 렌더링을 다시 넣으면 안 됩니다.');
 assert.match(pager, /Math\.max\(4,pageSize\*2\)/,
   '뒤쪽 페이지 준비는 현재 화면에 필요한 소량의 카드만 추가해야 합니다.');
-assert.match(pager, /status\.textContent=`가게 \$\{rangeStart\}–\$\{rangeEnd\} \/ 전체 \$\{total\}곳`/,
+assert.match(pager, /const rangeLabel=`가게 \$\{rangeStart\}–\$\{rangeEnd\} \/ 전체 \$\{total\}곳`;\s*if\(status\.textContent!==rangeLabel\)status\.textContent=rangeLabel;/,
   '현재 표시 중인 가게 범위를 버튼 위에 알려야 합니다.');
 assert.match(pager, /function revealStoreListPagerResults\(grid\)/);
 assert.match(pager, /scrollStoreListPagerTo\(targetPage,\{reveal\}\)/,
