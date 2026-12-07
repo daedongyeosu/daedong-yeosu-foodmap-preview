@@ -19,8 +19,8 @@ assert.doesNotMatch(rc6, /rc6HeroStoreIsOpen/);
 assert.match(rc6, /const RC6_HERO_LOW_FEE_CHANNEL_KEYS=\['direct','ondongne','mukkebi','ddangyo','phone'\];/);
 assert.match(rc6, /function rc6HeroRequiredChannelKeys\(\)/);
 assert.match(rc6, /return !serviceButton\?\.disabled/);
-assert.match(rc6, /function rc6HeroHasRequiredChannels\(store\)\{return rc6HeroRequiredChannelKeys\(\)\.every\(key=>storeHasChannel\(store,key\)\);\}/);
-assert.match(rc6, /stores\.filter\(store=>fxVisible\(store\)&&rc6HeroHasRequiredChannels\(store\)/);
+assert.match(rc6, /function rc6HeroHasRequiredChannels\(store, required=rc6HeroRequiredChannelKeys\(\)\)\{\s*return required\.every\(key=>storeHasChannel\(store,key\)\);/);
+assert.match(rc6, /const required=rc6HeroRequiredChannelKeys\(\);\s*const candidates=stores\.filter\(store=>fxVisible\(store\).*rc6HeroHasRequiredChannels\(store,required\)/);
 assert.match(rc6, /function rc6HeroOrderFooter\(store\)/);
 assert.match(rc6, /fxBrandByStore\.get\(String\(store\.id\)\)/);
 assert.match(rc6, /class="rc6-hero-order-footer"/);
@@ -30,8 +30,9 @@ assert.match(rc6, /class="rc6-hero-order-method"/);
 const allMethods = ['direct', 'ondongne', 'mukkebi', 'ddangyo', 'phone'];
 const externalMethods = ['yogiyo', 'coupang', 'baemin'];
 const disabledMethods = new Set();
+let controlQueries = 0;
 const heroContext = vm.createContext({
-  document: {querySelector: selector => ({disabled: disabledMethods.has(selector.split('"')[1])})},
+  document: {querySelector: selector => { controlQueries++; return {disabled: disabledMethods.has(selector.split('"')[1])}; }},
   storeHasChannel: (store, key) => store.channels.includes(key),
   APP_META: Object.fromEntries([...allMethods, ...externalMethods].map(key => [key, {label: key}])),
   EXTERNAL_APP_KEYS: externalMethods,
@@ -61,6 +62,19 @@ assert.equal(heroContext.rc6HeroHasRequiredChannels({channels: ['mukkebi', 'phon
 disabledMethods.add('ddangyo');
 assert.equal(heroContext.rc6HeroHasRequiredChannels({channels: ['mukkebi', 'phone']}), true);
 assert.doesNotMatch(heroContext.rc6HeroOrderFooter(registeredStore), /<b>ddangyo<\/b>/);
+Object.assign(heroContext, {
+  stores: Array.from({length: 100}, (_, i) => ({...localStore, id: String(i)})),
+  rc6StaticHeroBannersByStore: () => new Map(), fxVisible: () => true,
+  rc6RainMode: 'normal', rc6OwnershipTier: () => 0,
+  rc6ApplyRainExposure: (list, limit) => list.slice(0, limit),
+  rc6RankCandidatesByCustomerLocation: list => list, RC6_DAILY_STORE_HERO_LIMIT: 12,
+  fxPhoto: () => 'example.webp'
+});
+const managedHero = rc6.slice(rc6.indexOf('function rc6ManagedStoreHeroEntries()'), rc6.indexOf('function rc6CampaignStoreById('));
+vm.runInContext(managedHero, heroContext);
+controlQueries = 0;
+assert.equal(heroContext.rc6ManagedStoreHeroEntries().length, 12);
+assert.equal(controlQueries, allMethods.length, 'Read the order controls once for a banner candidate batch.');
 assert.match(rc6, /<b>\$\{escapeHtml\(item\.label\)\}<\/b>/);
 assert.match(css, /\.rc6-hero-order-footer/);
 assert.match(css, /\.rc6-hero-info-footer/);
