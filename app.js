@@ -1313,6 +1313,27 @@ const VERIFIED_BAEMIN_SHORT_SHOPS = new Map([
   ['/y3000MZCYXj75', '14508282']
 ]);
 
+function baeminAndroidMenuIntent(url, browserFallbackUrl) {
+  if (url.origin !== 'https://www.baemin.com' || url.pathname !== '/shopDetail/menuDetail' ||
+      url.username || url.password) return '';
+  const shop = url.searchParams.getAll('shopDetail_shopNo');
+  const menuShop = url.searchParams.getAll('menuDetail_shopNo');
+  const menu = url.searchParams.getAll('menuDetail_menuNo');
+  if (shop.length !== 1 || menuShop.length !== 1 || menu.length !== 1 ||
+      shop[0] !== menuShop[0] || !/^\d{1,12}$/.test(shop[0]) || !/^\d{1,12}$/.test(menu[0])) return '';
+  // This is the app destination returned by Baemin's official share page.
+  const query = new URLSearchParams({
+    shopDetail_shopNo: shop[0],
+    menuDetail_shopNo: shop[0],
+    menuDetail_menuNo: menu[0],
+    bm_rfr: 'SHARE',
+    shopDetail_campaignId: '-1',
+    shopDetail_referrer: '22',
+    menuDetail_referrer: '22'
+  });
+  return `intent://home/menuDetail?${query}#Intent;scheme=baemin;action=android.intent.action.VIEW;category=android.intent.category.BROWSABLE;package=${ANDROID_ROUTE_PACKAGES.baemin};S.browser_fallback_url=${encodeURIComponent(browserFallbackUrl)};end;`;
+}
+
 function baeminAndroidStoreUrl(url) {
   if (url.username || url.password) return null;
   let shopNo = '';
@@ -1341,6 +1362,8 @@ function androidPackageIntent(key, href) {
     // Preview document so Android Back returns to a fresh first-party surface.
     const browserFallbackUrl = kakaoPreviewFallbackUrl(key) || url.href;
     if (key === 'baemin') {
+      const menuIntent = baeminAndroidMenuIntent(url, browserFallbackUrl);
+      if (menuIntent) return menuIntent;
       url = baeminAndroidStoreUrl(url);
       if (!url) return '';
     }
