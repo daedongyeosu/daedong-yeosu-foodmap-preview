@@ -1760,9 +1760,10 @@ class PhotoResolver {
     return valid;
   }
   usablePaths(paths, store) {
-    const failed = store?.__failedPhotoPaths instanceof Set ? store.__failedPhotoPaths : new Set();
-    return uniquePaths(paths)
-      .filter(path => this.validPath(path, store))
+    const failed = store?.__failedPhotoPaths;
+    const allowed = uniquePaths(paths).filter(path => this.validPath(path, store));
+    if (!(failed instanceof Set) || !failed.size) return allowed.map(mobilePhotoPath);
+    return allowed
       .map(path => {
         const mobile = mobilePhotoPath(path);
         return mobile !== path && failed.has(photoUrlKey(mobile)) ? path : mobile;

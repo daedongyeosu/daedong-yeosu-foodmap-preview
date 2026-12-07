@@ -284,6 +284,34 @@ const FX_RAIL_SPECS=[
 ];
 function fxSelectedRails(){const hour=new Date().getHours();const ids=fxRainState!=='clear'?['rain','near','local','warm','noodle','new']:hour>=17?['near','local','group','solo','mood','new']:['near','local','warm','appetite','sweet','new'];return ids.slice(0,6).map(id=>FX_RAIL_SPECS.find(spec=>spec.id===id));}
 let fxRailRenderVersion=0;
+
+function fxDeferCoveredHomeWork(callback) {
+ const body = document.body;
+ const covered = () => body.matches('.modal-open,.store-menu-open,.store-service-overview-open');
+ if (!covered() || typeof MutationObserver !== 'function') return null;
+
+ let frame = null;
+ let timer = null;
+ const observer = new MutationObserver(() => {
+  if (covered() || frame !== null || timer !== null) return;
+  frame = window.requestAnimationFrame(() => {
+   frame = null;
+   timer = window.setTimeout(() => {
+    timer = null;
+    if (covered()) return;
+    observer.disconnect();
+    callback();
+   }, 0);
+  });
+ });
+ observer.observe(body, {attributes: true, attributeFilter: ['class']});
+ return () => {
+  observer.disconnect();
+  if (frame !== null) window.cancelAnimationFrame(frame);
+  if (timer !== null) window.clearTimeout(timer);
+ };
+}
+
 // Capture immediately before an atomic update, not before its asynchronous
 // data load: the customer may have scrolled somewhere else in the meantime.
 function fxCaptureDownstreamAnchor(root){
@@ -813,7 +841,7 @@ fxRc2Script.async=false;
 fxRc2Script.onload=()=>{
  fxInstallEvents();
  const fxRc3Script=document.createElement('script');
- fxRc3Script.src='rc3-fixes.js?v=direct-feedback-admin-1-selected-category-label-1-phone-route-restoration-3-phone-card-markers-2-physical-map-recovery-2-multi-category-1-hamburger-priority-1-pizza-priority-2-external-app-text-1-popup-utility-links-1-selected-store-top-1-rail-use-counts-1-secure-detail-await-1-card-channel-keys-1-store-popup-native-order-1-recommend-status-final-1-release-readiness-1-managed-region-priority-3-goheung-isolation-2-other-order-method-touch-1-order-methods-return-touch-5-mobile-photo-delivery-1-single-rank-per-rail-1-progressive-rails-1-single-yogiyo-cta-1-trusted-naver-place-1-direct-phone-link-1-mobile-order-selection-ghost-2-order-method-copy-1-restored-inline-fallback-1-inline-order-methods-1-external-route-return-touch-1-stable-separated-order-return-2-direct-order-app-one-tap-1-keep-order-app-list-on-return-1-restored-open-order-methods-1-restored-open-order-methods-ready-1-catalog-refresh-route-fallback-1-current-contact-phone-1-reviewed-identity-20260913-address-variants-1-late-audit-1-local-services-preview-20260913-store-detail-no-photo-20261130-1-verified-naver-order-1-order-store-heading-20261207-4';
+ fxRc3Script.src='rc3-fixes.js?v=direct-feedback-admin-1-selected-category-label-1-phone-route-restoration-3-phone-card-markers-2-physical-map-recovery-2-multi-category-1-hamburger-priority-1-pizza-priority-2-external-app-text-1-popup-utility-links-1-selected-store-top-1-rail-use-counts-1-secure-detail-await-1-card-channel-keys-1-store-popup-native-order-1-recommend-status-final-1-release-readiness-1-managed-region-priority-3-goheung-isolation-2-other-order-method-touch-1-order-methods-return-touch-5-mobile-photo-delivery-1-single-rank-per-rail-1-progressive-rails-1-single-yogiyo-cta-1-trusted-naver-place-1-direct-phone-link-1-mobile-order-selection-ghost-2-order-method-copy-1-restored-inline-fallback-1-inline-order-methods-1-external-route-return-touch-1-stable-separated-order-return-2-direct-order-app-one-tap-1-keep-order-app-list-on-return-1-restored-open-order-methods-1-restored-open-order-methods-ready-1-catalog-refresh-route-fallback-1-current-contact-phone-1-reviewed-identity-20260913-address-variants-1-late-audit-1-local-services-preview-20260913-store-detail-no-photo-20261130-1-verified-naver-order-1-order-store-heading-20261207-4-covered-home-work-20261208-1';
  fxRc3Script.src+='-atomic-rail-refresh-1-store-card-intent-2-return-activation-atomic-1-return-intent-cancel-1-return-early-tap-bridge-1-order-sheet-before-history-1-restored-button-direct-touch-1';
  fxRc3Script.src+='-restored-external-route-direct-touch-1';
  fxRc3Script.src+='-order-channel-search-1';
@@ -828,7 +856,7 @@ fxRc2Script.onload=()=>{
    fxRc5Script.async=false;
    fxRc5Script.onload=()=>{
     const css=document.createElement('link');css.rel='stylesheet';css.href='rc6-fixes.css?v=location-store-hero-1-handsu-copy-spacing-1-hero-clean-controls-1-hero-order-footer-2-hero-external-apps-20261207-1';document.head.append(css);
-    const script=document.createElement('script');script.src='rc6-fixes.js?v=hero-store-direct-1-multi-category-1-hamburger-priority-1-pizza-priority-2-kongsanso-store-family-1-store-badge-removed-1-handsu-copy-spacing-1-hero-card-cta-removed-1-rain-mode-admin-1-local-channel-marker-1-location-coordinate-merge-1-business-status-ranking-1-release-readiness-1-hero-open-only-1-hero-area-label-removed-1-three-main-ads-restored-1-notion-hero-return-1-goheung-isolation-2-instant-hero-loading-1-keep-placeholder-1-coordinate-yield-1-pager-stable-refresh-1-hero-photo-recovery-1-store-campaign-nine-2-tamnaneun-menu-hero-4-store-campaign-standard-1-auto-menu-fill-all-1-domino-munsu-14-1-hero-stable-height-1-manual-carousels-1-former-managed-bottom-1-four-store-qr-1-four-store-14-plus-3-1-hide-tamnaneun-1-teum-campaign-1-three-store-campaign-1-haeinine-campaign-1-native-pages-1-baeknyeon-ended-1-collected-shopinshop-1-managed-business-1-shared-referral-2-shared-short-1-ajuker-munsu-14-1-shared102-menu-1-active-viewport-anchor-1-merged-campaign-alias-1-store-entry-status-20260913-photo-address-priority-20260913-photo-tier-runtime-1-order-channel-search-1-lotteria-emart-priority-1-location-store-banner-20261204-1-main-hero-touch-autoplay-20261204-1-hero-external-apps-20261207-1-mobile-ranking-cost-20261208-1';
+    const script=document.createElement('script');script.src='rc6-fixes.js?v=hero-store-direct-1-multi-category-1-hamburger-priority-1-pizza-priority-2-kongsanso-store-family-1-store-badge-removed-1-handsu-copy-spacing-1-hero-card-cta-removed-1-rain-mode-admin-1-local-channel-marker-1-location-coordinate-merge-1-business-status-ranking-1-release-readiness-1-hero-open-only-1-hero-area-label-removed-1-three-main-ads-restored-1-notion-hero-return-1-goheung-isolation-2-instant-hero-loading-1-keep-placeholder-1-coordinate-yield-1-pager-stable-refresh-1-hero-photo-recovery-1-store-campaign-nine-2-tamnaneun-menu-hero-4-store-campaign-standard-1-auto-menu-fill-all-1-domino-munsu-14-1-hero-stable-height-1-manual-carousels-1-former-managed-bottom-1-four-store-qr-1-four-store-14-plus-3-1-hide-tamnaneun-1-teum-campaign-1-three-store-campaign-1-haeinine-campaign-1-native-pages-1-baeknyeon-ended-1-collected-shopinshop-1-managed-business-1-shared-referral-2-shared-short-1-ajuker-munsu-14-1-shared102-menu-1-active-viewport-anchor-1-merged-campaign-alias-1-store-entry-status-20260913-photo-address-priority-20260913-photo-tier-runtime-1-order-channel-search-1-lotteria-emart-priority-1-location-store-banner-20261204-1-main-hero-touch-autoplay-20261204-1-hero-external-apps-20261207-1-mobile-ranking-cost-20261208-1-covered-home-work-20261208-1';
     script.onload=()=>{
      const addressScript=document.createElement('script');addressScript.src='rc7-address-map.js?v=address-home-return-1-coarse-region-1-inapp-location-recovery-1-outside-yeosu-full-list-1-saved-address-first-1-release-readiness-1-step-touch-back-1-photo-address-priority-20260913-photo-tier-runtime-1-location-guide-1';
      addressScript.onload=()=>{fxInstallEvents();setTimeout(async()=>{window.__daedongDeferRailRender=true;try{await window.daedongCatalogReady;await fxInitialize();await rc6Initialize();window.__daedongDeferRailRender=false;fxRenderRailsWithoutMovingActiveList();window.rc7Initialize?.();await fxOpenSharedStoreFromUrl();fxFinishLocationRankingReady(true);}catch(error){window.__daedongDeferRailRender=false;fxRenderRailsWithoutMovingActiveList();console.error('위치 기반 가게 정렬을 초기화하지 못했습니다.',error);fxFinishLocationRankingReady(false);}},0);};
