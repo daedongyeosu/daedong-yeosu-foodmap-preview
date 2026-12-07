@@ -129,6 +129,9 @@ await cdp.send('Network.emulateNetworkConditions', {
 });
 await cdp.send('Emulation.setCPUThrottlingRate', {rate: cpuSlowdown});
 
+await cdp.send('Profiler.enable');
+await cdp.send('Profiler.setSamplingInterval', {interval: 1000});
+await cdp.send('Profiler.start');
 await cdp.send('Tracing.start', {
   categories: 'devtools.timeline,disabled-by-default-devtools.timeline,disabled-by-default-devtools.timeline.stack,disabled-by-default-devtools.timeline.invalidationTracking,v8,blink.user_timing,toplevel',
   transferMode: 'ReturnAsStream'
@@ -488,6 +491,8 @@ try {
   fs.writeFileSync('browser-customer-performance-budget-report.json', `${JSON.stringify(report, null, 2)}\n`);
   console.log(JSON.stringify(report, null, 2));
   await context.unrouteAll({behavior: 'ignoreErrors'}).catch(() => {});
+  const cpuProfile = await cdp.send('Profiler.stop');
+  fs.writeFileSync('hosted-mobile-cpu.json', JSON.stringify(cpuProfile.profile));
   const traceResult = new Promise(resolve => cdp.once('Tracing.tracingComplete', resolve));
   await cdp.send('Tracing.end');
   const {stream} = await traceResult;
