@@ -61,6 +61,7 @@ const rc6Context = {
   rc6LocationCache: {},
   rc6NearStores: () => [former, ordinary, managed],
   rc6DiscoveryTier: () => 0,
+  storeBusinessStatusPriority: () => 0,
   compareStoreBusinessStatus: () => 0,
   Set, String, Number, Map
 };
@@ -99,6 +100,8 @@ const railContext = {
   fxThemeMatch: () => true,
   fxDistance: store => store.lat,
   storeHasChannel: () => true,
+  storeBusinessStatusPriority: () => 0,
+  fxKoreanNameOrder: new Intl.Collator('ko'),
   compareStoreBusinessStatus: () => 0
 };
 vm.createContext(railContext);

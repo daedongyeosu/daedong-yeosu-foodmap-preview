@@ -1539,8 +1539,8 @@ function compareStoreBusinessStatus(a, b) {
 }
 function sortStoresByBusinessStatus(list) {
   return (Array.isArray(list) ? list : [])
-    .map((item, index) => ({item, index}))
-    .sort((a, b) => compareStoreBusinessStatus(a.item, b.item) || a.index - b.index)
+    .map((item, index) => ({item, index, status: storeBusinessStatusPriority(item?.store || item)}))
+    .sort((a, b) => a.status - b.status || a.index - b.index)
     .map(row => row.item);
 }
 function applyCategoryPriorityOverrides(list, category) {
@@ -1718,6 +1718,8 @@ class PhotoResolver {
   constructor(manifest, policy) {
     this.manifest = manifest || {entries: []};
     this.policy = policy || {};
+    this.blockedPhotoKeywords = (this.policy.blockedPathKeywords || []).map(normalize);
+    this.photoPathValidity = new Map();
     this.verifiedMenuFallbacks = this.manifest.verifiedMenuFallbacks || {};
     this.byId = new Map();
     this.byName = new Map();
@@ -1736,8 +1738,7 @@ class PhotoResolver {
   suspiciousPath(path, store) {
     const names = [store?.name, store?.realBusinessName];
     const hay = normalize([path, ...names].join(' '));
-    return (this.policy.blockedPathKeywords || []).some(keyword => {
-      const blocked = normalize(keyword);
+    return this.blockedPhotoKeywords.some(blocked => {
       if (blocked !== '통장' || !hay.includes('통장어탕')) return hay.includes(blocked);
       // In a restaurant name, 통장어탕 means whole-eel soup.
       const namesWithoutEelSoup = names.map(name => normalize(name).replaceAll('통장어탕', ''));
@@ -1746,7 +1747,17 @@ class PhotoResolver {
   }
   validPath(path, store) {
     const value = String(path || '').trim();
-    return Boolean(value && !isKnownBlankDetailPhotoPath(value) && !isOfficialStorePlaceholderImage(value) && !isQuarantinedCollectedPhoto(value) && !this.suspiciousPath(value, store) && /\.(png|jpe?g|webp|gif|avif)(\?|$)/i.test(value) && !/\.(pdf|docx?|xlsx?|txt)(\?|$)/i.test(value));
+    const key = JSON.stringify([value, store?.name ?? '', store?.realBusinessName ?? '']);
+    if (this.photoPathValidity.has(key)) return this.photoPathValidity.get(key);
+    const valid = Boolean(value && !isKnownBlankDetailPhotoPath(value)
+      && !isOfficialStorePlaceholderImage(value) && !isQuarantinedCollectedPhoto(value)
+      && !this.suspiciousPath(value, store) && /\.(png|jpe?g|webp|gif|avif)(\?|$)/i.test(value)
+      && !/\.(pdf|docx?|xlsx?|txt)(\?|$)/i.test(value));
+    // Only cache the static policy check. Failed downloads and new gallery
+    // paths still go through usablePaths on every render.
+    if (this.photoPathValidity.size >= 4096) this.photoPathValidity.clear();
+    this.photoPathValidity.set(key, valid);
+    return valid;
   }
   usablePaths(paths, store) {
     const failed = store?.__failedPhotoPaths instanceof Set ? store.__failedPhotoPaths : new Set();

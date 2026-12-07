@@ -478,6 +478,7 @@
     const storeId = typeof store === 'object' ? storeIdOf(store) : String(store || '');
     const info = serviceInfoForStore(store || storeId);
     const hours = info?.hours;
+    if (!hours?.weekly) return STATUS_SORT_PRIORITY.unknown;
     const minute = Math.floor(date.getTime() / 60000);
     const cached = hours && statusPriorityCache.get(hours);
     if (cached?.minute === minute && cached.loadState === serviceLoadState) return cached.rank;
@@ -523,6 +524,9 @@
   function serviceInfoForStore(storeOrId) {
     const store = typeof storeOrId === 'object' ? storeOrId : storeById(storeOrId);
     const storeId = storeIdOf(store) || String(storeOrId || '');
+    if (!store?.mergedStoreIds?.length && store?.nativeHoursSet !== true) {
+      return serviceData.stores?.[storeId] || null;
+    }
     const ids = [...new Set([storeId, ...(store?.mergedStoreIds || [])].map(String).filter(Boolean))];
     let rows = ids.map(id => serviceData.stores?.[id]).filter(Boolean);
     // Free-text hours must not inherit an obsolete open/closed calculation.
@@ -1782,10 +1786,6 @@ function overviewMenuContextText(entry) {
         }
         window.setTimeout(() => {
           if (typeof renderStores === 'function') renderStores({resetCount: false});
-          if (typeof rc6RenderHero === 'function') {
-            rc6HeroRenderKey = '';
-            rc6RenderHero();
-          }
         }, 0);
         return data;
       })

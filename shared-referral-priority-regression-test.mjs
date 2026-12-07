@@ -12,7 +12,8 @@ assert.ok(!partner.storeIds.includes('e66f136d0e468b6e'),'아주커치킨 문수
 assert.ok(config.deprioritizedStoreIds.includes('e66f136d0e468b6e'),'아주커치킨 문수점은 일반 목록에서도 후순위');
 assert.deepEqual(Object.keys(partner).sort(),['enabled','storeIds']);
 function context(key='',goheung=false){
- const c=vm.createContext({RC6_PARTNER_KEY:key,RC6_IS_GOHEUNG:goheung,rc6StorePriority:config,rc6PartnerStoreIds:new Set(),rc6ManagedStoreIds:new Set(['own']),rc6SharedManagedStoreIds:new Set(),rc6DeprioritizedStoreIds:new Set(config.deprioritizedStoreIds),rc6NearStores:()=>[],rc6DiscoveryTier:()=>0,compareStoreBusinessStatus:(a,b)=>(a?.store||a).rank-(b?.store||b).rank});
+ const c=vm.createContext({RC6_PARTNER_KEY:key,RC6_IS_GOHEUNG:goheung,rc6StorePriority:config,rc6PartnerStoreIds:new Set(),rc6ManagedStoreIds:new Set(['own']),rc6SharedManagedStoreIds:new Set(),rc6DeprioritizedStoreIds:new Set(config.deprioritizedStoreIds),rc6NearStores:()=>[],rc6DiscoveryTier:()=>0,
+  storeBusinessStatusPriority:store=>store.rank,compareStoreBusinessStatus:(a,b)=>(a?.store||a).rank-(b?.store||b).rank});
  for(const name of ['rc6PartnerActive','rc6PartnerTier','rc6ApplyPartnerPriority','rc6ConfigurePartnerPriority','rc6OwnershipTier','rc6RankCandidatesByCustomerLocation'])vm.runInContext(fn(rc6,name),c);
  c.rc6ConfigurePartnerPriority();return c;
 }

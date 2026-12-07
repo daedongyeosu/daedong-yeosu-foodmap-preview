@@ -76,9 +76,9 @@ assert.match(app, /function filteredStores\(\)[\s\S]*const statusOrder = compare
   '기본·카테고리 가게목록에 공통 영업상태 정렬을 적용해야 합니다.');
 assert.match(app, /function appRegisteredStores\(key\)[\s\S]*const statusOrder = compareStoreBusinessStatus\(a, b\)/,
   '주문앱별 가게목록에도 공통 영업상태 정렬을 적용해야 합니다.');
-assert.match(finalExperience, /function fxRankStores\(spec\)[\s\S]*compareStoreBusinessStatus\(a,b\)/,
+assert.match(finalExperience, /function fxRankStores\(spec\)[\s\S]*status = storeBusinessStatusPriority\(store\)[\s\S]*\.sort\(\(a, b\) => a\.status - b\.status/,
   '홈 추천목록에도 공통 영업상태 정렬을 적용해야 합니다.');
-assert.match(rc6, /function rc6RankCandidatesByCustomerLocation\(candidates\)[\s\S]*compareStoreBusinessStatus\(a,b\)/,
+assert.match(rc6, /function rc6RankCandidatesByCustomerLocation\(candidates\)[\s\S]*status:storeBusinessStatusPriority\(merged\)[\s\S]*\.sort\(\(a,b\)=>a\.status-b\.status/,
   '위치·관리 가게 정렬보다 영업상태를 먼저 적용해야 합니다.');
 assert.match(rc6, /function rc6LocationRankedRail\(spec,originalRank\)[\s\S]*sortStoresByBusinessStatus/,
   '추천 레일 후처리에서도 영업상태 순서를 보존해야 합니다.');
