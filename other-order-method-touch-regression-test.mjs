@@ -11,6 +11,9 @@ const rc3Css = read('./rc3-fixes.css');
 const browserCheck = read('./scripts/browser-other-order-method-touch.mjs');
 const previewWorkflow = read('./.github/workflows/preview-api-client-checks.yml');
 
+assert.match(app, /phone:\s*\{label: '전화주문', icon: 'assets\/ui\/phone\.svg'\}/, '전화주문은 첫 렌더링부터 컬러 아이콘을 표시해야 합니다.');
+assert.match(app, /if \(key === 'direct'\) return `<svg[^\n]+width="30" height="30"[^\n]+assets\/ui\/ui-icons\.svg#store/, '가게바로주문은 다른 주문 버튼과 같은 크기의 가게 아이콘을 표시해야 합니다.');
+
 const rc3Trigger = rc3.match(/<button class="([^"]*rc3-order-methods-trigger[^"]*)"[^>]*data-rc3-other-methods=/);
 assert(rc3Trigger, '새 다른 주문방법 버튼을 찾을 수 없습니다.');
 assert(!rc3Trigger[1].split(/\s+/).includes('store-other-toggle'), '새 버튼이 구형 팝업 처리기와 다시 충돌합니다.');

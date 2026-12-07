@@ -125,16 +125,23 @@ function rc6HeroRequiredChannelKeys(){
  return rc6HeroEnabledChannelKeys().filter(key=>RC6_HERO_REQUIRED_CHANNEL_KEYS.includes(key));
 }
 function rc6HeroHasRequiredChannels(store){return rc6HeroRequiredChannelKeys().every(key=>storeHasChannel(store,key));}
+function rc6HeroExternalOrderKeys(store){
+ return store?EXTERNAL_APP_KEYS.filter(key=>storeHasChannel(store,key)):[];
+}
 function rc6HeroOrderFooter(store){
  const methods=rc6HeroEnabledChannelKeys().filter(key=>storeHasChannel(store,key)).map(key=>({key,label:APP_META[key]?.label||key}));
  const brand=fxBrandByStore.get(String(store.id));
  if(brand)methods.push({key:'brand',label:'브랜드앱',icon:brand.icon});
+ const externalKeys=rc6HeroExternalOrderKeys(store);
+ methods.push(...externalKeys.map(key=>({key,label:APP_META[key].label,icon:`assets/order-app-icons/${key}.png`})));
  const labels=methods.map(item=>item.label).join(' · ');
  const items=methods.map(item=>{
-  const icon=item.key==='brand'&&item.icon?`<img class="rc6-hero-order-icon" src="${escapeHtml(mobilePhotoPath(item.icon))}" alt="">`:appIcon(item.key,'rc6-hero-order-icon');
+  const icon=item.icon?`<img class="rc6-hero-order-icon" src="${escapeHtml(item.key==='brand'?mobilePhotoPath(item.icon):item.icon)}" alt="">`:appIcon(item.key,'rc6-hero-order-icon');
   return `<span class="rc6-hero-order-method">${icon}<b>${escapeHtml(item.label)}</b></span>`;
  }).join('');
- return methods.length?`<span class="rc6-hero-order-footer" style="--rc6-order-count:${methods.length}" aria-label="이 가게에서 주문 가능한 주문 방법: ${escapeHtml(labels)}">${items}</span>`:'';
+ const mobileColumns=externalKeys.length?Math.min(3,methods.length):methods.length;
+ const desktopColumns=externalKeys.length?Math.min(4,methods.length):methods.length;
+ return methods.length?`<span class="rc6-hero-order-footer" style="--rc6-order-count:${desktopColumns};--rc6-mobile-order-count:${mobileColumns}" aria-label="이 가게에서 주문 가능한 주문 방법: ${escapeHtml(labels)}">${items}</span>`:'';
 }
 function rc6HeroSpecialFooter(){return '<span class="rc6-hero-order-footer rc6-hero-info-footer" aria-hidden="true"><span>여수 지역 소식 · 자세히 보기</span></span>';}
 function rc6ManagedStoreHeroEntries(){
@@ -254,7 +261,7 @@ function rc6HeroEntries(){
 function rc6RenderHero(){
  const track=document.querySelector('#heroTrack'),hero=document.querySelector('.hero'),dots=document.querySelector('#heroCarousel .carousel-dots');if(!track)return;
  const notionReturn=rc6ReadNotionHeroReturn();
- const day=rc6SeoulDay(),entries=rc6HeroEntries(),renderKey=day.key+'|'+entries.map(item=>item.key).join('|')+'|'+[state.location,state.addressLabel,state.coords?.lat??'',state.coords?.lng??''].join('|');
+ const day=rc6SeoulDay(),entries=rc6HeroEntries(),renderKey=day.key+'|'+entries.map(item=>item.key+':'+rc6HeroExternalOrderKeys(item.store).join(',')).join('|')+'|'+[state.location,state.addressLabel,state.coords?.lat??'',state.coords?.lng??''].join('|');
  if(!entries.length){
   rc6HeroRenderKey='';
   if(!track.querySelector('img')){
