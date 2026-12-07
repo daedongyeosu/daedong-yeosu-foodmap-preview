@@ -160,10 +160,13 @@ function rc3RailCard(store, spec) {
   return `<article class="rail-card" data-rail-card-store="${escapeHtml(store.id)}" data-rc3-rail-open="${escapeHtml(store.id)}"><button type="button" class="rail-card-open rc3-rail-card-open glass-action">${fxCardPhoto(store)}<span class="rail-card-copy"><h3>${escapeHtml(store.name)}</h3><p>${locationLabel?`${escapeHtml(locationLabel)} · `:''}${escapeHtml(store.area || RC3_REGION_NAME)} · ${escapeHtml(store.cat)}</p></span></button><footer><span class="rail-channel-icons" aria-label="이용 가능한 기본 주문방법">${channelIcons||'<span class="rail-method">주문방법 확인</span>'}</span></footer></article>`;
 }
 let rc3RailRenderVersion = 0;
+let rc3CancelDeferredRail = null;
 fxRenderRails = function rc3RenderRails() {
   const root = $('#recommendRails');
   if (!root) return;
   const version = ++rc3RailRenderVersion;
+  rc3CancelDeferredRail?.();
+  rc3CancelDeferredRail = null;
   if (window.__daedongDeferRailRender) return;
   if (state.category !== '전체' || state.query || state.brandId) {
     root.hidden = true;
@@ -181,6 +184,11 @@ fxRenderRails = function rc3RenderRails() {
   let index = 0;
   const renderNext = () => {
     if (version !== rc3RailRenderVersion || window.__daedongDeferRailRender) return;
+    rc3CancelDeferredRail = fxDeferCoveredHomeWork(() => {
+      rc3CancelDeferredRail = null;
+      renderNext();
+    });
+    if (rc3CancelDeferredRail) return;
     const spec = specs[index++];
     if (!spec) {
       staging.querySelectorAll('p').forEach(node => {
