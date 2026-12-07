@@ -50,6 +50,7 @@ body.store-menu-open {
 .store-menu-overlay {
   position: fixed;
   inset: 0;
+  contain: layout;
   z-index: 10000;
   background: #f7f8fb;
   color: #12264a;

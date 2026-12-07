@@ -50,16 +50,19 @@ function storeListPagerMetrics(grid){
 }
 function hydrateStoreListPagerPhotos(grid){
   if(!grid||typeof loadDeferredPhoto!=='function')return;
+  const images=Array.from(grid.querySelectorAll('img[data-photo-src]'));
+  if(!images.length)return;
   const viewportWidth=Math.max(1,Number(grid.clientWidth||0));
   const visibleStart=Math.max(0,Number(grid.scrollLeft||0)-viewportWidth*.25);
   const visibleEnd=Number(grid.scrollLeft||0)+viewportWidth*1.5;
-  grid.querySelectorAll('img[data-photo-src]').forEach(image=>{
+  const visibleImages=images.filter(image=>{
     const card=image.closest('.store-card');
-    if(!card)return;
+    if(!card)return false;
     const cardStart=Number(card.offsetLeft||0);
     const cardEnd=cardStart+Math.max(1,Number(card.offsetWidth||0));
-    if(cardEnd>=visibleStart&&cardStart<=visibleEnd)loadDeferredPhoto(image);
+    return cardEnd>=visibleStart&&cardStart<=visibleEnd;
   });
+  visibleImages.forEach(loadDeferredPhoto);
 }
 function applyStoreListPager(){
   const {controls,grid,status,prev,next}=storeListPagerElements();
@@ -81,17 +84,18 @@ function applyStoreListPager(){
     grid.scrollLeft=0;
   }
   const {total,pageSize,maxPage}=storeListPagerMetrics(grid);
+  hydrateStoreListPagerPhotos(grid);
   storeListPagerPage=Math.max(0,Math.min(storeListPagerPage,maxPage));
   const rangeStart=storeListPagerPage*pageSize+1;
   const rangeEnd=Math.min(total,rangeStart+pageSize-1);
-  status.textContent=`가게 ${rangeStart}–${rangeEnd} / 전체 ${total}곳`;
-  prev.textContent=STORE_LIST_PAGER_PREV_LABEL;
-  next.textContent=STORE_LIST_PAGER_NEXT_LABEL;
-  prev.hidden=storeListPagerPage===0;
-  next.hidden=storeListPagerPage>=maxPage;
-  grid.classList.add('store-pager-swipe-enabled');
-  hydrateStoreListPagerPhotos(grid);
-  controls.hidden=true;
+  const rangeLabel=`가게 ${rangeStart}–${rangeEnd} / 전체 ${total}곳`;
+  if(status.textContent!==rangeLabel)status.textContent=rangeLabel;
+  if(prev.textContent!==STORE_LIST_PAGER_PREV_LABEL)prev.textContent=STORE_LIST_PAGER_PREV_LABEL;
+  if(next.textContent!==STORE_LIST_PAGER_NEXT_LABEL)next.textContent=STORE_LIST_PAGER_NEXT_LABEL;
+  if(prev.hidden!==(storeListPagerPage===0))prev.hidden=storeListPagerPage===0;
+  if(next.hidden!==(storeListPagerPage>=maxPage))next.hidden=storeListPagerPage>=maxPage;
+  grid.classList.toggle('store-pager-swipe-enabled',true);
+  if(!controls.hidden)controls.hidden=true;
   controls.classList.toggle('both-directions',!prev.hidden&&!next.hidden);
 }
 function scheduleStoreListPager(){
