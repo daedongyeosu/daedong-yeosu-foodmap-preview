@@ -17,6 +17,9 @@ const output = process.env.OUTPUT_DIR || '.';
 fs.mkdirSync(output, { recursive: true });
 const manifest = JSON.parse(fs.readFileSync(new URL('../data/store-campaign-links.json', import.meta.url), 'utf8'));
 const heroData = JSON.parse(fs.readFileSync(new URL('../data/hero-campaigns.json', import.meta.url), 'utf8'));
+const selectedCampaigns = process.env.ONLY_STORE_ID
+  ? manifest.campaigns.filter(entry => entry.storeId === process.env.ONLY_STORE_ID)
+  : manifest.campaigns;
 const haeinineStoreId = '17d9bf1de3d671fd';
 const haeinineMenu = JSON.parse(fs.readFileSync(new URL('../data/haeinine-yeoseo-menu.json', import.meta.url), 'utf8'));
 const dataApiSource = fs.readFileSync(new URL('../data-api.js', import.meta.url), 'utf8');
@@ -26,6 +29,8 @@ const tamnaneunHiddenStoreIds = [
   'c59a5a8f5a91ce24',
   '9e0a2da7ddfa3d93',
 ];
+const gwihanWungcheonHiddenStoreIds = ['338efafbb9ecf571', '66e43657703c868c'];
+const customerHiddenStoreIds = [...tamnaneunHiddenStoreIds, ...gwihanWungcheonHiddenStoreIds];
 const bannerTargets = JSON.parse(fs.readFileSync(new URL('../data/banner-targets.json', import.meta.url), 'utf8'));
 const food14Plus3Ads = ['18', '19', '20'].map(key => ({
   url: bannerTargets[key].notionUrl, image: bannerTargets[key].image,
@@ -117,6 +122,7 @@ const context = await browser.newContext({
   viewport: report.viewport,
   isMobile: true,
   hasTouch: true,
+  serviceWorkers: 'block',
   locale: 'ko-KR',
   userAgent: 'Mozilla/5.0 (Linux; Android 15) AppleWebKit/537.36 Chrome/140 Mobile Safari/537.36 KAKAOTALK 25.6.0',
 });
@@ -127,6 +133,7 @@ await context.route('**/data-api.js*', (route) => route.fulfill({
   body: `${dataApiSource}\nwindow.daedongDataApi=Object.freeze({
     ...window.daedongDataApi,
     baseUrl:'fixture',regionCode:'yeosu',
+    catalogBootstrap:()=>Promise.resolve(${JSON.stringify(stores)}),
     catalog:()=>Promise.resolve(${JSON.stringify(stores)}),
     services:()=>Promise.resolve({programs:[],stores:{}}),
     detail:(id)=>Promise.resolve(${JSON.stringify(storeById)}[id]||{}),
@@ -138,6 +145,10 @@ const corsHeaders = {
   'Access-Control-Allow-Headers': 'X-Daedong-Client, Content-Type',
   'Access-Control-Allow-Methods': 'GET, OPTIONS',
 };
+await context.route('**/api/catalog/bootstrap', route => route.fulfill({
+  status: 200, headers: corsHeaders, contentType: 'application/json; charset=utf-8',
+  body: JSON.stringify(stores),
+}));
 await context.route('**/api/events', (route) => route.fulfill({ status: 204, headers: corsHeaders, body: '' }));
 await context.route('**/api/rain-mode', (route) => route.fulfill({
   status: 200,
@@ -184,7 +195,7 @@ async function assertFood14Plus3(page, campaign) {
   }
 }
 
-async function assertTamnaneunHidden(page, entryLabel) {
+async function assertCustomerHidden(page, entryLabel, hiddenStoreIds) {
   await page.waitForFunction(() => (
     window.__daedongCatalogProgress?.complete === true
     && typeof window.daedongResolveHeroCampaignStoreId === 'function'
@@ -200,7 +211,7 @@ async function assertTamnaneunHidden(page, entryLabel) {
     )].filter(element => [...element.attributes].some(attribute => hiddenIds.includes(attribute.value))).length,
     ordinarySlides: document.querySelectorAll('#heroTrack > .hero-slide:not([data-hero-placeholder])').length,
     visibleStoreCards: document.querySelectorAll('#storeGrid .store-card').length,
-  }), tamnaneunHiddenStoreIds);
+  }), hiddenStoreIds);
   if (!result.policyHidden || result.resolvedIds.some(Boolean) || result.storeLookups.some(Boolean) || result.hiddenReferences) {
     throw new Error(`${entryLabel}: 숨김 요청 가게의 가게·메뉴·전용 배너 진입점이 남아 있습니다. ${JSON.stringify(result)}`);
   }
@@ -251,7 +262,7 @@ async function assertHaeinineMenuPreview(page) {
 }
 
 try {
-  for (const entry of manifest.campaigns) {
+  for (const entry of selectedCampaigns) {
     const page = await context.newPage();
     activePage = page;
     page.on('pageerror', (error) => report.errors.push(`${entry.name}: ${error.message}`));
@@ -259,8 +270,8 @@ try {
       if (message.type() === 'error') report.errors.push(`${entry.name}: ${message.text()}`);
     });
     await page.goto(`${baseURL}?hero=${entry.storeId}`, { waitUntil: 'domcontentloaded' });
-    if (tamnaneunHiddenStoreIds.includes(entry.storeId)) {
-      const hidden = await assertTamnaneunHidden(page, entry.name);
+    if (customerHiddenStoreIds.includes(entry.storeId)) {
+      const hidden = await assertCustomerHidden(page, entry.name, customerHiddenStoreIds);
       report.stores.push({ storeId: entry.storeId, name: entry.name, ...hidden });
       await page.close();
       continue;
@@ -384,25 +395,33 @@ try {
   }
 
   report.hiddenTamnaneunEntries = [];
-  for (const [parameter, storeId] of [
-    ['store', '2da10529e7fb987c'],
-    ['hero', '2da10529e7fb987c'],
-    ['store', '421ecef35a879687'],
+  report.hiddenGwihanWungcheonEntries = [];
+  for (const [name, ids, entries, results] of [
+    ['탐나는피자', tamnaneunHiddenStoreIds,
+      [['store', '2da10529e7fb987c'], ['hero', '2da10529e7fb987c'], ['store', '421ecef35a879687']],
+      report.hiddenTamnaneunEntries],
+    ['폐업한 웅천점', gwihanWungcheonHiddenStoreIds,
+      gwihanWungcheonHiddenStoreIds.flatMap(id => [['hero', id], ['store', id]]),
+      report.hiddenGwihanWungcheonEntries],
   ]) {
-    const hiddenPage = await context.newPage();
-    activePage = hiddenPage;
-    hiddenPage.on('pageerror', error => report.errors.push(`탐나는피자 ${parameter}=${storeId}: ${error.message}`));
-    hiddenPage.on('console', message => {
-      if (message.type() === 'error') report.errors.push(`탐나는피자 ${parameter}=${storeId}: ${message.text()}`);
-    });
-    await hiddenPage.goto(`${baseURL}?${parameter}=${storeId}`, { waitUntil: 'domcontentloaded' });
-    const result = await assertTamnaneunHidden(hiddenPage, `탐나는피자 ${parameter}=${storeId}`);
-    report.hiddenTamnaneunEntries.push({ parameter, storeId, ...result });
-    await hiddenPage.close();
+    for (const [parameter, storeId] of entries) {
+      const hiddenPage = await context.newPage();
+      activePage = hiddenPage;
+      const label = `${name} ${parameter}=${storeId}`;
+      hiddenPage.on('pageerror', error => report.errors.push(`${label}: ${error.message}`));
+      hiddenPage.on('console', message => {
+        if (message.type() === 'error') report.errors.push(`${label}: ${message.text()}`);
+      });
+      await hiddenPage.goto(`${baseURL}?${parameter}=${storeId}`, { waitUntil: 'domcontentloaded' });
+      const result = await assertCustomerHidden(hiddenPage, label, ids);
+      results.push({ parameter, storeId, ...result });
+      await hiddenPage.close();
+    }
   }
   report.legacyTamnaneunQr = report.hiddenTamnaneunEntries[0];
-  report.success = report.stores.length === manifest.campaigns.length
+  report.success = report.stores.length === selectedCampaigns.length
     && report.hiddenTamnaneunEntries.length === 3
+    && report.hiddenGwihanWungcheonEntries.length === 4
     && report.errors.length === 0;
 } catch (error) {
   report.failure = error.stack || String(error);
