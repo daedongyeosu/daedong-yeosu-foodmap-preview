@@ -52,7 +52,8 @@ const hiddenCampaignStoreIds = new Set([
   '2da10529e7fb987c',
   '421ecef35a879687',
   'c59a5a8f5a91ce24',
-  '9e0a2da7ddfa3d93'
+  '9e0a2da7ddfa3d93',
+  '338efafbb9ecf571' // 귀한김치찜 여수웅천점: 확인된 폐업
 ]);
 for (const storeId of hiddenCampaignStoreIds) {
   assert.equal(isCustomerHiddenStoreId(storeId), true, '숨김 요청 가게는 캠페인 자료가 남아 있어도 고객 화면에서 열리지 않아야 합니다.');
