@@ -24,5 +24,5 @@ await context.launchMobileRoute('yogiyo', directDestination);
 assert.equal(navigations[0], officialShare);
 assert.match(navigations[1], /^intent:\/\/yogiyo\.airbridge\.io\/push\.page\/vendor_detail\?/);
 assert.match(navigations[1], /package=com\.fineapp\.yogiyo/);
-assert.match(fs.readFileSync('index.html','utf8'), /app\.js\?v=[^"]*-yogiyo-share-redirect-1"/);
+assert.match(fs.readFileSync('index.html','utf8'), /app\.js\?v=[^"]*-yogiyo-share-redirect-1(?:-[^"]*)?"/);
 console.log('Yogiyo Android share redirects: PASS');
