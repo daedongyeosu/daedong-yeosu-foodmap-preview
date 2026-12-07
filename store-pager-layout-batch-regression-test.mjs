@@ -36,4 +36,33 @@ sandbox.hydrateStoreListPagerPhotos({
     assert.fail('A grid with no deferred photos must leave layout alone.');
   },
 });
+
+const schedule = pager.match(/function scheduleStoreListPager\(\)\{[\s\S]*?\n\}/)?.[0];
+assert.ok(schedule);
+const classes = new Set();
+const controls = {hidden: false};
+let geometryReads = 0;
+let queuedFrame;
+const viewport = vm.createContext({
+  storeListPagerFrame: 0,
+  storeListPagerNearViewport: false,
+  storeListPagerElements: () => ({
+    controls,
+    grid: {classList: {toggle: (name, enabled) => enabled && classes.add(name)}},
+  }),
+  storeListPagerEligible: () => true,
+  applyStoreListPager: () => geometryReads++,
+  requestAnimationFrame: callback => { queuedFrame = callback; return 1; },
+});
+vm.runInContext(schedule, viewport);
+viewport.scheduleStoreListPager();
+queuedFrame();
+assert.equal(geometryReads, 0, 'Background renders must leave offscreen pager geometry alone.');
+assert.equal(controls.hidden, true);
+assert.ok(classes.has('store-pager-swipe-enabled'));
+viewport.storeListPagerNearViewport = true;
+viewport.scheduleStoreListPager();
+queuedFrame();
+assert.equal(geometryReads, 1, 'The pager still sizes and hydrates as it nears the viewport.');
+
 console.log('PASS store pager batches geometry reads and skips them when images are already loaded');

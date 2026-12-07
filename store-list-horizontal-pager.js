@@ -11,6 +11,7 @@ let storeListPagerObserver=null;
 let storeListPagerCustomerInteracted=false;
 let storeListPagerGridPointerActive=false;
 let storeListPagerLastObservedLeft=0;
+let storeListPagerNearViewport=true;
 
 function markStoreListPagerCustomerInteraction(){
   storeListPagerCustomerInteracted=true;
@@ -100,7 +101,18 @@ function applyStoreListPager(){
 }
 function scheduleStoreListPager(){
   if(storeListPagerFrame)cancelAnimationFrame(storeListPagerFrame);
-  storeListPagerFrame=requestAnimationFrame(()=>{storeListPagerFrame=0;applyStoreListPager()});
+  storeListPagerFrame=requestAnimationFrame(()=>{
+    storeListPagerFrame=0;
+    if(!storeListPagerNearViewport){
+      const {controls,grid}=storeListPagerElements();
+      if(controls&&storeListPagerEligible(grid)){
+        grid.classList.toggle('store-pager-swipe-enabled',true);
+        if(!controls.hidden)controls.hidden=true;
+        return;
+      }
+    }
+    applyStoreListPager();
+  });
 }
 function readStoreListPagerScroll(){
   if(storeListPagerProgrammatic)return;
@@ -210,7 +222,14 @@ function initializeStoreListPager(){
   grid.dataset.storePagerReady='1';
   grid.tabIndex=0;
   grid.setAttribute('aria-label','가게 목록. 좌우로 자유롭게 밀어 가게를 볼 수 있습니다.');
-  storeListPagerLastObservedLeft=Number(grid.scrollLeft||0);
+  if('IntersectionObserver' in window){
+    storeListPagerNearViewport=false;
+    const viewportObserver=new IntersectionObserver(entries=>{
+      storeListPagerNearViewport=entries.some(entry=>entry.isIntersecting);
+      if(storeListPagerNearViewport)scheduleStoreListPager();
+    },{rootMargin:'420px 0px'});
+    viewportObserver.observe(grid);
+  }
   grid.addEventListener('pointerdown',()=>{
     storeListPagerGridPointerActive=true;
   },{passive:true});
