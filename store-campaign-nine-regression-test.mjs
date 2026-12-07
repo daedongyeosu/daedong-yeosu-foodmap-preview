@@ -55,6 +55,10 @@ const hiddenCampaignStoreIds = new Set([
   '9e0a2da7ddfa3d93',
   '338efafbb9ecf571', // 귀한김치찜 여수웅천점: 확인된 폐업
   '66e43657703c868c', // 국밥관 여수웅천점: 동일한 폐업 사업자
+  '5ced1ae09c5e6526', // 회포차: 확인된 폐업
+  '0685808639bae635', // 착한족발보쌈: 확인된 폐업
+  '7bf3b9c297c57f7a', // 오므라이스 맛있는 집 여수점: 확인된 폐업
+  '17c91d3e8eddd409', // 오늘도 스테이크 여수점: 확인된 폐업
   'ff4065c9a9506f66'  // 짚신매운갈비찜 여수봉산점: 주문앱 사진 확인 불가
 ]);
 for (const storeId of hiddenCampaignStoreIds) {
