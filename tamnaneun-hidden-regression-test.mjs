@@ -9,6 +9,7 @@ const read = name => process.env.SOURCE_REF
   : fs.readFileSync(new URL(name, import.meta.url), 'utf8');
 const HIDDEN = ['732120ab53b3f457', '8d21bc80dd49679e', '19ebb8a649b24af5', '2da10529e7fb987c', '421ecef35a879687',
   '0938581ca9387225', '7b545b383a5c2bce', '54f2213e2351b94c', '1ab061afcae3d295', '5effc0df14254c10', '182fb256017eecf2', '65b83763aa42cb28', 'a2701759862b4189', '878076bcf0ada520', '338efafbb9ecf571', '66e43657703c868c',
+  '5ced1ae09c5e6526', '0685808639bae635', '7bf3b9c297c57f7a', '17c91d3e8eddd409',
   '99a561268a2be748', '3ece053a3750adbe', '5a4ba8e07fb28714', '49887c44acb9ca39', 'ff4065c9a9506f66',
   '84f2cbb6b5a9c272', '8517596191afc63c', 'dad9ead5c56f0875', '86db7a3c1cb2d6c1', '29235237e2434002'];
 const NORMAL = 'c4906c67947366b6', ALIAS = 'aaaaaaaaaaaaaaaa';
