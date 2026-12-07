@@ -646,7 +646,7 @@ async function fxOpenSharedStoreFromUrl(){
      !detail.routes.some(route=>route.enabled!==false&&route.url)){
    history.replaceState(history.state,'',fxSharedStoreHomeUrl(requestedStoreId));
    const menuEntry=noOrderMenuStore?storeMenuPreviewEntryMarkup(noOrderMenuStore):'';
-   openModal(`<section data-unavailable-store-id="${escapeHtml(storeId)}"><h2 id="modalTitle">${escapeHtml(noOrderName)}</h2><p>현재 연결된 주문 방법이 없습니다.</p>${menuEntry}</section>`);
+   openModal(`<section data-unavailable-store-id="${escapeHtml(storeId)}"><h2 id="modalTitle">${escapeHtml(noOrderName)}</h2><p>현재 연결된 주문 방법이 없습니다.</p>${nativeStoreInformation({inquiryPhone:detail.inquiryPhone})}${menuEntry}</section>`);
    if(history.state?.daedongModal)history.replaceState(history.state,'',sharedStoreUrl);
    fxFinishOrderMethodReentry(orderMethodReentry);
    return true;
