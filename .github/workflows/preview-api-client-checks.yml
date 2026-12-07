@@ -16,20 +16,28 @@ jobs:
         run: |
           npm install --no-save --no-package-lock playwright@1.55.0
           npx playwright install --with-deps chromium
-      - name: Measure public preview and capture renderer timeline
+      - name: Capture matched profiles with deployed and candidate assets
         env:
           BASE_URL: https://preview.daedongmap.com
         run: |
-          result=0
-          node scripts/diagnose-hosted-mobile.mjs || result=$?
-          echo "Mobile test exit status: $result"
-          test -s hosted-mobile-timeline.json
+          mkdir -p artifacts baseline candidate
+          git fetch --depth=1 origin 006e2d395b57eb7ccbf5590712aa50daccdfe273 7dec12a2dc031c22fc1dc97b2858101f239d2d9f
+          for file in index.html app.js final-experience.js rc6-fixes.js store-service-info.js; do
+            git show 7dec12a2dc031c22fc1dc97b2858101f239d2d9f:"$file" > "baseline/$file"
+            git show 006e2d395b57eb7ccbf5590712aa50daccdfe273:"$file" > "candidate/$file"
+          done
+          for variant in baseline candidate; do
+            if node --version >/dev/null; then
+              result=0
+              MATJIDO_PROFILE_ASSETS="$PWD/$variant" node scripts/diagnose-hosted-mobile.mjs || result=$?
+              echo "$variant budget status: $result"
+              mkdir -p "artifacts/$variant"
+              mv hosted-mobile-timeline.json hosted-mobile-cpu.json browser-customer-performance-budget-report.json "artifacts/$variant/"
+            fi
+          done
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: hosted-mobile-timeline
+          name: hosted-comparison
           retention-days: 3
-          path: |
-            hosted-mobile-timeline.json
-            hosted-mobile-cpu.json
-            browser-customer-performance-budget-report.json
+          path: artifacts/

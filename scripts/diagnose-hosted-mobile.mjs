@@ -118,6 +118,17 @@ await context.addInitScript(() => {
 });
 await context.route('**/api/events', (route) => route.fulfill({status: 204, body: ''}));
 
+if (process.env.MATJIDO_PROFILE_ASSETS) {
+  const files = new Set(['index.html','app.js','final-experience.js','rc6-fixes.js','store-service-info.js']);
+  await context.route(url => url.origin === new URL(baseURL).origin &&
+    (url.pathname === '/' || files.has(url.pathname.slice(1))), async route => {
+    const pathname = new URL(route.request().url()).pathname;
+    const filename = pathname === '/' ? 'index.html' : pathname.slice(1);
+    const type = filename.endsWith('.html') ? 'text/html' : 'text/javascript';
+    const content = fs.readFileSync(path.join(process.env.MATJIDO_PROFILE_ASSETS, filename));
+    await route.fulfill({status: 200, contentType: type + '; charset=utf-8', body: content});
+  });
+}
 const page = await context.newPage();
 const cdp = await context.newCDPSession(page);
 await cdp.send('Network.emulateNetworkConditions', {
