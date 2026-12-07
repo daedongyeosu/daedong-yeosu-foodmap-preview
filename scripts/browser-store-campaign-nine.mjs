@@ -30,7 +30,8 @@ const tamnaneunHiddenStoreIds = [
   '9e0a2da7ddfa3d93',
 ];
 const gwihanWungcheonHiddenStoreIds = ['338efafbb9ecf571', '66e43657703c868c'];
-const customerHiddenStoreIds = [...tamnaneunHiddenStoreIds, ...gwihanWungcheonHiddenStoreIds];
+const orderAppPhotoHiddenCampaignIds = ['ff4065c9a9506f66'];
+const customerHiddenStoreIds = [...tamnaneunHiddenStoreIds, ...gwihanWungcheonHiddenStoreIds, ...orderAppPhotoHiddenCampaignIds];
 const bannerTargets = JSON.parse(fs.readFileSync(new URL('../data/banner-targets.json', import.meta.url), 'utf8'));
 const food14Plus3Ads = ['18', '19', '20'].map(key => ({
   url: bannerTargets[key].notionUrl, image: bannerTargets[key].image,
