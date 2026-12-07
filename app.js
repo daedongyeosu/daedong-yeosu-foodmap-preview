@@ -425,7 +425,7 @@ const APP_META = {
   ddangyo: {label: '땡겨요', icon: 'assets/ddangyo-v7.png'},
   ondongne: {label: '온동네', icon: 'assets/ondongne.png'},
   brand: {label: '브랜드앱', icon: 'images/momstouch.jpg'},
-  phone: {label: '전화주문', icon: '☎'},
+  phone: {label: '전화주문', icon: 'assets/ui/phone.svg'},
   chak: {label: 'CHAK 지역상품권', icon: '💳'},
   naver: {label: '네이버지도', icon: '🗺️'},
   naver_order: {label: '네이버 주문', icon: '🏪'},
@@ -2338,6 +2338,7 @@ function openNotifications() {
 function appIcon(key, cls = '') {
   const meta = APP_META[key]; if (!meta) return '';
   if (EXTERNAL_APP_KEYS.includes(key)) return `<span class="${escapeHtml(`${cls} external-app-text-mark`.trim())}" aria-label="${escapeHtml(meta.label)}">${escapeHtml(meta.label)}</span>`;
+  if (key === 'direct') return `<svg class="${escapeHtml(cls)}" width="30" height="30" viewBox="0 0 24 24" aria-hidden="true"><use href="assets/ui/ui-icons.svg#store"></use></svg>`;
   const compactHomeIcon = ['mukkebi','ddangyo'].includes(key)
     ? document.querySelector(`[data-order-key="${key}"] img`)?.getAttribute('src')
     : '';

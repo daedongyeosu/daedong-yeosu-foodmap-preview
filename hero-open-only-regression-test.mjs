@@ -28,11 +28,13 @@ assert.match(rc6, /function rc6HeroSpecialFooter\(\)/);
 assert.match(rc6, /여수 지역 소식 · 자세히 보기/);
 assert.match(rc6, /class="rc6-hero-order-method"/);
 const allMethods = ['direct', 'ondongne', 'mukkebi', 'ddangyo', 'phone'];
+const externalMethods = ['yogiyo', 'coupang', 'baemin'];
 const disabledMethods = new Set();
 const heroContext = vm.createContext({
   document: {querySelector: selector => ({disabled: disabledMethods.has(selector.split('"')[1])})},
   storeHasChannel: (store, key) => store.channels.includes(key),
-  APP_META: Object.fromEntries(allMethods.map(key => [key, {label: key}])),
+  APP_META: Object.fromEntries([...allMethods, ...externalMethods].map(key => [key, {label: key}])),
+  EXTERNAL_APP_KEYS: externalMethods,
   fxBrandByStore: new Map(),
   appIcon: () => '',
   escapeHtml: value => value
@@ -44,6 +46,14 @@ vm.runInContext(channelRules.join('\n') + '\n' + eligibility, heroContext);
 const localStore = {id: 'local', channels: ['mukkebi', 'ddangyo', 'phone']};
 assert.equal(heroContext.rc6HeroHasRequiredChannels(localStore), true);
 assert.doesNotMatch(heroContext.rc6HeroOrderFooter(localStore), /direct|ondongne/);
+assert.doesNotMatch(heroContext.rc6HeroOrderFooter(localStore), /order-app-icons/);
+const withExternal = heroContext.rc6HeroOrderFooter({
+  id: 'external',
+  channels: ['mukkebi', 'ddangyo', 'phone', 'baemin', 'yogiyo']
+});
+assert.match(withExternal, /<b>mukkebi<\/b>.*<b>ddangyo<\/b>.*<b>phone<\/b>.*yogiyo\.png.*<b>yogiyo<\/b>.*baemin\.png.*<b>baemin<\/b>/);
+assert.doesNotMatch(withExternal, /coupang/);
+assert.match(withExternal, /--rc6-mobile-order-count:3/);
 const registeredStore = {id: 'registered', channels: allMethods};
 assert.match(heroContext.rc6HeroOrderFooter(registeredStore), /<b>direct<\/b>.*<b>ondongne<\/b>/);
 assert.equal(heroContext.rc6HeroHasRequiredChannels({channels: []}), false);
