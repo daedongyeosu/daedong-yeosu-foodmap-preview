@@ -93,6 +93,11 @@
   font-weight: 900;
   overflow-wrap: anywhere;
 }
+@media (max-width: 520px) {
+  .store-detail .local-detail-routes {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
 .rc3-order-methods-inline-head {
   display: flex;
   justify-content: flex-end;
@@ -150,6 +155,17 @@
 }
 .order-methods-list [data-rc3-external-route] > * {
   pointer-events: none !important;
+}
+.rc3-order-app-name {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.rc3-order-app-name .detail-route-icon {
+  flex: none;
+  width: 32px;
+  height: 32px;
+  object-fit: contain;
 }
 .order-methods-sheet .brand-store-actions { margin-top: 9px; }
 

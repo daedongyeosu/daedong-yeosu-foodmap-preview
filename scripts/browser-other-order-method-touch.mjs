@@ -196,8 +196,12 @@ async function checkStore(storeName, screenshotName, {nativeResume = false} = {}
   const heading = page.locator('#modal:not([hidden]) .local-detail-routes > .detail-order-store-name');
   await check(
     heading.evaluate((element, expectedName) => element.textContent.trim() === expectedName
-      && element === element.parentElement.firstElementChild, storeName),
+      && element.parentElement.firstElementChild === element, storeName),
     `${storeName} 주문 경로의 첫 항목 위에 해당 가게 상호 표시`
+  );
+  await check(
+    heading.evaluate(element => getComputedStyle(element.parentElement).gridTemplateColumns.trim().split(/\s+/).length === 1),
+    `${storeName} 휴대폰에서 기본 주문방법을 한 줄에 하나씩 표시`
   );
   const layout = await trigger.evaluate(element => {
     const span = element.querySelector('span');
@@ -237,6 +241,14 @@ async function checkStore(storeName, screenshotName, {nativeResume = false} = {}
   await check(
     Promise.resolve(routes.join(',') === 'yogiyo,coupang,baemin'),
     `${storeName} 요기요·쿠팡이츠·배달의민족 순서대로 표시`
+  );
+  await check(
+    expanded.locator('.rc3-order-app-name').evaluateAll(elements => elements.length === 3
+      && elements.every(element => element.firstElementChild?.tagName === 'IMG'
+        && element.firstElementChild.getAttribute('src')?.endsWith(
+          `/${element.closest('[data-rc3-external-route]').dataset.rc3ExternalRoute}.png`
+        ))),
+    `${storeName} 앱 이름 앞에 각 주문앱 로고 표시`
   );
   await check(
     expanded.textContent().then(text => !text.includes(storeName) && !text.includes('선택한 가게')),

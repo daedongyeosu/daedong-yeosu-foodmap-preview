@@ -357,11 +357,17 @@ fxOpenPhoneConfirm = async function rc3OpenPhoneConfirm(id) {
   history.replaceState({...history.state, storeId: String(store.id)}, '');
 };
 
+const RC3_EXTERNAL_ORDER_LOGOS = Object.freeze({
+  yogiyo: 'assets/order-app-icons/yogiyo.png',
+  coupang: 'assets/order-app-icons/coupang.png',
+  baemin: 'assets/order-app-icons/baemin.png'
+});
+
 function rc3RouteButton(store, route) {
-  if (['yogiyo', 'coupang', 'baemin'].includes(route.key)) {
+  if (Object.hasOwn(RC3_EXTERNAL_ORDER_LOGOS, route.key)) {
     const lat = Number.isFinite(Number(store?.lat)) ? String(store.lat) : '';
     const lng = Number.isFinite(Number(store?.lng)) ? String(store.lng) : '';
-    return `<button type="button" class="detail-route external-text-route" data-rc3-external-route="${escapeHtml(route.key)}" data-rc3-external-href="${escapeHtml(safeHref(route.url))}" data-store-id="${escapeHtml(store.id)}" data-store-lat="${escapeHtml(lat)}" data-store-lng="${escapeHtml(lng)}" onclick="return window.daedongActivateExternalOrderRouteFallback ? window.daedongActivateExternalOrderRouteFallback(this, event) : false"><span>${escapeHtml(route.name)}</span><b>›</b></button>`;
+    return `<button type="button" class="detail-route external-text-route" data-rc3-external-route="${escapeHtml(route.key)}" data-rc3-external-href="${escapeHtml(safeHref(route.url))}" data-store-id="${escapeHtml(store.id)}" data-store-lat="${escapeHtml(lat)}" data-store-lng="${escapeHtml(lng)}" onclick="return window.daedongActivateExternalOrderRouteFallback ? window.daedongActivateExternalOrderRouteFallback(this, event) : false"><span class="rc3-order-app-name"><img class="detail-route-icon" src="${RC3_EXTERNAL_ORDER_LOGOS[route.key]}" width="32" height="32" alt=""><span>${escapeHtml(route.name)}</span></span><b>›</b></button>`;
   }
   return `<a class="detail-route" href="${escapeHtml(route.url)}" target="_blank" rel="noopener" data-route-key="${escapeHtml(route.key)}">${appIcon(route.key, 'detail-route-icon')}<span>${escapeHtml(route.name)}</span><b>›</b></a>`;
 }
