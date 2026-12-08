@@ -1560,6 +1560,66 @@
           "links": {
             "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=14673536&menuDetail_shopNo=14673536&menuDetail_menuNo=205715539&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1"
           }
+        },
+        "baemin-14673536-205739873": {
+          "name": "디카페인 아샷추",
+          "links": {
+            "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=14673536&menuDetail_shopNo=14673536&menuDetail_menuNo=205739873&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1"
+          }
+        },
+        "baemin-14673536-230642674": {
+          "name": "디카페인 레샷추",
+          "links": {
+            "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=14673536&menuDetail_shopNo=14673536&menuDetail_menuNo=230642674&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1"
+          }
+        },
+        "baemin-14673536-205745135": {
+          "name": "디카페인 콜드브루라떼",
+          "links": {
+            "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=14673536&menuDetail_shopNo=14673536&menuDetail_menuNo=205745135&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1"
+          }
+        },
+        "baemin-14673536-205747766": {
+          "name": "디카페인 바닐라크림콜드브루",
+          "links": {
+            "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=14673536&menuDetail_shopNo=14673536&menuDetail_menuNo=205747766&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1"
+          }
+        },
+        "baemin-14673536-205750397": {
+          "name": "디카페인 헤이즐넛크림콜드브루",
+          "links": {
+            "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=14673536&menuDetail_shopNo=14673536&menuDetail_menuNo=205750397&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1"
+          }
+        },
+        "baemin-14673536-208151851": {
+          "name": "디카페인 에스프레소쉐이크",
+          "links": {
+            "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=14673536&menuDetail_shopNo=14673536&menuDetail_menuNo=208151851&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1"
+          }
+        },
+        "baemin-14673536-196129662": {
+          "name": "(아이스)저당 바닐라딥라떼",
+          "links": {
+            "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=14673536&menuDetail_shopNo=14673536&menuDetail_menuNo=196129662&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1"
+          }
+        },
+        "baemin-14673536-196129665": {
+          "name": "(핫)저당 믹스커피",
+          "links": {
+            "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=14673536&menuDetail_shopNo=14673536&menuDetail_menuNo=196129665&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1"
+          }
+        },
+        "baemin-14673536-196129666": {
+          "name": "(아이스)저당 코코넛라떼",
+          "links": {
+            "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=14673536&menuDetail_shopNo=14673536&menuDetail_menuNo=196129666&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1"
+          }
+        },
+        "baemin-14673536-196129667": {
+          "name": "(핫)저당 코코넛라떼",
+          "links": {
+            "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=14673536&menuDetail_shopNo=14673536&menuDetail_menuNo=196129667&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1"
+          }
         }
       }
     },
@@ -6537,6 +6597,18 @@
           "links": {
             "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=13846174&menuDetail_shopNo=13846174&menuDetail_menuNo=109733066&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1"
           }
+        },
+        "baemin-13846174-153005292": {
+          "name": "HOT후라이드 윙",
+          "links": {
+            "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=13846174&menuDetail_shopNo=13846174&menuDetail_menuNo=153005292&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1"
+          }
+        },
+        "baemin-13846174-153006916": {
+          "name": "HOT후라이드 스틱",
+          "links": {
+            "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=13846174&menuDetail_shopNo=13846174&menuDetail_menuNo=153006916&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1"
+          }
         }
       }
     },
@@ -8228,6 +8300,102 @@
           "name": "디카페인 (아이스)카페모카",
           "links": {
             "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=14922682&menuDetail_shopNo=14922682&menuDetail_menuNo=231530885&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1"
+          }
+        },
+        "baemin-14922682-231530886": {
+          "name": "디카페인(핫)카페모카",
+          "links": {
+            "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=14922682&menuDetail_shopNo=14922682&menuDetail_menuNo=231530886&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1"
+          }
+        },
+        "baemin-14922682-231530897": {
+          "name": "디카페인 아샷추",
+          "links": {
+            "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=14922682&menuDetail_shopNo=14922682&menuDetail_menuNo=231530897&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1"
+          }
+        },
+        "baemin-14922682-231530898": {
+          "name": "디카페인 레샷추",
+          "links": {
+            "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=14922682&menuDetail_shopNo=14922682&menuDetail_menuNo=231530898&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1"
+          }
+        },
+        "baemin-14922682-231530900": {
+          "name": "디카페인 콜드브루라떼",
+          "links": {
+            "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=14922682&menuDetail_shopNo=14922682&menuDetail_menuNo=231530900&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1"
+          }
+        },
+        "baemin-14922682-231530901": {
+          "name": "디카페인 바닐라크림콜드브루",
+          "links": {
+            "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=14922682&menuDetail_shopNo=14922682&menuDetail_menuNo=231530901&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1"
+          }
+        },
+        "baemin-14922682-231530902": {
+          "name": "디카페인 헤이즐넛크림콜드브루",
+          "links": {
+            "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=14922682&menuDetail_shopNo=14922682&menuDetail_menuNo=231530902&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1"
+          }
+        },
+        "baemin-14922682-231530903": {
+          "name": "디카페인 에스프레소쉐이크",
+          "links": {
+            "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=14922682&menuDetail_shopNo=14922682&menuDetail_menuNo=231530903&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1"
+          }
+        },
+        "baemin-14922682-231530904": {
+          "name": "(아이스)저당 바닐라딥라떼",
+          "links": {
+            "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=14922682&menuDetail_shopNo=14922682&menuDetail_menuNo=231530904&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1"
+          }
+        },
+        "baemin-14922682-231530905": {
+          "name": "(핫)저당 바닐라딥라떼",
+          "links": {
+            "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=14922682&menuDetail_shopNo=14922682&menuDetail_menuNo=231530905&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1"
+          }
+        },
+        "baemin-14922682-231530908": {
+          "name": "(아이스)저당 믹스커피",
+          "links": {
+            "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=14922682&menuDetail_shopNo=14922682&menuDetail_menuNo=231530908&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1"
+          }
+        },
+        "baemin-14922682-231530910": {
+          "name": "(아이스)저당 코코넛라떼",
+          "links": {
+            "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=14922682&menuDetail_shopNo=14922682&menuDetail_menuNo=231530910&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1"
+          }
+        },
+        "baemin-14922682-231530911": {
+          "name": "(핫)저당 코코넛라떼",
+          "links": {
+            "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=14922682&menuDetail_shopNo=14922682&menuDetail_menuNo=231530911&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1"
+          }
+        },
+        "baemin-14922682-231530912": {
+          "name": "(아이스)저당 카페모카",
+          "links": {
+            "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=14922682&menuDetail_shopNo=14922682&menuDetail_menuNo=231530912&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1"
+          }
+        },
+        "baemin-14922682-231530913": {
+          "name": "(핫)저당 카페모카",
+          "links": {
+            "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=14922682&menuDetail_shopNo=14922682&menuDetail_menuNo=231530913&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1"
+          }
+        },
+        "baemin-14922682-231530915": {
+          "name": "(아이스)저당 초코라떼",
+          "links": {
+            "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=14922682&menuDetail_shopNo=14922682&menuDetail_menuNo=231530915&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1"
+          }
+        },
+        "baemin-14922682-231530916": {
+          "name": "(핫)저당 초코라떼",
+          "links": {
+            "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=14922682&menuDetail_shopNo=14922682&menuDetail_menuNo=231530916&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1"
           }
         }
       }
@@ -10291,6 +10459,66 @@
           "links": {
             "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=14561927&menuDetail_shopNo=14561927&menuDetail_menuNo=205704863&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1"
           }
+        },
+        "baemin-14561927-230642547": {
+          "name": "디카페인 레샷추",
+          "links": {
+            "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=14561927&menuDetail_shopNo=14561927&menuDetail_menuNo=230642547&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1"
+          }
+        },
+        "baemin-14561927-205744988": {
+          "name": "디카페인 콜드브루라떼",
+          "links": {
+            "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=14561927&menuDetail_shopNo=14561927&menuDetail_menuNo=205744988&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1"
+          }
+        },
+        "baemin-14561927-205747619": {
+          "name": "디카페인 바닐라크림콜드브루",
+          "links": {
+            "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=14561927&menuDetail_shopNo=14561927&menuDetail_menuNo=205747619&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1"
+          }
+        },
+        "baemin-14561927-205750250": {
+          "name": "디카페인 헤이즐넛크림콜드브루",
+          "links": {
+            "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=14561927&menuDetail_shopNo=14561927&menuDetail_menuNo=205750250&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1"
+          }
+        },
+        "baemin-14561927-208151723": {
+          "name": "디카페인 에스프레소쉐이크",
+          "links": {
+            "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=14561927&menuDetail_shopNo=14561927&menuDetail_menuNo=208151723&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1"
+          }
+        },
+        "baemin-14561927-185129583": {
+          "name": "(아이스)저당 바닐라딥라떼",
+          "links": {
+            "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=14561927&menuDetail_shopNo=14561927&menuDetail_menuNo=185129583&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1"
+          }
+        },
+        "baemin-14561927-185129587": {
+          "name": "(아이스)저당 코코넛라떼",
+          "links": {
+            "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=14561927&menuDetail_shopNo=14561927&menuDetail_menuNo=185129587&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1"
+          }
+        },
+        "baemin-14561927-185129589": {
+          "name": "(핫)저당 코코넛라떼",
+          "links": {
+            "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=14561927&menuDetail_shopNo=14561927&menuDetail_menuNo=185129589&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1"
+          }
+        },
+        "baemin-14561927-185129591": {
+          "name": "(아이스)저당 카페모카",
+          "links": {
+            "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=14561927&menuDetail_shopNo=14561927&menuDetail_menuNo=185129591&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1"
+          }
+        },
+        "baemin-14561927-185129592": {
+          "name": "(핫)저당 카페모카",
+          "links": {
+            "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=14561927&menuDetail_shopNo=14561927&menuDetail_menuNo=185129592&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1"
+          }
         }
       }
     },
@@ -12205,6 +12433,24 @@
           "links": {
             "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=14710741&menuDetail_shopNo=14710741&menuDetail_menuNo=200305147&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1"
           }
+        },
+        "baemin-14710741-200305151": {
+          "name": "토네이도더블초코",
+          "links": {
+            "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=14710741&menuDetail_shopNo=14710741&menuDetail_menuNo=200305151&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1"
+          }
+        },
+        "baemin-14710741-200305152": {
+          "name": "토네이도초코쿠키",
+          "links": {
+            "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=14710741&menuDetail_shopNo=14710741&menuDetail_menuNo=200305152&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1"
+          }
+        },
+        "baemin-14710741-200305153": {
+          "name": "토네이도스트로베리",
+          "links": {
+            "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=14710741&menuDetail_shopNo=14710741&menuDetail_menuNo=200305153&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1"
+          }
         }
       }
     },
@@ -13273,6 +13519,36 @@
           "links": {
             "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=13815396&menuDetail_shopNo=13815396&menuDetail_menuNo=208150210&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1"
           }
+        },
+        "baemin-13815396-182575256": {
+          "name": "(아이스)저당 바닐라딥라떼",
+          "links": {
+            "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=13815396&menuDetail_shopNo=13815396&menuDetail_menuNo=182575256&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1"
+          }
+        },
+        "baemin-13815396-182584699": {
+          "name": "(핫)저당 바닐라딥라떼",
+          "links": {
+            "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=13815396&menuDetail_shopNo=13815396&menuDetail_menuNo=182584699&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1"
+          }
+        },
+        "baemin-13815396-182579724": {
+          "name": "(아이스)저당 믹스커피",
+          "links": {
+            "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=13815396&menuDetail_shopNo=13815396&menuDetail_menuNo=182579724&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1"
+          }
+        },
+        "baemin-13815396-182597043": {
+          "name": "(핫)저당 코코넛라떼",
+          "links": {
+            "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=13815396&menuDetail_shopNo=13815396&menuDetail_menuNo=182597043&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1"
+          }
+        },
+        "baemin-13815396-182624299": {
+          "name": "(핫)저당 초코라떼",
+          "links": {
+            "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=13815396&menuDetail_shopNo=13815396&menuDetail_menuNo=182624299&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1"
+          }
         }
       }
     },
@@ -13758,6 +14034,108 @@
           "name": "디카페인(아이스)아인슈페너",
           "links": {
             "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=13959981&menuDetail_shopNo=13959981&menuDetail_menuNo=205714521&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1"
+          }
+        },
+        "baemin-13959981-205738855": {
+          "name": "디카페인 아샷추",
+          "links": {
+            "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=13959981&menuDetail_shopNo=13959981&menuDetail_menuNo=205738855&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1"
+          }
+        },
+        "baemin-13959981-230641694": {
+          "name": "디카페인 레샷추",
+          "links": {
+            "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=13959981&menuDetail_shopNo=13959981&menuDetail_menuNo=230641694&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1"
+          }
+        },
+        "baemin-13959981-205744117": {
+          "name": "디카페인 콜드브루라떼",
+          "links": {
+            "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=13959981&menuDetail_shopNo=13959981&menuDetail_menuNo=205744117&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1"
+          }
+        },
+        "baemin-13959981-205746748": {
+          "name": "디카페인 바닐라크림콜드브루",
+          "links": {
+            "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=13959981&menuDetail_shopNo=13959981&menuDetail_menuNo=205746748&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1"
+          }
+        },
+        "baemin-13959981-208150859": {
+          "name": "디카페인 에스프레소쉐이크",
+          "links": {
+            "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=13959981&menuDetail_shopNo=13959981&menuDetail_menuNo=208150859&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1"
+          }
+        },
+        "baemin-13959981-182584962": {
+          "name": "(핫)저당 바닐라딥라떼",
+          "links": {
+            "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=13959981&menuDetail_shopNo=13959981&menuDetail_menuNo=182584962&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1"
+          }
+        },
+        "baemin-13959981-182579987": {
+          "name": "(아이스)저당 믹스커피",
+          "links": {
+            "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=13959981&menuDetail_shopNo=13959981&menuDetail_menuNo=182579987&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1"
+          }
+        },
+        "baemin-13959981-182588898": {
+          "name": "(핫)저당 믹스커피",
+          "links": {
+            "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=13959981&menuDetail_shopNo=13959981&menuDetail_menuNo=182588898&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1"
+          }
+        },
+        "baemin-13959981-182593576": {
+          "name": "(아이스)저당 코코넛라떼",
+          "links": {
+            "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=13959981&menuDetail_shopNo=13959981&menuDetail_menuNo=182593576&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1"
+          }
+        },
+        "baemin-13959981-182597306": {
+          "name": "(핫)저당 코코넛라떼",
+          "links": {
+            "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=13959981&menuDetail_shopNo=13959981&menuDetail_menuNo=182597306&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1"
+          }
+        },
+        "baemin-13959981-182602332": {
+          "name": "(아이스)저당 카페모카",
+          "links": {
+            "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=13959981&menuDetail_shopNo=13959981&menuDetail_menuNo=182602332&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1"
+          }
+        },
+        "baemin-13959981-182606445": {
+          "name": "(핫)저당 카페모카",
+          "links": {
+            "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=13959981&menuDetail_shopNo=13959981&menuDetail_menuNo=182606445&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1"
+          }
+        },
+        "baemin-13959981-182621989": {
+          "name": "(아이스)저당 초코라떼",
+          "links": {
+            "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=13959981&menuDetail_shopNo=13959981&menuDetail_menuNo=182621989&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1"
+          }
+        },
+        "baemin-13959981-182624562": {
+          "name": "(핫)저당 초코라떼",
+          "links": {
+            "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=13959981&menuDetail_shopNo=13959981&menuDetail_menuNo=182624562&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1"
+          }
+        },
+        "baemin-13959981-182627135": {
+          "name": "(아이스)저당 말차라떼",
+          "links": {
+            "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=13959981&menuDetail_shopNo=13959981&menuDetail_menuNo=182627135&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1"
+          }
+        },
+        "baemin-13959981-182633176": {
+          "name": "(핫)저당 말차라떼",
+          "links": {
+            "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=13959981&menuDetail_shopNo=13959981&menuDetail_menuNo=182633176&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1"
+          }
+        },
+        "baemin-13959981-231862062": {
+          "name": "(아이스)저당 미숫가루라떼",
+          "links": {
+            "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=13959981&menuDetail_shopNo=13959981&menuDetail_menuNo=231862062&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1"
           }
         }
       }
