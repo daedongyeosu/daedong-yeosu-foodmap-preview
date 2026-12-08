@@ -1216,6 +1216,42 @@
           "links": {
             "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=14906287&menuDetail_shopNo=14906287&menuDetail_menuNo=229062723&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1"
           }
+        },
+        "baemin-14906287-229062724": {
+          "name": "아스파라거스",
+          "links": {
+            "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=14906287&menuDetail_shopNo=14906287&menuDetail_menuNo=229062724&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1"
+          }
+        },
+        "baemin-14906287-229062725": {
+          "name": "팽이버섯말이",
+          "links": {
+            "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=14906287&menuDetail_shopNo=14906287&menuDetail_menuNo=229062725&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1"
+          }
+        },
+        "baemin-14906287-229062726": {
+          "name": "민치꼬치",
+          "links": {
+            "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=14906287&menuDetail_shopNo=14906287&menuDetail_menuNo=229062726&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1"
+          }
+        },
+        "baemin-14906287-229062727": {
+          "name": "깻잎말이꼬치",
+          "links": {
+            "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=14906287&menuDetail_shopNo=14906287&menuDetail_menuNo=229062727&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1"
+          }
+        },
+        "baemin-14906287-229062728": {
+          "name": "매운날개꼬치",
+          "links": {
+            "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=14906287&menuDetail_shopNo=14906287&menuDetail_menuNo=229062728&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1"
+          }
+        },
+        "baemin-14906287-229062729": {
+          "name": "시샤모구이&쥐포구이",
+          "links": {
+            "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=14906287&menuDetail_shopNo=14906287&menuDetail_menuNo=229062729&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1"
+          }
         }
       }
     },
@@ -1942,6 +1978,36 @@
           "links": {
             "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=14979678&menuDetail_shopNo=14979678&menuDetail_menuNo=240283042&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1"
           }
+        },
+        "baemin-14979678-240283043": {
+          "name": "(핫)알찬 옥수수팝 라떼",
+          "links": {
+            "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=14979678&menuDetail_shopNo=14979678&menuDetail_menuNo=240283043&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1"
+          }
+        },
+        "baemin-14979678-240283044": {
+          "name": "(아이스)알찬 옥수수팝 라떼",
+          "links": {
+            "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=14979678&menuDetail_shopNo=14979678&menuDetail_menuNo=240283044&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1"
+          }
+        },
+        "baemin-14979678-240283045": {
+          "name": "알찬 옥수수 치즈팝콘 쉐이키",
+          "links": {
+            "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=14979678&menuDetail_shopNo=14979678&menuDetail_menuNo=240283045&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1"
+          }
+        },
+        "baemin-14979678-240283046": {
+          "name": "옥수수 모찌 크림샌드",
+          "links": {
+            "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=14979678&menuDetail_shopNo=14979678&menuDetail_menuNo=240283046&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1"
+          }
+        },
+        "baemin-14979678-240283047": {
+          "name": "화이트치즈팝콘",
+          "links": {
+            "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=14979678&menuDetail_shopNo=14979678&menuDetail_menuNo=240283047&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1"
+          }
         }
       }
     },
@@ -2037,6 +2103,42 @@
           "name": "프렌치 햄치즈 세트",
           "links": {
             "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=14820388&menuDetail_shopNo=14820388&menuDetail_menuNo=219902193&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1"
+          }
+        },
+        "baemin-14820388-219902194": {
+          "name": "스크램블 햄치즈 세트",
+          "links": {
+            "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=14820388&menuDetail_shopNo=14820388&menuDetail_menuNo=219902194&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1"
+          }
+        },
+        "baemin-14820388-219902195": {
+          "name": "스크램블 베이컨 세트",
+          "links": {
+            "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=14820388&menuDetail_shopNo=14820388&menuDetail_menuNo=219902195&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1"
+          }
+        },
+        "baemin-14820388-219902196": {
+          "name": "리얼 양념치킨 세트",
+          "links": {
+            "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=14820388&menuDetail_shopNo=14820388&menuDetail_menuNo=219902196&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1"
+          }
+        },
+        "baemin-14820388-219902197": {
+          "name": "감자 스페셜 세트",
+          "links": {
+            "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=14820388&menuDetail_shopNo=14820388&menuDetail_menuNo=219902197&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1"
+          }
+        },
+        "baemin-14820388-219902198": {
+          "name": "햄치즈 토스트 세트",
+          "links": {
+            "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=14820388&menuDetail_shopNo=14820388&menuDetail_menuNo=219902198&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1"
+          }
+        },
+        "baemin-14820388-219902199": {
+          "name": "햄스페셜 토스트 세트",
+          "links": {
+            "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=14820388&menuDetail_shopNo=14820388&menuDetail_menuNo=219902199&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1"
           }
         }
       }
@@ -2187,6 +2289,30 @@
           "name": "팽이버섯말이",
           "links": {
             "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=14905769&menuDetail_shopNo=14905769&menuDetail_menuNo=229057579&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1"
+          }
+        },
+        "baemin-14905769-229057582": {
+          "name": "매운날개꼬치",
+          "links": {
+            "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=14905769&menuDetail_shopNo=14905769&menuDetail_menuNo=229057582&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1"
+          }
+        },
+        "baemin-14905769-229057583": {
+          "name": "시샤모구이&쥐포구이",
+          "links": {
+            "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=14905769&menuDetail_shopNo=14905769&menuDetail_menuNo=229057583&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1"
+          }
+        },
+        "baemin-14905769-229057592": {
+          "name": "새우볼 튀김 꼬치",
+          "links": {
+            "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=14905769&menuDetail_shopNo=14905769&menuDetail_menuNo=229057592&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1"
+          }
+        },
+        "baemin-14905769-229057595": {
+          "name": "닭발볶음",
+          "links": {
+            "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=14905769&menuDetail_shopNo=14905769&menuDetail_menuNo=229057595&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1"
           }
         }
       }
@@ -2425,6 +2551,42 @@
           "links": {
             "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=14906748&menuDetail_shopNo=14906748&menuDetail_menuNo=229130656&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1"
           }
+        },
+        "baemin-14906748-229130657": {
+          "name": "민치꼬치",
+          "links": {
+            "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=14906748&menuDetail_shopNo=14906748&menuDetail_menuNo=229130657&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1"
+          }
+        },
+        "baemin-14906748-229130658": {
+          "name": "깻잎말이꼬치",
+          "links": {
+            "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=14906748&menuDetail_shopNo=14906748&menuDetail_menuNo=229130658&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1"
+          }
+        },
+        "baemin-14906748-229130659": {
+          "name": "매운날개꼬치",
+          "links": {
+            "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=14906748&menuDetail_shopNo=14906748&menuDetail_menuNo=229130659&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1"
+          }
+        },
+        "baemin-14906748-229130660": {
+          "name": "시샤모구이&쥐포구이",
+          "links": {
+            "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=14906748&menuDetail_shopNo=14906748&menuDetail_menuNo=229130660&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1"
+          }
+        },
+        "baemin-14906748-229130669": {
+          "name": "새우볼 튀김 꼬치",
+          "links": {
+            "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=14906748&menuDetail_shopNo=14906748&menuDetail_menuNo=229130669&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1"
+          }
+        },
+        "baemin-14906748-229130672": {
+          "name": "닭발볶음",
+          "links": {
+            "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=14906748&menuDetail_shopNo=14906748&menuDetail_menuNo=229130672&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1"
+          }
         }
       }
     },
@@ -2532,6 +2694,42 @@
           "name": "프렌치 햄치즈 세트",
           "links": {
             "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=14821051&menuDetail_shopNo=14821051&menuDetail_menuNo=219960417&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1"
+          }
+        },
+        "baemin-14821051-219960418": {
+          "name": "스크램블 햄치즈 세트",
+          "links": {
+            "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=14821051&menuDetail_shopNo=14821051&menuDetail_menuNo=219960418&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1"
+          }
+        },
+        "baemin-14821051-219960419": {
+          "name": "스크램블 베이컨 세트",
+          "links": {
+            "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=14821051&menuDetail_shopNo=14821051&menuDetail_menuNo=219960419&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1"
+          }
+        },
+        "baemin-14821051-219960420": {
+          "name": "리얼 양념치킨 세트",
+          "links": {
+            "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=14821051&menuDetail_shopNo=14821051&menuDetail_menuNo=219960420&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1"
+          }
+        },
+        "baemin-14821051-219960421": {
+          "name": "감자 스페셜 세트",
+          "links": {
+            "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=14821051&menuDetail_shopNo=14821051&menuDetail_menuNo=219960421&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1"
+          }
+        },
+        "baemin-14821051-219960422": {
+          "name": "햄치즈 토스트 세트",
+          "links": {
+            "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=14821051&menuDetail_shopNo=14821051&menuDetail_menuNo=219960422&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1"
+          }
+        },
+        "baemin-14821051-219960423": {
+          "name": "햄스페셜 토스트 세트",
+          "links": {
+            "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=14821051&menuDetail_shopNo=14821051&menuDetail_menuNo=219960423&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1"
           }
         }
       }
@@ -2665,6 +2863,30 @@
           "links": {
             "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=13129286&menuDetail_shopNo=13129286&menuDetail_menuNo=207422626&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1"
           }
+        },
+        "baemin-13129286-179720514": {
+          "name": "프렌치 햄치즈 세트",
+          "links": {
+            "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=13129286&menuDetail_shopNo=13129286&menuDetail_menuNo=179720514&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1"
+          }
+        },
+        "baemin-13129286-175178885": {
+          "name": "스크램블 햄치즈 세트",
+          "links": {
+            "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=13129286&menuDetail_shopNo=13129286&menuDetail_menuNo=175178885&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1"
+          }
+        },
+        "baemin-13129286-166048224": {
+          "name": "감자 스페셜 세트",
+          "links": {
+            "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=13129286&menuDetail_shopNo=13129286&menuDetail_menuNo=166048224&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1"
+          }
+        },
+        "baemin-13129286-132806276": {
+          "name": "햄치즈 토스트 세트",
+          "links": {
+            "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=13129286&menuDetail_shopNo=13129286&menuDetail_menuNo=132806276&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1"
+          }
         }
       }
     },
@@ -2772,6 +2994,42 @@
           "name": "(아이스)영암고구마라떼",
           "links": {
             "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=14922682&menuDetail_shopNo=14922682&menuDetail_menuNo=240707093&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1"
+          }
+        },
+        "baemin-14922682-238108242": {
+          "name": "알찬 포도 에이드",
+          "links": {
+            "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=14922682&menuDetail_shopNo=14922682&menuDetail_menuNo=238108242&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1"
+          }
+        },
+        "baemin-14922682-238110289": {
+          "name": "알찬 포도 요거트 스무디",
+          "links": {
+            "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=14922682&menuDetail_shopNo=14922682&menuDetail_menuNo=238110289&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1"
+          }
+        },
+        "baemin-14922682-238112336": {
+          "name": "(핫)알찬 옥수수팝 라떼",
+          "links": {
+            "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=14922682&menuDetail_shopNo=14922682&menuDetail_menuNo=238112336&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1"
+          }
+        },
+        "baemin-14922682-238115133": {
+          "name": "(아이스)알찬 옥수수팝 라떼",
+          "links": {
+            "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=14922682&menuDetail_shopNo=14922682&menuDetail_menuNo=238115133&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1"
+          }
+        },
+        "baemin-14922682-238117180": {
+          "name": "알찬 옥수수 치즈팝콘 쉐이키",
+          "links": {
+            "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=14922682&menuDetail_shopNo=14922682&menuDetail_menuNo=238117180&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1"
+          }
+        },
+        "baemin-14922682-238119227": {
+          "name": "옥수수 모찌 크림샌드",
+          "links": {
+            "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=14922682&menuDetail_shopNo=14922682&menuDetail_menuNo=238119227&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1"
           }
         }
       }
@@ -3063,6 +3321,30 @@
           "links": {
             "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=14964933&menuDetail_shopNo=14964933&menuDetail_menuNo=238317300&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1"
           }
+        },
+        "baemin-14964933-238317301": {
+          "name": "치즈 떡볶이 3인분(비조리)",
+          "links": {
+            "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=14964933&menuDetail_shopNo=14964933&menuDetail_menuNo=238317301&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1"
+          }
+        },
+        "baemin-14964933-238317305": {
+          "name": "더블치즈 부대찌개 3인분(비조리)",
+          "links": {
+            "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=14964933&menuDetail_shopNo=14964933&menuDetail_menuNo=238317305&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1"
+          }
+        },
+        "baemin-14964933-238317306": {
+          "name": "부대찌개 식혜 세트(비조리)",
+          "links": {
+            "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=14964933&menuDetail_shopNo=14964933&menuDetail_menuNo=238317306&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1"
+          }
+        },
+        "baemin-14964933-238317307": {
+          "name": "부대찌개 주먹밥 세트(비조리)",
+          "links": {
+            "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=14964933&menuDetail_shopNo=14964933&menuDetail_menuNo=238317307&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1"
+          }
         }
       }
     },
@@ -3176,6 +3458,42 @@
           "name": "새우볼 튀김 꼬치",
           "links": {
             "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=14904497&menuDetail_shopNo=14904497&menuDetail_menuNo=228890035&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1"
+          }
+        },
+        "baemin-14904497-228890038": {
+          "name": "닭발볶음",
+          "links": {
+            "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=14904497&menuDetail_shopNo=14904497&menuDetail_menuNo=228890038&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1"
+          }
+        },
+        "baemin-14904497-228890039": {
+          "name": "치즈닭갈비",
+          "links": {
+            "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=14904497&menuDetail_shopNo=14904497&menuDetail_menuNo=228890039&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1"
+          }
+        },
+        "baemin-14904497-228890041": {
+          "name": "골뱅이무침&쫄면",
+          "links": {
+            "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=14904497&menuDetail_shopNo=14904497&menuDetail_menuNo=228890041&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1"
+          }
+        },
+        "baemin-14904497-228890042": {
+          "name": "돈꼬츠어묵탕",
+          "links": {
+            "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=14904497&menuDetail_shopNo=14904497&menuDetail_menuNo=228890042&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1"
+          }
+        },
+        "baemin-14904497-228890043": {
+          "name": "매콤해물듬뿍어묵탕",
+          "links": {
+            "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=14904497&menuDetail_shopNo=14904497&menuDetail_menuNo=228890043&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1"
+          }
+        },
+        "baemin-14904497-228890045": {
+          "name": "부대찌개",
+          "links": {
+            "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=14904497&menuDetail_shopNo=14904497&menuDetail_menuNo=228890045&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1"
           }
         }
       }
@@ -3382,6 +3700,42 @@
           "name": "아그작딥라떼",
           "links": {
             "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=14561927&menuDetail_shopNo=14561927&menuDetail_menuNo=240130510&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1"
+          }
+        },
+        "baemin-14561927-238107771": {
+          "name": "알찬 포도 에이드",
+          "links": {
+            "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=14561927&menuDetail_shopNo=14561927&menuDetail_menuNo=238107771&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1"
+          }
+        },
+        "baemin-14561927-238109818": {
+          "name": "알찬 포도 요거트 스무디",
+          "links": {
+            "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=14561927&menuDetail_shopNo=14561927&menuDetail_menuNo=238109818&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1"
+          }
+        },
+        "baemin-14561927-238111865": {
+          "name": "(핫)알찬 옥수수팝 라떼",
+          "links": {
+            "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=14561927&menuDetail_shopNo=14561927&menuDetail_menuNo=238111865&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1"
+          }
+        },
+        "baemin-14561927-238114662": {
+          "name": "(아이스)알찬 옥수수팝 라떼",
+          "links": {
+            "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=14561927&menuDetail_shopNo=14561927&menuDetail_menuNo=238114662&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1"
+          }
+        },
+        "baemin-14561927-238116709": {
+          "name": "알찬 옥수수 치즈팝콘 쉐이키",
+          "links": {
+            "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=14561927&menuDetail_shopNo=14561927&menuDetail_menuNo=238116709&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1"
+          }
+        },
+        "baemin-14561927-238118756": {
+          "name": "옥수수 모찌 크림샌드",
+          "links": {
+            "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=14561927&menuDetail_shopNo=14561927&menuDetail_menuNo=238118756&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1"
           }
         }
       }
@@ -3635,6 +3989,46 @@
           "links": {
             "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=14191975&menuDetail_shopNo=14191975&menuDetail_menuNo=221834173&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1"
           }
+        },
+        "baemin-14191975-221836731": {
+          "name": "Lessly) 블록팩 (아몬드봉봉)",
+          "links": {
+            "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=14191975&menuDetail_shopNo=14191975&menuDetail_menuNo=221836731&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1"
+          }
+        },
+        "baemin-14191975-221841939": {
+          "name": "Lessly) 블록팩 (민트초콜릿칩)",
+          "links": {
+            "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=14191975&menuDetail_shopNo=14191975&menuDetail_menuNo=221841939&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1"
+          }
+        },
+        "baemin-14191975-213949132": {
+          "name": "NEW 블록팩 (베리베리스트로베리)",
+          "links": {
+            "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=14191975&menuDetail_shopNo=14191975&menuDetail_menuNo=213949132&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1"
+          },
+          "displayName": "블록팩 (베리베리스트로베리)"
+        },
+        "baemin-14191975-213951690": {
+          "name": "NEW 블록팩 (레인보우샤베트)",
+          "links": {
+            "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=14191975&menuDetail_shopNo=14191975&menuDetail_menuNo=213951690&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1"
+          },
+          "displayName": "블록팩 (레인보우샤베트)"
+        },
+        "baemin-14191975-182974216": {
+          "name": "NEW 블록팩 (초콜릿)",
+          "links": {
+            "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=14191975&menuDetail_shopNo=14191975&menuDetail_menuNo=182974216&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1"
+          },
+          "displayName": "블록팩 (초콜릿)"
+        },
+        "baemin-14191975-172741763": {
+          "name": "NEW 블록팩 (이상한 나라의 솜사탕)",
+          "links": {
+            "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=14191975&menuDetail_shopNo=14191975&menuDetail_menuNo=172741763&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1"
+          },
+          "displayName": "블록팩 (이상한 나라의 솜사탕)"
         }
       }
     },
@@ -3748,6 +4142,42 @@
           "name": "팽이버섯말이",
           "links": {
             "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=14907936&menuDetail_shopNo=14907936&menuDetail_menuNo=229250304&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1"
+          }
+        },
+        "baemin-14907936-229250305": {
+          "name": "민치꼬치",
+          "links": {
+            "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=14907936&menuDetail_shopNo=14907936&menuDetail_menuNo=229250305&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1"
+          }
+        },
+        "baemin-14907936-229250306": {
+          "name": "깻잎말이꼬치",
+          "links": {
+            "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=14907936&menuDetail_shopNo=14907936&menuDetail_menuNo=229250306&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1"
+          }
+        },
+        "baemin-14907936-229250307": {
+          "name": "매운날개꼬치",
+          "links": {
+            "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=14907936&menuDetail_shopNo=14907936&menuDetail_menuNo=229250307&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1"
+          }
+        },
+        "baemin-14907936-229250308": {
+          "name": "시샤모구이&쥐포구이",
+          "links": {
+            "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=14907936&menuDetail_shopNo=14907936&menuDetail_menuNo=229250308&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1"
+          }
+        },
+        "baemin-14907936-229250317": {
+          "name": "새우볼 튀김 꼬치",
+          "links": {
+            "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=14907936&menuDetail_shopNo=14907936&menuDetail_menuNo=229250317&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1"
+          }
+        },
+        "baemin-14907936-229250320": {
+          "name": "닭발볶음",
+          "links": {
+            "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=14907936&menuDetail_shopNo=14907936&menuDetail_menuNo=229250320&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1"
           }
         }
       }
@@ -3863,6 +4293,42 @@
           "links": {
             "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=14710741&menuDetail_shopNo=14710741&menuDetail_menuNo=200305041&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1"
           }
+        },
+        "baemin-14710741-200305043": {
+          "name": "더블엑스투버거 세트",
+          "links": {
+            "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=14710741&menuDetail_shopNo=14710741&menuDetail_menuNo=200305043&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1"
+          }
+        },
+        "baemin-14710741-200305044": {
+          "name": "핫크리스피치킨버거 세트",
+          "links": {
+            "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=14710741&menuDetail_shopNo=14710741&menuDetail_menuNo=200305044&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1"
+          }
+        },
+        "baemin-14710741-200305045": {
+          "name": "리아 사각새우 더블 세트",
+          "links": {
+            "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=14710741&menuDetail_shopNo=14710741&menuDetail_menuNo=200305045&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1"
+          }
+        },
+        "baemin-14710741-200305048": {
+          "name": "클래식치즈버거 세트",
+          "links": {
+            "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=14710741&menuDetail_shopNo=14710741&menuDetail_menuNo=200305048&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1"
+          }
+        },
+        "baemin-14710741-200305050": {
+          "name": "리아 새우 세트",
+          "links": {
+            "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=14710741&menuDetail_shopNo=14710741&menuDetail_menuNo=200305050&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1"
+          }
+        },
+        "baemin-14710741-221072721": {
+          "name": "치킨버거 세트",
+          "links": {
+            "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=14710741&menuDetail_shopNo=14710741&menuDetail_menuNo=221072721&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1"
+          }
         }
       }
     },
@@ -3976,6 +4442,42 @@
           "name": "팽이버섯말이",
           "links": {
             "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=14617413&menuDetail_shopNo=14617413&menuDetail_menuNo=227570427&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1"
+          }
+        },
+        "baemin-14617413-227571451": {
+          "name": "민치꼬치",
+          "links": {
+            "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=14617413&menuDetail_shopNo=14617413&menuDetail_menuNo=227571451&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1"
+          }
+        },
+        "baemin-14617413-227572475": {
+          "name": "깻잎말이꼬치",
+          "links": {
+            "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=14617413&menuDetail_shopNo=14617413&menuDetail_menuNo=227572475&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1"
+          }
+        },
+        "baemin-14617413-227573499": {
+          "name": "매운날개꼬치",
+          "links": {
+            "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=14617413&menuDetail_shopNo=14617413&menuDetail_menuNo=227573499&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1"
+          }
+        },
+        "baemin-14617413-227574523": {
+          "name": "시샤모구이&쥐포구이",
+          "links": {
+            "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=14617413&menuDetail_shopNo=14617413&menuDetail_menuNo=227574523&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1"
+          }
+        },
+        "baemin-14617413-227579643": {
+          "name": "새우볼 튀김 꼬치",
+          "links": {
+            "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=14617413&menuDetail_shopNo=14617413&menuDetail_menuNo=227579643&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1"
+          }
+        },
+        "baemin-14617413-189969761": {
+          "name": "닭발볶음",
+          "links": {
+            "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=14617413&menuDetail_shopNo=14617413&menuDetail_menuNo=189969761&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1"
           }
         }
       }
@@ -4091,6 +4593,42 @@
           "links": {
             "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=14972522&menuDetail_shopNo=14972522&menuDetail_menuNo=1049665010&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1"
           }
+        },
+        "baemin-14972522-1049664994": {
+          "name": "바스(춉트)햄사리추가(육질가득/쫀득)",
+          "links": {
+            "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=14972522&menuDetail_shopNo=14972522&menuDetail_menuNo=1049664994&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1"
+          }
+        },
+        "baemin-14972522-1049664993": {
+          "name": "깡통햄추가",
+          "links": {
+            "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=14972522&menuDetail_shopNo=14972522&menuDetail_menuNo=1049664993&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1"
+          }
+        },
+        "baemin-14972522-1049664988": {
+          "name": "베이컨",
+          "links": {
+            "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=14972522&menuDetail_shopNo=14972522&menuDetail_menuNo=1049664988&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1"
+          }
+        },
+        "baemin-14972522-1049664996": {
+          "name": "체다치즈추가(사각슬라이스치즈)",
+          "links": {
+            "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=14972522&menuDetail_shopNo=14972522&menuDetail_menuNo=1049664996&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1"
+          }
+        },
+        "baemin-14972522-1049664995": {
+          "name": "떡국떡추가",
+          "links": {
+            "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=14972522&menuDetail_shopNo=14972522&menuDetail_menuNo=1049664995&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1"
+          }
+        },
+        "baemin-14972522-1049664999": {
+          "name": "넙적당면추가",
+          "links": {
+            "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=14972522&menuDetail_shopNo=14972522&menuDetail_menuNo=1049664999&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1"
+          }
         }
       }
     },
@@ -4205,6 +4743,18 @@
           "links": {
             "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=13815396&menuDetail_shopNo=13815396&menuDetail_menuNo=240129645&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1"
           }
+        },
+        "baemin-13815396-238119923": {
+          "name": "화이트치즈팝콘",
+          "links": {
+            "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=13815396&menuDetail_shopNo=13815396&menuDetail_menuNo=238119923&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1"
+          }
+        },
+        "baemin-13815396-233152303": {
+          "name": "로제떡볶이",
+          "links": {
+            "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=13815396&menuDetail_shopNo=13815396&menuDetail_menuNo=233152303&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1"
+          }
         }
       }
     },
@@ -4318,6 +4868,42 @@
           "name": "아그작딥라떼",
           "links": {
             "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=13959981&menuDetail_shopNo=13959981&menuDetail_menuNo=240129920&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1"
+          }
+        },
+        "baemin-13959981-238107173": {
+          "name": "알찬 포도 에이드",
+          "links": {
+            "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=13959981&menuDetail_shopNo=13959981&menuDetail_menuNo=238107173&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1"
+          }
+        },
+        "baemin-13959981-238109220": {
+          "name": "알찬 포도 요거트 스무디",
+          "links": {
+            "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=13959981&menuDetail_shopNo=13959981&menuDetail_menuNo=238109220&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1"
+          }
+        },
+        "baemin-13959981-238111267": {
+          "name": "(핫)알찬 옥수수팝 라떼",
+          "links": {
+            "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=13959981&menuDetail_shopNo=13959981&menuDetail_menuNo=238111267&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1"
+          }
+        },
+        "baemin-13959981-238114064": {
+          "name": "(아이스)알찬 옥수수팝 라떼",
+          "links": {
+            "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=13959981&menuDetail_shopNo=13959981&menuDetail_menuNo=238114064&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1"
+          }
+        },
+        "baemin-13959981-238116111": {
+          "name": "알찬 옥수수 치즈팝콘 쉐이키",
+          "links": {
+            "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=13959981&menuDetail_shopNo=13959981&menuDetail_menuNo=238116111&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1"
+          }
+        },
+        "baemin-13959981-238118158": {
+          "name": "옥수수 모찌 크림샌드",
+          "links": {
+            "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=13959981&menuDetail_shopNo=13959981&menuDetail_menuNo=238118158&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1"
           }
         }
       }
