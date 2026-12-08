@@ -582,6 +582,60 @@
           "links": {
             "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=14905932&menuDetail_shopNo=14905932&menuDetail_menuNo=229060193&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1"
           }
+        },
+        "baemin-14905932-229060194": {
+          "name": "콘치즈마요",
+          "links": {
+            "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=14905932&menuDetail_shopNo=14905932&menuDetail_menuNo=229060194&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1"
+          }
+        },
+        "baemin-14905932-229060195": {
+          "name": "우동사리",
+          "links": {
+            "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=14905932&menuDetail_shopNo=14905932&menuDetail_menuNo=229060195&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1"
+          }
+        },
+        "baemin-14905932-229060197": {
+          "name": "셀프주먹밥",
+          "links": {
+            "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=14905932&menuDetail_shopNo=14905932&menuDetail_menuNo=229060197&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1"
+          }
+        },
+        "baemin-14905932-229060198": {
+          "name": "치즈계란찜",
+          "links": {
+            "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=14905932&menuDetail_shopNo=14905932&menuDetail_menuNo=229060198&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1"
+          }
+        },
+        "baemin-14905932-229060204": {
+          "name": "노가리",
+          "links": {
+            "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=14905932&menuDetail_shopNo=14905932&menuDetail_menuNo=229060204&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1"
+          }
+        },
+        "baemin-14905932-229060205": {
+          "name": "한치",
+          "links": {
+            "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=14905932&menuDetail_shopNo=14905932&menuDetail_menuNo=229060205&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1"
+          }
+        },
+        "baemin-14905932-229060206": {
+          "name": "반건오징어",
+          "links": {
+            "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=14905932&menuDetail_shopNo=14905932&menuDetail_menuNo=229060206&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1"
+          }
+        },
+        "baemin-14905932-229060207": {
+          "name": "먹태",
+          "links": {
+            "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=14905932&menuDetail_shopNo=14905932&menuDetail_menuNo=229060207&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1"
+          }
+        },
+        "baemin-14905932-229060208": {
+          "name": "육포품은먹태",
+          "links": {
+            "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=14905932&menuDetail_shopNo=14905932&menuDetail_menuNo=229060208&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1"
+          }
         }
       }
     },
@@ -1302,6 +1356,54 @@
           "links": {
             "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=14673536&menuDetail_shopNo=14673536&menuDetail_menuNo=196129655&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1"
           }
+        },
+        "baemin-14673536-196129632": {
+          "name": "(아이스)카페모카",
+          "links": {
+            "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=14673536&menuDetail_shopNo=14673536&menuDetail_menuNo=196129632&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1"
+          }
+        },
+        "baemin-14673536-196129656": {
+          "name": "(핫)카페모카",
+          "links": {
+            "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=14673536&menuDetail_shopNo=14673536&menuDetail_menuNo=196129656&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1"
+          }
+        },
+        "baemin-14673536-217590362": {
+          "name": "(핫)토피넛라떼",
+          "links": {
+            "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=14673536&menuDetail_shopNo=14673536&menuDetail_menuNo=217590362&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1"
+          }
+        },
+        "baemin-14673536-217593594": {
+          "name": "(아이스)토피넛라떼",
+          "links": {
+            "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=14673536&menuDetail_shopNo=14673536&menuDetail_menuNo=217593594&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1"
+          }
+        },
+        "baemin-14673536-196129640": {
+          "name": "아샷추",
+          "links": {
+            "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=14673536&menuDetail_shopNo=14673536&menuDetail_menuNo=196129640&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1"
+          }
+        },
+        "baemin-14673536-230639227": {
+          "name": "레샷추",
+          "links": {
+            "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=14673536&menuDetail_shopNo=14673536&menuDetail_menuNo=230639227&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1"
+          }
+        },
+        "baemin-14673536-196129642": {
+          "name": "콜드브루라떼",
+          "links": {
+            "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=14673536&menuDetail_shopNo=14673536&menuDetail_menuNo=196129642&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1"
+          }
+        },
+        "baemin-14673536-196129643": {
+          "name": "바닐라크림콜드브루",
+          "links": {
+            "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=14673536&menuDetail_shopNo=14673536&menuDetail_menuNo=196129643&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1"
+          }
         }
       }
     },
@@ -1680,6 +1782,60 @@
           "links": {
             "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=13763476&menuDetail_shopNo=13763476&menuDetail_menuNo=215196643&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1"
           }
+        },
+        "baemin-13763476-215210583": {
+          "name": "디카페인 ICED 시그니처 라떼",
+          "links": {
+            "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=13763476&menuDetail_shopNo=13763476&menuDetail_menuNo=215210583&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1"
+          }
+        },
+        "baemin-13763476-204863159": {
+          "name": "디카페인 아샷추 복숭아",
+          "links": {
+            "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=13763476&menuDetail_shopNo=13763476&menuDetail_menuNo=204863159&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1"
+          }
+        },
+        "baemin-13763476-209605148": {
+          "name": "디카페인 제로슈가 아샷추 복숭아",
+          "links": {
+            "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=13763476&menuDetail_shopNo=13763476&menuDetail_menuNo=209605148&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1"
+          }
+        },
+        "baemin-13763476-204873062": {
+          "name": "디카페인 ICED 넛츠 크림 라떼",
+          "links": {
+            "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=13763476&menuDetail_shopNo=13763476&menuDetail_menuNo=204873062&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1"
+          }
+        },
+        "baemin-13763476-204877838": {
+          "name": "디카페인 HOT 연유 카페 라떼",
+          "links": {
+            "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=13763476&menuDetail_shopNo=13763476&menuDetail_menuNo=204877838&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1"
+          }
+        },
+        "baemin-13763476-204882614": {
+          "name": "디카페인 ICED 연유 카페 라떼",
+          "links": {
+            "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=13763476&menuDetail_shopNo=13763476&menuDetail_menuNo=204882614&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1"
+          }
+        },
+        "baemin-13763476-204887390": {
+          "name": "디카페인 HOT 카페 라떼",
+          "links": {
+            "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=13763476&menuDetail_shopNo=13763476&menuDetail_menuNo=204887390&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1"
+          }
+        },
+        "baemin-13763476-204892340": {
+          "name": "디카페인 ICED 카페 라떼",
+          "links": {
+            "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=13763476&menuDetail_shopNo=13763476&menuDetail_menuNo=204892340&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1"
+          }
+        },
+        "baemin-13763476-204897112": {
+          "name": "디카페인 HOT 카페 모카",
+          "links": {
+            "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=13763476&menuDetail_shopNo=13763476&menuDetail_menuNo=204897112&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1"
+          }
         }
       }
     },
@@ -1941,6 +2097,48 @@
           "name": "쿠키앤크림 아이스마카롱",
           "links": {
             "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=14222517&menuDetail_shopNo=14222517&menuDetail_menuNo=158838665&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1"
+          }
+        },
+        "baemin-14222517-239538340": {
+          "name": "사과 듬뿍 블라스트",
+          "links": {
+            "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=14222517&menuDetail_shopNo=14222517&menuDetail_menuNo=239538340&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1"
+          }
+        },
+        "baemin-14222517-236353566": {
+          "name": "산딸기연유블라스트",
+          "links": {
+            "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=14222517&menuDetail_shopNo=14222517&menuDetail_menuNo=236353566&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1"
+          }
+        },
+        "baemin-14222517-230216090": {
+          "name": "파이리의 수박 블라스트",
+          "links": {
+            "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=14222517&menuDetail_shopNo=14222517&menuDetail_menuNo=230216090&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1"
+          }
+        },
+        "baemin-14222517-158838711": {
+          "name": "엄마는 외계인 블라스트 (Regular)",
+          "links": {
+            "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=14222517&menuDetail_shopNo=14222517&menuDetail_menuNo=158838711&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1"
+          }
+        },
+        "baemin-14222517-158838714": {
+          "name": "아몬드 봉봉 블라스트 (Regular)",
+          "links": {
+            "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=14222517&menuDetail_shopNo=14222517&menuDetail_menuNo=158838714&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1"
+          }
+        },
+        "baemin-14222517-158838717": {
+          "name": "설향딸기 블라스트",
+          "links": {
+            "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=14222517&menuDetail_shopNo=14222517&menuDetail_menuNo=158838717&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1"
+          }
+        },
+        "baemin-14222517-238901521": {
+          "name": "아몬드봉봉크림라떼 (ICED)",
+          "links": {
+            "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=14222517&menuDetail_shopNo=14222517&menuDetail_menuNo=238901521&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1"
           }
         }
       }
@@ -2290,6 +2488,60 @@
           "links": {
             "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=14906287&menuDetail_shopNo=14906287&menuDetail_menuNo=229062760&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1"
           }
+        },
+        "baemin-14906287-229062761": {
+          "name": "미니피쉬앤칩스",
+          "links": {
+            "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=14906287&menuDetail_shopNo=14906287&menuDetail_menuNo=229062761&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1"
+          }
+        },
+        "baemin-14906287-229062762": {
+          "name": "튀김고명세트(김말이,야채튀김,오징어튀김,어묵)",
+          "links": {
+            "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=14906287&menuDetail_shopNo=14906287&menuDetail_menuNo=229062762&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1"
+          }
+        },
+        "baemin-14906287-229062763": {
+          "name": "치즈스틱",
+          "links": {
+            "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=14906287&menuDetail_shopNo=14906287&menuDetail_menuNo=229062763&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1"
+          }
+        },
+        "baemin-14906287-229062764": {
+          "name": "푸실리샐러드",
+          "links": {
+            "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=14906287&menuDetail_shopNo=14906287&menuDetail_menuNo=229062764&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1"
+          }
+        },
+        "baemin-14906287-229062765": {
+          "name": "마카로니샐러드",
+          "links": {
+            "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=14906287&menuDetail_shopNo=14906287&menuDetail_menuNo=229062765&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1"
+          }
+        },
+        "baemin-14906287-229062766": {
+          "name": "맥앤치즈",
+          "links": {
+            "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=14906287&menuDetail_shopNo=14906287&menuDetail_menuNo=229062766&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1"
+          }
+        },
+        "baemin-14906287-229062767": {
+          "name": "콘치즈마요",
+          "links": {
+            "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=14906287&menuDetail_shopNo=14906287&menuDetail_menuNo=229062767&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1"
+          }
+        },
+        "baemin-14906287-229062768": {
+          "name": "우동사리",
+          "links": {
+            "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=14906287&menuDetail_shopNo=14906287&menuDetail_menuNo=229062768&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1"
+          }
+        },
+        "baemin-14906287-229062770": {
+          "name": "셀프주먹밥",
+          "links": {
+            "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=14906287&menuDetail_shopNo=14906287&menuDetail_menuNo=229062770&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1"
+          }
         }
       }
     },
@@ -2601,6 +2853,54 @@
           "name": "(핫)카라멜마끼야또",
           "links": {
             "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=13444809&menuDetail_shopNo=13444809&menuDetail_menuNo=117652810&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1"
+          }
+        },
+        "baemin-13444809-117656988": {
+          "name": "(아이스)카페모카",
+          "links": {
+            "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=13444809&menuDetail_shopNo=13444809&menuDetail_menuNo=117656988&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1"
+          }
+        },
+        "baemin-13444809-117655634": {
+          "name": "(핫)카페모카",
+          "links": {
+            "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=13444809&menuDetail_shopNo=13444809&menuDetail_menuNo=117655634&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1"
+          }
+        },
+        "baemin-13444809-217588341": {
+          "name": "(핫)토피넛라떼",
+          "links": {
+            "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=13444809&menuDetail_shopNo=13444809&menuDetail_menuNo=217588341&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1"
+          }
+        },
+        "baemin-13444809-217591573": {
+          "name": "(아이스)토피넛라떼",
+          "links": {
+            "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=13444809&menuDetail_shopNo=13444809&menuDetail_menuNo=217591573&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1"
+          }
+        },
+        "baemin-13444809-182554218": {
+          "name": "아샷추",
+          "links": {
+            "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=13444809&menuDetail_shopNo=13444809&menuDetail_menuNo=182554218&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1"
+          }
+        },
+        "baemin-13444809-230637220": {
+          "name": "레샷추",
+          "links": {
+            "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=13444809&menuDetail_shopNo=13444809&menuDetail_menuNo=230637220&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1"
+          }
+        },
+        "baemin-13444809-117672128": {
+          "name": "콜드브루라떼",
+          "links": {
+            "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=13444809&menuDetail_shopNo=13444809&menuDetail_menuNo=117672128&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1"
+          }
+        },
+        "baemin-13444809-117673615": {
+          "name": "바닐라크림콜드브루",
+          "links": {
+            "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=13444809&menuDetail_shopNo=13444809&menuDetail_menuNo=117673615&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1"
           }
         }
       }
@@ -2934,6 +3234,54 @@
           "name": "쿠키앤크림 아이스마카롱",
           "links": {
             "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=13158810&menuDetail_shopNo=13158810&menuDetail_menuNo=50532763&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1"
+          }
+        },
+        "baemin-13158810-239537848": {
+          "name": "사과 듬뿍 블라스트",
+          "links": {
+            "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=13158810&menuDetail_shopNo=13158810&menuDetail_menuNo=239537848&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1"
+          }
+        },
+        "baemin-13158810-207733680": {
+          "name": "수박 블라스트",
+          "links": {
+            "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=13158810&menuDetail_shopNo=13158810&menuDetail_menuNo=207733680&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1"
+          }
+        },
+        "baemin-13158810-182987767": {
+          "name": "우주 라이크 봉봉 블라스트",
+          "links": {
+            "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=13158810&menuDetail_shopNo=13158810&menuDetail_menuNo=182987767&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1"
+          }
+        },
+        "baemin-13158810-69759619": {
+          "name": "엄마는 외계인 블라스트 (Regular)",
+          "links": {
+            "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=13158810&menuDetail_shopNo=13158810&menuDetail_menuNo=69759619&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1"
+          }
+        },
+        "baemin-13158810-69761276": {
+          "name": "아몬드 봉봉 블라스트 (Regular)",
+          "links": {
+            "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=13158810&menuDetail_shopNo=13158810&menuDetail_menuNo=69761276&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1"
+          }
+        },
+        "baemin-13158810-69762891": {
+          "name": "[R]카푸치노블라스트 오리지널",
+          "links": {
+            "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=13158810&menuDetail_shopNo=13158810&menuDetail_menuNo=69762891&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1"
+          }
+        },
+        "baemin-13158810-69764445": {
+          "name": "[R]카푸치노블라스트 모카",
+          "links": {
+            "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=13158810&menuDetail_shopNo=13158810&menuDetail_menuNo=69764445&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1"
+          }
+        },
+        "baemin-13158810-69769140": {
+          "name": "설향딸기 블라스트",
+          "links": {
+            "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=13158810&menuDetail_shopNo=13158810&menuDetail_menuNo=69769140&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1"
           }
         }
       }
@@ -3300,6 +3648,60 @@
           "name": "맥앤치즈",
           "links": {
             "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=14873710&menuDetail_shopNo=14873710&menuDetail_menuNo=227315149&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1"
+          }
+        },
+        "baemin-14873710-227315150": {
+          "name": "콘치즈마요",
+          "links": {
+            "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=14873710&menuDetail_shopNo=14873710&menuDetail_menuNo=227315150&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1"
+          }
+        },
+        "baemin-14873710-227315151": {
+          "name": "우동사리",
+          "links": {
+            "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=14873710&menuDetail_shopNo=14873710&menuDetail_menuNo=227315151&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1"
+          }
+        },
+        "baemin-14873710-227315152": {
+          "name": "셀프주먹밥",
+          "links": {
+            "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=14873710&menuDetail_shopNo=14873710&menuDetail_menuNo=227315152&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1"
+          }
+        },
+        "baemin-14873710-227315153": {
+          "name": "치즈계란찜",
+          "links": {
+            "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=14873710&menuDetail_shopNo=14873710&menuDetail_menuNo=227315153&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1"
+          }
+        },
+        "baemin-14873710-227601927": {
+          "name": "노가리",
+          "links": {
+            "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=14873710&menuDetail_shopNo=14873710&menuDetail_menuNo=227601927&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1"
+          }
+        },
+        "baemin-14873710-227602951": {
+          "name": "한치",
+          "links": {
+            "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=14873710&menuDetail_shopNo=14873710&menuDetail_menuNo=227602951&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1"
+          }
+        },
+        "baemin-14873710-227603975": {
+          "name": "반건오징어",
+          "links": {
+            "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=14873710&menuDetail_shopNo=14873710&menuDetail_menuNo=227603975&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1"
+          }
+        },
+        "baemin-14873710-227604999": {
+          "name": "먹태",
+          "links": {
+            "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=14873710&menuDetail_shopNo=14873710&menuDetail_menuNo=227604999&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1"
+          }
+        },
+        "baemin-14873710-227606023": {
+          "name": "육포품은먹태",
+          "links": {
+            "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=14873710&menuDetail_shopNo=14873710&menuDetail_menuNo=227606023&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1"
           }
         }
       }
@@ -3828,6 +4230,54 @@
           "name": "디카페인 (핫)아메리카노",
           "links": {
             "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=14979678&menuDetail_shopNo=14979678&menuDetail_menuNo=240283109&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1"
+          }
+        },
+        "baemin-14979678-240283110": {
+          "name": "디카페인 (아이스)카페라떼",
+          "links": {
+            "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=14979678&menuDetail_shopNo=14979678&menuDetail_menuNo=240283110&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1"
+          }
+        },
+        "baemin-14979678-240283111": {
+          "name": "디카페인 (핫)카페라떼",
+          "links": {
+            "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=14979678&menuDetail_shopNo=14979678&menuDetail_menuNo=240283111&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1"
+          }
+        },
+        "baemin-14979678-240283112": {
+          "name": "디카페인 (아이스)오트카페라떼",
+          "links": {
+            "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=14979678&menuDetail_shopNo=14979678&menuDetail_menuNo=240283112&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1"
+          }
+        },
+        "baemin-14979678-240283113": {
+          "name": "디카페인 (핫)오트카페라떼",
+          "links": {
+            "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=14979678&menuDetail_shopNo=14979678&menuDetail_menuNo=240283113&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1"
+          }
+        },
+        "baemin-14979678-240283114": {
+          "name": "디카페인 (아이스)바닐라딥라떼",
+          "links": {
+            "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=14979678&menuDetail_shopNo=14979678&menuDetail_menuNo=240283114&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1"
+          }
+        },
+        "baemin-14979678-240283115": {
+          "name": "디카페인 (핫)바닐라딥라떼",
+          "links": {
+            "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=14979678&menuDetail_shopNo=14979678&menuDetail_menuNo=240283115&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1"
+          }
+        },
+        "baemin-14979678-240283116": {
+          "name": "디카페인 (아이스)헤이즐넛딥라떼",
+          "links": {
+            "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=14979678&menuDetail_shopNo=14979678&menuDetail_menuNo=240283116&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1"
+          }
+        },
+        "baemin-14979678-240283117": {
+          "name": "디카페인 (핫)헤이즐넛딥라떼",
+          "links": {
+            "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=14979678&menuDetail_shopNo=14979678&menuDetail_menuNo=240283117&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1"
           }
         }
       }
@@ -4555,6 +5005,60 @@
           "links": {
             "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=14905769&menuDetail_shopNo=14905769&menuDetail_menuNo=229057615&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1"
           }
+        },
+        "baemin-14905769-229057617": {
+          "name": "치즈스틱",
+          "links": {
+            "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=14905769&menuDetail_shopNo=14905769&menuDetail_menuNo=229057617&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1"
+          }
+        },
+        "baemin-14905769-229057618": {
+          "name": "푸실리샐러드",
+          "links": {
+            "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=14905769&menuDetail_shopNo=14905769&menuDetail_menuNo=229057618&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1"
+          }
+        },
+        "baemin-14905769-229057619": {
+          "name": "마카로니샐러드",
+          "links": {
+            "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=14905769&menuDetail_shopNo=14905769&menuDetail_menuNo=229057619&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1"
+          }
+        },
+        "baemin-14905769-229057620": {
+          "name": "맥앤치즈",
+          "links": {
+            "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=14905769&menuDetail_shopNo=14905769&menuDetail_menuNo=229057620&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1"
+          }
+        },
+        "baemin-14905769-229057621": {
+          "name": "콘치즈마요",
+          "links": {
+            "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=14905769&menuDetail_shopNo=14905769&menuDetail_menuNo=229057621&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1"
+          }
+        },
+        "baemin-14905769-229057622": {
+          "name": "우동사리",
+          "links": {
+            "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=14905769&menuDetail_shopNo=14905769&menuDetail_menuNo=229057622&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1"
+          }
+        },
+        "baemin-14905769-229057624": {
+          "name": "셀프주먹밥",
+          "links": {
+            "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=14905769&menuDetail_shopNo=14905769&menuDetail_menuNo=229057624&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1"
+          }
+        },
+        "baemin-14905769-229057625": {
+          "name": "치즈계란찜",
+          "links": {
+            "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=14905769&menuDetail_shopNo=14905769&menuDetail_menuNo=229057625&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1"
+          }
+        },
+        "baemin-14905769-229057631": {
+          "name": "노가리",
+          "links": {
+            "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=14905769&menuDetail_shopNo=14905769&menuDetail_menuNo=229057631&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1"
+          }
         }
       }
     },
@@ -4895,6 +5399,60 @@
           "name": "쏘이갈릭킹(허니) 콤보",
           "links": {
             "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=13846174&menuDetail_shopNo=13846174&menuDetail_menuNo=227502198&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1"
+          }
+        },
+        "baemin-13846174-227512632": {
+          "name": "쏘이갈릭킹(허니) 윙",
+          "links": {
+            "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=13846174&menuDetail_shopNo=13846174&menuDetail_menuNo=227512632&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1"
+          }
+        },
+        "baemin-13846174-227517748": {
+          "name": "쏘이갈릭킹(허니) 스틱",
+          "links": {
+            "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=13846174&menuDetail_shopNo=13846174&menuDetail_menuNo=227517748&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1"
+          }
+        },
+        "baemin-13846174-227522954": {
+          "name": "쏘이갈릭킹(오리지널)",
+          "links": {
+            "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=13846174&menuDetail_shopNo=13846174&menuDetail_menuNo=227522954&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1"
+          }
+        },
+        "baemin-13846174-227528070": {
+          "name": "쏘이갈릭킹(오리지널) 콤보",
+          "links": {
+            "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=13846174&menuDetail_shopNo=13846174&menuDetail_menuNo=227528070&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1"
+          }
+        },
+        "baemin-13846174-227533337": {
+          "name": "쏘이갈릭킹(오리지널) 순살",
+          "links": {
+            "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=13846174&menuDetail_shopNo=13846174&menuDetail_menuNo=227533337&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1"
+          }
+        },
+        "baemin-13846174-227538453": {
+          "name": "쏘이갈릭킹(오리지널) 윙",
+          "links": {
+            "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=13846174&menuDetail_shopNo=13846174&menuDetail_menuNo=227538453&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1"
+          }
+        },
+        "baemin-13846174-227543569": {
+          "name": "쏘이갈릭킹(오리지널) 스틱",
+          "links": {
+            "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=13846174&menuDetail_shopNo=13846174&menuDetail_menuNo=227543569&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1"
+          }
+        },
+        "baemin-13846174-219913685": {
+          "name": "스윗칠리킹",
+          "links": {
+            "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=13846174&menuDetail_shopNo=13846174&menuDetail_menuNo=219913685&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1"
+          }
+        },
+        "baemin-13846174-219919175": {
+          "name": "스윗칠리킹 콤보",
+          "links": {
+            "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=13846174&menuDetail_shopNo=13846174&menuDetail_menuNo=219919175&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1"
           }
         }
       }
@@ -5250,6 +5808,60 @@
           "links": {
             "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=14906748&menuDetail_shopNo=14906748&menuDetail_menuNo=229130695&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1"
           }
+        },
+        "baemin-14906748-229130696": {
+          "name": "마카로니샐러드",
+          "links": {
+            "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=14906748&menuDetail_shopNo=14906748&menuDetail_menuNo=229130696&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1"
+          }
+        },
+        "baemin-14906748-229130697": {
+          "name": "맥앤치즈",
+          "links": {
+            "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=14906748&menuDetail_shopNo=14906748&menuDetail_menuNo=229130697&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1"
+          }
+        },
+        "baemin-14906748-229130698": {
+          "name": "콘치즈마요",
+          "links": {
+            "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=14906748&menuDetail_shopNo=14906748&menuDetail_menuNo=229130698&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1"
+          }
+        },
+        "baemin-14906748-229130699": {
+          "name": "우동사리",
+          "links": {
+            "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=14906748&menuDetail_shopNo=14906748&menuDetail_menuNo=229130699&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1"
+          }
+        },
+        "baemin-14906748-229130701": {
+          "name": "셀프주먹밥",
+          "links": {
+            "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=14906748&menuDetail_shopNo=14906748&menuDetail_menuNo=229130701&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1"
+          }
+        },
+        "baemin-14906748-229130702": {
+          "name": "치즈계란찜",
+          "links": {
+            "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=14906748&menuDetail_shopNo=14906748&menuDetail_menuNo=229130702&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1"
+          }
+        },
+        "baemin-14906748-229130708": {
+          "name": "노가리",
+          "links": {
+            "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=14906748&menuDetail_shopNo=14906748&menuDetail_menuNo=229130708&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1"
+          }
+        },
+        "baemin-14906748-229130709": {
+          "name": "한치",
+          "links": {
+            "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=14906748&menuDetail_shopNo=14906748&menuDetail_menuNo=229130709&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1"
+          }
+        },
+        "baemin-14906748-229130710": {
+          "name": "반건오징어",
+          "links": {
+            "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=14906748&menuDetail_shopNo=14906748&menuDetail_menuNo=229130710&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1"
+          }
         }
       }
     },
@@ -5579,6 +6191,48 @@
           "name": "I.아메리카노",
           "links": {
             "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=14821051&menuDetail_shopNo=14821051&menuDetail_menuNo=219960458&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1"
+          }
+        },
+        "baemin-14821051-219960461": {
+          "name": "아이스티",
+          "links": {
+            "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=14821051&menuDetail_shopNo=14821051&menuDetail_menuNo=219960461&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1"
+          }
+        },
+        "baemin-14821051-219960462": {
+          "name": "콜라(캔) 355ml",
+          "links": {
+            "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=14821051&menuDetail_shopNo=14821051&menuDetail_menuNo=219960462&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1"
+          }
+        },
+        "baemin-14821051-219960463": {
+          "name": "제로 콜라(캔) 355ml",
+          "links": {
+            "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=14821051&menuDetail_shopNo=14821051&menuDetail_menuNo=219960463&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1"
+          }
+        },
+        "baemin-14821051-219960464": {
+          "name": "사이다(캔) 355ml",
+          "links": {
+            "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=14821051&menuDetail_shopNo=14821051&menuDetail_menuNo=219960464&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1"
+          }
+        },
+        "baemin-14821051-219960465": {
+          "name": "제로 사이다(캔) 355ml",
+          "links": {
+            "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=14821051&menuDetail_shopNo=14821051&menuDetail_menuNo=219960465&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1"
+          }
+        },
+        "baemin-14821051-219960466": {
+          "name": "오렌지주스",
+          "links": {
+            "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=14821051&menuDetail_shopNo=14821051&menuDetail_menuNo=219960466&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1"
+          }
+        },
+        "baemin-14821051-219960467": {
+          "name": "생수",
+          "links": {
+            "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=14821051&menuDetail_shopNo=14821051&menuDetail_menuNo=219960467&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1"
           }
         }
       }
@@ -5910,6 +6564,42 @@
           "links": {
             "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=13129286&menuDetail_shopNo=13129286&menuDetail_menuNo=235156609&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1"
           }
+        },
+        "baemin-13129286-132828978": {
+          "name": "콜라(캔) 355ml",
+          "links": {
+            "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=13129286&menuDetail_shopNo=13129286&menuDetail_menuNo=132828978&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1"
+          }
+        },
+        "baemin-13129286-132830240": {
+          "name": "제로 콜라(캔) 355ml",
+          "links": {
+            "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=13129286&menuDetail_shopNo=13129286&menuDetail_menuNo=132830240&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1"
+          }
+        },
+        "baemin-13129286-132831757": {
+          "name": "사이다(캔) 355ml",
+          "links": {
+            "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=13129286&menuDetail_shopNo=13129286&menuDetail_menuNo=132831757&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1"
+          }
+        },
+        "baemin-13129286-132833046": {
+          "name": "제로 사이다(캔) 355ml",
+          "links": {
+            "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=13129286&menuDetail_shopNo=13129286&menuDetail_menuNo=132833046&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1"
+          }
+        },
+        "baemin-13129286-169566530": {
+          "name": "오렌지주스",
+          "links": {
+            "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=13129286&menuDetail_shopNo=13129286&menuDetail_menuNo=169566530&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1"
+          }
+        },
+        "baemin-13129286-169568334": {
+          "name": "생수",
+          "links": {
+            "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=13129286&menuDetail_shopNo=13129286&menuDetail_menuNo=169568334&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1"
+          }
         }
       }
     },
@@ -6227,6 +6917,54 @@
           "name": "(아이스)연유라떼",
           "links": {
             "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=14922682&menuDetail_shopNo=14922682&menuDetail_menuNo=231530840&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1"
+          }
+        },
+        "baemin-14922682-231530841": {
+          "name": "(핫)연유라떼",
+          "links": {
+            "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=14922682&menuDetail_shopNo=14922682&menuDetail_menuNo=231530841&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1"
+          }
+        },
+        "baemin-14922682-231530844": {
+          "name": "(아이스)카라멜마끼야또",
+          "links": {
+            "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=14922682&menuDetail_shopNo=14922682&menuDetail_menuNo=231530844&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1"
+          }
+        },
+        "baemin-14922682-231530845": {
+          "name": "(핫)카라멜마끼야또",
+          "links": {
+            "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=14922682&menuDetail_shopNo=14922682&menuDetail_menuNo=231530845&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1"
+          }
+        },
+        "baemin-14922682-231530847": {
+          "name": "(핫)카페모카",
+          "links": {
+            "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=14922682&menuDetail_shopNo=14922682&menuDetail_menuNo=231530847&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1"
+          }
+        },
+        "baemin-14922682-231530849": {
+          "name": "(핫)토피넛라떼",
+          "links": {
+            "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=14922682&menuDetail_shopNo=14922682&menuDetail_menuNo=231530849&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1"
+          }
+        },
+        "baemin-14922682-231530850": {
+          "name": "(아이스)토피넛라떼",
+          "links": {
+            "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=14922682&menuDetail_shopNo=14922682&menuDetail_menuNo=231530850&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1"
+          }
+        },
+        "baemin-14922682-231530859": {
+          "name": "아샷추",
+          "links": {
+            "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=14922682&menuDetail_shopNo=14922682&menuDetail_menuNo=231530859&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1"
+          }
+        },
+        "baemin-14922682-231530860": {
+          "name": "레샷추",
+          "links": {
+            "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=14922682&menuDetail_shopNo=14922682&menuDetail_menuNo=231530860&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1"
           }
         }
       }
@@ -6911,6 +7649,60 @@
           "links": {
             "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=14964933&menuDetail_shopNo=14964933&menuDetail_menuNo=238317344&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1"
           }
+        },
+        "baemin-14964933-238317345": {
+          "name": "왕만두(김치왕만두 2개+고기왕만두 2개) 추가",
+          "links": {
+            "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=14964933&menuDetail_shopNo=14964933&menuDetail_menuNo=238317345&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1"
+          }
+        },
+        "baemin-14964933-238317346": {
+          "name": "떡국떡 추가",
+          "links": {
+            "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=14964933&menuDetail_shopNo=14964933&menuDetail_menuNo=238317346&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1"
+          }
+        },
+        "baemin-14964933-238317347": {
+          "name": "치즈(체다슬라이스치즈 2장) 추가",
+          "links": {
+            "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=14964933&menuDetail_shopNo=14964933&menuDetail_menuNo=238317347&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1"
+          }
+        },
+        "baemin-14964933-238317348": {
+          "name": "누들밀떡 추가",
+          "links": {
+            "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=14964933&menuDetail_shopNo=14964933&menuDetail_menuNo=238317348&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1"
+          }
+        },
+        "baemin-14964933-238317349": {
+          "name": "비엔나소시지(10개) 추가",
+          "links": {
+            "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=14964933&menuDetail_shopNo=14964933&menuDetail_menuNo=238317349&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1"
+          }
+        },
+        "baemin-14964933-238317350": {
+          "name": "부대찌개 보통맛 육수 추가",
+          "links": {
+            "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=14964933&menuDetail_shopNo=14964933&menuDetail_menuNo=238317350&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1"
+          }
+        },
+        "baemin-14964933-238317351": {
+          "name": "부대찌개 매운맛 육수 추가",
+          "links": {
+            "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=14964933&menuDetail_shopNo=14964933&menuDetail_menuNo=238317351&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1"
+          }
+        },
+        "baemin-14964933-238317353": {
+          "name": "떡볶이 순한맛 육수 추가",
+          "links": {
+            "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=14964933&menuDetail_shopNo=14964933&menuDetail_menuNo=238317353&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1"
+          }
+        },
+        "baemin-14964933-238317354": {
+          "name": "떡볶이 매운맛 육수 추가",
+          "links": {
+            "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=14964933&menuDetail_shopNo=14964933&menuDetail_menuNo=238317354&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1"
+          }
         }
       }
     },
@@ -7253,6 +8045,54 @@
           "links": {
             "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=14904497&menuDetail_shopNo=14904497&menuDetail_menuNo=228890081&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1"
           }
+        },
+        "baemin-14904497-228890082": {
+          "name": "마라소스",
+          "links": {
+            "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=14904497&menuDetail_shopNo=14904497&menuDetail_menuNo=228890082&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1"
+          }
+        },
+        "baemin-14904497-228890084": {
+          "name": "치킨소스",
+          "links": {
+            "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=14904497&menuDetail_shopNo=14904497&menuDetail_menuNo=228890084&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1"
+          }
+        },
+        "baemin-14904497-228890085": {
+          "name": "케찹",
+          "links": {
+            "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=14904497&menuDetail_shopNo=14904497&menuDetail_menuNo=228890085&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1"
+          }
+        },
+        "baemin-14904497-228890094": {
+          "name": "테라",
+          "links": {
+            "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=14904497&menuDetail_shopNo=14904497&menuDetail_menuNo=228890094&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1"
+          }
+        },
+        "baemin-14904497-228890095": {
+          "name": "카스",
+          "links": {
+            "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=14904497&menuDetail_shopNo=14904497&menuDetail_menuNo=228890095&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1"
+          }
+        },
+        "baemin-14904497-228890096": {
+          "name": "참이슬 후레쉬",
+          "links": {
+            "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=14904497&menuDetail_shopNo=14904497&menuDetail_menuNo=228890096&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1"
+          }
+        },
+        "baemin-14904497-228890097": {
+          "name": "진로",
+          "links": {
+            "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=14904497&menuDetail_shopNo=14904497&menuDetail_menuNo=228890097&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1"
+          }
+        },
+        "baemin-14904497-228890099": {
+          "name": "새로",
+          "links": {
+            "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=14904497&menuDetail_shopNo=14904497&menuDetail_menuNo=228890099&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1"
+          }
         }
       }
     },
@@ -7575,6 +8415,43 @@
           "links": {
             "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=14942044&menuDetail_shopNo=14942044&menuDetail_menuNo=234958464&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1"
           }
+        },
+        "baemin-14942044-234958465": {
+          "name": "흑임자죽",
+          "links": {
+            "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=14942044&menuDetail_shopNo=14942044&menuDetail_menuNo=234958465&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1"
+          }
+        },
+        "baemin-14942044-234958466": {
+          "name": "푸팟퐁커리게살쮺 (카레)",
+          "links": {
+            "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=14942044&menuDetail_shopNo=14942044&menuDetail_menuNo=234958466&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1"
+          }
+        },
+        "baemin-14942044-234958467": {
+          "name": "참깨계란새우쮺(반반죽)",
+          "links": {
+            "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=14942044&menuDetail_shopNo=14942044&menuDetail_menuNo=234958467&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1"
+          }
+        },
+        "baemin-14942044-241206718": {
+          "name": "[NEW] 든든한끼 저당 본쇠고기장조림(80g)",
+          "links": {
+            "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=14942044&menuDetail_shopNo=14942044&menuDetail_menuNo=241206718&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1"
+          },
+          "displayName": "든든한끼 저당 본쇠고기장조림(80g)"
+        },
+        "baemin-14942044-234958470": {
+          "name": "든든한끼 본쇠고기장조림(80g)",
+          "links": {
+            "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=14942044&menuDetail_shopNo=14942044&menuDetail_menuNo=234958470&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1"
+          }
+        },
+        "baemin-14942044-234958469": {
+          "name": "본메추리알장조림(400g)",
+          "links": {
+            "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=14942044&menuDetail_shopNo=14942044&menuDetail_menuNo=234958469&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1"
+          }
         }
       }
     },
@@ -7850,6 +8727,54 @@
           "name": "(아이스)코코넛라떼",
           "links": {
             "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=14561927&menuDetail_shopNo=14561927&menuDetail_menuNo=185129514&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1"
+          }
+        },
+        "baemin-14561927-185129562": {
+          "name": "(핫)연유라떼",
+          "links": {
+            "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=14561927&menuDetail_shopNo=14561927&menuDetail_menuNo=185129562&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1"
+          }
+        },
+        "baemin-14561927-185129518": {
+          "name": "(아이스)카라멜마끼야또",
+          "links": {
+            "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=14561927&menuDetail_shopNo=14561927&menuDetail_menuNo=185129518&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1"
+          }
+        },
+        "baemin-14561927-185129564": {
+          "name": "(핫)카라멜마끼야또",
+          "links": {
+            "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=14561927&menuDetail_shopNo=14561927&menuDetail_menuNo=185129564&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1"
+          }
+        },
+        "baemin-14561927-185129520": {
+          "name": "(아이스)카페모카",
+          "links": {
+            "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=14561927&menuDetail_shopNo=14561927&menuDetail_menuNo=185129520&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1"
+          }
+        },
+        "baemin-14561927-185129566": {
+          "name": "(핫)카페모카",
+          "links": {
+            "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=14561927&menuDetail_shopNo=14561927&menuDetail_menuNo=185129566&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1"
+          }
+        },
+        "baemin-14561927-217590235": {
+          "name": "(핫)토피넛라떼",
+          "links": {
+            "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=14561927&menuDetail_shopNo=14561927&menuDetail_menuNo=217590235&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1"
+          }
+        },
+        "baemin-14561927-217593467": {
+          "name": "(아이스)토피넛라떼",
+          "links": {
+            "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=14561927&menuDetail_shopNo=14561927&menuDetail_menuNo=217593467&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1"
+          }
+        },
+        "baemin-14561927-230639100": {
+          "name": "레샷추",
+          "links": {
+            "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=14561927&menuDetail_shopNo=14561927&menuDetail_menuNo=230639100&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1"
           }
         }
       }
@@ -8144,6 +9069,60 @@
           "name": "(핫)헤이즐넛딥라떼",
           "links": {
             "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=14970739&menuDetail_shopNo=14970739&menuDetail_menuNo=239140786&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1"
+          }
+        },
+        "baemin-14970739-239140787": {
+          "name": "(아이스)코코넛라떼",
+          "links": {
+            "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=14970739&menuDetail_shopNo=14970739&menuDetail_menuNo=239140787&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1"
+          }
+        },
+        "baemin-14970739-239140788": {
+          "name": "(핫)코코넛라떼",
+          "links": {
+            "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=14970739&menuDetail_shopNo=14970739&menuDetail_menuNo=239140788&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1"
+          }
+        },
+        "baemin-14970739-239140789": {
+          "name": "(아이스)아인슈페너",
+          "links": {
+            "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=14970739&menuDetail_shopNo=14970739&menuDetail_menuNo=239140789&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1"
+          }
+        },
+        "baemin-14970739-239140790": {
+          "name": "(아이스)연유라떼",
+          "links": {
+            "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=14970739&menuDetail_shopNo=14970739&menuDetail_menuNo=239140790&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1"
+          }
+        },
+        "baemin-14970739-239140791": {
+          "name": "(핫)연유라떼",
+          "links": {
+            "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=14970739&menuDetail_shopNo=14970739&menuDetail_menuNo=239140791&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1"
+          }
+        },
+        "baemin-14970739-239140792": {
+          "name": "(아이스)카라멜마끼야또",
+          "links": {
+            "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=14970739&menuDetail_shopNo=14970739&menuDetail_menuNo=239140792&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1"
+          }
+        },
+        "baemin-14970739-239140793": {
+          "name": "(핫)카라멜마끼야또",
+          "links": {
+            "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=14970739&menuDetail_shopNo=14970739&menuDetail_menuNo=239140793&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1"
+          }
+        },
+        "baemin-14970739-239140794": {
+          "name": "(아이스)카페모카",
+          "links": {
+            "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=14970739&menuDetail_shopNo=14970739&menuDetail_menuNo=239140794&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1"
+          }
+        },
+        "baemin-14970739-239140795": {
+          "name": "(핫)카페모카",
+          "links": {
+            "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=14970739&menuDetail_shopNo=14970739&menuDetail_menuNo=239140795&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1"
           }
         }
       }
@@ -8474,6 +9453,60 @@
           "name": "쿠키앤크림 아이스마카롱",
           "links": {
             "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=14191975&menuDetail_shopNo=14191975&menuDetail_menuNo=156442352&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1"
+          }
+        },
+        "baemin-14191975-239538323": {
+          "name": "사과 듬뿍 블라스트",
+          "links": {
+            "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=14191975&menuDetail_shopNo=14191975&menuDetail_menuNo=239538323&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1"
+          }
+        },
+        "baemin-14191975-230216072": {
+          "name": "파이리의 수박 블라스트",
+          "links": {
+            "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=14191975&menuDetail_shopNo=14191975&menuDetail_menuNo=230216072&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1"
+          }
+        },
+        "baemin-14191975-223656638": {
+          "name": "딸기 연유 블라스트",
+          "links": {
+            "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=14191975&menuDetail_shopNo=14191975&menuDetail_menuNo=223656638&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1"
+          }
+        },
+        "baemin-14191975-182990340": {
+          "name": "우주 라이크 봉봉 블라스트",
+          "links": {
+            "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=14191975&menuDetail_shopNo=14191975&menuDetail_menuNo=182990340&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1"
+          }
+        },
+        "baemin-14191975-156442399": {
+          "name": "엄마는 외계인 블라스트 (Regular)",
+          "links": {
+            "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=14191975&menuDetail_shopNo=14191975&menuDetail_menuNo=156442399&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1"
+          }
+        },
+        "baemin-14191975-156442402": {
+          "name": "아몬드 봉봉 블라스트 (Regular)",
+          "links": {
+            "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=14191975&menuDetail_shopNo=14191975&menuDetail_menuNo=156442402&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1"
+          }
+        },
+        "baemin-14191975-156442403": {
+          "name": "[R]카푸치노블라스트 오리지널",
+          "links": {
+            "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=14191975&menuDetail_shopNo=14191975&menuDetail_menuNo=156442403&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1"
+          }
+        },
+        "baemin-14191975-156442404": {
+          "name": "[R]카푸치노블라스트 모카",
+          "links": {
+            "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=14191975&menuDetail_shopNo=14191975&menuDetail_menuNo=156442404&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1"
+          }
+        },
+        "baemin-14191975-156442405": {
+          "name": "설향딸기 블라스트",
+          "links": {
+            "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=14191975&menuDetail_shopNo=14191975&menuDetail_menuNo=156442405&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1"
           }
         }
       }
@@ -8817,6 +9850,60 @@
           "links": {
             "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=14907936&menuDetail_shopNo=14907936&menuDetail_menuNo=229250347&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1"
           }
+        },
+        "baemin-14907936-229250356": {
+          "name": "노가리",
+          "links": {
+            "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=14907936&menuDetail_shopNo=14907936&menuDetail_menuNo=229250356&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1"
+          }
+        },
+        "baemin-14907936-229250357": {
+          "name": "한치",
+          "links": {
+            "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=14907936&menuDetail_shopNo=14907936&menuDetail_menuNo=229250357&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1"
+          }
+        },
+        "baemin-14907936-229250358": {
+          "name": "반건오징어",
+          "links": {
+            "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=14907936&menuDetail_shopNo=14907936&menuDetail_menuNo=229250358&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1"
+          }
+        },
+        "baemin-14907936-229250359": {
+          "name": "먹태",
+          "links": {
+            "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=14907936&menuDetail_shopNo=14907936&menuDetail_menuNo=229250359&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1"
+          }
+        },
+        "baemin-14907936-229250360": {
+          "name": "육포품은먹태",
+          "links": {
+            "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=14907936&menuDetail_shopNo=14907936&menuDetail_menuNo=229250360&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1"
+          }
+        },
+        "baemin-14907936-229250361": {
+          "name": "초절임",
+          "links": {
+            "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=14907936&menuDetail_shopNo=14907936&menuDetail_menuNo=229250361&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1"
+          }
+        },
+        "baemin-14907936-229250362": {
+          "name": "오복채",
+          "links": {
+            "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=14907936&menuDetail_shopNo=14907936&menuDetail_menuNo=229250362&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1"
+          }
+        },
+        "baemin-14907936-229250363": {
+          "name": "어니언크림",
+          "links": {
+            "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=14907936&menuDetail_shopNo=14907936&menuDetail_menuNo=229250363&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1"
+          }
+        },
+        "baemin-14907936-229250364": {
+          "name": "마라소스",
+          "links": {
+            "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=14907936&menuDetail_shopNo=14907936&menuDetail_menuNo=229250364&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1"
+          }
         }
       }
     },
@@ -9152,6 +10239,36 @@
           "name": "치킨다리 1조각",
           "links": {
             "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=14710741&menuDetail_shopNo=14710741&menuDetail_menuNo=200305109&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1"
+          }
+        },
+        "baemin-14710741-200305112": {
+          "name": "지파이 고소한맛(S)",
+          "links": {
+            "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=14710741&menuDetail_shopNo=14710741&menuDetail_menuNo=200305112&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1"
+          }
+        },
+        "baemin-14710741-200305114": {
+          "name": "양념너겟",
+          "links": {
+            "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=14710741&menuDetail_shopNo=14710741&menuDetail_menuNo=200305114&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1"
+          }
+        },
+        "baemin-14710741-200305116": {
+          "name": "통오징어링",
+          "links": {
+            "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=14710741&menuDetail_shopNo=14710741&menuDetail_menuNo=200305116&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1"
+          }
+        },
+        "baemin-14710741-200305123": {
+          "name": "롱치즈스틱",
+          "links": {
+            "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=14710741&menuDetail_shopNo=14710741&menuDetail_menuNo=200305123&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1"
+          }
+        },
+        "baemin-14710741-200879847": {
+          "name": "코울슬로",
+          "links": {
+            "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=14710741&menuDetail_shopNo=14710741&menuDetail_menuNo=200879847&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1"
           }
         }
       }
@@ -9494,6 +10611,60 @@
           "name": "튀김고명세트(김말이,야채튀김,오징어튀김,어묵)",
           "links": {
             "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=14617413&menuDetail_shopNo=14617413&menuDetail_menuNo=226497823&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1"
+          }
+        },
+        "baemin-14617413-226498995": {
+          "name": "치즈스틱",
+          "links": {
+            "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=14617413&menuDetail_shopNo=14617413&menuDetail_menuNo=226498995&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1"
+          }
+        },
+        "baemin-14617413-226500019": {
+          "name": "푸실리샐러드",
+          "links": {
+            "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=14617413&menuDetail_shopNo=14617413&menuDetail_menuNo=226500019&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1"
+          }
+        },
+        "baemin-14617413-226501043": {
+          "name": "마카로니샐러드",
+          "links": {
+            "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=14617413&menuDetail_shopNo=14617413&menuDetail_menuNo=226501043&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1"
+          }
+        },
+        "baemin-14617413-226502067": {
+          "name": "맥앤치즈",
+          "links": {
+            "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=14617413&menuDetail_shopNo=14617413&menuDetail_menuNo=226502067&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1"
+          }
+        },
+        "baemin-14617413-226503117": {
+          "name": "콘치즈마요",
+          "links": {
+            "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=14617413&menuDetail_shopNo=14617413&menuDetail_menuNo=226503117&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1"
+          }
+        },
+        "baemin-14617413-226504141": {
+          "name": "우동사리",
+          "links": {
+            "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=14617413&menuDetail_shopNo=14617413&menuDetail_menuNo=226504141&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1"
+          }
+        },
+        "baemin-14617413-226505165": {
+          "name": "셀프주먹밥",
+          "links": {
+            "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=14617413&menuDetail_shopNo=14617413&menuDetail_menuNo=226505165&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1"
+          }
+        },
+        "baemin-14617413-226506189": {
+          "name": "치즈계란찜",
+          "links": {
+            "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=14617413&menuDetail_shopNo=14617413&menuDetail_menuNo=226506189&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1"
+          }
+        },
+        "baemin-14617413-227601764": {
+          "name": "노가리",
+          "links": {
+            "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=14617413&menuDetail_shopNo=14617413&menuDetail_menuNo=227601764&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1"
           }
         }
       }
@@ -9939,6 +11110,54 @@
           "links": {
             "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=13815396&menuDetail_shopNo=13815396&menuDetail_menuNo=117672795&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1"
           }
+        },
+        "baemin-13815396-117674283": {
+          "name": "바닐라크림콜드브루",
+          "links": {
+            "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=13815396&menuDetail_shopNo=13815396&menuDetail_menuNo=117674283&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1"
+          }
+        },
+        "baemin-13815396-117675599": {
+          "name": "헤이즐넛크림콜드브루",
+          "links": {
+            "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=13815396&menuDetail_shopNo=13815396&menuDetail_menuNo=117675599&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1"
+          }
+        },
+        "baemin-13815396-205666236": {
+          "name": "디카페인 (핫)아메리카노",
+          "links": {
+            "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=13815396&menuDetail_shopNo=13815396&menuDetail_menuNo=205666236&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1"
+          }
+        },
+        "baemin-13815396-205668867": {
+          "name": "디카페인 (아이스)카페라떼",
+          "links": {
+            "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=13815396&menuDetail_shopNo=13815396&menuDetail_menuNo=205668867&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1"
+          }
+        },
+        "baemin-13815396-205671498": {
+          "name": "디카페인 (핫)카페라떼",
+          "links": {
+            "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=13815396&menuDetail_shopNo=13815396&menuDetail_menuNo=205671498&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1"
+          }
+        },
+        "baemin-13815396-205674240": {
+          "name": "디카페인 (아이스)오트카페라떼",
+          "links": {
+            "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=13815396&menuDetail_shopNo=13815396&menuDetail_menuNo=205674240&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1"
+          }
+        },
+        "baemin-13815396-205676871": {
+          "name": "디카페인 (핫)오트카페라떼",
+          "links": {
+            "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=13815396&menuDetail_shopNo=13815396&menuDetail_menuNo=205676871&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1"
+          }
+        },
+        "baemin-13815396-205679502": {
+          "name": "디카페인 (아이스)바닐라딥라떼",
+          "links": {
+            "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=13815396&menuDetail_shopNo=13815396&menuDetail_menuNo=205679502&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1"
+          }
         }
       }
     },
@@ -10250,6 +11469,54 @@
           "name": "(아이스)카라멜마끼야또",
           "links": {
             "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=13959981&menuDetail_shopNo=13959981&menuDetail_menuNo=123858119&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1"
+          }
+        },
+        "baemin-13959981-123858118": {
+          "name": "(핫)카라멜마끼야또",
+          "links": {
+            "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=13959981&menuDetail_shopNo=13959981&menuDetail_menuNo=123858118&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1"
+          }
+        },
+        "baemin-13959981-123858121": {
+          "name": "(아이스)카페모카",
+          "links": {
+            "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=13959981&menuDetail_shopNo=13959981&menuDetail_menuNo=123858121&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1"
+          }
+        },
+        "baemin-13959981-123858120": {
+          "name": "(핫)카페모카",
+          "links": {
+            "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=13959981&menuDetail_shopNo=13959981&menuDetail_menuNo=123858120&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1"
+          }
+        },
+        "baemin-13959981-217589376": {
+          "name": "(핫)토피넛라떼",
+          "links": {
+            "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=13959981&menuDetail_shopNo=13959981&menuDetail_menuNo=217589376&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1"
+          }
+        },
+        "baemin-13959981-217592608": {
+          "name": "(아이스)토피넛라떼",
+          "links": {
+            "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=13959981&menuDetail_shopNo=13959981&menuDetail_menuNo=217592608&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1"
+          }
+        },
+        "baemin-13959981-230638247": {
+          "name": "레샷추",
+          "links": {
+            "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=13959981&menuDetail_shopNo=13959981&menuDetail_menuNo=230638247&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1"
+          }
+        },
+        "baemin-13959981-123858133": {
+          "name": "콜드브루라떼",
+          "links": {
+            "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=13959981&menuDetail_shopNo=13959981&menuDetail_menuNo=123858133&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1"
+          }
+        },
+        "baemin-13959981-123858135": {
+          "name": "바닐라크림콜드브루",
+          "links": {
+            "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=13959981&menuDetail_shopNo=13959981&menuDetail_menuNo=123858135&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1"
           }
         }
       }
