@@ -1328,6 +1328,37 @@
         }
       }
     }
+  },
+  "9c7b5c85a8c79a6a": {
+    "coupang": {
+      "storefront": "https://web.coupangeats.com/share?storeId=1015133&dishId=&key=057b4441-daaa-423c-a1e7-a4deb17d65d3",
+      "items": {
+        "ddangyo-1340232-10000001": {
+          "name": "월드 마라탕",
+          "url": "https://web.coupangeats.com/share?storeId=1015133&dishId=116750254&key=fef3c832-6c8d-465c-8add-21e433134e43"
+        },
+        "baemin-14908690-1046135916": {
+          "name": "[ 신메뉴 ] 크림 통새우",
+          "url": "https://web.coupangeats.com/share?storeId=1015133&dishId=125552812&key=446fb041-6518-4925-9482-3c7070713a2d"
+        },
+        "baemin-14908690-1049519839": {
+          "name": "[ 신메뉴 ] 크림 꿔바로우",
+          "url": "https://web.coupangeats.com/share?storeId=1015133&dishId=125552883&key=5a3faaa6-abe1-455d-8c3f-0f15703a55f3"
+        },
+        "ddangyo-1340232-10000002": {
+          "name": "[내맘대로] 셀프 마라탕",
+          "url": "https://web.coupangeats.com/share?storeId=1015133&dishId=116750257&key=509f24c6-a634-4b68-8a50-c6af39508ece"
+        },
+        "ddangyo-1340232-10000004": {
+          "name": "[불맛가득] 셀프 마라샹궈",
+          "url": "https://web.coupangeats.com/share?storeId=1015133&dishId=116750261&key=814e2731-64df-46ee-ad12-64089075d690"
+        },
+        "baemin-14908690-1047226903": {
+          "name": "월드 로제 마라샹궈",
+          "url": "https://web.coupangeats.com/share?storeId=1015133&dishId=119641798&key=019be297-30c5-455d-9484-b34fd9d5f972"
+        }
+      }
+    }
   }
 };
   const normalized = value => String(value ?? '').normalize('NFKC').replace(/\s+/gu, '');
