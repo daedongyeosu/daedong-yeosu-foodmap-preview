@@ -382,6 +382,41 @@
         }
       }
     }
+  },
+  "6390834d3238c3eb": {
+    "coupang": {
+      "storefront": "https://web.coupangeats.com/share?storeId=655443&dishId&key=620428bd-27b0-4e54-8f2a-258704cdab29",
+      "items": {
+        "ddangyo-1175753-10000001": {
+          "name": "아구찜",
+          "url": "https://web.coupangeats.com/share?storeId=655443&dishId=67630242&key=c68d9155-4550-4cc0-9185-4fc053477f0d"
+        },
+        "ddangyo-1175753-10000002": {
+          "name": "아구탕",
+          "url": "https://web.coupangeats.com/share?storeId=655443&dishId=67630245&key=619d4315-f64b-46f8-9161-ba7221fad0a9"
+        },
+        "ddangyo-1175753-10000003": {
+          "name": "대창찜(초장,와사비장포함)",
+          "url": "https://web.coupangeats.com/share?storeId=655443&dishId=67630249&key=d7dcaae1-a4b7-40a9-a898-09a7b9e3c0d7"
+        },
+        "ddangyo-1175753-10000005": {
+          "name": "서대회무침",
+          "url": "https://web.coupangeats.com/share?storeId=655443&dishId=67630253&key=b6d60d96-50b7-4086-87d1-857297bc8856"
+        },
+        "ddangyo-1175753-10000006": {
+          "name": "대창추가(초장,와사비장포함)",
+          "url": "https://web.coupangeats.com/share?storeId=655443&dishId=67630262&key=50d3a6ac-4b16-4302-bd00-925ffb0021e7"
+        },
+        "ddangyo-1175753-10000008": {
+          "name": "공기밥",
+          "url": "https://web.coupangeats.com/share?storeId=655443&dishId=67630270&key=a35e6a9b-c9cd-4765-b92b-9d64de4e6fde"
+        },
+        "ddangyo-1175753-10000010": {
+          "name": "칠성사이다 500ml",
+          "url": "https://web.coupangeats.com/share?storeId=655443&dishId=67630410&key=0db2a52e-ac7f-4560-b7ec-0113d2848ba2"
+        }
+      }
+    }
   }
 };
   const normalized = value => String(value ?? '').normalize('NFKC').replace(/\s+/gu, '');
