@@ -1912,6 +1912,53 @@
         }
       }
     }
+  },
+  "a53ffe9bec36c74e": {
+    "coupang": {
+      "storefront": "https://web.coupangeats.com/share?storeId=822578&dishId&key=e23a52bb-e1f1-43bf-92e6-138b41d8464b",
+      "items": {
+        "ddangyo-1284122-10000002": {
+          "name": "그놈 무뼈 국물닭발",
+          "url": "https://web.coupangeats.com/share?storeId=822578&dishId=92124384&key=7789983e-6f01-4bcd-be4d-2b5704eab44a"
+        },
+        "ddangyo-1284122-10000006": {
+          "name": "그놈 순살후라이드",
+          "url": "https://web.coupangeats.com/share?storeId=822578&dishId=92124383&key=ab646bfd-21ee-46b2-a965-66bf12e13c2c"
+        },
+        "ddangyo-1284122-10000003": {
+          "name": "닭목살소금구이",
+          "url": "https://web.coupangeats.com/share?storeId=822578&dishId=92124386&key=3e1e2433-6a90-472b-a2e1-0e35a004dea6"
+        },
+        "ddangyo-1284122-10000014": {
+          "name": "해운대 세트",
+          "url": "https://web.coupangeats.com/share?storeId=822578&dishId=92124367&key=872482dc-21e1-42be-a5a2-a3a7a88d8207"
+        },
+        "ddangyo-1284122-10000004": {
+          "name": "닭목살고추장구이",
+          "url": "https://web.coupangeats.com/share?storeId=822578&dishId=92124379&key=3ad5b508-b176-46bd-9b9a-f3a0e0175799"
+        },
+        "ddangyo-1284122-10000005": {
+          "name": "똥집후라이드300g+감자튀김100g",
+          "url": "https://web.coupangeats.com/share?storeId=822578&dishId=92124381&key=a05e6258-bd8c-40e2-bbe7-d1b4f25b0cc9"
+        },
+        "ddangyo-1284122-10000007": {
+          "name": "부산 오뎅탕",
+          "url": "https://web.coupangeats.com/share?storeId=822578&dishId=92124376&key=8639d410-13a5-4511-8477-9e540b16f858"
+        },
+        "ddangyo-1284122-10000008": {
+          "name": "나가사키짬뽕탕",
+          "url": "https://web.coupangeats.com/share?storeId=822578&dishId=92124378&key=80220fc9-59ae-4a22-9a62-3fcf67649c72"
+        },
+        "ddangyo-1284122-10000009": {
+          "name": "소고기나베",
+          "url": "https://web.coupangeats.com/share?storeId=822578&dishId=92124377&key=cb272d95-67b7-476d-bb25-c6e2b2c6c56d"
+        },
+        "ddangyo-1284122-10000012": {
+          "name": "쫄깃 등심 칠리꿔바로우",
+          "url": "https://web.coupangeats.com/share?storeId=822578&dishId=92124374&key=f547c24c-1485-4e5a-8f8c-14dd27fa588d"
+        }
+      }
+    }
   }
 };
   const normalized = value => String(value ?? '').normalize('NFKC').replace(/\s+/gu, '');
