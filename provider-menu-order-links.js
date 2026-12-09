@@ -3670,6 +3670,25 @@
         }
       }
     }
+  },
+  "47b56ab22cab7ce0": {
+    "coupang": {
+      "storefront": "https://web.coupangeats.com/share?storeId=773798&dishId=&key=f8e09ba5-9451-4eda-90b9-48e829ec34d2",
+      "items": {
+        "ddangyo-1216241-10000007": {
+          "name": "코카콜라",
+          "url": "https://web.coupangeats.com/share?storeId=773798&dishId=84753820&key=23b126e3-bbd4-47ac-afad-5dcc5f47672c"
+        },
+        "ddangyo-1216241-10000008": {
+          "name": "스프라이트",
+          "url": "https://web.coupangeats.com/share?storeId=773798&dishId=84753822&key=36028aeb-9dc0-4985-9752-ca644e02e11c"
+        },
+        "ddangyo-1216241-10000009": {
+          "name": "환타 파인맛",
+          "url": "https://web.coupangeats.com/share?storeId=773798&dishId=84753824&key=6c5d601b-a5ad-47cf-9355-1ba5c273dbca"
+        }
+      }
+    }
   }
 };
   const normalized = value => String(value ?? '').normalize('NFKC').replace(/\s+/gu, '');
