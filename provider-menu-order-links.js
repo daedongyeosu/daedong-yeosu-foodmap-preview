@@ -1554,6 +1554,69 @@
         }
       }
     }
+  },
+  "45dc9cf61ba55263": {
+    "coupang": {
+      "storefront": "https://web.coupangeats.com/share?storeId=799535&dishId&key=98b51cff-6ee2-4b32-b487-9a5b47ece927",
+      "items": {
+        "baemin-14589528-1025904074": {
+          "name": "(판매1위) 쇼유타레 항정살덮밥",
+          "url": "https://web.coupangeats.com/share?storeId=799535&dishId=88984211&key=5593b004-1b25-485e-8806-da7e6759cee6"
+        },
+        "baemin-14589528-1025904078": {
+          "name": "(직화) 홍타레 대창덮밥",
+          "url": "https://web.coupangeats.com/share?storeId=799535&dishId=88984216&key=ca413ebf-57d2-49f0-824f-46f0884a7d1e"
+        },
+        "ddangyo-1222912-30000185": {
+          "name": "(우마이) 철판 야끼소바",
+          "url": "https://web.coupangeats.com/share?storeId=799535&dishId=114080236&key=111c30e9-da21-4bd9-a544-4e4438d4ad80"
+        },
+        "ddangyo-1222912-30000004": {
+          "name": "바삭 치킨마요컵밥 도시락",
+          "url": "https://web.coupangeats.com/share?storeId=799535&dishId=88984213&key=4d6c4627-4c79-44b5-a08b-d886c1ba95a6"
+        },
+        "ddangyo-1222912-30000001": {
+          "name": "1인 [덮밥] 세트",
+          "url": "https://web.coupangeats.com/share?storeId=799535&dishId=88984267&key=40879b62-b954-4af0-b3f7-6c18b58243f8"
+        },
+        "ddangyo-1222912-30000184": {
+          "name": "1인 [철판 야끼소바] 세트",
+          "url": "https://web.coupangeats.com/share?storeId=799535&dishId=118642443&key=7ea520f7-893f-40a7-acee-1f56143fc2a6"
+        },
+        "ddangyo-1222912-30000129": {
+          "name": "1인 [시원 메밀소바] 세트",
+          "url": "https://web.coupangeats.com/share?storeId=799535&dishId=88984269&key=47c682c2-fdb6-4b45-a007-86608abb56a7"
+        },
+        "ddangyo-1222912-30000092": {
+          "name": "1인 [고깃집 철판볶음밥] 세트",
+          "url": "https://web.coupangeats.com/share?storeId=799535&dishId=88984270&key=00bdcd6e-2cf2-436a-99fc-bfc6679905b9"
+        },
+        "ddangyo-1222912-30000182": {
+          "name": "(NEW) 사르르탱글 막창덮밥",
+          "url": "https://web.coupangeats.com/share?storeId=799535&dishId=114080237&key=682697e2-4c69-4110-810a-d8fe0c96ba6d"
+        },
+        "ddangyo-1222912-30000183": {
+          "name": "매콤탱글 불막창덮밥",
+          "url": "https://web.coupangeats.com/share?storeId=799535&dishId=115883000&key=5169e041-81fb-4570-a76a-39fa4945d48c"
+        },
+        "ddangyo-1222912-30000111": {
+          "name": "[고깃집] 철판볶음밥",
+          "url": "https://web.coupangeats.com/share?storeId=799535&dishId=90874102&key=8efea78e-d698-4661-83a9-9464e57c6d0f"
+        },
+        "ddangyo-1222912-30000130": {
+          "name": "시원 메밀소바 & 새우튀김",
+          "url": "https://web.coupangeats.com/share?storeId=799535&dishId=88984215&key=19e40f78-272a-4653-a14e-d0d5279e21d7"
+        },
+        "ddangyo-1222912-30000050": {
+          "name": "탱글 새우마요컵밥 도시락",
+          "url": "https://web.coupangeats.com/share?storeId=799535&dishId=88984220&key=feba5304-950e-4276-9de9-f77eb36a6703"
+        },
+        "ddangyo-1222912-30000007": {
+          "name": "야들야들 대패덮밥",
+          "url": "https://web.coupangeats.com/share?storeId=799535&dishId=88984209&key=0721f7f3-4113-4d8b-92a9-b8d4c0ca21a5"
+        }
+      }
+    }
   }
 };
   const normalized = value => String(value ?? '').normalize('NFKC').replace(/\s+/gu, '');
