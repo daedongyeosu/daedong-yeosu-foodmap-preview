@@ -864,6 +864,37 @@
         }
       }
     }
+  },
+  "9b760748be6ee430": {
+    "coupang": {
+      "storefront": "https://web.coupangeats.com/share?storeId=747521&dishId=&key=1c45a7fa-6347-4e6e-a3ff-f085c15d1739",
+      "items": {
+        "ddangyo-1181524-10000007": {
+          "name": "모듬(옥+흑) 찐빵",
+          "url": "https://web.coupangeats.com/share?storeId=747521&dishId=88514371&key=232a7aa4-a80f-4e10-8ce7-bb5d134500f3"
+        },
+        "coupang-747521-10": {
+          "name": "모둠(백미+쑥)",
+          "url": "https://web.coupangeats.com/share?storeId=747521&dishId=93453179&key=2f0e6adf-898d-437d-95a8-147f256b328c"
+        },
+        "ddangyo-1181524-10000003": {
+          "name": "옥수수찐빵(10p)",
+          "url": "https://web.coupangeats.com/share?storeId=747521&dishId=93452967&key=6e177968-7222-4338-b1fb-bd23e5c4973b"
+        },
+        "ddangyo-1181524-10000005": {
+          "name": "흑미찐빵(10p)",
+          "url": "https://web.coupangeats.com/share?storeId=747521&dishId=80922703&key=5bf59e75-fbee-442f-a6d3-3fcbd5e6499a"
+        },
+        "coupang-747521-14": {
+          "name": "쑥 찐빵(10p)",
+          "url": "https://web.coupangeats.com/share?storeId=747521&dishId=93453071&key=f8e12bf6-b3cc-4b61-8afd-998c3cb48747"
+        },
+        "coupang-747521-16": {
+          "name": "모둠(백미+쑥) 찐빵",
+          "url": "https://web.coupangeats.com/share?storeId=747521&dishId=93453125&key=8a31ba94-9fd4-485c-9acc-ccf9ddfbd2c9"
+        }
+      }
+    }
   }
 };
   const normalized = value => String(value ?? '').normalize('NFKC').replace(/\s+/gu, '');
