@@ -2971,6 +2971,25 @@
         }
       }
     }
+  },
+  "0836fdf722805702": {
+    "coupang": {
+      "storefront": "https://web.coupangeats.com/share?storeId=279132&dishId&key=016c0699-e870-43f9-98c9-a6c035f22d7f",
+      "items": {
+        "coupang-279132-12": {
+          "name": "시그니쳐 Pick 윙봉",
+          "url": "https://web.coupangeats.com/share?storeId=279132&dishId=123039621&key=9c0a84bb-5df5-4f79-9718-c997f647b134"
+        },
+        "ddangyo-1116909-30001049": {
+          "name": "헬시 Pick 닭가슴살",
+          "url": "https://web.coupangeats.com/share?storeId=279132&dishId=115397528&key=23a9a5d2-f619-482e-8167-c45f47fc181c"
+        },
+        "ddangyo-1116909-30001045": {
+          "name": "[굽블링] 굽네 한마리 치킨만(무/소스 미제공)",
+          "url": "https://web.coupangeats.com/share?storeId=279132&dishId=110636345&key=f6d6c6b7-b64a-465a-89e8-7c4c588fe019"
+        }
+      }
+    }
   }
 };
   const normalized = value => String(value ?? '').normalize('NFKC').replace(/\s+/gu, '');
