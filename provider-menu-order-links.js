@@ -2323,6 +2323,45 @@
         }
       }
     }
+  },
+  "38f4e2e9e89a61b9": {
+    "coupang": {
+      "storefront": "https://web.coupangeats.com/share?storeId=962629&dishId=&key=41b07e99-fbf8-4989-939c-632f3982708d",
+      "items": {
+        "coupang-962629-3": {
+          "name": "멸치국수",
+          "url": "https://web.coupangeats.com/share?storeId=962629&dishId=120562218&key=9e3a3475-3c12-497a-afff-1fa09456571b"
+        },
+        "ddangyo-1315321-10000001": {
+          "name": "신선함이 살아있다 (육사시미 + 육회) 듀얼세트",
+          "url": "https://web.coupangeats.com/share?storeId=962629&dishId=109878371&key=696c5e43-fb16-4529-9f84-4d338469cdbf"
+        },
+        "ddangyo-1315321-10000002": {
+          "name": "여서육감 고기풀세트",
+          "url": "https://web.coupangeats.com/share?storeId=962629&dishId=109878372&key=9538b10b-4bf7-44ef-808c-b945b53b8ffc"
+        },
+        "ddangyo-1315321-10000004": {
+          "name": "빠짐주의 매운갈비찜",
+          "url": "https://web.coupangeats.com/share?storeId=962629&dishId=109878373&key=f16e4b82-9ea2-4017-8899-545cc1e0f0a3"
+        },
+        "ddangyo-1315321-10000005": {
+          "name": "당일 한우 육사시미 (200g)",
+          "url": "https://web.coupangeats.com/share?storeId=962629&dishId=109878389&key=7486b7a7-5b43-42e3-8f6f-aa478b71dfba"
+        },
+        "ddangyo-1315321-10000006": {
+          "name": "한우 매실 고추장육회 (200g)",
+          "url": "https://web.coupangeats.com/share?storeId=962629&dishId=109878390&key=c0f40b1c-8c63-40fd-8bd0-55daf71dfa27"
+        },
+        "ddangyo-1315321-10000009": {
+          "name": "오늘도 한 그릇, 육회비빔밥",
+          "url": "https://web.coupangeats.com/share?storeId=962629&dishId=109878391&key=518e349d-bd8a-4ea5-987f-4a91ecc86bb5"
+        },
+        "ddangyo-1315321-10000013": {
+          "name": "[혼자 한상 세트]육사시미130g+비빔국수",
+          "url": "https://web.coupangeats.com/share?storeId=962629&dishId=109878393&key=bdee02c8-e2b6-46e3-9cca-147585072c8e"
+        }
+      }
+    }
   }
 };
   const normalized = value => String(value ?? '').normalize('NFKC').replace(/\s+/gu, '');
