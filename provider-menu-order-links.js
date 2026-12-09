@@ -172,6 +172,53 @@
         }
       }
     }
+  },
+  "da59f19c1590082f": {
+    "coupang": {
+      "storefront": "https://web.coupangeats.com/share?storeId=769095&dishId=&key=e29fd319-4e32-4067-81fa-fe0bb562ed9c",
+      "items": {
+        "baemin-14711654-1034307635": {
+          "name": "능이버섯오리백숙",
+          "url": "https://web.coupangeats.com/share?storeId=769095&dishId=83740429&key=5b7c28d7-0bb9-4ea8-aeaa-0351eeae61e8"
+        },
+        "baemin-14711654-1034307631": {
+          "name": "능이버섯닭백숙",
+          "url": "https://web.coupangeats.com/share?storeId=769095&dishId=83740428&key=3b4280c7-37a7-41da-a00c-501b40aa03a0"
+        },
+        "baemin-14711654-1034307637": {
+          "name": "능이닭볶음탕",
+          "url": "https://web.coupangeats.com/share?storeId=769095&dishId=83740431&key=e8ea4ce7-a77f-45f8-af1c-78a6c464b58d"
+        },
+        "baemin-14711654-1034307632": {
+          "name": "능이삼계탕",
+          "url": "https://web.coupangeats.com/share?storeId=769095&dishId=83740430&key=8ee79e48-6600-44a2-a2fd-25df9941dd09"
+        },
+        "baemin-14711654-1034307629": {
+          "name": "찰밥(대) 추가",
+          "url": "https://web.coupangeats.com/share?storeId=769095&dishId=83740427&key=037ada42-fc40-4ed9-8a9a-cb8708f68cba"
+        },
+        "baemin-14711654-1034307634": {
+          "name": "찰밥(소) 추가",
+          "url": "https://web.coupangeats.com/share?storeId=769095&dishId=83740424&key=8f14be35-daf3-4ac2-a5ee-4475d446ed6a"
+        },
+        "baemin-14711654-1034307630": {
+          "name": "부추 추가",
+          "url": "https://web.coupangeats.com/share?storeId=769095&dishId=83740426&key=764d8339-c2f5-47ac-a11b-23c8972eea4b"
+        },
+        "baemin-14711654-1034307638": {
+          "name": "코카콜라",
+          "url": "https://web.coupangeats.com/share?storeId=769095&dishId=83740433&key=908bab1b-da40-4809-a1ce-595063fb545b"
+        },
+        "baemin-14711654-1034307633": {
+          "name": "환타(파인애플)",
+          "url": "https://web.coupangeats.com/share?storeId=769095&dishId=83740432&key=42bbfda2-8c0a-4914-9f3f-516132a65454"
+        },
+        "baemin-14711654-1034307636": {
+          "name": "칠성사이다",
+          "url": "https://web.coupangeats.com/share?storeId=769095&dishId=83740425&key=f0a75ff0-3703-4855-b88b-ddf00737b2b4"
+        }
+      }
+    }
   }
 };
   const normalized = value => String(value ?? '').normalize('NFKC').replace(/\s+/gu, '');
