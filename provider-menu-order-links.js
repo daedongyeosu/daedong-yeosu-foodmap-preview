@@ -2841,6 +2841,101 @@
         }
       }
     }
+  },
+  "1d6b92bb000bbc08": {
+    "coupang": {
+      "storefront": "https://web.coupangeats.com/share?storeId=853966&dishId&key=08708789-f6f4-41bc-9a2f-b0fbf7669bbc",
+      "items": {
+        "ddangyo-1251014-10000001": {
+          "name": "한마리통닭",
+          "url": "https://web.coupangeats.com/share?storeId=853966&dishId=97983391&key=91e479ba-f0bb-4dbb-b451-5e756ef4a23a"
+        },
+        "ddangyo-1251014-10000002": {
+          "name": "두마리통닭",
+          "url": "https://web.coupangeats.com/share?storeId=853966&dishId=97983393&key=9717e373-51e7-438a-876e-22d6eb7be756"
+        },
+        "ddangyo-1251014-10000003": {
+          "name": "(NEW) 빠사삭깐풍치킨",
+          "url": "https://web.coupangeats.com/share?storeId=853966&dishId=97983400&key=5d7f8091-7717-416d-bc46-b8ec9086f57a"
+        },
+        "ddangyo-1251014-10000004": {
+          "name": "(NEW) 깐풍순살치킨",
+          "url": "https://web.coupangeats.com/share?storeId=853966&dishId=97983401&key=1f0a2fda-9099-4a29-b8c7-75db22597f6c"
+        },
+        "ddangyo-1251014-10000005": {
+          "name": "(NEW) 깐풍콤보",
+          "url": "https://web.coupangeats.com/share?storeId=853966&dishId=97983405&key=a9dc4467-50e8-4754-aa0d-706197be3380"
+        },
+        "ddangyo-1251014-10000006": {
+          "name": "(NEW) 빠사삭 청양맵간장치킨",
+          "url": "https://web.coupangeats.com/share?storeId=853966&dishId=97983411&key=a8e29d7e-6ecc-4de0-9c89-4a9afb7f96ab"
+        },
+        "ddangyo-1251014-10000008": {
+          "name": "(NEW) 청양맵간장콤보",
+          "url": "https://web.coupangeats.com/share?storeId=853966&dishId=97983424&key=7880735b-2193-4903-8520-780468eb6b6d"
+        },
+        "ddangyo-1251014-10000009": {
+          "name": "(NEW) 빠사삭 허니마늘파닭",
+          "url": "https://web.coupangeats.com/share?storeId=853966&dishId=97983431&key=e5fca36f-3827-45f1-9c4f-86dc27d1baee"
+        },
+        "ddangyo-1251014-10000010": {
+          "name": "(NEW) 허니마늘순살파닭",
+          "url": "https://web.coupangeats.com/share?storeId=853966&dishId=97983434&key=747db7fe-d187-42bb-8f37-4a8b85fcf8c4"
+        },
+        "ddangyo-1251014-10000012": {
+          "name": "빠사삭 후라이드",
+          "url": "https://web.coupangeats.com/share?storeId=853966&dishId=97983443&key=d743dbdd-87de-4d9f-ba3c-a63fcf56d316"
+        },
+        "ddangyo-1251014-10000013": {
+          "name": "빠사삭 간장치킨",
+          "url": "https://web.coupangeats.com/share?storeId=853966&dishId=97983447&key=7e1d4ddc-5566-4e8f-a55f-8e5caa243c2f"
+        },
+        "ddangyo-1251014-10000014": {
+          "name": "빠사삭 양념치킨",
+          "url": "https://web.coupangeats.com/share?storeId=853966&dishId=97983451&key=9b370a2d-71c9-4d84-bdea-11e3b669446b"
+        },
+        "ddangyo-1251014-10000015": {
+          "name": "빠사삭 가마치즈치킨",
+          "url": "https://web.coupangeats.com/share?storeId=853966&dishId=97983455&key=afd5d93e-6745-4c77-887d-358148f7618a"
+        },
+        "ddangyo-1251014-10000016": {
+          "name": "빠사삭 반반치킨",
+          "url": "https://web.coupangeats.com/share?storeId=853966&dishId=97983459&key=ef9f6b1c-12ae-4ce2-8cb6-860361678e74"
+        },
+        "ddangyo-1251014-10000020": {
+          "name": "가마치즈순살",
+          "url": "https://web.coupangeats.com/share?storeId=853966&dishId=97983471&key=c6aaa1a6-4416-414f-95ad-b46d7302d2c0"
+        },
+        "ddangyo-1251014-10000017": {
+          "name": "후라이드순살",
+          "url": "https://web.coupangeats.com/share?storeId=853966&dishId=97983463&key=ad841499-144b-420d-b3b5-026220ef16d4"
+        },
+        "ddangyo-1251014-10000019": {
+          "name": "양념순살",
+          "url": "https://web.coupangeats.com/share?storeId=853966&dishId=97983469&key=3d2e2ea3-b12d-44b7-a9ac-990d8b639e97"
+        },
+        "ddangyo-1251014-10000021": {
+          "name": "순살 닭강정",
+          "url": "https://web.coupangeats.com/share?storeId=853966&dishId=97983478&key=81e000c7-56bd-414d-a1e0-e7092df2665c"
+        },
+        "baemin-14770791-240986077": {
+          "name": "안심텐더",
+          "url": "https://web.coupangeats.com/share?storeId=853966&dishId=115479797&key=2d5649ce-33b1-4370-9637-4d858898232b"
+        },
+        "ddangyo-1251014-10000023": {
+          "name": "가마치후라이드콤보",
+          "url": "https://web.coupangeats.com/share?storeId=853966&dishId=97983487&key=19f9acb7-a1b9-4130-9e7f-64a88d29910a"
+        },
+        "ddangyo-1251014-10000024": {
+          "name": "가마치마늘간장콤보",
+          "url": "https://web.coupangeats.com/share?storeId=853966&dishId=97983635&key=f3530f94-9b93-4ad0-8856-33f7d3aea8f8"
+        },
+        "ddangyo-1251014-10000025": {
+          "name": "가마치양념콤보",
+          "url": "https://web.coupangeats.com/share?storeId=853966&dishId=97983639&key=4731c112-5843-4706-aa21-f573e4cbb225"
+        }
+      }
+    }
   }
 };
   const normalized = value => String(value ?? '').normalize('NFKC').replace(/\s+/gu, '');
