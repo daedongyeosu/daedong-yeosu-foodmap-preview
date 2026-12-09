@@ -490,6 +490,33 @@
         }
       }
     }
+  },
+  "360b32bc2f5a850c": {
+    "coupang": {
+      "storefront": "https://web.coupangeats.com/share?storeId=740745&dishId=&key=6a59be73-5d36-406f-938d-910a398a751b",
+      "items": {
+        "baemin-14624036-1028069483": {
+          "name": "진정한 오리만의 풍미 오리바베큐(BBQ)",
+          "url": "https://web.coupangeats.com/share?storeId=740745&dishId=79536417&key=27a0d912-4f30-4f38-a45e-7fbae5b70b50"
+        },
+        "baemin-14624036-1028069484": {
+          "name": "삼겹의 시대 삼겹바베큐(BBQ)",
+          "url": "https://web.coupangeats.com/share?storeId=740745&dishId=79536420&key=fa40c591-4ec5-490c-98b2-3255bcf72deb"
+        },
+        "baemin-14624036-1028069488": {
+          "name": "바베큐 파티 모듬바베큐(BBQ)",
+          "url": "https://web.coupangeats.com/share?storeId=740745&dishId=79536421&key=4f6bfc30-fbe2-48ba-b13e-2a8da837b77d"
+        },
+        "baemin-14624036-1028069476": {
+          "name": "혼자먹어도 맛있는 즐거움 나혼자오리바베큐(BBQ)",
+          "url": "https://web.coupangeats.com/share?storeId=740745&dishId=79536428&key=850eb3ad-c977-4d5e-a9c7-fe03a3477916"
+        },
+        "baemin-14624036-1028069468": {
+          "name": "혼자먹어도 맛있는 즐거움 나혼자삼겹 바베큐",
+          "url": "https://web.coupangeats.com/share?storeId=740745&dishId=79536429&key=afacd6d1-0679-4514-aa83-318d751c5be1"
+        }
+      }
+    }
   }
 };
   const normalized = value => String(value ?? '').normalize('NFKC').replace(/\s+/gu, '');
