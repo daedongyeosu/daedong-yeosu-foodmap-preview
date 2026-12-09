@@ -1885,6 +1885,33 @@
         }
       }
     }
+  },
+  "92f4faa988a87728": {
+    "coupang": {
+      "storefront": "https://web.coupangeats.com/share?storeId=436839&dishId=&key=9e3a4114-7705-4819-98f3-05328691afa2",
+      "items": {
+        "ddangyo-1267019-10000001": {
+          "name": "[ 타코이찌 ] 오리지날 타코야끼",
+          "url": "https://web.coupangeats.com/share?storeId=436839&dishId=32589353&key=20842638-b71a-40ca-ba39-8a4cf84dbc9c"
+        },
+        "ddangyo-1267019-10000003": {
+          "name": "[ 타코이찌 ] 나쵸치즈 타코야끼",
+          "url": "https://web.coupangeats.com/share?storeId=436839&dishId=32589356&key=23f0e44d-9a7c-4a4a-9ae6-1b847672b739"
+        },
+        "ddangyo-1267019-10000007": {
+          "name": "[ 타코이찌 ] 매운 오리지날 타코야끼",
+          "url": "https://web.coupangeats.com/share?storeId=436839&dishId=32589674&key=a64344ff-998a-48b0-8db5-db2f3c04b1d5"
+        },
+        "ddangyo-1267019-10000005": {
+          "name": "[ 타코이찌 ] 뿌 링 타코야끼",
+          "url": "https://web.coupangeats.com/share?storeId=436839&dishId=70494887&key=ab1cbdfd-53b0-4efa-8358-df3e7a1f23c5"
+        },
+        "ddangyo-1267019-10000009": {
+          "name": "[ 타코이찌 ] 매운 나쵸치즈 타코야끼",
+          "url": "https://web.coupangeats.com/share?storeId=436839&dishId=32589683&key=7f2462d3-fed0-4520-884a-c38df4818e52"
+        }
+      }
+    }
   }
 };
   const normalized = value => String(value ?? '').normalize('NFKC').replace(/\s+/gu, '');
