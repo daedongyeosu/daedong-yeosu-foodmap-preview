@@ -3467,6 +3467,121 @@
         }
       }
     }
+  },
+  "b373a08350017273": {
+    "coupang": {
+      "storefront": "https://web.coupangeats.com/share?storeId=637274&dishId=&key=08495332-4a5f-41b5-8996-fa9460cdbf6d",
+      "items": {
+        "baemin-14102625-240832065": {
+          "name": "[NEW] 알싹킹",
+          "url": "https://web.coupangeats.com/share?storeId=637274&dishId=127799206&key=764118d6-fdb5-4dca-b675-70ef75b9d3fe"
+        },
+        "baemin-14102625-240840257": {
+          "name": "[NEW] 알싹킹 콤보",
+          "url": "https://web.coupangeats.com/share?storeId=637274&dishId=127799208&key=8175c510-e9ad-419b-a130-40211d084855"
+        },
+        "baemin-14102625-240844353": {
+          "name": "[NEW] 알싹킹 윙",
+          "url": "https://web.coupangeats.com/share?storeId=637274&dishId=127799209&key=1ff26e58-2e9b-4d3c-998c-963a841a4e0f"
+        },
+        "baemin-14102625-240848449": {
+          "name": "[NEW] 알싹킹 스틱",
+          "url": "https://web.coupangeats.com/share?storeId=637274&dishId=127799210&key=8f8f7126-c5fb-40d2-b726-2f044ba441d4"
+        },
+        "baemin-14102625-240852545": {
+          "name": "[NEW] 파싹소스",
+          "url": "https://web.coupangeats.com/share?storeId=637274&dishId=127799211&key=61876207-2ef8-4478-8fb0-67109198ea8b"
+        },
+        "baemin-14102625-240856641": {
+          "name": "[NEW] 맵싸소스",
+          "url": "https://web.coupangeats.com/share?storeId=637274&dishId=127799212&key=c74de7b8-681b-4644-a398-a74ad0a9637b"
+        },
+        "baemin-14102625-240860737": {
+          "name": "[NEW] 콰삭킹/콰삭양념킹 반반치킨",
+          "url": "https://web.coupangeats.com/share?storeId=637274&dishId=127799213&key=26dae767-9d20-40c9-89fc-6ad07178435c"
+        },
+        "baemin-14102625-240864833": {
+          "name": "[NEW] 양념킹",
+          "url": "https://web.coupangeats.com/share?storeId=637274&dishId=127799214&key=57332f47-0716-426c-bd3f-5f9f23b22b93"
+        },
+        "baemin-14102625-240873025": {
+          "name": "[NEW] 양념킹 콤보",
+          "url": "https://web.coupangeats.com/share?storeId=637274&dishId=127799216&key=96a345fa-177e-406e-8f11-0099f7226c8e"
+        },
+        "baemin-14102625-240877121": {
+          "name": "[NEW] 양념킹 순살",
+          "url": "https://web.coupangeats.com/share?storeId=637274&dishId=127799217&key=ca56f073-da8c-49c3-9bc9-fb1062d5e2c8"
+        },
+        "baemin-14102625-240881217": {
+          "name": "[NEW] 양념킹 윙",
+          "url": "https://web.coupangeats.com/share?storeId=637274&dishId=127799218&key=3b4e8214-fbd8-40c7-9c2a-24821316adf7"
+        },
+        "baemin-14102625-240889409": {
+          "name": "[NEW] 후라이드/양념킹 반반치킨",
+          "url": "https://web.coupangeats.com/share?storeId=637274&dishId=127799220&key=9b8466f0-ae98-451d-bb4a-f259093229f0"
+        },
+        "baemin-14102625-240897601": {
+          "name": "[NEW] 후라이드 순살",
+          "url": "https://web.coupangeats.com/share?storeId=637274&dishId=127799222&key=40de1a6d-26e7-49c9-83f9-fb5bb8ce9119"
+        },
+        "baemin-14102625-240868929": {
+          "name": "[NEW] 양념킹 3&7콤보",
+          "url": "https://web.coupangeats.com/share?storeId=637274&dishId=127799215&key=023807bc-81c7-40c2-9c97-1e5df216c676"
+        },
+        "baemin-14102625-240901697": {
+          "name": "[NEW] HOT뿌링클 3&7콤보",
+          "url": "https://web.coupangeats.com/share?storeId=637274&dishId=127799223&key=a3bf64e7-2f31-489e-888a-5b4a67d37279"
+        },
+        "ddangyo-1139479-30000800": {
+          "name": "[NEW] 쏘이갈릭킹(허니) 3&7콤보",
+          "url": "https://web.coupangeats.com/share?storeId=637274&dishId=116369737&key=62a2ae80-f405-40ac-a881-362849166a67"
+        },
+        "ddangyo-1139479-30000801": {
+          "name": "[NEW] 쏘이갈릭킹(오리지널) 3&7콤보",
+          "url": "https://web.coupangeats.com/share?storeId=637274&dishId=116369738&key=532bb29e-688d-4478-a0d8-5516c0f7b788"
+        },
+        "ddangyo-1139479-30000802": {
+          "name": "[NEW] 스윗칠리킹 3&7콤보",
+          "url": "https://web.coupangeats.com/share?storeId=637274&dishId=116369739&key=34cd557d-5fca-4d80-beae-dc4b57841123"
+        },
+        "ddangyo-1139479-30000803": {
+          "name": "[NEW] 콰삭킹 3&7콤보",
+          "url": "https://web.coupangeats.com/share?storeId=637274&dishId=116369740&key=3da46963-f301-4218-afb2-81c6af3ee7b3"
+        },
+        "ddangyo-1139479-30000804": {
+          "name": "[NEW] 콰삭톡 3&7콤보",
+          "url": "https://web.coupangeats.com/share?storeId=637274&dishId=116369741&key=3e236d06-5118-45f6-9681-2c6f8a83e3da"
+        },
+        "ddangyo-1139479-30000805": {
+          "name": "[NEW] 뿌링클 3&7콤보",
+          "url": "https://web.coupangeats.com/share?storeId=637274&dishId=116369742&key=d471102d-7bc4-43c6-b503-d8c74aee5df9"
+        },
+        "ddangyo-1139479-30000806": {
+          "name": "[NEW] 후라이드 3&7콤보",
+          "url": "https://web.coupangeats.com/share?storeId=637274&dishId=116369743&key=3e73177f-c5bc-4d49-84ba-aa48357519c1"
+        },
+        "ddangyo-1139479-30000808": {
+          "name": "[NEW] 맛초킹 3&7콤보",
+          "url": "https://web.coupangeats.com/share?storeId=637274&dishId=116369745&key=2656bc27-5837-4064-a3d6-0c57f31f5b9d"
+        },
+        "ddangyo-1139479-30000809": {
+          "name": "[NEW] 골드킹 3&7콤보",
+          "url": "https://web.coupangeats.com/share?storeId=637274&dishId=116369746&key=56a09974-9eac-45fb-bae6-d69b3de416ad"
+        },
+        "ddangyo-1139479-30000811": {
+          "name": "[NEW] 레드킹 3&7콤보",
+          "url": "https://web.coupangeats.com/share?storeId=637274&dishId=116369748&key=90166343-c4a5-4619-af48-bba524884458"
+        },
+        "ddangyo-1139479-30000762": {
+          "name": "콰삭킹 순살 로제세트",
+          "url": "https://web.coupangeats.com/share?storeId=637274&dishId=114873606&key=17170d4f-2e99-4fae-8b30-277f08193fef"
+        },
+        "ddangyo-1139479-30000763": {
+          "name": "쏘이갈릭킹(오리지널) 순살 로제세트",
+          "url": "https://web.coupangeats.com/share?storeId=637274&dishId=114873607&key=ff1cf0fd-f760-4f9f-a134-9afc46705cc7"
+        }
+      }
+    }
   }
 };
   const normalized = value => String(value ?? '').normalize('NFKC').replace(/\s+/gu, '');
