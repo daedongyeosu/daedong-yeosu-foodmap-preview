@@ -3582,6 +3582,41 @@
         }
       }
     }
+  },
+  "5deb911df92c645a": {
+    "coupang": {
+      "storefront": "https://web.coupangeats.com/share?storeId=987703&dishId=&key=12c9b35a-efff-458b-9406-c96c3d91535a",
+      "items": {
+        "ddangyo-1339008-10000040": {
+          "name": "음료&과자",
+          "url": "https://web.coupangeats.com/share?storeId=987703&dishId=120945219&key=980230d2-4296-4efa-8ef9-4f72e03e83cc"
+        },
+        "baemin-14858402-1049050981": {
+          "name": "아그작 라떼 [NEW]",
+          "url": "https://web.coupangeats.com/share?storeId=987703&dishId=124736265&key=d390ad5c-36ab-4e95-8796-6c3bb8e040f2"
+        },
+        "baemin-14858402-1048708263": {
+          "name": "빅사이즈 갈릭바게트볼 [NEW]",
+          "url": "https://web.coupangeats.com/share?storeId=987703&dishId=124736306&key=dc6c0f49-8320-4aa7-8378-c650acda7d53"
+        },
+        "baemin-14858402-1049228485": {
+          "name": "깍뚝삼겹 짜파구리 [NEW]",
+          "url": "https://web.coupangeats.com/share?storeId=987703&dishId=124736313&key=2ee5b3c3-d5ac-470f-978b-944631a51aec"
+        },
+        "ddangyo-1339008-10000049": {
+          "name": "후라이드 닭꼬치",
+          "url": "https://web.coupangeats.com/share?storeId=987703&dishId=120818520&key=6cac153f-5a26-4cc1-ae42-796274a00377"
+        },
+        "baemin-14858402-1048174768": {
+          "name": "뜨끈 어묵탕",
+          "url": "https://web.coupangeats.com/share?storeId=987703&dishId=123178231&key=528c6a70-be9f-47da-8dcc-4d3c41179ebb"
+        },
+        "baemin-14858402-1047853411": {
+          "name": "한입 볼 타코야끼",
+          "url": "https://web.coupangeats.com/share?storeId=987703&dishId=123178563&key=4a7c61a8-1683-4117-9c7f-627b1bee6a48"
+        }
+      }
+    }
   }
 };
   const normalized = value => String(value ?? '').normalize('NFKC').replace(/\s+/gu, '');
