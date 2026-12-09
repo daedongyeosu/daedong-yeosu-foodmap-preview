@@ -2006,6 +2006,224 @@
         }
       }
     }
+  },
+  "7ec91a7f6e875069": {
+    "coupang": {
+      "storefront": "https://web.coupangeats.com/share?storeId=664378&dishId=&key=bc7ff217-37aa-4dea-9681-a5413bd8af8b",
+      "items": {
+        "ddangyo-1197138-10000002": {
+          "name": "불닭발+주먹밥",
+          "url": "https://web.coupangeats.com/share?storeId=664378&dishId=68765394&key=60fd26b0-5469-447e-89c5-e60f567c5742"
+        },
+        "ddangyo-1197138-10000017": {
+          "name": "똥집튀김",
+          "url": "https://web.coupangeats.com/share?storeId=664378&dishId=68765395&key=5bc22368-59c4-49ab-9a1a-447d49d2b1fc"
+        },
+        "ddangyo-1197138-10000001": {
+          "name": "짜글이닭발",
+          "url": "https://web.coupangeats.com/share?storeId=664378&dishId=68765396&key=1ed95aec-95ba-4978-a576-5fe1a473d5ca"
+        },
+        "ddangyo-1197138-10000004": {
+          "name": "무뼈치즈닭발",
+          "url": "https://web.coupangeats.com/share?storeId=664378&dishId=68765398&key=7bb3710d-9bb7-4123-bdc6-632674d70e63"
+        },
+        "ddangyo-1197138-10000003": {
+          "name": "닭도리탕",
+          "url": "https://web.coupangeats.com/share?storeId=664378&dishId=68765401&key=cfdc4d94-26c1-4ccb-9bbb-07ec260a7099"
+        },
+        "ddangyo-1197138-10000010": {
+          "name": "B. 불닭발+주먹밥+계란찜",
+          "url": "https://web.coupangeats.com/share?storeId=664378&dishId=68765397&key=598056d3-0adb-4391-9085-a62403de02b3"
+        },
+        "ddangyo-1197138-10000009": {
+          "name": "A. 짜글이닭발+우삼겹+주먹밥",
+          "url": "https://web.coupangeats.com/share?storeId=664378&dishId=68765400&key=aa9ecc51-a7a9-467b-bd67-65ac50121cd5"
+        },
+        "ddangyo-1197138-10000011": {
+          "name": "C. 닭발+똥집튀김+쿨피스",
+          "url": "https://web.coupangeats.com/share?storeId=664378&dishId=68765403&key=dd350fdb-983d-4b6b-9eb5-440e6ab29204"
+        },
+        "ddangyo-1197138-10000012": {
+          "name": "D. 닭발+닭발후라이드+쿨피스",
+          "url": "https://web.coupangeats.com/share?storeId=664378&dishId=68765408&key=91d9d175-0ada-480f-b035-b041a9dc764a"
+        },
+        "ddangyo-1197138-10000013": {
+          "name": "E. 닭발+조개탕+쿨피스",
+          "url": "https://web.coupangeats.com/share?storeId=664378&dishId=68765409&key=5f54018e-9397-463c-a8d5-45dda089096f"
+        },
+        "ddangyo-1197138-10000014": {
+          "name": "영계통닭",
+          "url": "https://web.coupangeats.com/share?storeId=664378&dishId=68765406&key=34b5820a-f885-4ef9-97ab-10ac331b33f3"
+        },
+        "ddangyo-1197138-10000015": {
+          "name": "후라이드치킨",
+          "url": "https://web.coupangeats.com/share?storeId=664378&dishId=68765407&key=b1c5e0b7-b9d9-4276-8b74-c040c188135c"
+        },
+        "ddangyo-1197138-10000016": {
+          "name": "닭발후라이드",
+          "url": "https://web.coupangeats.com/share?storeId=664378&dishId=68765412&key=f01c5df6-bc38-4c9a-bfe9-a509477d36eb"
+        },
+        "ddangyo-1197138-10000020": {
+          "name": "계란찜",
+          "url": "https://web.coupangeats.com/share?storeId=664378&dishId=68765411&key=02fa2b3b-0127-4ead-9159-3ed40ff57161"
+        },
+        "ddangyo-1197138-10000022": {
+          "name": "샐러드",
+          "url": "https://web.coupangeats.com/share?storeId=664378&dishId=68765417&key=9e04b0f3-dfcd-46ae-9d86-2283171dd93d"
+        },
+        "ddangyo-1197138-10000023": {
+          "name": "공기밥",
+          "url": "https://web.coupangeats.com/share?storeId=664378&dishId=68765414&key=311fd0dc-58ba-4f1d-8c51-e262b22f3d39"
+        },
+        "coupang-664378-21": {
+          "name": "콜라500ml",
+          "url": "https://web.coupangeats.com/share?storeId=664378&dishId=68765415&key=dbf33cf4-cefc-416c-9f1f-a975ad1e3bec"
+        }
+      }
+    }
+  },
+  "57bb58bd63f0de94": {
+    "coupang": {
+      "storefront": "https://web.coupangeats.com/share?storeId=871487&dishId=&key=19c45806-0c33-46f5-93c8-9d6ebc739276",
+      "items": {
+        "ddangyo-1259769-10000001": {
+          "name": "숙성 삼겹살 (500g)",
+          "url": "https://web.coupangeats.com/share?storeId=871487&dishId=99151232&key=3dc840df-d1a4-4191-bffb-fecde255709b"
+        },
+        "ddangyo-1259769-10000002": {
+          "name": "숙성 항정살 (400g)",
+          "url": "https://web.coupangeats.com/share?storeId=871487&dishId=99151231&key=d2c9766a-75ab-4d45-9deb-8f3c5ad27db8"
+        },
+        "ddangyo-1259769-10000003": {
+          "name": "숙성 고기만 두팩(삼겹살 혹은 항정살)",
+          "url": "https://web.coupangeats.com/share?storeId=871487&dishId=99151234&key=1381f58e-4b67-4eed-9dd3-d48660c3e5f2"
+        },
+        "ddangyo-1259769-10000004": {
+          "name": "숙성삼겹살250g",
+          "url": "https://web.coupangeats.com/share?storeId=871487&dishId=99151233&key=72cd9cea-71a4-4297-b000-4b5a1fcb2804"
+        },
+        "ddangyo-1259769-10000005": {
+          "name": "숙성항정살 200g",
+          "url": "https://web.coupangeats.com/share?storeId=871487&dishId=99151240&key=f67b66c8-2c95-4e52-b434-51eef0777190"
+        },
+        "ddangyo-1259769-10000006": {
+          "name": "숙성 고기만 3팩( 삼겹살 혹은 항정살 )",
+          "url": "https://web.coupangeats.com/share?storeId=871487&dishId=99151239&key=16f5ccc0-1f8a-40b4-844f-29cbd9fb3426"
+        },
+        "coupang-871487-9": {
+          "name": "물냉면",
+          "url": "https://web.coupangeats.com/share?storeId=871487&dishId=115242011&key=d3688da7-5963-473a-a02d-6a93e9bc45c3"
+        },
+        "yogiyo-25d8d2cae5e3d34e-8": {
+          "name": "비빔냉면",
+          "url": "https://web.coupangeats.com/share?storeId=871487&dishId=115242017&key=424a7d67-af78-4af8-aa99-c31c008b8a09"
+        },
+        "ddangyo-1259769-10000007": {
+          "name": "숙성삼겹살 정식세트",
+          "url": "https://web.coupangeats.com/share?storeId=871487&dishId=99151236&key=8c35af97-57ae-48fe-9794-fdb4d1d38668"
+        },
+        "ddangyo-1259769-10000008": {
+          "name": "숙성항정살 정식세트",
+          "url": "https://web.coupangeats.com/share?storeId=871487&dishId=99151235&key=2f6acf67-6eca-40b1-a56f-0dd28452cb93"
+        },
+        "ddangyo-1259769-10000009": {
+          "name": "숙성삼겹살250g우삼겹된장찌개셋트",
+          "url": "https://web.coupangeats.com/share?storeId=871487&dishId=99151238&key=49c32985-7ac9-4ddf-9e8e-88c51260d35f"
+        },
+        "ddangyo-1259769-10000010": {
+          "name": "숙성항정살 200g우삼겹된장찌개 셋트",
+          "url": "https://web.coupangeats.com/share?storeId=871487&dishId=99151237&key=2a38412d-8f62-4cc3-ae17-0cad7c9e8864"
+        },
+        "ddangyo-1259769-10000011": {
+          "name": "숙성삼겹살250g 우삼겹 김치볶음밥 세트",
+          "url": "https://web.coupangeats.com/share?storeId=871487&dishId=99151244&key=83b96536-29c2-4d1a-9641-05b2b1aac45f"
+        },
+        "ddangyo-1259769-10000012": {
+          "name": "숙성항정살 200g우삼겹 김치볶음밥 세트",
+          "url": "https://web.coupangeats.com/share?storeId=871487&dishId=99151243&key=d80c06cc-7989-4308-b6da-120f9c6eca8a"
+        },
+        "ddangyo-1259769-10000013": {
+          "name": "숙성고기 2팩우삼겹된장찌개 정식세트",
+          "url": "https://web.coupangeats.com/share?storeId=871487&dishId=99151242&key=2ee61b5a-48a6-48c2-8d67-6f290da5d5b2"
+        },
+        "ddangyo-1259769-10000014": {
+          "name": "숙성고기2팩냉면세트",
+          "url": "https://web.coupangeats.com/share?storeId=871487&dishId=99151241&key=5b623ec1-e9ae-4abb-b922-29fdca873159"
+        },
+        "ddangyo-1259769-10000015": {
+          "name": "숙성삼겹살(250g)우삼겹김치볶음밥",
+          "url": "https://web.coupangeats.com/share?storeId=871487&dishId=99151248&key=5597b145-5a4d-4b66-8fc9-568854299e4b"
+        },
+        "ddangyo-1259769-10000016": {
+          "name": "숙성항정살(200g)우삼겹김치볶음밥",
+          "url": "https://web.coupangeats.com/share?storeId=871487&dishId=99151247&key=5f1c2da8-ce38-46e3-8a7d-8227ba2e8851"
+        },
+        "ddangyo-1259769-10000017": {
+          "name": "숙성삼겹살250g+김치찜셋트",
+          "url": "https://web.coupangeats.com/share?storeId=871487&dishId=99151246&key=8ef16a7b-e06e-4d3a-8817-7649a833f345"
+        },
+        "ddangyo-1259769-10000018": {
+          "name": "숙성항정살200g+김치찜셋트",
+          "url": "https://web.coupangeats.com/share?storeId=871487&dishId=99151245&key=7b9a07fb-8c07-4b35-b26b-5f77b7f3c9fd"
+        },
+        "ddangyo-1259769-10000019": {
+          "name": "숙성삼겹살500g김치찜정식세트",
+          "url": "https://web.coupangeats.com/share?storeId=871487&dishId=99151202&key=55549ad0-cf4b-4876-bced-0826719a8880"
+        },
+        "ddangyo-1259769-10000020": {
+          "name": "숙성항정살 400g김치찜정식세트",
+          "url": "https://web.coupangeats.com/share?storeId=871487&dishId=99151201&key=42fe1f47-309a-431f-a012-a7045128bbc8"
+        },
+        "ddangyo-1259769-10000021": {
+          "name": "숙성삼겹살250g냉면세트",
+          "url": "https://web.coupangeats.com/share?storeId=871487&dishId=99151200&key=d5219b5a-308e-41e2-84fc-1fa75c3e3c20"
+        },
+        "ddangyo-1259769-10000022": {
+          "name": "숙성항정살200g냉면세트",
+          "url": "https://web.coupangeats.com/share?storeId=871487&dishId=99151199&key=d298316d-65cc-433f-b2ac-e1b6a86aade6"
+        },
+        "ddangyo-1259769-10000023": {
+          "name": "숙성삼겹살250g냉면1그릇",
+          "url": "https://web.coupangeats.com/share?storeId=871487&dishId=99151206&key=9abda1a0-b414-47c7-a79d-02c0eb30fa23"
+        },
+        "ddangyo-1259769-10000024": {
+          "name": "숙성항정살200g냉면1그릇",
+          "url": "https://web.coupangeats.com/share?storeId=871487&dishId=99151205&key=4aca3db6-241a-4131-965e-35c838f7d5b2"
+        },
+        "yogiyo-25d8d2cae5e3d34e-25": {
+          "name": "스팸김치찜 2인분",
+          "url": "https://web.coupangeats.com/share?storeId=871487&dishId=99151204&key=c63ed842-9c9d-4a3f-961f-948e08ed1de6"
+        },
+        "yogiyo-25d8d2cae5e3d34e-27": {
+          "name": "스팸김치찜 3인분",
+          "url": "https://web.coupangeats.com/share?storeId=871487&dishId=99151210&key=c757af35-7d12-4cd9-bb19-346eddf8605f"
+        },
+        "ddangyo-1259769-10000029": {
+          "name": "우삼겹을 품은 김치볶음밥",
+          "url": "https://web.coupangeats.com/share?storeId=871487&dishId=99151208&key=c9dcbc99-601c-49bb-89a2-c3b1b9a65341"
+        },
+        "ddangyo-1259769-10000030": {
+          "name": "우삼겹된장찌개",
+          "url": "https://web.coupangeats.com/share?storeId=871487&dishId=99151207&key=d096a55a-83d6-4431-b5a4-18d6538cf27f"
+        },
+        "ddangyo-1259769-10000031": {
+          "name": "깻잎절임",
+          "url": "https://web.coupangeats.com/share?storeId=871487&dishId=99151214&key=e41e78b9-9268-4eb5-ad13-396871e9cec8"
+        },
+        "ddangyo-1259769-10000032": {
+          "name": "쌈무",
+          "url": "https://web.coupangeats.com/share?storeId=871487&dishId=99151213&key=c67c49c1-7ef5-4d03-aa00-393f25c9fd19"
+        },
+        "ddangyo-1259769-10000034": {
+          "name": "쌈장",
+          "url": "https://web.coupangeats.com/share?storeId=871487&dishId=99151211&key=be9679cd-1123-4bde-b130-8befb5968c98"
+        },
+        "ddangyo-1259769-10000037": {
+          "name": "볶음김치",
+          "url": "https://web.coupangeats.com/share?storeId=871487&dishId=99151216&key=cac48f28-28c7-45ca-93a8-f43bf5b6ed5f"
+        }
+      }
+    }
   }
 };
   const normalized = value => String(value ?? '').normalize('NFKC').replace(/\s+/gu, '');
