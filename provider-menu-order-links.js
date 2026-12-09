@@ -2751,6 +2751,57 @@
         }
       }
     }
+  },
+  "0a7cb0e3b850ce1c": {
+    "coupang": {
+      "storefront": "https://web.coupangeats.com/share?storeId=663722&dishId&key=f17130fd-750c-4f5d-b851-49b7ffe4acb5",
+      "items": {
+        "ddangyo-1138838-30000135": {
+          "name": "(재주문 1위) 열정충전해장국+숙주+당면",
+          "url": "https://web.coupangeats.com/share?storeId=663722&dishId=113451059&key=9f263402-772a-4aff-8d2c-2986f5558bed"
+        },
+        "baemin-13718935-239693106": {
+          "name": "(해장됩니다) 사골떡만두국+당면",
+          "url": "https://web.coupangeats.com/share?storeId=663722&dishId=126341059&key=bc3f76d7-a386-478a-a166-8bb75d7932a3"
+        },
+        "baemin-13718935-240294854": {
+          "name": "(속풀립니다) 얼큰떡만두국+당면",
+          "url": "https://web.coupangeats.com/share?storeId=663722&dishId=127095646&key=b6902ea8-755d-4ab3-b247-392fc564edaa"
+        },
+        "ddangyo-1138838-30000001": {
+          "name": "(야들야들) 돼지국밥정식",
+          "url": "https://web.coupangeats.com/share?storeId=663722&dishId=90188784&key=ab3b9ca1-c8f9-4e2d-ac2d-e8ddf19e2431"
+        },
+        "ddangyo-1138838-30000002": {
+          "name": "(속풀이) 얼큰돼지국밥정식",
+          "url": "https://web.coupangeats.com/share?storeId=663722&dishId=91830780&key=4ec0a444-37a6-482e-835a-7b805fbeb452"
+        },
+        "ddangyo-1138838-30000003": {
+          "name": "(고단백질) 살코기수육국밥정식",
+          "url": "https://web.coupangeats.com/share?storeId=663722&dishId=90188785&key=afb2e915-54c0-4178-8751-84dd0e26ee6d"
+        },
+        "ddangyo-1138838-30000004": {
+          "name": "(매운깔끔맛) 얼큰살코기국밥정식",
+          "url": "https://web.coupangeats.com/share?storeId=663722&dishId=91830781&key=4c7aa1ba-dadf-4a98-8b50-81619f9bbc35"
+        },
+        "ddangyo-1138838-30000005": {
+          "name": "(더감칠맛) 토종순대국밥정식",
+          "url": "https://web.coupangeats.com/share?storeId=663722&dishId=90188791&key=b402a4db-d42d-4a2b-a5b2-07df3d48c23c"
+        },
+        "ddangyo-1138838-30000006": {
+          "name": "(칼칼한맛) 얼큰순대국밥정식",
+          "url": "https://web.coupangeats.com/share?storeId=663722&dishId=90188786&key=ab364f13-9b99-4e50-afe2-b2910c28866a"
+        },
+        "ddangyo-1138838-30000007": {
+          "name": "(모두맛있다) 모듬국밥정식",
+          "url": "https://web.coupangeats.com/share?storeId=663722&dishId=90188790&key=3aa4a316-d663-4227-b64b-e939007c68d2"
+        },
+        "ddangyo-1138838-30000008": {
+          "name": "(매운땡김맛) 얼큰모듬국밥정식",
+          "url": "https://web.coupangeats.com/share?storeId=663722&dishId=97572646&key=00403cd1-c6be-45e4-90a2-0a1bb1f161e7"
+        }
+      }
+    }
   }
 };
   const normalized = value => String(value ?? '').normalize('NFKC').replace(/\s+/gu, '');
