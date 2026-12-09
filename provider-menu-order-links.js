@@ -2362,6 +2362,29 @@
         }
       }
     }
+  },
+  "49814996a90d2a3d": {
+    "coupang": {
+      "storefront": "https://web.coupangeats.com/share?storeId=905506&dishId=&key=51572557-de48-4990-a665-ecaf7699f044",
+      "items": {
+        "ddangyo-1164223-10000271": {
+          "name": "숙성삼겹살(250g)우삼겹김치볶음밥",
+          "url": "https://web.coupangeats.com/share?storeId=905506&dishId=103106682&key=fadfc272-0f82-4ba9-b6f9-2d7c63d640f1"
+        },
+        "ddangyo-1164223-10000253": {
+          "name": "숙성삼겹살250g냉면1그릇",
+          "url": "https://web.coupangeats.com/share?storeId=905506&dishId=103106780&key=cdaffea7-3a7f-4764-9023-a0b6d18e3eef"
+        },
+        "ddangyo-1164223-10000254": {
+          "name": "숙성삼겹살250g 우삼겹 김치볶음밥 세트",
+          "url": "https://web.coupangeats.com/share?storeId=905506&dishId=115242678&key=f5db3bb8-e299-4e15-9c5f-2a10618e86ee"
+        },
+        "ddangyo-1164223-10000255": {
+          "name": "숙성 삼겹살 (500g)",
+          "url": "https://web.coupangeats.com/share?storeId=905506&dishId=103106144&key=5956cdd5-4698-4fd7-8445-9e1bd1042691"
+        }
+      }
+    }
   }
 };
   const normalized = value => String(value ?? '').normalize('NFKC').replace(/\s+/gu, '');
