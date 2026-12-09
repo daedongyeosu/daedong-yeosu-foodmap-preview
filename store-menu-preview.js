@@ -1233,14 +1233,28 @@
     lastMenuSelection = card;
     lastMenuVariantId = variant ? String(requestedVariantId) : '';
     sheet.hidden = false;
+    // A grouped card needs an explicit variant before it can use a dish link.
+    const linkItem = variant || (family.__variants?.length === 1 ? family.__variants[0] :
+      family.__variants?.length ? null : item);
     const baeminLink = sheet.querySelector('[data-menu-external-key="baemin"]');
     if (baeminLink) {
       const storefrontUrl = channelUrl(orderChannels(activeStore).externalOrder?.baemin);
-      // A grouped card needs an explicit variant before it can use a dish link.
-      const linkItem = variant || (family.__variants?.length === 1 ? family.__variants[0] :
-        family.__variants?.length ? null : item);
       const selectedUrl = window.daedongBaeminSelectedMenus?.href(activeStore?.id, linkItem, storefrontUrl);
       baeminLink.setAttribute('href', selectedUrl || storefrontUrl);
+    }
+    const channels = orderChannels(activeStore);
+    const providers = [
+      ['mukkebi', 'data-menu-order', channels.primaryOrder?.mukkebi],
+      ['ddangyo', 'data-menu-order', channels.primaryOrder?.ddangyo],
+      ['yogiyo', 'data-menu-external-key', channels.externalOrder?.yogiyo],
+      ['coupang', 'data-menu-external-key', channels.externalOrder?.coupangEats]
+    ];
+    for (const [key, attribute, channel] of providers) {
+      const anchor = sheet.querySelector('a[' + attribute + '="' + key + '"]');
+      if (!anchor) continue;
+      const storefront = channelUrl(channel);
+      const url = window.daedongProviderMenuLinks?.href(activeStore?.id, key, linkItem, storefront);
+      anchor.setAttribute('href', url || storefront);
     }
     preview.classList.add('menu-order-sheet-open');
     if (!history.state?.[MENU_HISTORY.order]) pushMenuHistory('order');
