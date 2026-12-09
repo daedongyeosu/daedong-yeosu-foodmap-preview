@@ -1278,6 +1278,41 @@
         }
       }
     }
+  },
+  "6c42c1fe3496cca0": {
+    "coupang": {
+      "storefront": "https://web.coupangeats.com/share?storeId=774029&dishId&key=b3a98c29-6084-4c27-895d-92e3705f5137",
+      "items": {
+        "baemin-14683199-1040585958": {
+          "name": "[한그릇 카레]",
+          "url": "https://web.coupangeats.com/share?storeId=774029&dishId=105960243&key=1e229c75-20bd-462b-afc9-0de1b50a1d19"
+        },
+        "baemin-14683199-1032306841": {
+          "name": "이보다 쌀순없다 [] 2인 온정 카+우세트 []",
+          "url": "https://web.coupangeats.com/share?storeId=774029&dishId=84993273&key=43682ed2-d87e-4967-acfa-328d1a1a2e7b"
+        },
+        "baemin-14683199-1032306845": {
+          "name": "대.파.듬.뿍 [] 야채 카레 []",
+          "url": "https://web.coupangeats.com/share?storeId=774029&dishId=84993274&key=5d96aa48-4837-4911-a4ff-ba7f52394fb8"
+        },
+        "baemin-14683199-1032306828": {
+          "name": "[] 치킨 가라아게 카레 []",
+          "url": "https://web.coupangeats.com/share?storeId=774029&dishId=84993275&key=b78207f5-4845-408d-9143-246b02ce33cb"
+        },
+        "baemin-14683199-1032306847": {
+          "name": "치.즈.폭.탄 [] 치즈돈까스 카레 []",
+          "url": "https://web.coupangeats.com/share?storeId=774029&dishId=84993278&key=0def0f37-395d-4d3b-ae02-320a725178de"
+        },
+        "baemin-14683199-1032306848": {
+          "name": "시.그.니.처 [] 돈까스 카레 []",
+          "url": "https://web.coupangeats.com/share?storeId=774029&dishId=84993277&key=b047967d-a018-4dae-8633-1b9a3774448e"
+        },
+        "baemin-14683199-1032306842": {
+          "name": "[] 새우튀김 카레 []",
+          "url": "https://web.coupangeats.com/share?storeId=774029&dishId=84993279&key=090c2d47-50e7-4aa8-8778-c67520b8f796"
+        }
+      }
+    }
   }
 };
   const normalized = value => String(value ?? '').normalize('NFKC').replace(/\s+/gu, '');
