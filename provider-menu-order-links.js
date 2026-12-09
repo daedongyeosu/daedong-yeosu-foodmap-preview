@@ -2802,6 +2802,45 @@
         }
       }
     }
+  },
+  "bc6152833cd076f5": {
+    "coupang": {
+      "storefront": "https://web.coupangeats.com/share?storeId=768983&dishId=&key=fd121ae3-8e4c-46af-bdc1-420f3fcb3174",
+      "items": {
+        "ddangyo-1273830-10000002": {
+          "name": "소대창 전골(비조리)",
+          "url": "https://web.coupangeats.com/share?storeId=768983&dishId=83749037&key=3f33fe4e-884b-4438-b70d-24ce553b3a49"
+        },
+        "coupang-768983-1": {
+          "name": "모둠전골(비조리) (곱창+대창+깐양)",
+          "url": "https://web.coupangeats.com/share?storeId=768983&dishId=83749043&key=5b33721f-9cf3-49fa-a165-260c090d4227"
+        },
+        "ddangyo-1273830-10000001": {
+          "name": "소곱창 전골(비조리)",
+          "url": "https://web.coupangeats.com/share?storeId=768983&dishId=83749034&key=94868f77-399c-4ad0-b388-8b135a626a44"
+        },
+        "coupang-768983-4": {
+          "name": "한우대창(170g) 추가",
+          "url": "https://web.coupangeats.com/share?storeId=768983&dishId=83749142&key=4fe43ea1-cd5a-42d8-b33f-91b588f33bbf"
+        },
+        "coupang-768983-5": {
+          "name": "소곱창(170g) 추가",
+          "url": "https://web.coupangeats.com/share?storeId=768983&dishId=83749157&key=56fa113a-4f16-4cba-a75f-007021a9e983"
+        },
+        "ddangyo-1273830-10000008": {
+          "name": "우삼겹(120g)추가",
+          "url": "https://web.coupangeats.com/share?storeId=768983&dishId=83749187&key=7fb54a10-d61b-462c-ac28-f593ad30ba53"
+        },
+        "coupang-768983-8": {
+          "name": "전골용 만두(4개) 추가",
+          "url": "https://web.coupangeats.com/share?storeId=768983&dishId=83749191&key=62aaff48-9971-497a-8ab9-16e5dec6851b"
+        },
+        "ddangyo-1273830-10000013": {
+          "name": "날치알 주먹밥",
+          "url": "https://web.coupangeats.com/share?storeId=768983&dishId=83749252&key=25805244-2835-4395-98df-a8248439ca75"
+        }
+      }
+    }
   }
 };
   const normalized = value => String(value ?? '').normalize('NFKC').replace(/\s+/gu, '');
