@@ -2704,6 +2704,53 @@
         }
       }
     }
+  },
+  "4cacbf0f8d535667": {
+    "coupang": {
+      "storefront": "https://web.coupangeats.com/share?storeId=280818&dishId=&key=607a9ba6-ea0e-487b-9235-7a65488ecfb2",
+      "items": {
+        "ddangyo-1176101-30000271": {
+          "name": "반반",
+          "url": "https://web.coupangeats.com/share?storeId=280818&dishId=99193198&key=079c3cee-ac8a-4434-a1e0-8c21f979202c"
+        },
+        "ddangyo-1176101-30000272": {
+          "name": "반반반",
+          "url": "https://web.coupangeats.com/share?storeId=280818&dishId=99193199&key=898d5ec4-7a99-4b4b-847c-209bc090fa85"
+        },
+        "ddangyo-1176101-30000265": {
+          "name": "후라이드",
+          "url": "https://web.coupangeats.com/share?storeId=280818&dishId=99193200&key=567b943b-0dfb-499f-b409-573978634f4a"
+        },
+        "ddangyo-1176101-30000249": {
+          "name": "오리엔탈파닭",
+          "url": "https://web.coupangeats.com/share?storeId=280818&dishId=99193201&key=89a9f3d2-04e6-4db8-91f1-f2cd40a12fb3"
+        },
+        "ddangyo-1176101-30000246": {
+          "name": "어니언스노윙",
+          "url": "https://web.coupangeats.com/share?storeId=280818&dishId=99193204&key=9cff1e7b-c5a0-43bf-88d1-795b1b1c3d7b"
+        },
+        "ddangyo-1176101-30000247": {
+          "name": "치즈스노윙",
+          "url": "https://web.coupangeats.com/share?storeId=280818&dishId=99193205&key=019ccd94-2d38-4c68-8482-e28df3557cab"
+        },
+        "ddangyo-1176101-30000248": {
+          "name": "매콤치즈스노윙",
+          "url": "https://web.coupangeats.com/share?storeId=280818&dishId=99193206&key=d969b8cf-3e4a-4c40-b19c-e4e2253dc7a7"
+        },
+        "ddangyo-1176101-30000253": {
+          "name": "청양마요치킨",
+          "url": "https://web.coupangeats.com/share?storeId=280818&dishId=99193212&key=a8e0ab8b-45c4-46e6-b1e1-cc5aa2a3a088"
+        },
+        "ddangyo-1176101-30000254": {
+          "name": "크리미언치킨",
+          "url": "https://web.coupangeats.com/share?storeId=280818&dishId=99193213&key=1c19f6d9-a3c0-42e4-b818-c5d75d6b7603"
+        },
+        "ddangyo-1176101-30000255": {
+          "name": "쇼킹핫치킨",
+          "url": "https://web.coupangeats.com/share?storeId=280818&dishId=99193214&key=8eb9a181-8448-40c0-b9fe-48028969634e"
+        }
+      }
+    }
   }
 };
   const normalized = value => String(value ?? '').normalize('NFKC').replace(/\s+/gu, '');
