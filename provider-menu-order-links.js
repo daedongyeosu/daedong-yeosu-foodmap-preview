@@ -1862,6 +1862,29 @@
         }
       }
     }
+  },
+  "36d31c0f01bd0e9a": {
+    "coupang": {
+      "storefront": "https://web.coupangeats.com/share?storeId=648868&dishId=&key=55a808f0-ab21-4f05-9b81-49027e2cea14",
+      "items": {
+        "ddangyo-1164372-10000001": {
+          "name": "닭강정(12개중/택1)+콜라500ml",
+          "url": "https://web.coupangeats.com/share?storeId=648868&dishId=66888368&key=65e37229-3239-4eb2-a730-5b7ae978e9a7"
+        },
+        "ddangyo-1164372-10000003": {
+          "name": "닭강정 2박스+콜라pt",
+          "url": "https://web.coupangeats.com/share?storeId=648868&dishId=66888436&key=852d0dbf-a47c-4279-9da7-03f3ccfcd34e"
+        },
+        "ddangyo-1164372-10000002": {
+          "name": "닭씨네셋트+ 콜라500ml",
+          "url": "https://web.coupangeats.com/share?storeId=648868&dishId=66888434&key=d20cf55b-313b-4f88-b319-9d851e805cc9"
+        },
+        "ddangyo-1164372-10000007": {
+          "name": "슈프림 순살양념치킨 +콜라500ml",
+          "url": "https://web.coupangeats.com/share?storeId=648868&dishId=66888460&key=e88ccc28-cf3d-4a49-a0da-9e5ff9a337f7"
+        }
+      }
+    }
   }
 };
   const normalized = value => String(value ?? '').normalize('NFKC').replace(/\s+/gu, '');
