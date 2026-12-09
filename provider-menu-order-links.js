@@ -40,6 +40,25 @@
         }
       }
     }
+  },
+  "0ee3922e77afa736": {
+    "coupang": {
+      "storefront": "https://web.coupangeats.com/share?storeId=727310&dishId=&key=59be27aa-b3fd-4b0c-93a0-a84b028b3fec",
+      "items": {
+        "baemin-10550250-4455995": {
+          "name": "왕족",
+          "url": "https://web.coupangeats.com/share?storeId=727310&dishId=78038799&key=affed3b9-5c8e-4090-b0ea-8df9a56ca56e"
+        },
+        "baemin-10550250-4456009": {
+          "name": "왕불족",
+          "url": "https://web.coupangeats.com/share?storeId=727310&dishId=78038801&key=1224e019-07d5-4fec-852d-3915dacbfd34"
+        },
+        "baemin-10550250-4456001": {
+          "name": "보쌈",
+          "url": "https://web.coupangeats.com/share?storeId=727310&dishId=78038800&key=a2eeade3-4de6-4df7-82fe-e74d6ce45743"
+        }
+      }
+    }
   }
 };
   const normalized = value => String(value ?? '').normalize('NFKC').replace(/\s+/gu, '');
