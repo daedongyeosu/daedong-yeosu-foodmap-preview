@@ -1192,6 +1192,17 @@
         }
       }
     }
+  },
+  "21a676f860851a5a": {
+    "coupang": {
+      "storefront": "https://web.coupangeats.com/share?storeId=884051&dishId=&key=ba76cc02-20c8-4727-9307-9eeb6710ea2f",
+      "items": {
+        "ddangyo-1259766-10000007": {
+          "name": "우삼겹을 품은 김치볶음밥",
+          "url": "https://web.coupangeats.com/share?storeId=884051&dishId=101284294&key=11cca56f-d487-4777-b66e-63e7e4cc88cc"
+        }
+      }
+    }
   }
 };
   const normalized = value => String(value ?? '').normalize('NFKC').replace(/\s+/gu, '');
