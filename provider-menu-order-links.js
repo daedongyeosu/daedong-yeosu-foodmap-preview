@@ -3655,6 +3655,21 @@
         }
       }
     }
+  },
+  "9bb804e004dff7d8": {
+    "coupang": {
+      "storefront": "https://web.coupangeats.com/share?storeId=836886&dishId&key=f5617b49-5864-44a3-a45f-005e2a498af6",
+      "items": {
+        "ddangyo-1352757-10000007": {
+          "name": "코카콜라",
+          "url": "https://web.coupangeats.com/share?storeId=836886&dishId=119636610&key=fcf7682c-e87c-49a0-9340-66c4b63987b9"
+        },
+        "ddangyo-1352757-10000008": {
+          "name": "코카콜라(제로)",
+          "url": "https://web.coupangeats.com/share?storeId=836886&dishId=96103596&key=62c0b8f2-ce1e-45d2-ac95-6ff12d18ba02"
+        }
+      }
+    }
   }
 };
   const normalized = value => String(value ?? '').normalize('NFKC').replace(/\s+/gu, '');
