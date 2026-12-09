@@ -814,6 +814,45 @@
         }
       }
     }
+  },
+  "bdc3a5388ee5f856": {
+    "coupang": {
+      "storefront": "https://web.coupangeats.com/share?storeId=286661&dishId&key=538b5c74-6bde-4b93-ae31-a5eaf94719a4",
+      "items": {
+        "ddangyo-1311033-10000005": {
+          "name": "새콤달콤 파채 족발",
+          "url": "https://web.coupangeats.com/share?storeId=286661&dishId=15037405&key=4abee05f-5287-4435-9a42-703d370cf9e9"
+        },
+        "ddangyo-1311033-10000006": {
+          "name": "맛있게매운 불족발",
+          "url": "https://web.coupangeats.com/share?storeId=286661&dishId=15037390&key=bcff9d79-c9d8-48ad-890d-0338bca81460"
+        },
+        "ddangyo-1311033-10000007": {
+          "name": "환상의두가지맛 반반족발",
+          "url": "https://web.coupangeats.com/share?storeId=286661&dishId=15037399&key=2f0ad44d-bb5e-4cf5-a513-ec24f2ea441e"
+        },
+        "ddangyo-1311033-10000008": {
+          "name": "파채 치킨",
+          "url": "https://web.coupangeats.com/share?storeId=286661&dishId=100830585&key=6125409e-995c-40e1-9179-81fb78de72d9"
+        },
+        "ddangyo-1311033-10000009": {
+          "name": "깻잎 치킨1998",
+          "url": "https://web.coupangeats.com/share?storeId=286661&dishId=100830782&key=4913211b-146e-4626-b590-7b84fb6ef02e"
+        },
+        "ddangyo-1311033-10000010": {
+          "name": "양념 치킨",
+          "url": "https://web.coupangeats.com/share?storeId=286661&dishId=100830810&key=4547b2e4-396a-402a-9d24-77cf0396395b"
+        },
+        "ddangyo-1311033-10000012": {
+          "name": "비빔막국수",
+          "url": "https://web.coupangeats.com/share?storeId=286661&dishId=15037420&key=1055caef-b266-4f03-814f-b1fa23a1b42e"
+        },
+        "ddangyo-1311033-10000004": {
+          "name": "야들야들 건강족발",
+          "url": "https://web.coupangeats.com/share?storeId=286661&dishId=15037396&key=ff313ef1-43a8-4846-910c-6aa3dc03f6be"
+        }
+      }
+    }
   }
 };
   const normalized = value => String(value ?? '').normalize('NFKC').replace(/\s+/gu, '');
