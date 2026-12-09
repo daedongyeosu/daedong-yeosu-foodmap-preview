@@ -12,7 +12,7 @@ const context = vm.createContext({
 vm.runInContext(source + '\n' + intents, context);
 const href = context.window.daedongBaeminSelectedMenus.href;
 const registered = JSON.parse(source.slice(source.indexOf('const stores = ') + 'const stores = '.length, source.indexOf(';\n\n  function menuName')));
-assert.equal(Object.values(registered).reduce((total, store) => total + Object.keys(store.menus).length, 0), 3443);
+assert.equal(Object.values(registered).reduce((total, store) => total + Object.keys(store.menus).length, 0), 3458);
 for (const [storeId, record] of Object.entries(registered)) {
   const storefront = record.baeminStoreUrl;
   for (const [id, {name, links}] of Object.entries(record.menus)) {
@@ -38,4 +38,4 @@ const sample = registered.e5e7f54b55792418.menus['reviewed-store-77908f53a7c5502
 assert.equal(context.androidPackageIntent('baemin', sample + '&menuDetail_menuNo=1'), '');
 assert.equal(context.androidPackageIntent('baemin', sample.replace('www.baemin.com','www.baemin.com.invalid')), '');
 assert.equal(context.androidPackageIntent('baemin', sample.replace(/menuDetail_shopNo=\d+/,'menuDetail_shopNo=1')), '');
-console.log('PASS: 3443 verified Baemin menu links, exact store and menu matching, Android app and browser fallback');
+console.log('PASS: 3458 verified Baemin menu links, exact store and menu matching, Android app and browser fallback');

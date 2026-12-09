@@ -21003,6 +21003,102 @@
           }
         }
       }
+    },
+    "eb1005c7067bc9d4": {
+      "storeId": "eb1005c7067bc9d4",
+      "baeminStoreUrl": "https://s.baemin.com/Jm000itJbGZd5",
+      "menus": {
+        "coupang-653328-1": {
+          "name": "왕족발 (국내산 앞다리)",
+          "links": {
+            "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=10469854&menuDetail_shopNo=10469854&menuDetail_menuNo=4329744&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1"
+          }
+        },
+        "coupang-653328-2": {
+          "name": "왕족발+불족발 (국내산앞다리)",
+          "links": {
+            "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=10469854&menuDetail_shopNo=10469854&menuDetail_menuNo=77035807&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1"
+          }
+        },
+        "coupang-653328-3": {
+          "name": "보쌈",
+          "links": {
+            "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=10469854&menuDetail_shopNo=10469854&menuDetail_menuNo=4329767&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1"
+          }
+        },
+        "coupang-653328-4": {
+          "name": "불족발 (국내산앞다리)",
+          "links": {
+            "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=10469854&menuDetail_shopNo=10469854&menuDetail_menuNo=4329758&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1"
+          }
+        },
+        "coupang-653328-5": {
+          "name": "왕족발+불족발",
+          "links": {
+            "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=10469854&menuDetail_shopNo=10469854&menuDetail_menuNo=76436970&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1"
+          }
+        },
+        "coupang-653328-6": {
+          "name": "보쌈+족발",
+          "links": {
+            "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=10469854&menuDetail_shopNo=10469854&menuDetail_menuNo=82434247&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1"
+          }
+        },
+        "coupang-653328-7": {
+          "name": "보쌈+불족발",
+          "links": {
+            "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=10469854&menuDetail_shopNo=10469854&menuDetail_menuNo=82434248&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1"
+          }
+        },
+        "coupang-653328-8": {
+          "name": "공기밥",
+          "links": {
+            "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=10469854&menuDetail_shopNo=10469854&menuDetail_menuNo=76345602&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1"
+          }
+        },
+        "coupang-653328-9": {
+          "name": "보쌈김치 추가 (무채+배추김치)",
+          "links": {
+            "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=10469854&menuDetail_shopNo=10469854&menuDetail_menuNo=84547002&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1"
+          }
+        },
+        "baemin-10469854-84547003": {
+          "name": "쟁반국수 추가",
+          "links": {
+            "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=10469854&menuDetail_shopNo=10469854&menuDetail_menuNo=84547003&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1"
+          }
+        },
+        "baemin-10469854-1021593326": {
+          "name": "찰순대(내장포함)",
+          "links": {
+            "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=10469854&menuDetail_shopNo=10469854&menuDetail_menuNo=1021593326&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1"
+          }
+        },
+        "baemin-10469854-116994362": {
+          "name": "야채추가",
+          "links": {
+            "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=10469854&menuDetail_shopNo=10469854&menuDetail_menuNo=116994362&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1"
+          }
+        },
+        "baemin-10469854-1021209112": {
+          "name": "순대(내장포함)",
+          "links": {
+            "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=10469854&menuDetail_shopNo=10469854&menuDetail_menuNo=1021209112&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1"
+          }
+        },
+        "baemin-10469854-76679645": {
+          "name": "캔콜라 (펩시)",
+          "links": {
+            "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=10469854&menuDetail_shopNo=10469854&menuDetail_menuNo=76679645&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1"
+          }
+        },
+        "baemin-10469854-76679650": {
+          "name": "캔사이다 (칠성)",
+          "links": {
+            "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=10469854&menuDetail_shopNo=10469854&menuDetail_menuNo=76679650&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1"
+          }
+        }
+      }
     }
   };
 
