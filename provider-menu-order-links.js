@@ -471,6 +471,25 @@
         }
       }
     }
+  },
+  "d1c9de66c95c1d46": {
+    "coupang": {
+      "storefront": "https://web.coupangeats.com/share?storeId=744752&dishId=&key=45cf2c5b-a06d-4a1e-95c1-4b3235cd4001",
+      "items": {
+        "ddangyo-1136190-10000016": {
+          "name": "항정살덮밥도시락",
+          "url": "https://web.coupangeats.com/share?storeId=744752&dishId=80188246&key=63c4af61-7b99-446e-9647-6b2acbb8a19b"
+        },
+        "ddangyo-1136190-10000017": {
+          "name": "삼겹살덮밥도시락",
+          "url": "https://web.coupangeats.com/share?storeId=744752&dishId=80188249&key=ee512a3b-2837-42d9-90b1-ed29330a1110"
+        },
+        "ddangyo-1136190-10000019": {
+          "name": "제육볶음덮밥도시락",
+          "url": "https://web.coupangeats.com/share?storeId=744752&dishId=80188248&key=41ec8637-424b-4757-ba3e-16376a129bd1"
+        }
+      }
+    }
   }
 };
   const normalized = value => String(value ?? '').normalize('NFKC').replace(/\s+/gu, '');
