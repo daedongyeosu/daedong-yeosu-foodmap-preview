@@ -635,6 +635,41 @@
         }
       }
     }
+  },
+  "872490dd640b131e": {
+    "coupang": {
+      "storefront": "https://web.coupangeats.com/share?storeId=1032770&dishId&key=60164160-f579-430d-b541-a223d335bcb8",
+      "items": {
+        "baemin-14922206-1047025047": {
+          "name": "(팔딱팔딱) 오늘의 제철 활어",
+          "url": "https://web.coupangeats.com/share?storeId=1032770&dishId=120571261&key=79e83d68-5a8f-4f78-a685-406295e248cf"
+        },
+        "ddangyo-1348293-10000002": {
+          "name": "광어",
+          "url": "https://web.coupangeats.com/share?storeId=1032770&dishId=120571280&key=5624d3b3-fdb5-4597-86ae-21847583798a"
+        },
+        "ddangyo-1348293-10000003": {
+          "name": "연어",
+          "url": "https://web.coupangeats.com/share?storeId=1032770&dishId=120571282&key=0469c6c4-cbd3-4e24-af65-67a79bdc44b0"
+        },
+        "baemin-14922206-1048772445": {
+          "name": "광어.참돔",
+          "url": "https://web.coupangeats.com/share?storeId=1032770&dishId=123554156&key=65dc3526-95b2-4255-9eca-c4f491013629"
+        },
+        "baemin-14922206-1047523752": {
+          "name": "물회+초밥 ( 6P )",
+          "url": "https://web.coupangeats.com/share?storeId=1032770&dishId=120571316&key=e8bf6a4a-823e-4558-a1d7-da77c3f139d8"
+        },
+        "baemin-14922206-1047524537": {
+          "name": "전복물회+초밥 ( 6P )",
+          "url": "https://web.coupangeats.com/share?storeId=1032770&dishId=120571317&key=c9642c25-be72-4355-bc8e-17d0b589d487"
+        },
+        "ddangyo-1348293-10000007": {
+          "name": "전복물회",
+          "url": "https://web.coupangeats.com/share?storeId=1032770&dishId=120571277&key=32790bb7-5334-45b1-a272-2c3f383a0996"
+        }
+      }
+    }
   }
 };
   const normalized = value => String(value ?? '').normalize('NFKC').replace(/\s+/gu, '');
