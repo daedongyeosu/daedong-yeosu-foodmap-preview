@@ -3144,6 +3144,189 @@
         }
       }
     }
+  },
+  "48113ac49e27c620": {
+    "coupang": {
+      "storefront": "https://web.coupangeats.com/share?storeId=661162&dishId=&key=bd17dc05-a08c-4e86-9f39-c733592474c0",
+      "items": {
+        "baemin-14002785-129068435": {
+          "name": "(HOT)아메리카노",
+          "url": "https://web.coupangeats.com/share?storeId=661162&dishId=91928925&key=59a0f7f6-7980-4a4e-bce3-3bc789dbc215"
+        },
+        "baemin-14002785-129068436": {
+          "name": "(ICE)아메리카노",
+          "url": "https://web.coupangeats.com/share?storeId=661162&dishId=68344032&key=3213c26a-f958-452c-bc7a-8f5c450b0772"
+        },
+        "baemin-14002785-164088347": {
+          "name": "(ICE)왕할메가커피",
+          "url": "https://web.coupangeats.com/share?storeId=661162&dishId=91928922&key=93991abc-f76e-4add-93ed-644514205c28"
+        },
+        "baemin-14002785-129068459": {
+          "name": "(ICE)큐브라떼",
+          "url": "https://web.coupangeats.com/share?storeId=661162&dishId=68344051&key=6caafabf-839f-42b6-9683-dafb22e8eb16"
+        },
+        "baemin-14002785-129068489": {
+          "name": "딸기요거트스무디",
+          "url": "https://web.coupangeats.com/share?storeId=661162&dishId=68344072&key=c306974d-0f54-4675-bff8-225539b9ebae"
+        },
+        "baemin-14002785-153370541": {
+          "name": "버터버터소금빵",
+          "url": "https://web.coupangeats.com/share?storeId=661162&dishId=68344134&key=f6d93aa0-574f-4e5c-a7bc-669a638cc8ed"
+        },
+        "baemin-14002785-241362180": {
+          "name": "딥 초코 체리 프라페",
+          "url": "https://web.coupangeats.com/share?storeId=661162&dishId=128259565&key=8dee8318-5905-4d44-8e34-d495f85edd1b"
+        },
+        "baemin-14002785-241366784": {
+          "name": "쫀득 모찌 밀크티",
+          "url": "https://web.coupangeats.com/share?storeId=661162&dishId=128259566&key=cfd01f7d-796a-4932-b0f9-442fee1cc451"
+        },
+        "baemin-14002785-241371388": {
+          "name": "(HOT)매실 모과차",
+          "url": "https://web.coupangeats.com/share?storeId=661162&dishId=128259567&key=01c9e1dd-4a83-44c0-b9a7-260cda8b09b4"
+        },
+        "baemin-14002785-241375992": {
+          "name": "(ICE)매실 모과차",
+          "url": "https://web.coupangeats.com/share?storeId=661162&dishId=128259568&key=743ea8a4-928f-402f-932e-ea89c3e44c41"
+        },
+        "baemin-14002785-241380596": {
+          "name": "바삭허니 엠지씨네 컵치킨",
+          "url": "https://web.coupangeats.com/share?storeId=661162&dishId=128259569&key=b5408049-2a09-441e-87f9-fea2fb5846bc"
+        },
+        "baemin-14002785-238214952": {
+          "name": "(ICE)하우스밀크 라떼",
+          "url": "https://web.coupangeats.com/share?storeId=661162&dishId=124587504&key=e9f42b88-93b2-45e8-859c-0347a805d1d9"
+        },
+        "baemin-14002785-205392700": {
+          "name": "왕메가카페라떼",
+          "url": "https://web.coupangeats.com/share?storeId=661162&dishId=89725853&key=5d5989b0-49fd-4a48-aa36-237ed99953f6"
+        },
+        "baemin-14002785-164084376": {
+          "name": "(ICE)할메가커피",
+          "url": "https://web.coupangeats.com/share?storeId=661162&dishId=91928921&key=af5ef2f7-4120-4338-af9a-5f12cd49c49e"
+        },
+        "baemin-14002785-189000780": {
+          "name": "(ICE)할메가미숫커피",
+          "url": "https://web.coupangeats.com/share?storeId=661162&dishId=91928923&key=81b44a23-1885-44e0-9577-dc46ac4f2c73"
+        },
+        "baemin-14002785-205353567": {
+          "name": "(HOT) 헛개리카노",
+          "url": "https://web.coupangeats.com/share?storeId=661162&dishId=89725845&key=f9c38df9-348f-47c4-ba71-6838fa61d661"
+        },
+        "baemin-14002785-205358924": {
+          "name": "(ICE) 헛개리카노",
+          "url": "https://web.coupangeats.com/share?storeId=661162&dishId=89725846&key=654cd132-aada-40cd-82b6-2648a0e57d56"
+        },
+        "baemin-14002785-205362665": {
+          "name": "(ICE)왕메가 헛개리카노",
+          "url": "https://web.coupangeats.com/share?storeId=661162&dishId=89725847&key=c8adf7cd-5aa4-4276-93ec-6bba7b5218b3"
+        },
+        "baemin-14002785-129068437": {
+          "name": "(HOT)헤이즐넛아메리카노",
+          "url": "https://web.coupangeats.com/share?storeId=661162&dishId=68344035&key=87673e07-c72f-473c-9480-623447b72911"
+        },
+        "baemin-14002785-129068438": {
+          "name": "(ICE)헤이즐넛아메리카노",
+          "url": "https://web.coupangeats.com/share?storeId=661162&dishId=68344036&key=a04c65a1-2da5-41c7-97b3-dce945414fd3"
+        },
+        "baemin-14002785-129068439": {
+          "name": "(HOT)바닐라아메리카노",
+          "url": "https://web.coupangeats.com/share?storeId=661162&dishId=68344037&key=a727d22a-639f-4a80-b139-2f9534fcee72"
+        },
+        "baemin-14002785-129068440": {
+          "name": "(ICE)바닐라아메리카노",
+          "url": "https://web.coupangeats.com/share?storeId=661162&dishId=68344038&key=86f57719-3807-4508-bbf4-4a1d4fcc7369"
+        },
+        "baemin-14002785-129068442": {
+          "name": "(HOT)꿀아메리카노",
+          "url": "https://web.coupangeats.com/share?storeId=661162&dishId=68344039&key=0ba0d482-3e23-4303-931d-b160dc7ed3f6"
+        },
+        "baemin-14002785-129068441": {
+          "name": "(ICE)꿀아메리카노",
+          "url": "https://web.coupangeats.com/share?storeId=661162&dishId=68344040&key=0ef82e88-8a72-4394-88e4-4a2174dd533e"
+        },
+        "baemin-14002785-129068443": {
+          "name": "(HOT)카페라떼",
+          "url": "https://web.coupangeats.com/share?storeId=661162&dishId=68344041&key=00ac9adf-8f07-4732-88c0-c866ce4a91f5"
+        },
+        "baemin-14002785-129068444": {
+          "name": "(ICE)카페라떼",
+          "url": "https://web.coupangeats.com/share?storeId=661162&dishId=68344042&key=e2574df3-5cdc-41b5-8c89-b1df74953449"
+        },
+        "baemin-14002785-129068445": {
+          "name": "(HOT)카푸치노",
+          "url": "https://web.coupangeats.com/share?storeId=661162&dishId=68344043&key=d259dc74-a9d1-4088-ad93-f27014f848b2"
+        },
+        "baemin-14002785-129068446": {
+          "name": "(ICE)카푸치노",
+          "url": "https://web.coupangeats.com/share?storeId=661162&dishId=68344044&key=e08bb43d-3603-4831-b6a3-972f27367a08"
+        },
+        "baemin-14002785-129068448": {
+          "name": "(ICE)헤이즐넛라떼",
+          "url": "https://web.coupangeats.com/share?storeId=661162&dishId=68344058&key=9c472594-7242-4e0a-aeb9-96b92307b28b"
+        },
+        "baemin-14002785-129068449": {
+          "name": "(HOT)바닐라라떼",
+          "url": "https://web.coupangeats.com/share?storeId=661162&dishId=68344045&key=3834d100-8325-428d-b90c-bb9b906f3457"
+        },
+        "baemin-14002785-129068450": {
+          "name": "(ICE)바닐라라떼",
+          "url": "https://web.coupangeats.com/share?storeId=661162&dishId=68344046&key=1be537b9-5d1e-4c8a-b32d-4dd9721fd94c"
+        },
+        "baemin-14002785-129068451": {
+          "name": "(HOT)카라멜마끼아또",
+          "url": "https://web.coupangeats.com/share?storeId=661162&dishId=68344055&key=d897b162-6c4f-4e21-ba18-ca958057bde9"
+        },
+        "baemin-14002785-129068452": {
+          "name": "(ICE)카라멜마끼아또",
+          "url": "https://web.coupangeats.com/share?storeId=661162&dishId=68344056&key=42c580b6-4323-4d53-8962-a84fc0f84773"
+        },
+        "baemin-14002785-129068453": {
+          "name": "(HOT)카페모카",
+          "url": "https://web.coupangeats.com/share?storeId=661162&dishId=68344047&key=a62c98d9-c986-42cd-965c-44b9d88319c9"
+        },
+        "baemin-14002785-129068454": {
+          "name": "(ICE)카페모카",
+          "url": "https://web.coupangeats.com/share?storeId=661162&dishId=68344048&key=7d4f13e7-9f4a-4b97-9c9e-a293770d5498"
+        },
+        "baemin-14002785-185388554": {
+          "name": "(ICE)라이트 바닐라 아몬드라떼",
+          "url": "https://web.coupangeats.com/share?storeId=661162&dishId=73106175&key=78202da1-a03a-408a-b1ee-7e137c07655e"
+        },
+        "baemin-14002785-177940892": {
+          "name": "(ICE)연유라떼",
+          "url": "https://web.coupangeats.com/share?storeId=661162&dishId=68344175&key=a21a5694-6016-4f3d-ba4e-efff2d16fd75"
+        },
+        "baemin-14002785-129068460": {
+          "name": "(HOT)연유라떼",
+          "url": "https://web.coupangeats.com/share?storeId=661162&dishId=68344052&key=a2d8420e-2e88-4e36-bb9d-d2550ef48102"
+        },
+        "baemin-14002785-141082513": {
+          "name": "(ICE)디카페인 메가리카노",
+          "url": "https://web.coupangeats.com/share?storeId=661162&dishId=68344188&key=da7b73ad-06c9-49f7-a4cd-eb882f88959f"
+        },
+        "baemin-14002785-140984019": {
+          "name": "(HOT)디카페인 아메리카노",
+          "url": "https://web.coupangeats.com/share?storeId=661162&dishId=68344186&key=4a682c43-1790-4805-979e-8ced8c201c95"
+        },
+        "baemin-14002785-141034802": {
+          "name": "(ICE)디카페인 아메리카노",
+          "url": "https://web.coupangeats.com/share?storeId=661162&dishId=68344187&key=d569f9da-3f6d-41fc-a0c1-8ae4edddb991"
+        },
+        "baemin-14002785-205435974": {
+          "name": "(ICE)디카페인 헛개리카노",
+          "url": "https://web.coupangeats.com/share?storeId=661162&dishId=89725862&key=166f08d3-bcff-4827-a69c-fea1721a930f"
+        },
+        "baemin-14002785-205446083": {
+          "name": "(ICE)디카페인 왕메가카페라떼",
+          "url": "https://web.coupangeats.com/share?storeId=661162&dishId=89725864&key=e2d1d3db-2483-402e-8b4c-67cda5addcfc"
+        },
+        "baemin-14002785-205454826": {
+          "name": "(ICE)디카페인 라이트바닐라아몬드라떼",
+          "url": "https://web.coupangeats.com/share?storeId=661162&dishId=89686205&key=fb9233b3-1a38-40d7-8e3d-14cae8e27cdc"
+        }
+      }
+    }
   }
 };
   const normalized = value => String(value ?? '').normalize('NFKC').replace(/\s+/gu, '');
