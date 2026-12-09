@@ -1203,6 +1203,81 @@
         }
       }
     }
+  },
+  "20c4d1a484e47732": {
+    "coupang": {
+      "storefront": "https://web.coupangeats.com/share?storeId=683692&dishId=&key=81130d3a-de8e-41ec-af6b-8c5d5d1bc06b",
+      "items": {
+        "ddangyo-1175137-10000001": {
+          "name": "대패삼겹살",
+          "url": "https://web.coupangeats.com/share?storeId=683692&dishId=71108827&key=7dc2ef58-f852-4c68-9b57-83ca1210b041"
+        },
+        "coupang-683692-3": {
+          "name": "살로만 대패",
+          "url": "https://web.coupangeats.com/share?storeId=683692&dishId=71108828&key=22b68a75-55ac-4eee-a16d-9faca41e178d"
+        },
+        "ddangyo-1175137-10000006": {
+          "name": "보쌈",
+          "url": "https://web.coupangeats.com/share?storeId=683692&dishId=71108825&key=b7e56396-6ab2-4da8-859e-3a55f4c817f2"
+        },
+        "ddangyo-1175137-10000004": {
+          "name": "김치대패삼겹살",
+          "url": "https://web.coupangeats.com/share?storeId=683692&dishId=71108829&key=faebb36b-5cd0-41f5-97a9-1119bfc909aa"
+        },
+        "ddangyo-1175137-10000005": {
+          "name": "갈비맛 대패",
+          "url": "https://web.coupangeats.com/share?storeId=683692&dishId=71108830&key=23a7d4b4-cec6-4a17-93fb-edbf259ef960"
+        },
+        "ddangyo-1175137-10000007": {
+          "name": "공기밥",
+          "url": "https://web.coupangeats.com/share?storeId=683692&dishId=71108832&key=5439223f-0def-4f8d-947f-28f9c38ee404"
+        },
+        "ddangyo-1175137-10000009": {
+          "name": "계란찜",
+          "url": "https://web.coupangeats.com/share?storeId=683692&dishId=71108835&key=1adfd55e-3bc4-4780-a6ed-ccab5e74fa9c"
+        },
+        "ddangyo-1175137-10000010": {
+          "name": "누룽지",
+          "url": "https://web.coupangeats.com/share?storeId=683692&dishId=71108836&key=cddfb740-4218-4854-93c8-711a3628bc2c"
+        },
+        "ddangyo-1175137-10000011": {
+          "name": "주먹밥",
+          "url": "https://web.coupangeats.com/share?storeId=683692&dishId=71108837&key=d289e60f-bb7d-4d30-8258-01f7d6dbb474"
+        },
+        "ddangyo-1175137-10000012": {
+          "name": "김치 추가",
+          "url": "https://web.coupangeats.com/share?storeId=683692&dishId=71108838&key=975613c1-b2e8-42a3-80d1-afe21cbcf13f"
+        },
+        "ddangyo-1175137-10000013": {
+          "name": "5구찬팩",
+          "url": "https://web.coupangeats.com/share?storeId=683692&dishId=71108839&key=942456b8-0903-429c-8811-9fa887e346b6"
+        },
+        "ddangyo-1175137-10000014": {
+          "name": "콩나물파절이",
+          "url": "https://web.coupangeats.com/share?storeId=683692&dishId=71108840&key=9a07d999-08a5-4163-b41c-eb869d5583de"
+        },
+        "coupang-683692-13": {
+          "name": "상추",
+          "url": "https://web.coupangeats.com/share?storeId=683692&dishId=71108842&key=34bbdd2b-508e-4f8e-916f-072f93425986"
+        },
+        "ddangyo-1175137-10000017": {
+          "name": "쌈장",
+          "url": "https://web.coupangeats.com/share?storeId=683692&dishId=71108844&key=71e722f5-48e5-4129-b0c1-8492918d1085"
+        },
+        "ddangyo-1175137-10000018": {
+          "name": "마늘",
+          "url": "https://web.coupangeats.com/share?storeId=683692&dishId=71108845&key=9a670767-c198-47be-b9d9-2a1eda57fbb4"
+        },
+        "ddangyo-1175137-10000020": {
+          "name": "된장찌개",
+          "url": "https://web.coupangeats.com/share?storeId=683692&dishId=71108847&key=d2c9f69a-1474-4909-a488-2e18beeba8c6"
+        },
+        "coupang-683692-15": {
+          "name": "콜라 355ml",
+          "url": "https://web.coupangeats.com/share?storeId=683692&dishId=71108848&key=56cd74b4-91a6-40b9-b5e5-b639e3327cad"
+        }
+      }
+    }
   }
 };
   const normalized = value => String(value ?? '').normalize('NFKC').replace(/\s+/gu, '');
