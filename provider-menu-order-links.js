@@ -2990,6 +2990,53 @@
         }
       }
     }
+  },
+  "31dd206027eefa8c": {
+    "coupang": {
+      "storefront": "https://web.coupangeats.com/share?storeId=809141&dishId&key=feb54650-b4e0-43a9-971b-39de27ef39c9",
+      "items": {
+        "baemin-14043964-134339645": {
+          "name": "굿모닝세트",
+          "url": "https://web.coupangeats.com/share?storeId=809141&dishId=90099586&key=e8a83941-220a-4a89-ad62-43f7936f7574"
+        },
+        "baemin-14043964-134339861": {
+          "name": "[NEW]옥수수카페라떼",
+          "url": "https://web.coupangeats.com/share?storeId=809141&dishId=90099587&key=9ac58719-68dc-489b-9dad-65322a7926c7"
+        },
+        "baemin-14043964-134339870": {
+          "name": "[NEW]블루크림라떼",
+          "url": "https://web.coupangeats.com/share?storeId=809141&dishId=90099588&key=f4c34bf8-9c79-463f-8e72-43af08f672d9"
+        },
+        "baemin-14043964-134339879": {
+          "name": "[인기 2종]shot 커피",
+          "url": "https://web.coupangeats.com/share?storeId=809141&dishId=90099577&key=85ba40e0-1049-44d9-845a-9e928d63da71"
+        },
+        "baemin-14043964-134339899": {
+          "name": "헤이즐넛 아메리카노",
+          "url": "https://web.coupangeats.com/share?storeId=809141&dishId=90099578&key=2d8c5a28-a5bf-458e-a5bc-ff718c828145"
+        },
+        "baemin-14043964-134339904": {
+          "name": "바닐라 아메리카노",
+          "url": "https://web.coupangeats.com/share?storeId=809141&dishId=90099575&key=5162d7ba-0693-48c5-82b5-55d23f08401c"
+        },
+        "baemin-14043964-134339908": {
+          "name": "카페라떼",
+          "url": "https://web.coupangeats.com/share?storeId=809141&dishId=90099576&key=08728ab5-35d5-4dba-abf8-9794116cb47b"
+        },
+        "baemin-14043964-134339917": {
+          "name": "[판매 1등]바닐라라떼",
+          "url": "https://web.coupangeats.com/share?storeId=809141&dishId=90099464&key=be509d54-e58b-4ebc-9a0e-9ebd58b2c2c1"
+        },
+        "baemin-14043964-134339922": {
+          "name": "연유라떼",
+          "url": "https://web.coupangeats.com/share?storeId=809141&dishId=90099581&key=c01efa9b-6b32-4db3-b698-20a5a3508875"
+        },
+        "baemin-14043964-134339930": {
+          "name": "흑당카페라떼",
+          "url": "https://web.coupangeats.com/share?storeId=809141&dishId=90099582&key=54a8ad43-0394-4b33-88e8-dbce8129f8a7"
+        }
+      }
+    }
   }
 };
   const normalized = value => String(value ?? '').normalize('NFKC').replace(/\s+/gu, '');
