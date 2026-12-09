@@ -895,6 +895,41 @@
         }
       }
     }
+  },
+  "77b1600313d1d6d4": {
+    "coupang": {
+      "storefront": "https://web.coupangeats.com/share?storeId=973368&dishId=&key=099aad91-eb32-4f01-b3f4-0b86d2de8e4b",
+      "items": {
+        "coupang-973368-1": {
+          "name": "쭈신세트",
+          "url": "https://web.coupangeats.com/share?storeId=973368&dishId=111040854&key=283b2570-8e13-454a-861c-3420c0ae94a5"
+        },
+        "coupang-973368-2": {
+          "name": "쭈꾸미1인 세트",
+          "url": "https://web.coupangeats.com/share?storeId=973368&dishId=111040894&key=ed2cad30-36e2-414e-a99d-41dc3467b94e"
+        },
+        "coupang-973368-4": {
+          "name": "쭈신쭈왕 3인 단품(쭈꾸미+수제소스3개)",
+          "url": "https://web.coupangeats.com/share?storeId=973368&dishId=111040897&key=ffa12c7d-a0ec-49df-8132-e2baecbae375"
+        },
+        "coupang-973368-5": {
+          "name": "쭈신쭈왕 4인 단품(쭈꾸미+수제소스4개)",
+          "url": "https://web.coupangeats.com/share?storeId=973368&dishId=111040898&key=ee7d0d63-0f25-4aef-a065-3b47ba9377cd"
+        },
+        "ddangyo-1321178-10000012": {
+          "name": "김가루주먹밥",
+          "url": "https://web.coupangeats.com/share?storeId=973368&dishId=111040862&key=9ef4b3d3-fe3e-4d28-9310-e3e351dc63ca"
+        },
+        "ddangyo-1321178-10000014": {
+          "name": "마요소스",
+          "url": "https://web.coupangeats.com/share?storeId=973368&dishId=111040864&key=5de134ad-f0ee-49d5-9fc2-8be4185fb109"
+        },
+        "coupang-973368-10": {
+          "name": "펩시콜라 500ml",
+          "url": "https://web.coupangeats.com/share?storeId=973368&dishId=111040893&key=bec42d38-dcd9-406d-ae75-770420f0b830"
+        }
+      }
+    }
   }
 };
   const normalized = value => String(value ?? '').normalize('NFKC').replace(/\s+/gu, '');
