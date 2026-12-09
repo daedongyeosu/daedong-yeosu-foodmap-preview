@@ -417,6 +417,60 @@
         }
       }
     }
+  },
+  "27fc5651d1d3feb0": {
+    "coupang": {
+      "storefront": "https://web.coupangeats.com/share?storeId=437743&dishId=&key=996ab355-4226-47d7-b150-db477780acae",
+      "items": {
+        "coupang-437743-1": {
+          "name": "옛날감자탕(우거지)",
+          "url": "https://web.coupangeats.com/share?storeId=437743&dishId=32887921&key=683be46f-3712-48e4-9e0c-bd15d06a7125"
+        },
+        "coupang-437743-3": {
+          "name": "묵은지감자탕",
+          "url": "https://web.coupangeats.com/share?storeId=437743&dishId=32887924&key=7951f741-2433-4746-8ebb-86f88dd01f5c"
+        },
+        "baemin-13288700-59473648": {
+          "name": "통뼈찜(간장소스)",
+          "url": "https://web.coupangeats.com/share?storeId=437743&dishId=32887925&key=17f7ab89-baf2-4fdf-8f9e-d69f8c54c3c3"
+        },
+        "coupang-437743-4": {
+          "name": "통뼈해장국",
+          "url": "https://web.coupangeats.com/share?storeId=437743&dishId=32887926&key=64e7d516-5af6-43b7-a76a-f60384016dae"
+        },
+        "coupang-437743-5": {
+          "name": "공기밥",
+          "url": "https://web.coupangeats.com/share?storeId=437743&dishId=32887932&key=76f69a37-aadd-47c6-9ab8-5f2d94f06c9c"
+        },
+        "coupang-437743-6": {
+          "name": "콜라 355ml",
+          "url": "https://web.coupangeats.com/share?storeId=437743&dishId=32887937&key=538f8765-8884-4fc1-b2e2-582d23fff917"
+        }
+      }
+    }
+  },
+  "bba86ae5322b2006": {
+    "coupang": {
+      "storefront": "https://web.coupangeats.com/share?storeId=661954&dishId&key=8d5294a1-c943-4d12-a70f-854d4bdf509d",
+      "items": {
+        "ddangyo-1352507-10000001": {
+          "name": "모듬회",
+          "url": "https://web.coupangeats.com/share?storeId=661954&dishId=68541507&key=bf9a1533-98b3-49fe-80fb-e6b39be78d0f"
+        },
+        "ddangyo-1352507-10000002": {
+          "name": "활어사시미",
+          "url": "https://web.coupangeats.com/share?storeId=661954&dishId=68888685&key=e4f53337-13fc-40aa-891f-40162b3b1115"
+        },
+        "ddangyo-1352507-10000005": {
+          "name": "모듬해물",
+          "url": "https://web.coupangeats.com/share?storeId=661954&dishId=68541506&key=129ac146-7e05-4bb6-ab72-3ce1fd6b52fe"
+        },
+        "ddangyo-1352507-10000006": {
+          "name": "공기밥",
+          "url": "https://web.coupangeats.com/share?storeId=661954&dishId=68888702&key=0d05f0d3-8353-4897-a669-3fe38458f61c"
+        }
+      }
+    }
   }
 };
   const normalized = value => String(value ?? '').normalize('NFKC').replace(/\s+/gu, '');
