@@ -363,6 +363,25 @@
         }
       }
     }
+  },
+  "a638ac9c079a28c0": {
+    "coupang": {
+      "storefront": "https://web.coupangeats.com/share?storeId=871564&dishId=&key=ade5100c-2380-4ea1-a613-9443dcaf67c5",
+      "items": {
+        "baemin-14783245-1039826599": {
+          "name": "왕갈비탕",
+          "url": "https://web.coupangeats.com/share?storeId=871564&dishId=99395846&key=bd0859b9-73dd-4362-840f-3a7585e8b7db"
+        },
+        "baemin-14783245-1039826602": {
+          "name": "함흥 물냉면",
+          "url": "https://web.coupangeats.com/share?storeId=871564&dishId=99395862&key=6e977414-5b1e-4339-b89f-d551dc6d26c5"
+        },
+        "baemin-14783245-1039826607": {
+          "name": "공기밥",
+          "url": "https://web.coupangeats.com/share?storeId=871564&dishId=99395913&key=a3254f09-d0f3-4d3a-96ba-0217d47960ea"
+        }
+      }
+    }
   }
 };
   const normalized = value => String(value ?? '').normalize('NFKC').replace(/\s+/gu, '');
