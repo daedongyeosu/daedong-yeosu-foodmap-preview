@@ -1398,6 +1398,45 @@
         }
       }
     }
+  },
+  "53adf0d6ab958bb0": {
+    "coupang": {
+      "storefront": "https://web.coupangeats.com/share?storeId=1056809&dishId&key=3735f4c2-4f5f-4db2-87ff-129691b4308c",
+      "items": {
+        "reviewed-store-ca5debcf699dbbf7": {
+          "name": "마이픽 그릭요거트볼 (딸기)",
+          "url": "https://web.coupangeats.com/share?storeId=1056809&dishId=130375080&key=58924e79-5ed9-4d0a-8e55-53f97e50e645"
+        },
+        "reviewed-store-d2970f0a472e06c3": {
+          "name": "마이픽 그릭요거트볼",
+          "url": "https://web.coupangeats.com/share?storeId=1056809&dishId=130375030&key=db60d7e7-57c8-409e-87be-53fb76938417"
+        },
+        "reviewed-store-ad426ebaebd3eda3": {
+          "name": "마이픽 그릭요거트볼 (블루베리)",
+          "url": "https://web.coupangeats.com/share?storeId=1056809&dishId=130375055&key=3d8e3bbb-a929-424b-8571-6d83a3590e4a"
+        },
+        "reviewed-store-0f735126ba1dc8fd": {
+          "name": "마이픽 그릭요거트볼 (유자)",
+          "url": "https://web.coupangeats.com/share?storeId=1056809&dishId=130375056&key=46ca925c-2461-4a60-a5f1-e8f4a556d6c8"
+        },
+        "reviewed-store-3a53c3299b221f29": {
+          "name": "오레오딸기 요거모찌",
+          "url": "https://web.coupangeats.com/share?storeId=1056809&dishId=130375082&key=2b923cf7-88f2-4819-b90b-cc80a289b7e0"
+        },
+        "reviewed-store-14fab0b0abab638d": {
+          "name": "양쯔간루 요거모찌",
+          "url": "https://web.coupangeats.com/share?storeId=1056809&dishId=130375061&key=4ffdaa0b-bcb2-49d4-a49e-b58e1fb7b28b"
+        },
+        "reviewed-store-624e191e7fde0d0d": {
+          "name": "오레오 블루베리 요거모찌",
+          "url": "https://web.coupangeats.com/share?storeId=1056809&dishId=130375028&key=08745367-efb9-4812-86dd-8cde152669c2"
+        },
+        "reviewed-store-bfaabe37791c8848": {
+          "name": "샤인머스캣 요거모찌",
+          "url": "https://web.coupangeats.com/share?storeId=1056809&dishId=130375059&key=182d9468-4e8f-4f10-879d-f172f064be3d"
+        }
+      }
+    }
   }
 };
   const normalized = value => String(value ?? '').normalize('NFKC').replace(/\s+/gu, '');
