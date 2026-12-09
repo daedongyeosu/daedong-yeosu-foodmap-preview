@@ -1437,6 +1437,37 @@
         }
       }
     }
+  },
+  "5caf409776519dd6": {
+    "coupang": {
+      "storefront": "https://web.coupangeats.com/share?storeId=972066&dishId=&key=667b5edd-a562-4036-95f1-c4e3416ac657",
+      "items": {
+        "coupang-972066-1": {
+          "name": "고기듬뿍 두루치기 1인",
+          "url": "https://web.coupangeats.com/share?storeId=972066&dishId=111040558&key=a88b3098-d596-4b24-84a1-ee8c463212d8"
+        },
+        "coupang-972066-2": {
+          "name": "고기듬뿍 두루치기 2인",
+          "url": "https://web.coupangeats.com/share?storeId=972066&dishId=111040559&key=b3534f9c-a70a-4902-9aa4-7dd0b1d0456a"
+        },
+        "yogiyo-3dfdf0a8d8ba2e85-3": {
+          "name": "고기듬뿍 두루치기 패밀리",
+          "url": "https://web.coupangeats.com/share?storeId=972066&dishId=111040560&key=051864af-d598-440f-a690-e507cd6c9d8f"
+        },
+        "yogiyo-3dfdf0a8d8ba2e85-4": {
+          "name": "고기듬뿍 김치당면 추가 1인",
+          "url": "https://web.coupangeats.com/share?storeId=972066&dishId=111040561&key=a73f915f-da0c-49dd-b18c-af0a058fb795"
+        },
+        "yogiyo-3dfdf0a8d8ba2e85-7": {
+          "name": "고기듬뿍 로제 두루치기 2인",
+          "url": "https://web.coupangeats.com/share?storeId=972066&dishId=111040565&key=61204b15-ae1c-4f11-b6de-56ce379e23f3"
+        },
+        "ddangyo-1321176-10000013": {
+          "name": "공기밥",
+          "url": "https://web.coupangeats.com/share?storeId=972066&dishId=111040570&key=37bdc5f9-651b-4d6d-96dc-e6b991e75042"
+        }
+      }
+    }
   }
 };
   const normalized = value => String(value ?? '').normalize('NFKC').replace(/\s+/gu, '');
