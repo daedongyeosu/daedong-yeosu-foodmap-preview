@@ -1359,6 +1359,45 @@
         }
       }
     }
+  },
+  "3c62ab40bf66608e": {
+    "coupang": {
+      "storefront": "https://web.coupangeats.com/share?storeId=657614&dishId=&key=b8a99e26-9e84-4749-b982-9d9d553b0b88",
+      "items": {
+        "ddangyo-1160611-10000001": {
+          "name": "갓성비 고기만주문",
+          "url": "https://web.coupangeats.com/share?storeId=657614&dishId=68093274&key=a2971c72-21aa-4e4d-83e0-90ec7e4eaced"
+        },
+        "ddangyo-1160611-10000002": {
+          "name": "(반반) 통삼겹 반 꽃목살 반 구이",
+          "url": "https://web.coupangeats.com/share?storeId=657614&dishId=68093277&key=6314418f-ca19-4e0e-afeb-b20f0b5d8fb0"
+        },
+        "ddangyo-1160611-10000003": {
+          "name": "육즙가득 통삼겹구이",
+          "url": "https://web.coupangeats.com/share?storeId=657614&dishId=68093275&key=aa24d265-301c-4597-af42-123ef3d80f1c"
+        },
+        "ddangyo-1160611-10000004": {
+          "name": "이베리코 꽃목살구이",
+          "url": "https://web.coupangeats.com/share?storeId=657614&dishId=68093276&key=673cd0fe-f340-4788-bb6d-51bd6f7a0073"
+        },
+        "ddangyo-1160611-10000005": {
+          "name": "(강추)스페셜코스 정식 진수성찬",
+          "url": "https://web.coupangeats.com/share?storeId=657614&dishId=68093278&key=88118d7f-0070-4fb9-8b90-43ee121d664f"
+        },
+        "ddangyo-1160611-10000006": {
+          "name": "흑미공기밥 단일품종",
+          "url": "https://web.coupangeats.com/share?storeId=657614&dishId=68093279&key=8e51e194-68f5-4a85-baa5-8b6118b13e9f"
+        },
+        "ddangyo-1160611-10000008": {
+          "name": "꼬수운 누룽지",
+          "url": "https://web.coupangeats.com/share?storeId=657614&dishId=68093281&key=6a7fe6ca-11b6-4b00-8375-4535cb4d212f"
+        },
+        "baemin-13903152-1047681057": {
+          "name": "포카리스웨트",
+          "url": "https://web.coupangeats.com/share?storeId=657614&dishId=120459230&key=abb5e230-81d8-4d3b-aa6e-a6148c3ff459"
+        }
+      }
+    }
   }
 };
   const normalized = value => String(value ?? '').normalize('NFKC').replace(/\s+/gu, '');
