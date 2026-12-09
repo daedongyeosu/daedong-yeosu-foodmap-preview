@@ -670,6 +670,45 @@
         }
       }
     }
+  },
+  "91798b85e5a50244": {
+    "coupang": {
+      "storefront": "https://web.coupangeats.com/share?storeId=781197&dishId=&key=7fbc6bfc-b90c-4021-946e-5532a6095794",
+      "items": {
+        "ddangyo-1297421-10000003": {
+          "name": "순두부찌개정식",
+          "url": "https://web.coupangeats.com/share?storeId=781197&dishId=87391096&key=e76343c8-6510-4bc6-a820-c53f1595b1d2"
+        },
+        "ddangyo-1297421-10000008": {
+          "name": "전복미역국정식",
+          "url": "https://web.coupangeats.com/share?storeId=781197&dishId=87391166&key=4dd4207c-7515-4b00-85e1-d38366086dbd"
+        },
+        "ddangyo-1297421-10000001": {
+          "name": "제육백반정식",
+          "url": "https://web.coupangeats.com/share?storeId=781197&dishId=85883301&key=22ef09dd-497d-4797-afe4-9bada50f0a94"
+        },
+        "ddangyo-1297421-10000006": {
+          "name": "돼지짜글이정식",
+          "url": "https://web.coupangeats.com/share?storeId=781197&dishId=85883308&key=4eeb592d-b096-43fe-a6b4-8ca4b967c6b5"
+        },
+        "ddangyo-1297421-10000007": {
+          "name": "돼지김치찌개정식",
+          "url": "https://web.coupangeats.com/share?storeId=781197&dishId=85883312&key=4f23c2c2-6653-4091-b32b-fb9955225839"
+        },
+        "ddangyo-1297421-10000002": {
+          "name": "백반정식",
+          "url": "https://web.coupangeats.com/share?storeId=781197&dishId=85883302&key=ed33f086-e38a-4a7f-a89c-edbe9d346802"
+        },
+        "baemin-14684441-1033159000": {
+          "name": "콜라355ml",
+          "url": "https://web.coupangeats.com/share?storeId=781197&dishId=85883349&key=50fb07f3-2f48-4ec1-90b2-3e30e65c4cc0"
+        },
+        "ddangyo-1297421-10000017": {
+          "name": "환타파인",
+          "url": "https://web.coupangeats.com/share?storeId=781197&dishId=85883353&key=7c60912b-924c-4a80-abd9-fc7e9b2e95fd"
+        }
+      }
+    }
   }
 };
   const normalized = value => String(value ?? '').normalize('NFKC').replace(/\s+/gu, '');
