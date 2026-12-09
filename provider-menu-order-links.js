@@ -83,6 +83,57 @@
         }
       }
     }
+  },
+  "1e7308d1e28fe49e": {
+    "coupang": {
+      "storefront": "https://web.coupangeats.com/share?storeId=277426&dishId=&key=6d6de4a0-3659-4300-a24b-5247238956de",
+      "items": {
+        "coupang-277426-1": {
+          "name": "시원한냉면+떡갈비2장",
+          "url": "https://web.coupangeats.com/share?storeId=277426&dishId=104800044&key=4eb31717-5a4c-4ea5-90ea-bd943e3d820b"
+        },
+        "ddangyo-1233856-10000007": {
+          "name": "물냉면",
+          "url": "https://web.coupangeats.com/share?storeId=277426&dishId=14011974&key=059e0b86-3b80-4378-b42a-ab976fede734"
+        },
+        "ddangyo-1233856-10000008": {
+          "name": "비빔냉면",
+          "url": "https://web.coupangeats.com/share?storeId=277426&dishId=14011981&key=bd44dc08-631f-4c95-bb4f-2ef8f27eca20"
+        },
+        "ddangyo-1233856-10000001": {
+          "name": "1인A세트.물냉or비냉+갈비만두7개",
+          "url": "https://web.coupangeats.com/share?storeId=277426&dishId=14011721&key=d81a81e7-3fbf-4b46-84f3-c5f9b11584d1"
+        },
+        "ddangyo-1233856-10000005": {
+          "name": "2인B세트.물냉or비냉2개+양념석쇠불고기",
+          "url": "https://web.coupangeats.com/share?storeId=277426&dishId=14011868&key=e8be0841-11a0-4236-902e-ff51bdcf2583"
+        },
+        "ddangyo-1233856-10000004": {
+          "name": "2인A세트.물냉or비냉2개+갈비만두7개",
+          "url": "https://web.coupangeats.com/share?storeId=277426&dishId=14011862&key=d8fdd775-0b2d-4f39-b004-86bf76a69f88"
+        },
+        "ddangyo-1233856-10000006": {
+          "name": "2인D세트",
+          "url": "https://web.coupangeats.com/share?storeId=277426&dishId=14011879&key=426e5959-809b-451a-9e90-82f6f9480e1e"
+        },
+        "ddangyo-1233856-10000011": {
+          "name": "갈비만두7개추가",
+          "url": "https://web.coupangeats.com/share?storeId=277426&dishId=14012069&key=f7945805-0502-4da3-8843-e3815f768ec6"
+        },
+        "ddangyo-1233856-10000012": {
+          "name": "공기밥",
+          "url": "https://web.coupangeats.com/share?storeId=277426&dishId=14012073&key=a6e80ab3-95f7-48c3-8a6b-e215773762fe"
+        },
+        "ddangyo-1233856-10000013": {
+          "name": "콜라",
+          "url": "https://web.coupangeats.com/share?storeId=277426&dishId=14012079&key=9150a258-f96e-40be-b20f-89bb1467e955"
+        },
+        "ddangyo-1233856-10000014": {
+          "name": "사이다",
+          "url": "https://web.coupangeats.com/share?storeId=277426&dishId=14012080&key=bbd072ac-fef0-409a-b5a1-8b9c23070348"
+        }
+      }
+    }
   }
 };
   const normalized = value => String(value ?? '').normalize('NFKC').replace(/\s+/gu, '');
