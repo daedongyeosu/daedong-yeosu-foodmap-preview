@@ -2385,6 +2385,101 @@
         }
       }
     }
+  },
+  "60ea2342c71bd2f6": {
+    "coupang": {
+      "storefront": "https://web.coupangeats.com/share?storeId=719423&dishId&key=b904d869-8224-42a4-87b3-5c2d8516a3e1",
+      "items": {
+        "coupang-719423-4": {
+          "name": "숯불라갈비치킨+내맘대로 치킨",
+          "url": "https://web.coupangeats.com/share?storeId=719423&dishId=76961411&key=1275abf0-ae85-492d-82ef-8d6a8e30e900"
+        },
+        "ddangyo-1175120-10000017": {
+          "name": "세트2 숯불양념구이+숯불소금구이+콜라500ml",
+          "url": "https://web.coupangeats.com/share?storeId=719423&dishId=76961435&key=4db2264d-8843-4bdd-ad61-34e205dd9652"
+        },
+        "ddangyo-1175120-10000018": {
+          "name": "세트3 숯불양념구이+후라이드(간장.양념)+콜라500ml",
+          "url": "https://web.coupangeats.com/share?storeId=719423&dishId=76961432&key=5599506e-eb52-40e2-ab3d-3e75ef98ee07"
+        },
+        "ddangyo-1175120-10000020": {
+          "name": "세트5 숯불매화양념구이+후라이드치킨+콜라500ml",
+          "url": "https://web.coupangeats.com/share?storeId=719423&dishId=76961424&key=a634e113-f357-45e8-a34e-1045f67a4754"
+        },
+        "ddangyo-1175120-10000021": {
+          "name": "세트6 숯불매화양념구이+숯불양념구이+콜라500ml",
+          "url": "https://web.coupangeats.com/share?storeId=719423&dishId=76961426&key=340d93d3-72cf-4b10-8227-cc5d3bcadcd4"
+        },
+        "coupang-719423-12": {
+          "name": "숯불라갈비맛치킨+펩시245ml",
+          "url": "https://web.coupangeats.com/share?storeId=719423&dishId=76961417&key=e8811db5-e6cb-42c6-a296-3314619ac825"
+        },
+        "coupang-719423-1": {
+          "name": "순살숯불양념구이+펩시245ml",
+          "url": "https://web.coupangeats.com/share?storeId=719423&dishId=76961427&key=77fd2f2a-51a5-4894-94ca-e6623998f681"
+        },
+        "coupang-719423-14": {
+          "name": "숯불양념구이+펩시245ml",
+          "url": "https://web.coupangeats.com/share?storeId=719423&dishId=76961433&key=11a48c45-80f8-426e-9781-9e84dbebead8"
+        },
+        "coupang-719423-15": {
+          "name": "숯불소금구이+펩시245ml",
+          "url": "https://web.coupangeats.com/share?storeId=719423&dishId=76961416&key=af072060-39f0-42bb-9417-3a792fe3fa2b"
+        },
+        "coupang-719423-16": {
+          "name": "숯불매화양념구이+펩시245ml",
+          "url": "https://web.coupangeats.com/share?storeId=719423&dishId=76961415&key=559dd02d-2868-47a0-8bc7-db855a72b051"
+        },
+        "coupang-719423-17": {
+          "name": "후라이드치킨+펩시245ml",
+          "url": "https://web.coupangeats.com/share?storeId=719423&dishId=76961414&key=99d996bf-0b9e-456a-bd87-098a4ed205b8"
+        },
+        "coupang-719423-18": {
+          "name": "양념치킨+펩시245ml",
+          "url": "https://web.coupangeats.com/share?storeId=719423&dishId=76961413&key=ca9556df-0069-4935-a467-8be79da919f1"
+        },
+        "ddangyo-1175120-10000022": {
+          "name": "우동사리 추가(숯불 양념 구이에만 가능)",
+          "url": "https://web.coupangeats.com/share?storeId=719423&dishId=76961423&key=90c118e9-2387-4f1a-98c4-ffb7e9348cbd"
+        },
+        "ddangyo-1175120-10000023": {
+          "name": "라면사리 추가(숯불 양념 구이에만 가능)",
+          "url": "https://web.coupangeats.com/share?storeId=719423&dishId=76961422&key=8f4a7338-83bc-4999-822d-f1dc7e0ec443"
+        },
+        "yogiyo-af36533c132b68a6-16": {
+          "name": "분모자 추가",
+          "url": "https://web.coupangeats.com/share?storeId=719423&dishId=106792724&key=429b1d8c-15cf-4601-ab82-26a5d2a8f693"
+        },
+        "yogiyo-af36533c132b68a6-19": {
+          "name": "눈꽃치즈감자",
+          "url": "https://web.coupangeats.com/share?storeId=719423&dishId=76961419&key=67fb6823-7dec-4d3b-a4f4-728523450504"
+        },
+        "ddangyo-1175120-10000030": {
+          "name": "즉석밥",
+          "url": "https://web.coupangeats.com/share?storeId=719423&dishId=76961440&key=ae1fae0f-7196-4020-98ff-be6ae2d7e9f8"
+        },
+        "ddangyo-1175120-10000031": {
+          "name": "치킨무",
+          "url": "https://web.coupangeats.com/share?storeId=719423&dishId=76961439&key=9bf3e64d-6a54-45c4-8334-5755b262a9dc"
+        },
+        "ddangyo-1175120-10000032": {
+          "name": "치킨양념소스",
+          "url": "https://web.coupangeats.com/share?storeId=719423&dishId=76961438&key=07782c1a-c54d-4afc-98f7-241ad84117b9"
+        },
+        "ddangyo-1175120-10000033": {
+          "name": "머스타드소스",
+          "url": "https://web.coupangeats.com/share?storeId=719423&dishId=76961437&key=a15dd15d-0976-4357-b52b-539bd4e854a0"
+        },
+        "coupang-719423-26": {
+          "name": "매콤치밥소스",
+          "url": "https://web.coupangeats.com/share?storeId=719423&dishId=101964606&key=fd9c84cd-449e-47cf-b18e-040f4d184adc"
+        },
+        "ddangyo-1175120-10000034": {
+          "name": "펩시콜라",
+          "url": "https://web.coupangeats.com/share?storeId=719423&dishId=76961436&key=8f755b48-8701-4d06-854d-21c63c085fd4"
+        }
+      }
+    }
   }
 };
   const normalized = value => String(value ?? '').normalize('NFKC').replace(/\s+/gu, '');
