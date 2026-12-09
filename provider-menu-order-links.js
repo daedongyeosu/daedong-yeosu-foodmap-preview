@@ -2480,6 +2480,73 @@
         }
       }
     }
+  },
+  "9d31e1b177ed454e": {
+    "coupang": {
+      "storefront": "https://web.coupangeats.com/share?storeId=718086&dishId&key=9b519dd1-c4dc-4bc3-b2a4-fd9fbafe3b67",
+      "items": {
+        "baemin-13944714-240805928": {
+          "name": "리얼 우리쌀 떡볶이",
+          "url": "https://web.coupangeats.com/share?storeId=718086&dishId=127743171&key=6889fec5-bcce-432f-a93b-e86276293eb6"
+        },
+        "baemin-13944714-240805800": {
+          "name": "리얼 우리쌀 떡볶이&라이스볼 세트",
+          "url": "https://web.coupangeats.com/share?storeId=718086&dishId=128496118&key=d60e3eee-366e-4db8-a7bb-bdfebae1994b"
+        },
+        "baemin-13944714-240806056": {
+          "name": "리얼 우리쌀 로제 떡볶이",
+          "url": "https://web.coupangeats.com/share?storeId=718086&dishId=127743172&key=ee5a5710-c26f-4c89-9424-500091d57e24"
+        },
+        "baemin-13944714-240806184": {
+          "name": "리얼 우리쌀 라볶이",
+          "url": "https://web.coupangeats.com/share?storeId=718086&dishId=127743173&key=93409a53-4497-45fb-9c19-406bbe61eed0"
+        },
+        "baemin-13944714-240806312": {
+          "name": "리얼모짜 크런치 라이스볼",
+          "url": "https://web.coupangeats.com/share?storeId=718086&dishId=127743174&key=643e4d95-d9fd-4c25-8277-d024f02bca69"
+        },
+        "baemin-13944714-134916724": {
+          "name": "찰떡궁합 면 세트",
+          "url": "https://web.coupangeats.com/share?storeId=718086&dishId=111166801&key=4d99abf9-e777-4248-b4a9-960c75f04c75"
+        },
+        "baemin-13944714-233344368": {
+          "name": "다짐이네 맵든 세트",
+          "url": "https://web.coupangeats.com/share?storeId=718086&dishId=119653559&key=5e1c7be5-94ad-4ab8-966b-0bc257cccb68"
+        },
+        "ddangyo-1338934-30000108": {
+          "name": "언양식 직화 불고기",
+          "url": "https://web.coupangeats.com/share?storeId=718086&dishId=117827200&key=c9d89a26-b85e-49e2-b37f-93b2e40685f7"
+        },
+        "baemin-13944714-237703344": {
+          "name": "진미채",
+          "url": "https://web.coupangeats.com/share?storeId=718086&dishId=123967068&key=e2b2a784-bbff-43ce-bcad-5ae25c7aa198"
+        },
+        "baemin-13944714-216280675": {
+          "name": "강비빔",
+          "url": "https://web.coupangeats.com/share?storeId=718086&dishId=111166913&key=dcae6b94-fb35-40cf-9096-fc7aaec0f3cf"
+        },
+        "baemin-13944714-216281571": {
+          "name": "강다짐 시리즈",
+          "url": "https://web.coupangeats.com/share?storeId=718086&dishId=111166935&key=7efef1d8-8679-49ba-b525-af48c7b88495"
+        },
+        "baemin-13944714-216280803": {
+          "name": "참치마요 시리즈",
+          "url": "https://web.coupangeats.com/share?storeId=718086&dishId=111166912&key=1272c65d-92f5-489d-bef9-da32fcce0754"
+        },
+        "baemin-13944714-216281059": {
+          "name": "치킨마요 시리즈",
+          "url": "https://web.coupangeats.com/share?storeId=718086&dishId=111166931&key=e5d64774-6af5-4943-969d-cbc9b8b18bde"
+        },
+        "ddangyo-1338934-30000023": {
+          "name": "멸치 시리즈",
+          "url": "https://web.coupangeats.com/share?storeId=718086&dishId=111166934&key=cb870ed3-f547-4ad5-98a4-b46dbe0c3a4f"
+        },
+        "ddangyo-1338934-30000024": {
+          "name": "돈가스",
+          "url": "https://web.coupangeats.com/share?storeId=718086&dishId=111166927&key=fc345380-a580-46c8-adbb-b0e049c72c4d"
+        }
+      }
+    }
   }
 };
   const normalized = value => String(value ?? '').normalize('NFKC').replace(/\s+/gu, '');
