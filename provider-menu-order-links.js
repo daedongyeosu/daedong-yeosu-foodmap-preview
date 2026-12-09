@@ -1487,6 +1487,73 @@
         }
       }
     }
+  },
+  "fb179ee189a427e2": {
+    "coupang": {
+      "storefront": "https://web.coupangeats.com/share?storeId=1010867&dishId&key=dc6e2020-0bf0-43d8-9246-e7cdc781159a",
+      "items": {
+        "coupang-1010867-2": {
+          "name": "크렌베리설기",
+          "url": "https://web.coupangeats.com/share?storeId=1010867&dishId=115669490&key=638bac9c-a82e-46ff-8d62-b8fadb44d37d"
+        },
+        "coupang-1010867-3": {
+          "name": "첫돌설기",
+          "url": "https://web.coupangeats.com/share?storeId=1010867&dishId=115669494&key=0520baeb-efbb-49cc-9e0d-75f7d8960d83"
+        },
+        "coupang-1010867-4": {
+          "name": "밤찰떡",
+          "url": "https://web.coupangeats.com/share?storeId=1010867&dishId=115669433&key=5cccfb42-a76a-4511-8930-38b587f7968a"
+        },
+        "coupang-1010867-5": {
+          "name": "흑임자구름떡",
+          "url": "https://web.coupangeats.com/share?storeId=1010867&dishId=115669435&key=7c7fdf1a-d71a-45a5-beef-db3bcf41e30c"
+        },
+        "coupang-1010867-6": {
+          "name": "호호설기",
+          "url": "https://web.coupangeats.com/share?storeId=1010867&dishId=115669491&key=fd88383a-3236-4532-bf8f-0fd5e4ad020b"
+        },
+        "coupang-1010867-7": {
+          "name": "가래떡",
+          "url": "https://web.coupangeats.com/share?storeId=1010867&dishId=115669439&key=dc82b25a-87fe-4ba6-98dc-aa230c469505"
+        },
+        "coupang-1010867-8": {
+          "name": "옥수수술떡",
+          "url": "https://web.coupangeats.com/share?storeId=1010867&dishId=115669549&key=6dd0269d-e0ce-4ce3-bdfb-e517403b1fdd"
+        },
+        "coupang-1010867-9": {
+          "name": "사각하트백설기",
+          "url": "https://web.coupangeats.com/share?storeId=1010867&dishId=115669448&key=3b133b5d-991a-471e-bbb2-ec96636d7ca5"
+        },
+        "coupang-1010867-10": {
+          "name": "방울떡",
+          "url": "https://web.coupangeats.com/share?storeId=1010867&dishId=115669424&key=dca6d222-8ba4-413e-ac12-62ce5513cf17"
+        },
+        "coupang-1010867-11": {
+          "name": "절편",
+          "url": "https://web.coupangeats.com/share?storeId=1010867&dishId=115669489&key=ae8c4792-6763-4ddb-a138-c4906522cdb8"
+        },
+        "coupang-1010867-12": {
+          "name": "바람떡",
+          "url": "https://web.coupangeats.com/share?storeId=1010867&dishId=115669428&key=500da6e0-4b38-4bbc-9338-0631f596d60d"
+        },
+        "coupang-1010867-16": {
+          "name": "손(手)인절미",
+          "url": "https://web.coupangeats.com/share?storeId=1010867&dishId=115669432&key=446003d2-1ede-4e4d-88fc-852a6ac367fb"
+        },
+        "coupang-1010867-19": {
+          "name": "완두반찰시루떡",
+          "url": "https://web.coupangeats.com/share?storeId=1010867&dishId=115669423&key=17b0d386-5f03-4a53-ad65-cc66655d71ae"
+        },
+        "coupang-1010867-20": {
+          "name": "꿀찹쌀떡",
+          "url": "https://web.coupangeats.com/share?storeId=1010867&dishId=115669429&key=0dfb20d1-6f7a-44ac-b497-e70bc436cc37"
+        },
+        "coupang-1010867-21": {
+          "name": "오색송편(8알)",
+          "url": "https://web.coupangeats.com/share?storeId=1010867&dishId=115669510&key=9efadd81-4a4f-4b21-9d76-33db769732c9"
+        }
+      }
+    }
   }
 };
   const normalized = value => String(value ?? '').normalize('NFKC').replace(/\s+/gu, '');
