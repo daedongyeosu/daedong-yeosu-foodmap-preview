@@ -1468,6 +1468,25 @@
         }
       }
     }
+  },
+  "9a94c05bdeca2d9e": {
+    "coupang": {
+      "storefront": "https://web.coupangeats.com/share?storeId=654996&dishId=&key=716d14f4-2ccb-4799-9884-44dd4d9c88e4",
+      "items": {
+        "ddangyo-1130868-10000002": {
+          "name": "윙봉_치킨",
+          "url": "https://web.coupangeats.com/share?storeId=654996&dishId=67621384&key=5d061eb5-cc5b-401a-a643-31adea3d9859"
+        },
+        "ddangyo-1130868-10000030": {
+          "name": "the바삭_치킨",
+          "url": "https://web.coupangeats.com/share?storeId=654996&dishId=67621409&key=bb3f3ac2-7463-4002-91f5-0fa6db6f888d"
+        },
+        "ddangyo-1130868-10000024": {
+          "name": "윙봉_치킨+사이드메뉴",
+          "url": "https://web.coupangeats.com/share?storeId=654996&dishId=67621359&key=4845c991-116c-43d4-ad28-497ae58eeee5"
+        }
+      }
+    }
   }
 };
   const normalized = value => String(value ?? '').normalize('NFKC').replace(/\s+/gu, '');
