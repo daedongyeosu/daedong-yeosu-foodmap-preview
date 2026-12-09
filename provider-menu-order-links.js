@@ -1617,6 +1617,125 @@
         }
       }
     }
+  },
+  "b2b796461ee30ef2": {
+    "coupang": {
+      "storefront": "https://web.coupangeats.com/share?storeId=436834&dishId=&key=67fc8cdb-a4da-427a-b3ed-cc0f4eb4bb6d",
+      "items": {
+        "ddangyo-1138825-10000001": {
+          "name": "후라이드 닭강정",
+          "url": "https://web.coupangeats.com/share?storeId=436834&dishId=70495612&key=6fa17dc9-62ce-4636-b8e0-b1fd923023ad"
+        },
+        "ddangyo-1138825-10000004": {
+          "name": "오리지널닭강정",
+          "url": "https://web.coupangeats.com/share?storeId=436834&dishId=32588362&key=b7d89d40-164b-4430-b03b-893abee358b3"
+        },
+        "ddangyo-1138825-10000007": {
+          "name": "간장닭강정",
+          "url": "https://web.coupangeats.com/share?storeId=436834&dishId=32588368&key=c935af50-a12b-4702-9ac7-1b0367dec321"
+        },
+        "ddangyo-1138825-10000005": {
+          "name": "마늘닭강정",
+          "url": "https://web.coupangeats.com/share?storeId=436834&dishId=32588365&key=60fb379e-9f57-4183-9ebb-39b9952a5a38"
+        },
+        "ddangyo-1138825-10000006": {
+          "name": "매운닭강정",
+          "url": "https://web.coupangeats.com/share?storeId=436834&dishId=32588367&key=f5e16176-d8bb-4dc5-8419-6bb8e503cd89"
+        },
+        "ddangyo-1138825-10000008": {
+          "name": "고추간장닭강정",
+          "url": "https://web.coupangeats.com/share?storeId=436834&dishId=32588373&key=578765af-2104-4f84-914a-7bd0a57adaf7"
+        },
+        "ddangyo-1138825-10000009": {
+          "name": "후라이드 반 + 오리지널 반",
+          "url": "https://web.coupangeats.com/share?storeId=436834&dishId=70495794&key=d4fd8677-3d39-46a8-be08-ac1f0c4b5c8d"
+        },
+        "ddangyo-1138825-10000010": {
+          "name": "후라이드 반 + 간장 반",
+          "url": "https://web.coupangeats.com/share?storeId=436834&dishId=70495798&key=1ac4dee7-8490-4633-acfe-bc195712cee5"
+        },
+        "ddangyo-1138825-10000013": {
+          "name": "오리지날 반+간장 반",
+          "url": "https://web.coupangeats.com/share?storeId=436834&dishId=32588383&key=c0c7f395-32ce-494b-bf0a-decaf9dad3d5"
+        },
+        "ddangyo-1138825-10000011": {
+          "name": "후라이드 반 + 마늘 반",
+          "url": "https://web.coupangeats.com/share?storeId=436834&dishId=70495854&key=1b9f78e9-2578-4987-a284-1dbd443829b6"
+        },
+        "ddangyo-1138825-10000019": {
+          "name": "간장 반+매운 반",
+          "url": "https://web.coupangeats.com/share?storeId=436834&dishId=32588394&key=1295d616-3279-43f5-88c2-921eabd61a8f"
+        },
+        "ddangyo-1138825-10000012": {
+          "name": "후라이드 반 + 매운 반",
+          "url": "https://web.coupangeats.com/share?storeId=436834&dishId=70495856&key=1cbb2294-4450-4109-8fd2-ee55fc129275"
+        },
+        "ddangyo-1138825-10000014": {
+          "name": "오리지널 반+마늘 반",
+          "url": "https://web.coupangeats.com/share?storeId=436834&dishId=32588376&key=e1336915-c542-4577-b6f0-1ee935493715"
+        },
+        "ddangyo-1138825-10000015": {
+          "name": "오리지날 반+매운 반",
+          "url": "https://web.coupangeats.com/share?storeId=436834&dishId=32588379&key=406eab15-c614-4c6b-801f-dd3504b90d1b"
+        },
+        "ddangyo-1138825-10000017": {
+          "name": "마늘 반+매운 반",
+          "url": "https://web.coupangeats.com/share?storeId=436834&dishId=32588380&key=be7115a9-bd5a-491d-b96d-024652c877bb"
+        },
+        "ddangyo-1138825-10000020": {
+          "name": "간장 반+고추간장 반",
+          "url": "https://web.coupangeats.com/share?storeId=436834&dishId=32588392&key=ef275299-277e-4991-93af-9399115068a1"
+        },
+        "ddangyo-1138825-10000021": {
+          "name": "고추간장 반+마늘 반",
+          "url": "https://web.coupangeats.com/share?storeId=436834&dishId=32588396&key=787bae78-2ccf-4907-af58-11743280512f"
+        },
+        "ddangyo-1138825-10000022": {
+          "name": "고추간장 반+매운 반",
+          "url": "https://web.coupangeats.com/share?storeId=436834&dishId=32588399&key=2358009d-a42c-48d4-91fd-87de97643729"
+        },
+        "ddangyo-1138825-10000023": {
+          "name": "타 코 야 끼",
+          "url": "https://web.coupangeats.com/share?storeId=436834&dishId=32588404&key=c35dd711-a1c0-42fb-97bc-326250db937b"
+        },
+        "coupang-436834-14": {
+          "name": "부추전(250g)",
+          "url": "https://web.coupangeats.com/share?storeId=436834&dishId=97824579&key=541a9d95-b34a-4657-823c-e90fe218768e"
+        },
+        "yogiyo-44ec8cf09a54b3cd-4": {
+          "name": "김치전(250g)",
+          "url": "https://web.coupangeats.com/share?storeId=436834&dishId=97824605&key=cabe7555-878e-4aba-925b-fdc8b32ac287"
+        },
+        "ddangyo-1138825-10000024": {
+          "name": "[ 강력추천 ] 염통꼬치",
+          "url": "https://web.coupangeats.com/share?storeId=436834&dishId=70496015&key=12d3197f-586a-4c11-bf51-c90190a3e383"
+        },
+        "ddangyo-1138825-10000030": {
+          "name": "얼큰한 어묵탕",
+          "url": "https://web.coupangeats.com/share?storeId=436834&dishId=70496038&key=9f13f0e9-bb22-401b-8955-98d4e0bffb05"
+        },
+        "ddangyo-1138825-10000028": {
+          "name": "콩고물 노란 인절미",
+          "url": "https://web.coupangeats.com/share?storeId=436834&dishId=32588413&key=de80e4a2-c87a-463e-b9e6-3c6849126ba5"
+        },
+        "ddangyo-1138825-10000031": {
+          "name": "모듬튀김세트",
+          "url": "https://web.coupangeats.com/share?storeId=436834&dishId=32588409&key=0f1edcde-a7c6-42dc-9066-fd551b5a36fd"
+        },
+        "yogiyo-44ec8cf09a54b3cd-26": {
+          "name": "순대만",
+          "url": "https://web.coupangeats.com/share?storeId=436834&dishId=97823889&key=152edca0-0394-4c99-b9c2-f745b39168c7"
+        },
+        "ddangyo-1138825-10000033": {
+          "name": "날치알밥",
+          "url": "https://web.coupangeats.com/share?storeId=436834&dishId=32588416&key=59d96e47-f04a-4dce-bd40-311d3d474aa8"
+        },
+        "ddangyo-1138825-10000035": {
+          "name": "스팸마요밥",
+          "url": "https://web.coupangeats.com/share?storeId=436834&dishId=32588421&key=b8f98d89-0432-445a-9df9-fa23ec1aaf97"
+        }
+      }
+    }
   }
 };
   const normalized = value => String(value ?? '').normalize('NFKC').replace(/\s+/gu, '');
