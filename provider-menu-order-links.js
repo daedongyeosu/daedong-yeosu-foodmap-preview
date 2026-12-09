@@ -728,6 +728,69 @@
         }
       }
     }
+  },
+  "4c16d7a9aafcf6fd": {
+    "coupang": {
+      "storefront": "https://web.coupangeats.com/share?storeId=682546&dishId=&key=0653118b-887e-4175-933c-9c8e190f07c9",
+      "items": {
+        "coupang-682546-1": {
+          "name": "순살닭강정",
+          "url": "https://web.coupangeats.com/share?storeId=682546&dishId=71004255&key=8ee6ae0e-10a2-477c-9159-573c6ab18b50"
+        },
+        "coupang-682546-7": {
+          "name": "순살반반 [뼈X]",
+          "url": "https://web.coupangeats.com/share?storeId=682546&dishId=71004684&key=121860a5-dab9-47f7-92bf-38946d48856f"
+        },
+        "coupang-682546-2": {
+          "name": "후라이드",
+          "url": "https://web.coupangeats.com/share?storeId=682546&dishId=71004696&key=b2563f7a-1a1c-4070-80bb-d97b917e04fa"
+        },
+        "coupang-682546-9": {
+          "name": "양념치킨",
+          "url": "https://web.coupangeats.com/share?storeId=682546&dishId=71004699&key=6fd0133a-89fb-4ecb-a357-05e62d373c70"
+        },
+        "coupang-682546-3": {
+          "name": "반반치킨",
+          "url": "https://web.coupangeats.com/share?storeId=682546&dishId=71004701&key=b696e1d0-e022-44dd-bb03-1907c2d411e4"
+        },
+        "coupang-682546-4": {
+          "name": "간장치킨",
+          "url": "https://web.coupangeats.com/share?storeId=682546&dishId=71004703&key=912da7c3-9853-41a3-a771-4f62e907c740"
+        },
+        "coupang-682546-6": {
+          "name": "순살후라이드 [뼈X]",
+          "url": "https://web.coupangeats.com/share?storeId=682546&dishId=71004267&key=d6539038-b6d9-42d3-9c80-d3923904d6a9"
+        },
+        "baemin-13961018-124685618": {
+          "name": "순살양념 [뼈X]",
+          "url": "https://web.coupangeats.com/share?storeId=682546&dishId=71004541&key=24b93bd8-c5d0-4e49-828b-960338fed3ee"
+        },
+        "coupang-682546-8": {
+          "name": "순살간장치킨 [뼈X]",
+          "url": "https://web.coupangeats.com/share?storeId=682546&dishId=71004687&key=f3340cbe-e2c8-4322-af13-cc66033bbf49"
+        },
+        "coupang-682546-10": {
+          "name": "치즈랑치킨",
+          "url": "https://web.coupangeats.com/share?storeId=682546&dishId=71004710&key=48539908-685f-44db-a19c-d0e916fb189d"
+        },
+        "baemin-13961018-124685833": {
+          "name": "날개후라이드",
+          "url": "https://web.coupangeats.com/share?storeId=682546&dishId=71004720&key=8ac98bd1-0f79-4e10-95cc-0e05ec4009bd"
+        },
+        "coupang-682546-13": {
+          "name": "날개양념",
+          "url": "https://web.coupangeats.com/share?storeId=682546&dishId=71004726&key=c2d4869f-87a7-418b-a683-7e8d64aa9933"
+        },
+        "coupang-682546-15": {
+          "name": "치킨무",
+          "url": "https://web.coupangeats.com/share?storeId=682546&dishId=71004736&key=35db337a-25ae-4039-9c10-bf5daad9d373"
+        },
+        "coupang-682546-18": {
+          "name": "양배추 샐러드",
+          "url": "https://web.coupangeats.com/share?storeId=682546&dishId=71004749&key=00b18efc-df66-4c05-9375-9a336f556ec5"
+        }
+      }
+    }
   }
 };
   const normalized = value => String(value ?? '').normalize('NFKC').replace(/\s+/gu, '');
