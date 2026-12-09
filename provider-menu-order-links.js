@@ -2547,6 +2547,57 @@
         }
       }
     }
+  },
+  "02bed6e23cbbf188": {
+    "coupang": {
+      "storefront": "https://web.coupangeats.com/share?storeId=640727&dishId=&key=63762a01-c81b-4740-a37d-80e7bfea54cf",
+      "items": {
+        "ddangyo-1226549-10000043": {
+          "name": "후라이드",
+          "url": "https://web.coupangeats.com/share?storeId=640727&dishId=65891028&key=f51fab82-1bbe-4844-b45c-20dcd963575e"
+        },
+        "ddangyo-1226549-10000044": {
+          "name": "양념치킨",
+          "url": "https://web.coupangeats.com/share?storeId=640727&dishId=65891017&key=3d47aad1-4839-4535-9067-b4f93f752cd7"
+        },
+        "ddangyo-1226549-10000048": {
+          "name": "매콤 간장치킨",
+          "url": "https://web.coupangeats.com/share?storeId=640727&dishId=65891018&key=b3b5b2f0-4aba-492d-be63-d4c5295cd30c"
+        },
+        "ddangyo-1226549-10000045": {
+          "name": "매운 양념치킨",
+          "url": "https://web.coupangeats.com/share?storeId=640727&dishId=65891058&key=230497d1-239c-49cd-b0ee-b91a76cffe07"
+        },
+        "ddangyo-1226549-10000049": {
+          "name": "반반)후라이드+양념",
+          "url": "https://web.coupangeats.com/share?storeId=640727&dishId=65891022&key=9bd6c479-7e9c-44f6-b8de-a2a0de7c99ae"
+        },
+        "ddangyo-1226549-10000047": {
+          "name": "간장 꽈리치킨",
+          "url": "https://web.coupangeats.com/share?storeId=640727&dishId=65891052&key=c7b6cefb-38b6-43d3-a207-82166c9e76fd"
+        },
+        "ddangyo-1226549-10000051": {
+          "name": "반반) 후라이드 + 할라피뇨",
+          "url": "https://web.coupangeats.com/share?storeId=640727&dishId=65891043&key=f8c61f46-4e4b-442a-b6ce-3f935cf993be"
+        },
+        "ddangyo-1226549-10000070": {
+          "name": "추억의 국물 떡볶이",
+          "url": "https://web.coupangeats.com/share?storeId=640727&dishId=98890254&key=d20c09cc-0116-4bd7-8e22-ca37803eb337"
+        },
+        "ddangyo-1226549-10000069": {
+          "name": "양배추 샐러드",
+          "url": "https://web.coupangeats.com/share?storeId=640727&dishId=65891020&key=a34bf980-9f69-4663-936c-aec7354a34d5"
+        },
+        "ddangyo-1226549-10000071": {
+          "name": "닭껍질튀김(200g)",
+          "url": "https://web.coupangeats.com/share?storeId=640727&dishId=98890269&key=1ec88453-ef28-471a-a5e4-b52b5248d53f"
+        },
+        "ddangyo-1226549-10000073": {
+          "name": "감자튀김",
+          "url": "https://web.coupangeats.com/share?storeId=640727&dishId=65891059&key=270f149d-ef6c-457b-8d31-22305513b96b"
+        }
+      }
+    }
   }
 };
   const normalized = value => String(value ?? '').normalize('NFKC').replace(/\s+/gu, '');
