@@ -2224,6 +2224,105 @@
         }
       }
     }
+  },
+  "215d025987786df2": {
+    "coupang": {
+      "storefront": "https://web.coupangeats.com/share?storeId=657621&dishId=&key=c77b9a55-cd96-48e1-b3d2-3df7e43f4133",
+      "items": {
+        "coupang-657621-2": {
+          "name": "찹쌀품은삼계탕 + 삼계죽 600g +기본3종반찬선택",
+          "url": "https://web.coupangeats.com/share?storeId=657621&dishId=87441977&key=d3b39104-3b06-4cfc-b566-b758cd4dd948"
+        },
+        "coupang-657621-3": {
+          "name": "찹쌀품은삼계탕+ 영양닭죽300g+기본3종반찬선택",
+          "url": "https://web.coupangeats.com/share?storeId=657621&dishId=87509372&key=7a3c59f9-8768-4627-8928-4b31f78283af"
+        },
+        "ddangyo-1160613-10000001": {
+          "name": "찹쌀품은 삼계탕",
+          "url": "https://web.coupangeats.com/share?storeId=657621&dishId=67891508&key=c580f8f5-5f3f-40b2-b82b-2f7606b591ab"
+        },
+        "ddangyo-1160613-10000002": {
+          "name": "찹쌀품은 옻 삼계탕",
+          "url": "https://web.coupangeats.com/share?storeId=657621&dishId=67891511&key=75ca3c7f-0eff-4907-bec1-5c965aa879cd"
+        },
+        "ddangyo-1160613-10000005": {
+          "name": "찹쌀품은 얼큰삼계탕",
+          "url": "https://web.coupangeats.com/share?storeId=657621&dishId=67891519&key=81964bad-51bc-479a-8894-fdf369d6efaa"
+        },
+        "ddangyo-1160613-10000006": {
+          "name": "찹쌀품은 들깨삼계탕",
+          "url": "https://web.coupangeats.com/share?storeId=657621&dishId=67891522&key=06347ea3-a162-4fde-8c59-1f89be81c3ad"
+        },
+        "ddangyo-1160613-10000008": {
+          "name": "영양닭죽",
+          "url": "https://web.coupangeats.com/share?storeId=657621&dishId=67891533&key=77e32edb-c9d4-4ab7-b578-e8b8516366bc"
+        },
+        "coupang-657621-10": {
+          "name": "건강하자 삼계죽",
+          "url": "https://web.coupangeats.com/share?storeId=657621&dishId=87442002&key=20a070c5-4833-47fd-ad9b-ac0f7dec51d1"
+        },
+        "ddangyo-1160613-10000012": {
+          "name": "완도 전복죽",
+          "url": "https://web.coupangeats.com/share?storeId=657621&dishId=67891547&key=5c01ce3f-6bde-41f4-bc46-eeb37f1935f4"
+        },
+        "coupang-657621-13": {
+          "name": "달콤한 호박죽",
+          "url": "https://web.coupangeats.com/share?storeId=657621&dishId=87442009&key=d87b757b-ee0a-4b73-a2bd-35612a48854e"
+        },
+        "ddangyo-1160613-10000011": {
+          "name": "낙지 김치죽",
+          "url": "https://web.coupangeats.com/share?storeId=657621&dishId=67891543&key=8f496fcd-9669-4977-8f75-d12f114fa932"
+        },
+        "coupang-657621-17": {
+          "name": "꼬수운 콩고물 인절미",
+          "url": "https://web.coupangeats.com/share?storeId=657621&dishId=86188261&key=845def79-b22a-47ac-9ff9-b31caa09abd2"
+        },
+        "ddangyo-1160613-10000019": {
+          "name": "학교앞떡볶이",
+          "url": "https://web.coupangeats.com/share?storeId=657621&dishId=67892328&key=9489d504-0302-4500-bb51-eed03096c09f"
+        },
+        "ddangyo-1160613-10000018": {
+          "name": "푸딩계란찜",
+          "url": "https://web.coupangeats.com/share?storeId=657621&dishId=67892327&key=2f2a4f63-f89e-4f3c-a73c-d0be8bfa1763"
+        },
+        "coupang-657621-21": {
+          "name": "구수한 누룽지",
+          "url": "https://web.coupangeats.com/share?storeId=657621&dishId=86263838&key=11ce9395-99ec-4187-b2cc-cdd11cd81100"
+        },
+        "coupang-657621-22": {
+          "name": "감자피고기찐만두",
+          "url": "https://web.coupangeats.com/share?storeId=657621&dishId=67892321&key=36613c96-5a57-4c49-a19a-7df1c7e58208"
+        },
+        "ddangyo-1160613-10000020": {
+          "name": "3종반찬(오징어젓갈,메추리알,백김치)",
+          "url": "https://web.coupangeats.com/share?storeId=657621&dishId=67892331&key=da2a22c3-bc99-4f05-a353-ae0926345a85"
+        },
+        "ddangyo-1160613-10000021": {
+          "name": "오징어젓갈",
+          "url": "https://web.coupangeats.com/share?storeId=657621&dishId=67892332&key=7aff1e7a-ee88-4f0b-82d8-cceb5fa5c55b"
+        },
+        "ddangyo-1160613-10000022": {
+          "name": "메추리알",
+          "url": "https://web.coupangeats.com/share?storeId=657621&dishId=67892333&key=38345eb4-7aea-428c-88e6-ed00be31c6ed"
+        },
+        "ddangyo-1160613-10000023": {
+          "name": "백김치",
+          "url": "https://web.coupangeats.com/share?storeId=657621&dishId=67892334&key=18e6e717-e717-4fc4-81fe-64e8ff24dbc3"
+        },
+        "ddangyo-1160613-10000024": {
+          "name": "흑미공기밥 단일품종 저당밥",
+          "url": "https://web.coupangeats.com/share?storeId=657621&dishId=67892336&key=17b82fab-0825-4c60-995d-014f017fd82e"
+        },
+        "coupang-657621-28": {
+          "name": "큰집식혜 238ml",
+          "url": "https://web.coupangeats.com/share?storeId=657621&dishId=67892555&key=bf8bdc1f-7ab6-46e8-a9e9-a3c1305f55fd"
+        },
+        "coupang-657621-32": {
+          "name": "달금머금 식혜 400ml",
+          "url": "https://web.coupangeats.com/share?storeId=657621&dishId=75610140&key=fe3d71f4-79cf-43eb-b786-c7cc4688c889"
+        }
+      }
+    }
   }
 };
   const normalized = value => String(value ?? '').normalize('NFKC').replace(/\s+/gu, '');
