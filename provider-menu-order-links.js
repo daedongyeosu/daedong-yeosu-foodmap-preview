@@ -3327,6 +3327,33 @@
         }
       }
     }
+  },
+  "9999f4db1009d483": {
+    "coupang": {
+      "storefront": "https://web.coupangeats.com/share?storeId=1013977&dishId=&key=32e234d6-3dfa-434e-9948-878a7f8a5937",
+      "items": {
+        "baemin-14866454-227245807": {
+          "name": "(HOT)아메리카노",
+          "url": "https://web.coupangeats.com/share?storeId=1013977&dishId=116072626&key=80ff68dd-b686-4e40-981f-ed059ce4578d"
+        },
+        "baemin-14866454-227245808": {
+          "name": "(ICE)아메리카노",
+          "url": "https://web.coupangeats.com/share?storeId=1013977&dishId=116072596&key=752aa8e4-c6a5-496e-a767-3b4c6144e8e3"
+        },
+        "baemin-14866454-227245805": {
+          "name": "(ICE)왕할메가커피",
+          "url": "https://web.coupangeats.com/share?storeId=1013977&dishId=116072623&key=933271c3-62d8-45bb-b08f-7d6ad85663a3"
+        },
+        "baemin-14866454-227245830": {
+          "name": "(ICE)큐브라떼",
+          "url": "https://web.coupangeats.com/share?storeId=1013977&dishId=116072611&key=58cfde03-6790-4026-87a2-a0617352a639"
+        },
+        "baemin-14866454-227245889": {
+          "name": "딸기요거트스무디",
+          "url": "https://web.coupangeats.com/share?storeId=1013977&dishId=116072638&key=e018222a-eb68-4077-baa0-06b5a82c6a54"
+        }
+      }
+    }
   }
 };
   const normalized = value => String(value ?? '').normalize('NFKC').replace(/\s+/gu, '');
