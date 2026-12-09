@@ -3433,6 +3433,29 @@
         }
       }
     }
+  },
+  "4761986fe93a313d": {
+    "coupang": {
+      "storefront": "https://web.coupangeats.com/share?storeId=747862&dishId&key=a286eacf-c2b7-4586-907e-cdccf0426da7",
+      "items": {
+        "yogiyo-c6c9c64267211056-10": {
+          "name": "시저 로스트치킨 현미 부리또",
+          "url": "https://web.coupangeats.com/share?storeId=747862&dishId=107195437&key=a68c8fe9-0ed1-4869-94a4-197186f6cdb1"
+        },
+        "yogiyo-c6c9c64267211056-15": {
+          "name": "시저 불고기 현미 부리또",
+          "url": "https://web.coupangeats.com/share?storeId=747862&dishId=107196104&key=adf37dd9-666a-4453-9dd5-0e0244cbc217"
+        },
+        "yogiyo-c6c9c64267211056-14": {
+          "name": "고추장 불고기 현미 부리또",
+          "url": "https://web.coupangeats.com/share?storeId=747862&dishId=107196197&key=e39eb4d6-acbd-4588-84af-2cd596e47889"
+        },
+        "yogiyo-c6c9c64267211056-74": {
+          "name": "토마토 병아리콩 스프",
+          "url": "https://web.coupangeats.com/share?storeId=747862&dishId=80576453&key=72f45a48-eb7e-4fa5-890f-ae84dafe443d"
+        }
+      }
+    }
   }
 };
   const normalized = value => String(value ?? '').normalize('NFKC').replace(/\s+/gu, '');
