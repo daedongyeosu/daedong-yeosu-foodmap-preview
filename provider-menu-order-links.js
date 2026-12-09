@@ -2598,6 +2598,73 @@
         }
       }
     }
+  },
+  "b8267998349b16e1": {
+    "coupang": {
+      "storefront": "https://web.coupangeats.com/share?storeId=839042&dishId=&key=b1bc0242-1368-4f3b-8b23-be9a5a92bf9f",
+      "items": {
+        "baemin-14758980-240140770": {
+          "name": "고추장레드크런치",
+          "url": "https://web.coupangeats.com/share?storeId=839042&dishId=127973389&key=a4c08fd2-e602-42dd-99d6-da34f515e872"
+        },
+        "ddangyo-1237184-30002540": {
+          "name": "대파 간장 치킨",
+          "url": "https://web.coupangeats.com/share?storeId=839042&dishId=121702203&key=da85aa36-ec8a-4f0e-adcc-6a6257bcf7f9"
+        },
+        "ddangyo-1237184-30002541": {
+          "name": "대파 간장 치킨 반반(후라반간장반)",
+          "url": "https://web.coupangeats.com/share?storeId=839042&dishId=121702204&key=67d1aea5-e838-4a4c-aeec-3b18f7a9466c"
+        },
+        "baemin-14758980-240143330": {
+          "name": "마라치킨교자(5EA)",
+          "url": "https://web.coupangeats.com/share?storeId=839042&dishId=127113387&key=421b4774-b2e4-4d76-90bf-d3420d4f127a"
+        },
+        "ddangyo-1237184-30002542": {
+          "name": "맵싸한 똥집감자튀김",
+          "url": "https://web.coupangeats.com/share?storeId=839042&dishId=121702205&key=72e7c5c5-6ec8-4db1-9dec-95e7a7eba045"
+        },
+        "baemin-14758980-235706033": {
+          "name": "모짜체다치즈볼(5EA)",
+          "url": "https://web.coupangeats.com/share?storeId=839042&dishId=121702206&key=a216990b-68da-4de7-9953-c6de0e613571"
+        },
+        "ddangyo-1237184-30002189": {
+          "name": "엄청 큰 반반 치킨",
+          "url": "https://web.coupangeats.com/share?storeId=839042&dishId=97045163&key=0b22a577-40bd-458e-8903-a7890e698bf9"
+        },
+        "ddangyo-1237184-30002190": {
+          "name": "맵싸한 반반 치킨",
+          "url": "https://web.coupangeats.com/share?storeId=839042&dishId=97045164&key=efdd108f-2d66-4cb2-9347-53b81585ccd0"
+        },
+        "ddangyo-1237184-30002191": {
+          "name": "웰빙 파닭 후라이드 반반 치킨",
+          "url": "https://web.coupangeats.com/share?storeId=839042&dishId=97045165&key=ef3950f8-cefd-45ab-8163-b82eec9038f3"
+        },
+        "ddangyo-1237184-30002529": {
+          "name": "우도 땅콩 치킨",
+          "url": "https://web.coupangeats.com/share?storeId=839042&dishId=113027156&key=27457d06-bb4e-451f-99eb-d881294c62df"
+        },
+        "ddangyo-1237184-30002176": {
+          "name": "알싸한 마늘 치킨",
+          "url": "https://web.coupangeats.com/share?storeId=839042&dishId=97045153&key=04afb64a-e169-4823-8487-1b9d5121855d"
+        },
+        "ddangyo-1237184-30002179": {
+          "name": "칼칼한 청양 치킨",
+          "url": "https://web.coupangeats.com/share?storeId=839042&dishId=97045149&key=e421d4ef-b27b-4363-9bc3-272070f846f8"
+        },
+        "ddangyo-1237184-30002180": {
+          "name": "뿌리노랑 치킨",
+          "url": "https://web.coupangeats.com/share?storeId=839042&dishId=97045150&key=9be2b7f9-fbca-4404-8070-335f4ebb74fc"
+        },
+        "ddangyo-1237184-30002182": {
+          "name": "맵싸한 후라이드 치킨",
+          "url": "https://web.coupangeats.com/share?storeId=839042&dishId=97045154&key=e5e6b4fd-8446-4499-9b59-761983e54c73"
+        },
+        "ddangyo-1237184-30002183": {
+          "name": "맵싸한 양념 치킨",
+          "url": "https://web.coupangeats.com/share?storeId=839042&dishId=97045155&key=911b381b-7160-404d-9746-cc0368ca8d91"
+        }
+      }
+    }
   }
 };
   const normalized = value => String(value ?? '').normalize('NFKC').replace(/\s+/gu, '');
