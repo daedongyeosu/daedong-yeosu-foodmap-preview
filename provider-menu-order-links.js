@@ -3456,6 +3456,17 @@
         }
       }
     }
+  },
+  "10e3f40c4e3c3bf4": {
+    "coupang": {
+      "storefront": "https://web.coupangeats.com/share?storeId=736898&dishId&key=eee56ad3-2a0c-4f61-9fbe-36e87e051a81",
+      "items": {
+        "baemin-13637985-241437245": {
+          "name": "제육 잡채밥",
+          "url": "https://web.coupangeats.com/share?storeId=736898&dishId=128383387&key=92c17f84-94fe-4306-95cc-87bde310f185"
+        }
+      }
+    }
   }
 };
   const normalized = value => String(value ?? '').normalize('NFKC').replace(/\s+/gu, '');
