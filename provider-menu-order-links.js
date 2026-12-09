@@ -709,6 +709,25 @@
         }
       }
     }
+  },
+  "adf7b4ab161ec9d2": {
+    "coupang": {
+      "storefront": "https://web.coupangeats.com/share?storeId=937677&dishId=&key=6e1d41ee-7faf-4375-9dbd-fc59ae18c3c3",
+      "items": {
+        "baemin-14080513-139797241": {
+          "name": "BBQ 립스",
+          "url": "https://web.coupangeats.com/share?storeId=937677&dishId=106842190&key=f93d9f24-2f67-4bde-a056-72fde6c090bb"
+        },
+        "baemin-14080513-139797320": {
+          "name": "1/2 BBQ, 립스",
+          "url": "https://web.coupangeats.com/share?storeId=937677&dishId=106842191&key=8bbea08b-e28f-4b3f-9475-696d5adbd2c0"
+        },
+        "baemin-14080513-143497843": {
+          "name": "1/2핫 립스",
+          "url": "https://web.coupangeats.com/share?storeId=937677&dishId=106842180&key=d249a563-d014-47ec-9d18-b6c7d2ba82e6"
+        }
+      }
+    }
   }
 };
   const normalized = value => String(value ?? '').normalize('NFKC').replace(/\s+/gu, '');
