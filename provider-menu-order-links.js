@@ -853,6 +853,17 @@
         }
       }
     }
+  },
+  "3ba70b92e3916c97": {
+    "coupang": {
+      "storefront": "https://web.coupangeats.com/share?storeId=503411&dishId&key=44a0c21b-645b-429b-a647-a3a6e0662ae7",
+      "items": {
+        "coupang-503411-2": {
+          "name": "제육볶음(도시락)국내산",
+          "url": "https://web.coupangeats.com/share?storeId=503411&dishId=46772663&key=5070e726-244c-403a-9447-40ed6f6663ed"
+        }
+      }
+    }
   }
 };
   const normalized = value => String(value ?? '').normalize('NFKC').replace(/\s+/gu, '');
