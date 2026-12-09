@@ -517,6 +517,65 @@
         }
       }
     }
+  },
+  "6047251f50214125": {
+    "coupang": {
+      "storefront": "https://web.coupangeats.com/share?storeId=682735&dishId=&key=bd3f3339-6d93-47c6-85f2-939ee169da7c",
+      "items": {
+        "ddangyo-1178291-10000009": {
+          "name": "닭꼬치",
+          "url": "https://web.coupangeats.com/share?storeId=682735&dishId=71020341&key=4845fc04-9c10-4026-b2a8-50a3e3fef69f"
+        },
+        "ddangyo-1178291-10000003": {
+          "name": "햄야채토스트",
+          "url": "https://web.coupangeats.com/share?storeId=682735&dishId=71020316&key=da2d4df9-3d53-4446-9a20-7048d8c52aac"
+        },
+        "ddangyo-1178291-10000002": {
+          "name": "햄치즈토스트",
+          "url": "https://web.coupangeats.com/share?storeId=682735&dishId=71020309&key=60334c23-9222-486f-8478-7f729c6dafb3"
+        },
+        "ddangyo-1178291-10000004": {
+          "name": "햄야채치즈토스트",
+          "url": "https://web.coupangeats.com/share?storeId=682735&dishId=71020320&key=37a8da5b-e36c-4d25-bb7e-db55568fec79"
+        },
+        "ddangyo-1178291-10000005": {
+          "name": "불갈비토스트",
+          "url": "https://web.coupangeats.com/share?storeId=682735&dishId=71020321&key=218eb90c-5123-478f-80eb-5499fbf6b301"
+        },
+        "ddangyo-1178291-10000006": {
+          "name": "치킨토스트",
+          "url": "https://web.coupangeats.com/share?storeId=682735&dishId=71020325&key=18edf591-b8ef-4c05-ad09-edea9c914e7d"
+        },
+        "ddangyo-1178291-10000007": {
+          "name": "새우토스트",
+          "url": "https://web.coupangeats.com/share?storeId=682735&dishId=71020327&key=ab8a161f-9236-482c-8dad-2803b79e14e4"
+        },
+        "ddangyo-1178291-10000008": {
+          "name": "스페셜토스트",
+          "url": "https://web.coupangeats.com/share?storeId=682735&dishId=71020339&key=867718ae-731b-4500-9f3b-d2e80b71bcaf"
+        },
+        "ddangyo-1178291-10000010": {
+          "name": "소떡소떡",
+          "url": "https://web.coupangeats.com/share?storeId=682735&dishId=71020349&key=15801c08-a5ab-401d-ae3a-3d436068a27b"
+        },
+        "ddangyo-1178291-10000011": {
+          "name": "치킨팝콘",
+          "url": "https://web.coupangeats.com/share?storeId=682735&dishId=71020353&key=c302c4fc-9203-4ea8-b541-43487d2f1cd0"
+        },
+        "coupang-682735-10": {
+          "name": "콜라 355ml",
+          "url": "https://web.coupangeats.com/share?storeId=682735&dishId=71020360&key=28931308-27be-49e4-866f-5755f9c78e9e"
+        },
+        "ddangyo-1178291-10000013": {
+          "name": "스프라이트 355ml",
+          "url": "https://web.coupangeats.com/share?storeId=682735&dishId=71020390&key=14aacc47-7d42-4517-932e-3d1122d9f74b"
+        },
+        "ddangyo-1178291-10000014": {
+          "name": "사이다 355ml",
+          "url": "https://web.coupangeats.com/share?storeId=682735&dishId=71020396&key=c2a20e89-f4b2-40da-8950-c7f4519f3d19"
+        }
+      }
+    }
   }
 };
   const normalized = value => String(value ?? '').normalize('NFKC').replace(/\s+/gu, '');
