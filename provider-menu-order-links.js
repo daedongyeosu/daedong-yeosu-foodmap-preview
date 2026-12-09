@@ -2936,6 +2936,41 @@
         }
       }
     }
+  },
+  "40f44af112394b8c": {
+    "coupang": {
+      "storefront": "https://web.coupangeats.com/share?storeId=295555&dishId&key=0afd83bb-f864-48c2-be85-b0dc1ca91301",
+      "items": {
+        "baemin-13158810-50532715": {
+          "name": "파인트",
+          "url": "https://web.coupangeats.com/share?storeId=295555&dishId=87703160&key=fc76ebed-785b-4cc1-9279-457ff6b1297a"
+        },
+        "baemin-13158810-50532716": {
+          "name": "쿼터",
+          "url": "https://web.coupangeats.com/share?storeId=295555&dishId=87703161&key=e22a0f73-66b1-4bb3-9b35-d29247a3e861"
+        },
+        "baemin-13158810-50532717": {
+          "name": "패밀리",
+          "url": "https://web.coupangeats.com/share?storeId=295555&dishId=87703162&key=32e3711f-f968-4c30-aca4-a7ddef17dcf5"
+        },
+        "baemin-13158810-50532718": {
+          "name": "하프갤론",
+          "url": "https://web.coupangeats.com/share?storeId=295555&dishId=87703165&key=cd6182cc-ec69-454e-a397-2706332a2108"
+        },
+        "baemin-13158810-120347365": {
+          "name": "8팩 버라이어티팩",
+          "url": "https://web.coupangeats.com/share?storeId=295555&dishId=87703167&key=557de483-a8d8-4193-aa75-4d87ff7e0e07"
+        },
+        "baemin-13158810-231542138": {
+          "name": "헬로키티의 스위티 데이",
+          "url": "https://web.coupangeats.com/share?storeId=295555&dishId=130972238&key=49be0e2c-b12d-4bf0-9cbc-cbacdc12d71f"
+        },
+        "baemin-13158810-241100159": {
+          "name": "1997 인크레더블 와츄원",
+          "url": "https://web.coupangeats.com/share?storeId=295555&dishId=130972239&key=dbae6af7-91c7-45b1-bf8d-b89ec26e1ba0"
+        }
+      }
+    }
   }
 };
   const normalized = value => String(value ?? '').normalize('NFKC').replace(/\s+/gu, '');
