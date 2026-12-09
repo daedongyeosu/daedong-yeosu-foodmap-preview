@@ -134,6 +134,29 @@
         }
       }
     }
+  },
+  "20c107a437ec483e": {
+    "coupang": {
+      "storefront": "https://web.coupangeats.com/share?storeId=700418&dishId=&key=dbce8936-b3fd-4986-9120-0f809fd1b506",
+      "items": {
+        "ddangyo-1174933-10000009": {
+          "name": "떡볶이",
+          "url": "https://web.coupangeats.com/share?storeId=700418&dishId=74922594&key=f95843d2-2ca0-4138-bd71-07fc273a4018"
+        },
+        "ddangyo-1174933-10000010": {
+          "name": "쫄면",
+          "url": "https://web.coupangeats.com/share?storeId=700418&dishId=74922602&key=9de87541-5fc3-4bcd-b2d4-44f470fcdda6"
+        },
+        "ddangyo-1174933-10000011": {
+          "name": "오뎅탕",
+          "url": "https://web.coupangeats.com/share?storeId=700418&dishId=74922612&key=a62db4ca-d217-454b-af1d-dcadcb10e821"
+        },
+        "ddangyo-1174933-10000007": {
+          "name": "참치김밥",
+          "url": "https://web.coupangeats.com/share?storeId=700418&dishId=74922398&key=13213a63-4c48-4969-ad0f-ae7621da8cd8"
+        }
+      }
+    }
   }
 };
   const normalized = value => String(value ?? '').normalize('NFKC').replace(/\s+/gu, '');
