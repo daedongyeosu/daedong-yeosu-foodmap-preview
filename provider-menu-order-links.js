@@ -1113,6 +1113,85 @@
         }
       }
     }
+  },
+  "e334f4707bd1046f": {
+    "coupang": {
+      "storefront": "https://web.coupangeats.com/share?storeId=660349&dishId=&key=2490c2f4-b806-4bea-a4c4-70c805e4b2ea",
+      "items": {
+        "baemin-13487078-75716963": {
+          "name": "감자고기만두",
+          "url": "https://web.coupangeats.com/share?storeId=660349&dishId=68409783&key=46ef54d8-11f8-4a92-869c-178bb49cadf7"
+        },
+        "baemin-13487078-75716977": {
+          "name": "감자김치만두",
+          "url": "https://web.coupangeats.com/share?storeId=660349&dishId=68409785&key=88781e69-e2ab-462c-ad20-5bd8a950094c"
+        },
+        "baemin-13487078-75716877": {
+          "name": "새우만두",
+          "url": "https://web.coupangeats.com/share?storeId=660349&dishId=68409787&key=9eb96360-2dab-4225-84de-d78fbcbb6ebc"
+        },
+        "baemin-13487078-75716855": {
+          "name": "육즙만두",
+          "url": "https://web.coupangeats.com/share?storeId=660349&dishId=68409786&key=b2ac13a3-29a7-4db5-88dc-a840ed41d981"
+        },
+        "baemin-13487078-85762950": {
+          "name": "왕고기+왕김치",
+          "url": "https://web.coupangeats.com/share?storeId=660349&dishId=68409794&key=3df897ca-227c-4d36-891d-acb506171922"
+        },
+        "baemin-13487078-75716810": {
+          "name": "손고기만두",
+          "url": "https://web.coupangeats.com/share?storeId=660349&dishId=68409789&key=85a389cc-51d0-4576-a4c9-8a2aec890105"
+        },
+        "baemin-13487078-75716823": {
+          "name": "손김치만두",
+          "url": "https://web.coupangeats.com/share?storeId=660349&dishId=68409790&key=ef533332-9100-46bb-880a-a6f32c92e851"
+        },
+        "baemin-13487078-75716932": {
+          "name": "왕고기만두",
+          "url": "https://web.coupangeats.com/share?storeId=660349&dishId=68409791&key=60174fba-67ae-4c12-8536-6cf1482baa16"
+        },
+        "baemin-13487078-75716947": {
+          "name": "왕김치만두",
+          "url": "https://web.coupangeats.com/share?storeId=660349&dishId=68409792&key=dbce7d08-42ef-4d40-b983-bff674bafdd1"
+        },
+        "baemin-13487078-75716996": {
+          "name": "매콤만두",
+          "url": "https://web.coupangeats.com/share?storeId=660349&dishId=68409793&key=203bd5e9-b63d-446b-bf29-1c58edbe21fc"
+        },
+        "baemin-13487078-101892971": {
+          "name": "아메리카노",
+          "url": "https://web.coupangeats.com/share?storeId=660349&dishId=68409795&key=5f2e9ed9-db8f-41d7-a231-9dd771ffb7f7"
+        },
+        "baemin-13487078-101892983": {
+          "name": "헤이즐넛 아메리카노",
+          "url": "https://web.coupangeats.com/share?storeId=660349&dishId=68409796&key=b27f90f6-3080-48b7-8d85-f2f7c4e97766"
+        },
+        "baemin-13487078-101892997": {
+          "name": "바닐라라떼",
+          "url": "https://web.coupangeats.com/share?storeId=660349&dishId=68409797&key=fd8af94a-1bd0-49d5-a78b-1db2fa61c2a8"
+        },
+        "baemin-13487078-101893025": {
+          "name": "매실사이다",
+          "url": "https://web.coupangeats.com/share?storeId=660349&dishId=68409799&key=70cf5435-15f5-4a2a-abe0-5ed664d5e518"
+        },
+        "baemin-13487078-124165023": {
+          "name": "청포도에이드",
+          "url": "https://web.coupangeats.com/share?storeId=660349&dishId=68409801&key=ef1510ed-10ee-4039-9d2e-b95505ff43fd"
+        },
+        "baemin-13487078-124165025": {
+          "name": "레몬에이드",
+          "url": "https://web.coupangeats.com/share?storeId=660349&dishId=68409802&key=acddcb5c-31ac-4b8d-96b1-3c9da41ddb8f"
+        },
+        "baemin-13487078-124165034": {
+          "name": "블루레몬에이드",
+          "url": "https://web.coupangeats.com/share?storeId=660349&dishId=68409803&key=b948c3e0-cf01-44a8-89e7-e3ff20da4975"
+        },
+        "baemin-13487078-124165045": {
+          "name": "자몽에이드",
+          "url": "https://web.coupangeats.com/share?storeId=660349&dishId=68409804&key=6084a036-35dd-44ef-bb33-9ab953cc9d70"
+        }
+      }
+    }
   }
 };
   const normalized = value => String(value ?? '').normalize('NFKC').replace(/\s+/gu, '');
