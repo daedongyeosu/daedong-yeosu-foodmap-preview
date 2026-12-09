@@ -304,6 +304,65 @@
         }
       }
     }
+  },
+  "4e877826c5a4b649": {
+    "coupang": {
+      "storefront": "https://web.coupangeats.com/share?storeId=1019469&dishId=&key=3ad755bb-61c6-4a6c-8fc7-e1af875ba9fe",
+      "items": {
+        "ddangyo-1344684-10000005": {
+          "name": "낙지볶음",
+          "url": "https://web.coupangeats.com/share?storeId=1019469&dishId=117217812&key=38274467-abb9-4a4e-8a91-41e59722beb3"
+        },
+        "ddangyo-1344684-10000004": {
+          "name": "꽃게낙지탕",
+          "url": "https://web.coupangeats.com/share?storeId=1019469&dishId=117217798&key=1a26ae44-c177-43fd-ac2f-8901a7e87128"
+        },
+        "ddangyo-1344684-10000001": {
+          "name": "낙지전골",
+          "url": "https://web.coupangeats.com/share?storeId=1019469&dishId=117217805&key=5665145b-3634-4d7f-8747-a6ac61b73c0a"
+        },
+        "ddangyo-1344684-10000002": {
+          "name": "불낙전골",
+          "url": "https://web.coupangeats.com/share?storeId=1019469&dishId=117217808&key=d444b855-5737-4b2d-b09d-382a93f4ba86"
+        },
+        "ddangyo-1344684-10000003": {
+          "name": "연포탕",
+          "url": "https://web.coupangeats.com/share?storeId=1019469&dishId=117217799&key=f64508d3-7538-40ce-a0fd-c1723cabea91"
+        },
+        "ddangyo-1344684-10000008": {
+          "name": "산낙지탕탕이",
+          "url": "https://web.coupangeats.com/share?storeId=1019469&dishId=117217793&key=5e02df02-f083-48b9-9381-d35eb3652463"
+        },
+        "ddangyo-1344684-10000009": {
+          "name": "육회&산낙지탕탕이",
+          "url": "https://web.coupangeats.com/share?storeId=1019469&dishId=117217786&key=21630365-ed38-4aa5-9c34-e1e257b7fe45"
+        },
+        "ddangyo-1344684-10000006": {
+          "name": "낙지초무침",
+          "url": "https://web.coupangeats.com/share?storeId=1019469&dishId=117217814&key=38664a80-cb92-4cc0-a4b8-81ec8811cc5f"
+        },
+        "ddangyo-1344684-10000007": {
+          "name": "갑오징어초무침",
+          "url": "https://web.coupangeats.com/share?storeId=1019469&dishId=117217817&key=156bcda5-49a2-4146-8f4d-9f50476c5c25"
+        },
+        "ddangyo-1344684-10000012": {
+          "name": "제육볶음 정식",
+          "url": "https://web.coupangeats.com/share?storeId=1019469&dishId=117217788&key=87b34b25-a58c-4c3e-af9c-02d7f4d96187"
+        },
+        "ddangyo-1344684-10000011": {
+          "name": "생선구이 정식",
+          "url": "https://web.coupangeats.com/share?storeId=1019469&dishId=117217789&key=4b433401-1632-48bc-9e84-fd5f5cc0da3c"
+        },
+        "ddangyo-1344684-10000013": {
+          "name": "낙지해물파전",
+          "url": "https://web.coupangeats.com/share?storeId=1019469&dishId=117217857&key=ddd261f2-c7ed-4f8a-b466-563f632fc35b"
+        },
+        "ddangyo-1344684-10000014": {
+          "name": "공기밥",
+          "url": "https://web.coupangeats.com/share?storeId=1019469&dishId=117217858&key=91de94c4-e1e4-4d6f-aa8e-992c5d5d6234"
+        }
+      }
+    }
   }
 };
   const normalized = value => String(value ?? '').normalize('NFKC').replace(/\s+/gu, '');
