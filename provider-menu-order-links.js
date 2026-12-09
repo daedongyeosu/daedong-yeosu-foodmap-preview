@@ -261,6 +261,49 @@
         }
       }
     }
+  },
+  "2e2afe0788acce6a": {
+    "coupang": {
+      "storefront": "https://web.coupangeats.com/share?storeId=706680&dishId=&key=dd3aba63-5b63-4b63-bb68-764654f5396b",
+      "items": {
+        "ddangyo-1133269-10000001": {
+          "name": "족발",
+          "url": "https://web.coupangeats.com/share?storeId=706680&dishId=75244572&key=54ecddd1-2e56-4121-9884-477049592acf"
+        },
+        "ddangyo-1133269-10000002": {
+          "name": "보쌈",
+          "url": "https://web.coupangeats.com/share?storeId=706680&dishId=75244576&key=a59ec6c6-d0f3-4cd0-a837-6ab21e17499c"
+        },
+        "ddangyo-1133269-10000003": {
+          "name": "동서울세트메뉴",
+          "url": "https://web.coupangeats.com/share?storeId=706680&dishId=75244579&key=9481185e-21af-4bba-a3b3-c088f942cb7e"
+        },
+        "ddangyo-1133269-10000004": {
+          "name": "쟁반국수",
+          "url": "https://web.coupangeats.com/share?storeId=706680&dishId=75244581&key=148cace9-e713-42c8-832a-125af697c688"
+        },
+        "ddangyo-1133269-10000005": {
+          "name": "탕수육",
+          "url": "https://web.coupangeats.com/share?storeId=706680&dishId=75288717&key=dd3f25ae-5fd0-4400-b8f5-625ab3e40b18"
+        },
+        "ddangyo-1133269-10000007": {
+          "name": "상추셋트",
+          "url": "https://web.coupangeats.com/share?storeId=706680&dishId=75288723&key=7eff793b-896a-4bb2-90b1-c443fe0b0497"
+        },
+        "ddangyo-1133269-10000008": {
+          "name": "절인배추+무우김치",
+          "url": "https://web.coupangeats.com/share?storeId=706680&dishId=75288725&key=3265378d-dfeb-4fe8-915c-097619031842"
+        },
+        "ddangyo-1133269-10000009": {
+          "name": "무우김치",
+          "url": "https://web.coupangeats.com/share?storeId=706680&dishId=75288726&key=3ef1786c-bd99-4a67-8c33-277fc4ee6e64"
+        },
+        "ddangyo-1133269-10000010": {
+          "name": "절인배추",
+          "url": "https://web.coupangeats.com/share?storeId=706680&dishId=75288729&key=6e7080d9-2e0a-4b45-98b8-c8d461609d65"
+        }
+      }
+    }
   }
 };
   const normalized = value => String(value ?? '').normalize('NFKC').replace(/\s+/gu, '');
