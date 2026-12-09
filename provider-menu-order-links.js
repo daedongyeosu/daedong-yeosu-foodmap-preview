@@ -3636,6 +3636,25 @@
         }
       }
     }
+  },
+  "c30f3543d3d24747": {
+    "coupang": {
+      "storefront": "https://web.coupangeats.com/share?storeId=284534&dishId=&key=ade7d569-ef1f-47d9-b2b5-56d11818a05d",
+      "items": {
+        "ddangyo-1261820-10000002": {
+          "name": "아귀찜",
+          "url": "https://web.coupangeats.com/share?storeId=284534&dishId=14941407&key=a8ba9156-13a8-4b29-a0e5-1f51a9381392"
+        },
+        "ddangyo-1261820-10000003": {
+          "name": "아귀탕",
+          "url": "https://web.coupangeats.com/share?storeId=284534&dishId=14941417&key=6e982c08-77f3-4fcd-a1cb-cfae4634b39e"
+        },
+        "ddangyo-1261820-10000009": {
+          "name": "족발",
+          "url": "https://web.coupangeats.com/share?storeId=284534&dishId=14941436&key=a8247759-d008-408e-bbba-7489fb60a495"
+        }
+      }
+    }
   }
 };
   const normalized = value => String(value ?? '').normalize('NFKC').replace(/\s+/gu, '');
