@@ -219,6 +219,48 @@
         }
       }
     }
+  },
+  "b7237b31e79b28f7": {
+    "coupang": {
+      "storefront": "https://web.coupangeats.com/share?storeId=287501&dishId&key=574e8284-984d-413b-a106-30239212fab1",
+      "items": {
+        "ddangyo-1135790-10000007": {
+          "name": "닭발(할머니반찬5종포함)",
+          "url": "https://web.coupangeats.com/share?storeId=287501&dishId=15615925&key=60d04fdf-dce9-4cd2-a23c-52f07256cc27"
+        },
+        "ddangyo-1135790-10000009": {
+          "name": "공기밥",
+          "url": "https://web.coupangeats.com/share?storeId=287501&dishId=15615954&key=1658bfaa-42c5-4435-b884-64e084f28de4"
+        }
+      }
+    }
+  },
+  "39b2241021f9616c": {
+    "coupang": {
+      "storefront": "https://web.coupangeats.com/share?storeId=846039&dishId=&key=8d3315ba-35a9-42b9-8f2c-fb6c836feef5",
+      "items": {
+        "ddangyo-1228889-10000006": {
+          "name": "치즈김밥",
+          "url": "https://web.coupangeats.com/share?storeId=846039&dishId=95938595&key=d93cfcbb-140b-4361-b8c1-a48e7b39d7be"
+        },
+        "ddangyo-1228889-10000005": {
+          "name": "참치김밥",
+          "url": "https://web.coupangeats.com/share?storeId=846039&dishId=95938596&key=4bf1d815-3920-4d92-ab1d-1e946d7fb3cf"
+        },
+        "ddangyo-1228889-10000004": {
+          "name": "야채김밥",
+          "url": "https://web.coupangeats.com/share?storeId=846039&dishId=95938597&key=b70a9bb8-ea65-4908-b79a-e26af9d981b4"
+        },
+        "ddangyo-1228889-10000007": {
+          "name": "어묵",
+          "url": "https://web.coupangeats.com/share?storeId=846039&dishId=95938604&key=64d236ed-1887-4b75-933d-0123b3a781a8"
+        },
+        "ddangyo-1228889-10000003": {
+          "name": "떡볶이",
+          "url": "https://web.coupangeats.com/share?storeId=846039&dishId=95938598&key=12dec43f-debc-4bf3-8b1e-59b3a781a350"
+        }
+      }
+    }
   }
 };
   const normalized = value => String(value ?? '').normalize('NFKC').replace(/\s+/gu, '');
