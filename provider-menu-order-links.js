@@ -1736,6 +1736,45 @@
         }
       }
     }
+  },
+  "585904750de0000c": {
+    "coupang": {
+      "storefront": "https://web.coupangeats.com/share?storeId=810424&dishId=&key=8ad3e7b4-ac1a-46f3-a582-48cfcfd0ceb3",
+      "items": {
+        "baemin-10776940-4549391": {
+          "name": "직화뼈닭발 중 세트",
+          "url": "https://web.coupangeats.com/share?storeId=810424&dishId=90159451&key=224d0155-1a80-4c91-8bf9-e5212220dfab"
+        },
+        "baemin-10776940-83098464": {
+          "name": "직화뼈닭발 대 세트",
+          "url": "https://web.coupangeats.com/share?storeId=810424&dishId=90159455&key=e616753d-b0bd-4cda-a48a-68c943f1483d"
+        },
+        "ddangyo-1204994-10000013": {
+          "name": "땡초국물닭발세트",
+          "url": "https://web.coupangeats.com/share?storeId=810424&dishId=90159468&key=aee06e3a-4c22-401b-97f6-28c6af27ec39"
+        },
+        "ddangyo-1204994-10000014": {
+          "name": "볶음 닭똥집 세트",
+          "url": "https://web.coupangeats.com/share?storeId=810424&dishId=90159471&key=328f381b-d247-4134-9ecb-46e40323ccd4"
+        },
+        "baemin-10776940-1049555947": {
+          "name": "new 한우뚱대창국물닭발",
+          "url": "https://web.coupangeats.com/share?storeId=810424&dishId=125620095&key=af9df487-2e38-4792-81e5-b8ce6f5ef309"
+        },
+        "ddangyo-1204994-10000017": {
+          "name": "땡초국물닭발",
+          "url": "https://web.coupangeats.com/share?storeId=810424&dishId=90159814&key=bc500833-adf6-4f19-81bf-c6a51d84a8a9"
+        },
+        "ddangyo-1204994-10000018": {
+          "name": "양념똥집",
+          "url": "https://web.coupangeats.com/share?storeId=810424&dishId=90159823&key=f174f51a-4484-4df9-a1fd-617a656376a9"
+        },
+        "ddangyo-1204994-10000019": {
+          "name": "소금똥집",
+          "url": "https://web.coupangeats.com/share?storeId=810424&dishId=90159825&key=b3f4c2b9-f536-4ba1-9273-9f7992d670ec"
+        }
+      }
+    }
   }
 };
   const normalized = value => String(value ?? '').normalize('NFKC').replace(/\s+/gu, '');
