@@ -1959,6 +1959,53 @@
         }
       }
     }
+  },
+  "bee72f182a400ed4": {
+    "coupang": {
+      "storefront": "https://web.coupangeats.com/share?storeId=819266&dishId=&key=b496e768-0463-432f-a188-ee23eef9b647",
+      "items": {
+        "ddangyo-1221569-10000038": {
+          "name": "(순살)내맘대로'반반'SET",
+          "url": "https://web.coupangeats.com/share?storeId=819266&dishId=110548695&key=9bb8e533-6a00-401c-a9dc-9bf83a02f556"
+        },
+        "ddangyo-1221569-10000003": {
+          "name": "우동사리 SET",
+          "url": "https://web.coupangeats.com/share?storeId=819266&dishId=91464838&key=81103883-76b5-4c41-8007-5952bd92a5aa"
+        },
+        "ddangyo-1221569-10000004": {
+          "name": "라면사리 SET",
+          "url": "https://web.coupangeats.com/share?storeId=819266&dishId=91464839&key=2918fb07-5564-470b-b557-ca3684abece0"
+        },
+        "baemin-14743550-1049761646": {
+          "name": "똥집사리 SET",
+          "url": "https://web.coupangeats.com/share?storeId=819266&dishId=126080186&key=42d054a7-2fa5-40b2-9503-08eae5f037e8"
+        },
+        "ddangyo-1221569-10000005": {
+          "name": "숯불바베큐양념구이",
+          "url": "https://web.coupangeats.com/share?storeId=819266&dishId=91464841&key=e862485b-4802-4c68-8adc-b911f0593ae9"
+        },
+        "ddangyo-1221569-10000008": {
+          "name": "숯불소금구이",
+          "url": "https://web.coupangeats.com/share?storeId=819266&dishId=91464842&key=db382454-e029-495c-8b51-c714ee97f7e2"
+        },
+        "ddangyo-1221569-10000009": {
+          "name": "숯불데리야끼",
+          "url": "https://web.coupangeats.com/share?storeId=819266&dishId=91464843&key=6ece6cac-79e1-4b7f-8f6c-79b98975448a"
+        },
+        "ddangyo-1221569-10000006": {
+          "name": "크리미 숯불 바베큐양념",
+          "url": "https://web.coupangeats.com/share?storeId=819266&dishId=91464848&key=232ff809-ce38-4b02-bb8d-bef7dd8ffacc"
+        },
+        "ddangyo-1221569-10000007": {
+          "name": "크리미 양념치킨",
+          "url": "https://web.coupangeats.com/share?storeId=819266&dishId=91464884&key=105f14b2-328a-4e2f-b994-2b9497a50138"
+        },
+        "baemin-14743550-1049761735": {
+          "name": "숯불똥집바베큐양념구이(양많음주의 2~3인)",
+          "url": "https://web.coupangeats.com/share?storeId=819266&dishId=126082936&key=278ba1f2-e392-428d-b283-cc50cada3cea"
+        }
+      }
+    }
   }
 };
   const normalized = value => String(value ?? '').normalize('NFKC').replace(/\s+/gu, '');
