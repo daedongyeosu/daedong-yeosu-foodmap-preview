@@ -1047,6 +1047,49 @@
         }
       }
     }
+  },
+  "f9a6f0eb9fba0696": {
+    "coupang": {
+      "storefront": "https://web.coupangeats.com/share?storeId=1004318&dishId=&key=42768556-fdd5-468e-9505-a43e4dcde0e3",
+      "items": {
+        "ddangyo-1334477-10000001": {
+          "name": "통뼈감자탕",
+          "url": "https://web.coupangeats.com/share?storeId=1004318&dishId=114688953&key=0f912f48-ddb8-42b8-bff9-44610dfb758b"
+        },
+        "ddangyo-1334477-10000002": {
+          "name": "묵은지감자탕",
+          "url": "https://web.coupangeats.com/share?storeId=1004318&dishId=114688954&key=1bb4fffb-6711-4e57-b010-3a9a80156d0e"
+        },
+        "ddangyo-1334477-10000004": {
+          "name": "매운갈비찜",
+          "url": "https://web.coupangeats.com/share?storeId=1004318&dishId=114688956&key=ad7bed7c-9418-4d6a-abe2-549b404d20ee"
+        },
+        "ddangyo-1334477-10000007": {
+          "name": "공기밥",
+          "url": "https://web.coupangeats.com/share?storeId=1004318&dishId=114688961&key=6d3dc9e7-0ba9-4f71-99e6-9cb17ae55f9c"
+        },
+        "ddangyo-1334477-10000005": {
+          "name": "맛보기아바이순대",
+          "url": "https://web.coupangeats.com/share?storeId=1004318&dishId=114688959&key=2dbf4c52-07c3-4275-82a9-2feb99782101"
+        },
+        "ddangyo-1334477-10000006": {
+          "name": "만두",
+          "url": "https://web.coupangeats.com/share?storeId=1004318&dishId=114688960&key=50ef1d0c-d854-4ce4-a0b1-39905f48f7d0"
+        },
+        "ddangyo-1334477-10000008": {
+          "name": "라면사리 ( 감자탕 반조리에만 추가가능)",
+          "url": "https://web.coupangeats.com/share?storeId=1004318&dishId=114688962&key=f79ca18e-2c18-4e82-9157-d50b4c91cee9"
+        },
+        "ddangyo-1334477-10000009": {
+          "name": "우동사리 ( 감자탕 반조리에만 추가가능)",
+          "url": "https://web.coupangeats.com/share?storeId=1004318&dishId=114688963&key=6d46160f-7c1b-4210-8f69-d3ba453ad13b"
+        },
+        "ddangyo-1334477-10000010": {
+          "name": "수제비사리 ( 감자탕 반조리에만 추가가능)",
+          "url": "https://web.coupangeats.com/share?storeId=1004318&dishId=114688964&key=2f5c04d3-37da-41b2-9e84-c6fa143e540a"
+        }
+      }
+    }
   }
 };
   const normalized = value => String(value ?? '').normalize('NFKC').replace(/\s+/gu, '');
