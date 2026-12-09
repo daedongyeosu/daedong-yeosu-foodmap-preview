@@ -2665,6 +2665,45 @@
         }
       }
     }
+  },
+  "ec16f70982db0d83": {
+    "coupang": {
+      "storefront": "https://web.coupangeats.com/share?storeId=936827&dishId&key=d112441e-97e6-4b38-8323-ff87950023b6",
+      "items": {
+        "baemin-13186775-238933750": {
+          "name": "허쉬 스윗&칠리 세트",
+          "url": "https://web.coupangeats.com/share?storeId=936827&dishId=125288540&key=a5da5363-b2ce-4556-916b-f4327416db29"
+        },
+        "baemin-13186775-241273556": {
+          "name": "찌릿찌릿 피카츄 망고설빙",
+          "url": "https://web.coupangeats.com/share?storeId=936827&dishId=128175482&key=8b6fcd47-cc61-40b0-bcec-66dfcfe56e76"
+        },
+        "baemin-13186775-241280179": {
+          "name": "변신 메타몽 치즈베리설빙",
+          "url": "https://web.coupangeats.com/share?storeId=936827&dishId=128175484&key=c1a240bf-382f-4dc1-b52a-1153a514385b"
+        },
+        "baemin-13186775-238934774": {
+          "name": "허쉬초코크런치설빙",
+          "url": "https://web.coupangeats.com/share?storeId=936827&dishId=125004402&key=94809806-901c-478e-8a64-04179fb48c26"
+        },
+        "coupang-936827-8": {
+          "name": "순수요거꿀자몽설빙",
+          "url": "https://web.coupangeats.com/share?storeId=936827&dishId=121878367&key=6d1c4c58-45c3-4cb4-aad2-d45818f11a11"
+        },
+        "coupang-936827-9": {
+          "name": "팥절미말차설빙",
+          "url": "https://web.coupangeats.com/share?storeId=936827&dishId=115405727&key=e2531a6d-3164-4732-8032-5fe73954cb9d"
+        },
+        "coupang-936827-10": {
+          "name": "초코말차설빙",
+          "url": "https://web.coupangeats.com/share?storeId=936827&dishId=115405728&key=3717544a-a5a5-4a3f-b146-2874772169a9"
+        },
+        "coupang-936827-11": {
+          "name": "흑절미설빙",
+          "url": "https://web.coupangeats.com/share?storeId=936827&dishId=114179591&key=f9226f80-c691-4324-bae4-d937ae390b80"
+        }
+      }
+    }
   }
 };
   const normalized = value => String(value ?? '').normalize('NFKC').replace(/\s+/gu, '');
