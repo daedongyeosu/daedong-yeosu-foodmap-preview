@@ -930,6 +930,77 @@
         }
       }
     }
+  },
+  "36856e4f20cae7d0": {
+    "coupang": {
+      "storefront": "https://web.coupangeats.com/share?storeId=993469&dishId=&key=786b16d6-4969-4a98-b864-b45ea6e62ebd",
+      "items": {
+        "coupang-993469-2": {
+          "name": "짱구꼬마김밥",
+          "url": "https://web.coupangeats.com/share?storeId=993469&dishId=113793908&key=dc8971ec-56ba-4dbe-ab90-bf8fb203cf36"
+        },
+        "coupang-993469-3": {
+          "name": "계란말이꼬마김밥",
+          "url": "https://web.coupangeats.com/share?storeId=993469&dishId=113793910&key=a004c2e4-5dc5-44de-baf4-b10948fe5c02"
+        },
+        "baemin-14861722-1044896227": {
+          "name": "치즈꼬마김밥",
+          "url": "https://web.coupangeats.com/share?storeId=993469&dishId=113793913&key=089f0c75-c8ff-4936-a19d-3e93187f0dde"
+        },
+        "baemin-14861722-1044896228": {
+          "name": "참치꼬마김밥",
+          "url": "https://web.coupangeats.com/share?storeId=993469&dishId=113793915&key=206b6505-8f3f-46f8-95d5-b9c90fbd0131"
+        },
+        "baemin-14861722-1044896229": {
+          "name": "땡초꼬마김밥",
+          "url": "https://web.coupangeats.com/share?storeId=993469&dishId=113793917&key=cf59e8f5-2ce9-4108-ad90-b3857f1cab10"
+        },
+        "coupang-993469-4": {
+          "name": "스팸꼬마김밥",
+          "url": "https://web.coupangeats.com/share?storeId=993469&dishId=113793919&key=a6ba7961-895f-4eaf-bb10-264e726e4768"
+        },
+        "coupang-993469-5": {
+          "name": "한우불고기꼬마김밥",
+          "url": "https://web.coupangeats.com/share?storeId=993469&dishId=113793921&key=3ec85edf-b010-4fa1-87ba-cb155b0f0acb"
+        },
+        "baemin-14861722-1044896232": {
+          "name": "매운모둠꼬마김밥",
+          "url": "https://web.coupangeats.com/share?storeId=993469&dishId=113793937&key=12ecd7ae-750c-44fe-9300-fb02884da8e4"
+        },
+        "coupang-993469-6": {
+          "name": "순한모둠꼬마김밥",
+          "url": "https://web.coupangeats.com/share?storeId=993469&dishId=113793938&key=62bcf187-14c9-48ef-bc5b-4cec04922b82"
+        },
+        "coupang-993469-7": {
+          "name": "불어묵꼬마김밥",
+          "url": "https://web.coupangeats.com/share?storeId=993469&dishId=113793940&key=83f831bd-ed89-44b4-bb8b-df664cf4110c"
+        },
+        "baemin-14861722-1045021130": {
+          "name": "와사비크래미꼬마김밥",
+          "url": "https://web.coupangeats.com/share?storeId=993469&dishId=113793941&key=b19183f3-eda3-4bbf-8831-f41f2f313691"
+        },
+        "baemin-14861722-1045021131": {
+          "name": "와사비날치알꼬마김밥",
+          "url": "https://web.coupangeats.com/share?storeId=993469&dishId=113793943&key=8373b9cd-9502-4833-b9fe-91d00826cd5a"
+        },
+        "coupang-993469-1": {
+          "name": "떡볶이",
+          "url": "https://web.coupangeats.com/share?storeId=993469&dishId=113793954&key=10417a79-67b8-403b-a362-145d56a14cca"
+        },
+        "coupang-993469-8": {
+          "name": "등심돈까스",
+          "url": "https://web.coupangeats.com/share?storeId=993469&dishId=113793955&key=b5a94584-22a0-475b-882a-122704a82166"
+        },
+        "coupang-993469-9": {
+          "name": "치즈돈까스",
+          "url": "https://web.coupangeats.com/share?storeId=993469&dishId=113793960&key=ece57cc5-b6b0-4d0a-bc0d-92a9d859611e"
+        },
+        "coupang-993469-10": {
+          "name": "팝콘강정",
+          "url": "https://web.coupangeats.com/share?storeId=993469&dishId=113793963&key=498f7ff1-e509-48c8-824d-53cad814eab2"
+        }
+      }
+    }
   }
 };
   const normalized = value => String(value ?? '').normalize('NFKC').replace(/\s+/gu, '');
