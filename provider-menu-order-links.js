@@ -3354,6 +3354,85 @@
         }
       }
     }
+  },
+  "fd55db59d2723749": {
+    "coupang": {
+      "storefront": "https://web.coupangeats.com/share?storeId=812614&dishId&key=558b3848-ed4b-444b-a2d7-70b5c36753c8",
+      "items": {
+        "baemin-14609731-189088528": {
+          "name": "이탈리안 비엠티 (15cm세트)",
+          "url": "https://web.coupangeats.com/share?storeId=812614&dishId=90607616&key=b37c6fc3-78a2-4b61-b2cb-f89cdc26fd29"
+        },
+        "baemin-14609731-189088556": {
+          "name": "이탈리안 비엠티 (30cm세트)",
+          "url": "https://web.coupangeats.com/share?storeId=812614&dishId=90607637&key=c6011fcd-7d4b-4f15-a567-61295c3b2122"
+        },
+        "baemin-14609731-189088531": {
+          "name": "스테이크 & 치즈 (15cm세트)",
+          "url": "https://web.coupangeats.com/share?storeId=812614&dishId=90607620&key=673cddeb-22c0-404b-84c2-df2494859141"
+        },
+        "baemin-14609731-189088521": {
+          "name": "로스트 치킨 (15cm세트)",
+          "url": "https://web.coupangeats.com/share?storeId=812614&dishId=90607619&key=5b42c388-3cc7-4772-94fc-8ff50296d5cb"
+        },
+        "baemin-14609731-189088520": {
+          "name": "로티세리 바비큐 치킨 (15cm세트)",
+          "url": "https://web.coupangeats.com/share?storeId=812614&dishId=90607622&key=3246eff1-6d11-417b-bbbf-3b3782644b01"
+        },
+        "baemin-14609731-239866590": {
+          "name": "램&후무스 (15cm 세트)",
+          "url": "https://web.coupangeats.com/share?storeId=812614&dishId=126618697&key=2beac2bd-a1c4-4b67-b1ce-eaf6bc6c06d2"
+        },
+        "baemin-14609731-239867614": {
+          "name": "램 (15cm 세트)",
+          "url": "https://web.coupangeats.com/share?storeId=812614&dishId=126618698&key=bb142de1-5f21-4b30-b6c3-ee3e4e2baf37"
+        },
+        "baemin-14609731-189088512": {
+          "name": "안창 비프&머쉬룸 (15cm세트)",
+          "url": "https://web.coupangeats.com/share?storeId=812614&dishId=90607627&key=d75802ee-c2f1-4b97-b490-02182e64ce39"
+        },
+        "baemin-14609731-189088522": {
+          "name": "에그마요 (15cm세트)",
+          "url": "https://web.coupangeats.com/share?storeId=812614&dishId=90607613&key=d68c6bb2-16c8-456d-819f-86ffb0a05679"
+        },
+        "baemin-14609731-189088511": {
+          "name": "안창 비프 (15cm세트)",
+          "url": "https://web.coupangeats.com/share?storeId=812614&dishId=90607626&key=bfcd15b3-a1d2-4665-b717-a1cdc9a4f806"
+        },
+        "baemin-14609731-233081938": {
+          "name": "잠봉 플러스 (15cm세트)",
+          "url": "https://web.coupangeats.com/share?storeId=812614&dishId=119231532&key=4c82ea12-8d79-41d4-a0fc-d7dccbe53264"
+        },
+        "baemin-14609731-189088515": {
+          "name": "스파이시 쉬림프 (15cm세트)",
+          "url": "https://web.coupangeats.com/share?storeId=812614&dishId=90607624&key=4b867328-86da-49bc-92a4-df33647b6fe2"
+        },
+        "baemin-14609731-189088524": {
+          "name": "풀드포크 바비큐 (15cm세트)",
+          "url": "https://web.coupangeats.com/share?storeId=812614&dishId=90607621&key=4a5f9524-9d83-472d-99f7-e96db3ee209d"
+        },
+        "baemin-14609731-189088530": {
+          "name": "치킨데리야끼 (15cm세트)",
+          "url": "https://web.coupangeats.com/share?storeId=812614&dishId=90607618&key=324c3736-2130-42d7-914a-9c0d318dcd5f"
+        },
+        "baemin-14609731-227102797": {
+          "name": "잠봉 (15cm세트)",
+          "url": "https://web.coupangeats.com/share?storeId=812614&dishId=114036685&key=6cd55648-ff22-4a2d-abca-35ab5cb196ef"
+        },
+        "baemin-14609731-189088527": {
+          "name": "비엘티 (15cm세트)",
+          "url": "https://web.coupangeats.com/share?storeId=812614&dishId=90607615&key=021cdff6-4ef1-42ac-8653-e66ecabcd150"
+        },
+        "baemin-14609731-189088513": {
+          "name": "머쉬룸 (15cm세트)",
+          "url": "https://web.coupangeats.com/share?storeId=812614&dishId=90607628&key=7bead2ac-8848-48db-90ee-153f3c800825"
+        },
+        "baemin-14609731-189088525": {
+          "name": "참치 (15cm세트)",
+          "url": "https://web.coupangeats.com/share?storeId=812614&dishId=90607612&key=fde80553-eeb3-412f-8fb6-6e209450dd23"
+        }
+      }
+    }
   }
 };
   const normalized = value => String(value ?? '').normalize('NFKC').replace(/\s+/gu, '');
