@@ -576,6 +576,65 @@
         }
       }
     }
+  },
+  "7777fc7f051bf178": {
+    "coupang": {
+      "storefront": "https://web.coupangeats.com/share?storeId=785468&dishId=&key=1c959955-9108-474d-b662-64249fb6e43a",
+      "items": {
+        "coupang-785468-1": {
+          "name": "코다리&시래기 조림",
+          "url": "https://web.coupangeats.com/share?storeId=785468&dishId=86546448&key=fc0be0ff-3b7f-4487-8886-98c9b7a7ae47"
+        },
+        "coupang-785468-2": {
+          "name": "코다리조림",
+          "url": "https://web.coupangeats.com/share?storeId=785468&dishId=86546451&key=9efc06be-1c9c-46a3-bccd-a991ee0188f5"
+        },
+        "coupang-785468-3": {
+          "name": "코다리&갈비조림",
+          "url": "https://web.coupangeats.com/share?storeId=785468&dishId=86546452&key=0e7d9912-9122-458d-96af-0afaeaa372b5"
+        },
+        "coupang-785468-4": {
+          "name": "코다리&해물조림",
+          "url": "https://web.coupangeats.com/share?storeId=785468&dishId=86546453&key=82d079e3-37d6-4574-8f33-b8ca23833ee1"
+        },
+        "coupang-785468-5": {
+          "name": "코다리&묵은지조림",
+          "url": "https://web.coupangeats.com/share?storeId=785468&dishId=86546456&key=5ba02686-b254-4d1e-86fd-673708d42cc8"
+        },
+        "coupang-785468-6": {
+          "name": "공깃밥",
+          "url": "https://web.coupangeats.com/share?storeId=785468&dishId=86546927&key=efcd1be0-f872-4e4c-a3b9-a79195e5fce6"
+        },
+        "coupang-785468-7": {
+          "name": "곤이 추가",
+          "url": "https://web.coupangeats.com/share?storeId=785468&dishId=86546896&key=155a2748-6b22-43b4-9fee-34f0c7aef1c8"
+        },
+        "coupang-785468-8": {
+          "name": "알 추가",
+          "url": "https://web.coupangeats.com/share?storeId=785468&dishId=86546899&key=75a4ed4d-1662-4462-9baf-9a497c10bdac"
+        },
+        "coupang-785468-9": {
+          "name": "시래기 추가",
+          "url": "https://web.coupangeats.com/share?storeId=785468&dishId=86546903&key=f5e7faba-dc03-4736-9f44-f44a9ef7e3d3"
+        },
+        "coupang-785468-10": {
+          "name": "묵은지 추가",
+          "url": "https://web.coupangeats.com/share?storeId=785468&dishId=86546907&key=16f1cd93-8c5a-4c60-8fd0-56e3ed2650c5"
+        },
+        "coupang-785468-11": {
+          "name": "떡사리 1개 추가",
+          "url": "https://web.coupangeats.com/share?storeId=785468&dishId=86546915&key=d8b1a36c-2e21-4c70-937b-04f9f2f9186d"
+        },
+        "coupang-785468-12": {
+          "name": "오징어 1마리 추가",
+          "url": "https://web.coupangeats.com/share?storeId=785468&dishId=86546922&key=0c5fdd85-7253-40f9-90d5-eec3345b5f49"
+        },
+        "coupang-785468-13": {
+          "name": "코카콜라 355ml",
+          "url": "https://web.coupangeats.com/share?storeId=785468&dishId=86546939&key=022f0021-f7cf-41d6-99d7-d2804dd50903"
+        }
+      }
+    }
   }
 };
   const normalized = value => String(value ?? '').normalize('NFKC').replace(/\s+/gu, '');
