@@ -3617,6 +3617,25 @@
         }
       }
     }
+  },
+  "882c5a8dc4137fa3": {
+    "coupang": {
+      "storefront": "https://web.coupangeats.com/share?storeId=758139&dishId&key=c7f40ae0-3e33-465d-aaa9-2f19961cecd0",
+      "items": {
+        "baemin-13127976-239773616": {
+          "name": "HOT 가나 시그니처 초콜릿",
+          "url": "https://web.coupangeats.com/share?storeId=758139&dishId=126460991&key=6dcbff87-a330-4f09-83a4-f07628eafe84"
+        },
+        "baemin-13127976-239778732": {
+          "name": "HOT 가나 초코크림 오트",
+          "url": "https://web.coupangeats.com/share?storeId=758139&dishId=126460993&key=63318038-854a-41f5-8a75-3103d42ce2b2"
+        },
+        "baemin-13127976-238475230": {
+          "name": "씨앗호떡",
+          "url": "https://web.coupangeats.com/share?storeId=758139&dishId=124770060&key=74251055-3575-4a59-8141-53ff7b48c236"
+        }
+      }
+    }
   }
 };
   const normalized = value => String(value ?? '').normalize('NFKC').replace(/\s+/gu, '');
