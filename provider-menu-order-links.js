@@ -1313,6 +1313,21 @@
         }
       }
     }
+  },
+  "a3297f2e48bf9793": {
+    "coupang": {
+      "storefront": "https://web.coupangeats.com/share?storeId=970652&dishId=&key=960e8fba-fc6e-43bc-b12d-14bc006ff980",
+      "items": {
+        "coupang-970652-2": {
+          "name": "[주문1위] [뼈 없이 먹기 편한] 마형제 순살족발",
+          "url": "https://web.coupangeats.com/share?storeId=970652&dishId=110721417&key=e539878f-0bbb-4678-a295-ded0a38e2ede"
+        },
+        "coupang-970652-5": {
+          "name": "[불맛 가득] 직화 순살 불족발",
+          "url": "https://web.coupangeats.com/share?storeId=970652&dishId=110721418&key=1ef10968-3996-40d8-bd73-5ba617d5f367"
+        }
+      }
+    }
   }
 };
   const normalized = value => String(value ?? '').normalize('NFKC').replace(/\s+/gu, '');
