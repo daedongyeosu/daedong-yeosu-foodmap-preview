@@ -1775,6 +1775,93 @@
         }
       }
     }
+  },
+  "b35253a84223d451": {
+    "coupang": {
+      "storefront": "https://web.coupangeats.com/share?storeId=1006782&dishId&key=e02360b4-9dcf-4c5f-b947-17d526c4cbc1",
+      "items": {
+        "coupang-1006782-1": {
+          "name": "[단품 2~3인] 두툼삼겹 부대볶음",
+          "url": "https://web.coupangeats.com/share?storeId=1006782&dishId=115040315&key=20fdb38e-5e08-4fb5-a6fd-ded12d67f388"
+        },
+        "coupang-1006782-3": {
+          "name": "[단품 2~3인] 생목살 부대볶음",
+          "url": "https://web.coupangeats.com/share?storeId=1006782&dishId=115040316&key=63e245e8-b85b-4dd0-8ec8-cd9546405e5e"
+        },
+        "coupang-1006782-4": {
+          "name": "[단품 2~3인] 대패삼겹 부대볶음",
+          "url": "https://web.coupangeats.com/share?storeId=1006782&dishId=115040317&key=ca549a23-c7c4-44c7-89e5-507bcb9621bf"
+        },
+        "coupang-1006782-5": {
+          "name": "[단품 2~3인] 우삼겹 부대볶음",
+          "url": "https://web.coupangeats.com/share?storeId=1006782&dishId=115040318&key=0e098735-d800-4b8c-bc91-1c36a8bb35cf"
+        },
+        "coupang-1006782-6": {
+          "name": "[단품 2~3인] 스팸 부대볶음",
+          "url": "https://web.coupangeats.com/share?storeId=1006782&dishId=115040319&key=2b407025-5e98-49ec-b9e1-23785a093cf1"
+        },
+        "coupang-1006782-7": {
+          "name": "[단품 2~3인] 두툼삼겹살 부대찌개",
+          "url": "https://web.coupangeats.com/share?storeId=1006782&dishId=115040330&key=ab008e45-42b6-4dad-aa58-f7b997d0d43d"
+        },
+        "coupang-1006782-8": {
+          "name": "[단품 2~3인] 목살 부대찌개",
+          "url": "https://web.coupangeats.com/share?storeId=1006782&dishId=115040331&key=733885d5-83a5-4a9e-9dac-904d184467e4"
+        },
+        "coupang-1006782-9": {
+          "name": "[단품 2~3인] 대패삼겹살 부대찌개",
+          "url": "https://web.coupangeats.com/share?storeId=1006782&dishId=115040332&key=3de69031-1736-4405-8f1b-72a8de360af6"
+        },
+        "coupang-1006782-10": {
+          "name": "[단품 2~3인] 우삼겹 부대찌개",
+          "url": "https://web.coupangeats.com/share?storeId=1006782&dishId=115040333&key=ec4782da-a970-41b8-9023-b73b7f793ac1"
+        },
+        "coupang-1006782-12": {
+          "name": "[세트 2~3인] 두툼삼겹살 부대볶음",
+          "url": "https://web.coupangeats.com/share?storeId=1006782&dishId=115040320&key=2b79fb4c-cb8b-449c-863d-d09958491ddc"
+        },
+        "coupang-1006782-14": {
+          "name": "[세트 2~3인] 대패삼겹살 부대볶음",
+          "url": "https://web.coupangeats.com/share?storeId=1006782&dishId=115040322&key=1d651362-6e6a-4a3b-b4a7-905bc16125ef"
+        },
+        "coupang-1006782-15": {
+          "name": "[세트 2~3인] 우삼겹 부대볶음",
+          "url": "https://web.coupangeats.com/share?storeId=1006782&dishId=115040323&key=3d87c65e-153e-4138-a69c-65cbe3d00775"
+        },
+        "coupang-1006782-16": {
+          "name": "[세트 2~3인] 스팸부대볶음",
+          "url": "https://web.coupangeats.com/share?storeId=1006782&dishId=115040324&key=c4abf3c1-4655-41be-8819-6fc10ca56a4c"
+        },
+        "coupang-1006782-17": {
+          "name": "[세트 2~3인] 두툼삼겹 부대찌개",
+          "url": "https://web.coupangeats.com/share?storeId=1006782&dishId=115040325&key=fb55b6ee-1888-41ce-9a35-5776e3a6a48f"
+        },
+        "coupang-1006782-18": {
+          "name": "[세트 2~3인] 생목살 부대찌개",
+          "url": "https://web.coupangeats.com/share?storeId=1006782&dishId=115040326&key=3eb83930-15f8-4ba2-b581-6b1e55134aa0"
+        },
+        "baemin-14899532-1045634760": {
+          "name": "[세트 2~3인] 대패삼겹살 부대찌개",
+          "url": "https://web.coupangeats.com/share?storeId=1006782&dishId=115040327&key=141c41f2-bb05-4017-9639-7a92ea0f3fd4"
+        },
+        "coupang-1006782-19": {
+          "name": "[세트 2~3인] 우삼겹 부대찌개",
+          "url": "https://web.coupangeats.com/share?storeId=1006782&dishId=115040328&key=96bffffb-aa93-4072-8e4c-b704e4cec8b3"
+        },
+        "coupang-1006782-20": {
+          "name": "[세트 2~3인] 스팸 부대찌개",
+          "url": "https://web.coupangeats.com/share?storeId=1006782&dishId=115040329&key=ba1d16ef-949a-435a-bc6a-7896a153d453"
+        },
+        "coupang-1006782-23": {
+          "name": "흑미밥 추가",
+          "url": "https://web.coupangeats.com/share?storeId=1006782&dishId=115040337&key=a8f36395-8c28-4023-9909-f9628dd4b8c9"
+        },
+        "coupang-1006782-24": {
+          "name": "메추리알 조림 추가",
+          "url": "https://web.coupangeats.com/share?storeId=1006782&dishId=115040339&key=1fcc2b47-3dd8-4798-be79-601343a212ce"
+        }
+      }
+    }
   }
 };
   const normalized = value => String(value ?? '').normalize('NFKC').replace(/\s+/gu, '');
