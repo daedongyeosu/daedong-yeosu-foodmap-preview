@@ -1090,6 +1090,29 @@
         }
       }
     }
+  },
+  "bb21b21792a378f5": {
+    "coupang": {
+      "storefront": "https://web.coupangeats.com/share?storeId=768953&dishId&key=2c87dbb6-4a48-4a7b-b36e-8b08508e03e6",
+      "items": {
+        "reviewed-coupang-03a1e1e23ad731a8": {
+          "name": "최사우 칼칼한_묵은지돼지갈비찜",
+          "url": "https://web.coupangeats.com/share?storeId=768953&dishId=83749773&key=ffdf169d-2b3c-4cde-9a99-47e28fd3ef56"
+        },
+        "reviewed-coupang-ca6c959b8f54ffd8": {
+          "name": "직화불맛_튤립불닭발구이 300g",
+          "url": "https://web.coupangeats.com/share?storeId=768953&dishId=83749776&key=642d3ab3-5095-41f6-a6f6-b5430787cdbd"
+        },
+        "reviewed-coupang-ea3730ec7cdd58d9": {
+          "name": "[]빨간맛[] 매운 경양식 대왕돈가스",
+          "url": "https://web.coupangeats.com/share?storeId=768953&dishId=83751644&key=1490dfe0-805d-450a-8cc8-2419b7e812b5"
+        },
+        "reviewed-coupang-e56406dc6e16bd9b": {
+          "name": "최사우 새빨간_매운돼지갈비찜",
+          "url": "https://web.coupangeats.com/share?storeId=768953&dishId=83749778&key=360bf0ba-450c-4371-ba50-2b9b340befe6"
+        }
+      }
+    }
   }
 };
   const normalized = value => String(value ?? '').normalize('NFKC').replace(/\s+/gu, '');
