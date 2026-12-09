@@ -791,6 +791,29 @@
         }
       }
     }
+  },
+  "9acc51c50813ce03": {
+    "coupang": {
+      "storefront": "https://web.coupangeats.com/share?storeId=725486&dishId=&key=e40d71d0-f500-4ac1-bf4e-21dbe7c374ba",
+      "items": {
+        "ddangyo-1199699-10000002": {
+          "name": "회+참치",
+          "url": "https://web.coupangeats.com/share?storeId=725486&dishId=79498454&key=ed805950-e42c-48c6-bbe7-fa6c9c8c348a"
+        },
+        "ddangyo-1199699-10000003": {
+          "name": "참치스페셜",
+          "url": "https://web.coupangeats.com/share?storeId=725486&dishId=79498461&key=0bbfe403-55c6-46f4-9cd5-c174d294247a"
+        },
+        "ddangyo-1199699-10000004": {
+          "name": "메로구이",
+          "url": "https://web.coupangeats.com/share?storeId=725486&dishId=79498470&key=5d17f8d4-9b05-4765-a463-9f1b2575ee05"
+        },
+        "ddangyo-1199699-10000009": {
+          "name": "계란초밥",
+          "url": "https://web.coupangeats.com/share?storeId=725486&dishId=79498763&key=04064024-f2fb-47f9-ad35-475c4bbf621e"
+        }
+      }
+    }
   }
 };
   const normalized = value => String(value ?? '').normalize('NFKC').replace(/\s+/gu, '');
