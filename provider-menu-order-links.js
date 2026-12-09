@@ -3037,6 +3037,113 @@
         }
       }
     }
+  },
+  "a7d0d397991605ec": {
+    "coupang": {
+      "storefront": "https://web.coupangeats.com/share?storeId=878376&dishId=&key=0390b1a8-5170-49de-af1c-19833eb62ad3",
+      "items": {
+        "baemin-14038575-240815695": {
+          "name": "후덕죽쿵파오싸이버거 세트",
+          "url": "https://web.coupangeats.com/share?storeId=878376&dishId=127734341&key=23eb2e33-cc68-4361-927e-1c504f0e2e24"
+        },
+        "baemin-14038575-240825935": {
+          "name": "후덕죽XO사천치킨(순살)",
+          "url": "https://web.coupangeats.com/share?storeId=878376&dishId=127734346&key=3b2f30b8-68e0-4b9a-adca-49585cebd0e0"
+        },
+        "baemin-14038575-240827983": {
+          "name": "후덕죽XO쿵파오세트",
+          "url": "https://web.coupangeats.com/share?storeId=878376&dishId=127734347&key=f6aad0df-a63a-4465-88a2-ee92f4667166"
+        },
+        "baemin-14038575-240819791": {
+          "name": "후덕죽XO통모짜새우버거 세트",
+          "url": "https://web.coupangeats.com/share?storeId=878376&dishId=127734343&key=aa0d4f04-b435-4a00-8bd7-1c5a7faa60b2"
+        },
+        "baemin-14038575-240813647": {
+          "name": "후덕죽쿵파오싸이버거 단품",
+          "url": "https://web.coupangeats.com/share?storeId=878376&dishId=127734340&key=9b52abaf-01cf-4f08-b6d5-3e14be8fbe15"
+        },
+        "baemin-14038575-240817743": {
+          "name": "후덕죽XO통모짜새우버거 단품",
+          "url": "https://web.coupangeats.com/share?storeId=878376&dishId=127734342&key=8eb8057f-6170-449f-a62b-98ee3933f4c5"
+        },
+        "baemin-14038575-240821839": {
+          "name": "후덕죽XO쉬림프싸이플렉스버거 단품",
+          "url": "https://web.coupangeats.com/share?storeId=878376&dishId=127734344&key=ab29bb11-9f3e-4946-a246-c5af7fcb451e"
+        },
+        "baemin-14038575-241327995": {
+          "name": "스윗볼박스",
+          "url": "https://web.coupangeats.com/share?storeId=878376&dishId=128231448&key=a0b98af8-e171-4cd2-a5fd-ff12211fe529"
+        },
+        "baemin-14038575-241919698": {
+          "name": "빠삭어니언링",
+          "url": "https://web.coupangeats.com/share?storeId=878376&dishId=128697058&key=689ce28a-1d28-4570-954f-36ba1cca6b1a"
+        },
+        "baemin-14038575-241338235": {
+          "name": "헤이즐넛초코볼(2조각)",
+          "url": "https://web.coupangeats.com/share?storeId=878376&dishId=128231453&key=966176d8-e828-4f47-adc0-4788f0980c5f"
+        },
+        "baemin-14038575-241340283": {
+          "name": "솔티카라멜볼(2조각)",
+          "url": "https://web.coupangeats.com/share?storeId=878376&dishId=128231454&key=a1f9a097-2f98-455b-ae97-4d373748b806"
+        },
+        "baemin-14038575-240267037": {
+          "name": "햄치즈휠렛버거 단품",
+          "url": "https://web.coupangeats.com/share?storeId=878376&dishId=127091348&key=9f5d1dc2-b5ff-43b6-ae7e-33a7f3167883"
+        },
+        "baemin-14038575-238195885": {
+          "name": "스모키스매쉬버거 (프리미엄 호주산 와규패티)",
+          "url": "https://web.coupangeats.com/share?storeId=878376&dishId=124994256&key=376f8a95-1fdb-4513-a795-0fd2a11479dd"
+        },
+        "baemin-14038575-238197933": {
+          "name": "스모키스매쉬버거 세트 (프리미엄 호주산 와규패티)",
+          "url": "https://web.coupangeats.com/share?storeId=878376&dishId=124994257&key=bb71c626-4937-4fd1-8ced-10b1f1eeaf48"
+        },
+        "baemin-14038575-239031733": {
+          "name": "불밝혀라 더블불고기세트",
+          "url": "https://web.coupangeats.com/share?storeId=878376&dishId=125440511&key=0844a3de-191f-4614-b411-8ac54393f3c3"
+        },
+        "baemin-14038575-239033781": {
+          "name": "불밝혀라 스모키스매쉬세트",
+          "url": "https://web.coupangeats.com/share?storeId=878376&dishId=125440512&key=367f1855-eeee-4278-b22d-e1dbade9454a"
+        },
+        "ddangyo-1137614-30000893": {
+          "name": "치킨&버거세트",
+          "url": "https://web.coupangeats.com/share?storeId=878376&dishId=118524470&key=68804bed-21e7-4b8d-8491-301bb0bc0057"
+        },
+        "ddangyo-1137614-30000894": {
+          "name": "치킨&비프버거세트",
+          "url": "https://web.coupangeats.com/share?storeId=878376&dishId=124994260&key=ff20463b-59f0-4544-b738-ace924677565"
+        },
+        "baemin-14038575-235958233": {
+          "name": "스트레스 빠삭세트(순살)",
+          "url": "https://web.coupangeats.com/share?storeId=878376&dishId=126148288&key=3e9fe96f-a5e7-4e27-b824-af8db9f6c263"
+        },
+        "baemin-14038575-240264990": {
+          "name": "베이컨치폴레싸이버거 세트",
+          "url": "https://web.coupangeats.com/share?storeId=878376&dishId=127091347&key=2796b5d6-c08b-439b-91a3-0961ea6fc859"
+        },
+        "baemin-14038575-238193837": {
+          "name": "스매쉬버거 세트 (프리미엄 호주산 와규패티)",
+          "url": "https://web.coupangeats.com/share?storeId=878376&dishId=124994255&key=2bf236cb-ac9a-43aa-a9ba-5f89f731e41d"
+        },
+        "baemin-14038575-238206125": {
+          "name": "그릴드버거 세트",
+          "url": "https://web.coupangeats.com/share?storeId=878376&dishId=124994261&key=51b10e9f-762d-4446-8354-9d3280c66caa"
+        },
+        "ddangyo-1137614-30000453": {
+          "name": "언빌리버블버거 세트",
+          "url": "https://web.coupangeats.com/share?storeId=878376&dishId=116693169&key=a88c100a-b5d8-4ba0-bb0e-f7d5564d33e6"
+        },
+        "ddangyo-1137614-30000456": {
+          "name": "화이트갈릭버거 세트",
+          "url": "https://web.coupangeats.com/share?storeId=878376&dishId=116693170&key=96c56236-73d7-4a08-851d-86eda6297229"
+        },
+        "ddangyo-1137614-30000451": {
+          "name": "딥치즈버거 세트",
+          "url": "https://web.coupangeats.com/share?storeId=878376&dishId=116693171&key=02c11f49-2ff6-4f2e-a3e1-82ce463b3f6b"
+        }
+      }
+    }
   }
 };
   const normalized = value => String(value ?? '').normalize('NFKC').replace(/\s+/gu, '');
