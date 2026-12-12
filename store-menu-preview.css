@@ -1538,3 +1538,10 @@ body.store-menu-open {
     transition: none;
   }
 }
+
+.rehearsal-cart-dialog ul { display: grid; gap: .55rem; list-style: none; margin: 0 0 .85rem; padding: 0; }
+.rehearsal-cart-dialog li { display: flex; gap: .75rem; align-items: center; justify-content: space-between; }
+.rehearsal-cart-dialog li button { margin: 0; width: auto; padding-inline: .65rem; background: #edf5f0; color: #174436; }
+.rehearsal-checkout-link { display: block; padding: .8rem; color: white; background: #145349; border-radius: .65rem; text-align: center; font-weight: 750; }
+.rehearsal-checkout-link[hidden] { display: none; }
+.rehearsal-cart-status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
