@@ -68,6 +68,16 @@ routeContext.store = {
 assert.equal(vm.runInContext("routeFor(store, 'baemin')", routeContext), undefined, '다른 가게로 연결되는 더벤티 주문 링크는 차단해야 합니다.');
 assert.equal(vm.runInContext("routeFor(store, 'chak').key", routeContext), 'chak', '문제가 확인되지 않은 별도 이용정보까지 막으면 안 됩니다.');
 
+const externalRouteContext = {EXTERNAL_APP_KEYS: ["yogiyo", "coupang", "baemin"], URL};
+vm.createContext(externalRouteContext);
+vm.runInContext(functionSource(app, "isCustomerUsableExternalRoute"), externalRouteContext);
+const externalRouteIsUsable = vm.runInContext("isCustomerUsableExternalRoute", externalRouteContext);
+assert.equal(externalRouteIsUsable("yogiyo", "https://rev-static.yogiyo.co.kr/public/vendor/background/bbedb76040bb38150a4692bf61a15aef_tn.jpg"), false);
+assert.equal(externalRouteIsUsable("yogiyo", "https://rev-static.yogiyo.co.kr/public/vendor/background/store.JPG?width=800"), false);
+assert.equal(externalRouteIsUsable("yogiyo", "https://ws.yogiyo.co.kr/verified-store"), true);
+assert.equal(externalRouteIsUsable("yogiyo", "https://www.yogiyo.co.kr/mobile/#/332930"), true);
+assert.equal(externalRouteIsUsable("chak", "https://example.com/chak"), true);
+
 const areaContext = {
   normalize: value => String(value || '').trim().toLowerCase().replace(/[\s·&()\-_/.,]/g, ''),
   String
