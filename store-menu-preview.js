@@ -579,11 +579,14 @@
     return resolveStoreChannels(store) || {primaryOrder: {}, externalOrder: {}};
   }
 
-  function rehearsalDirectOrder(store, item) {
+  function rehearsalView() {
     if (typeof window === 'undefined' ||
-        !['preview.daedongmap.com', '127.0.0.1', 'localhost'].includes(window.location?.hostname)) return null;
-    const reviewMode = new URLSearchParams(window.location.search).get('food-rehearsal') === '1';
-    if (!reviewMode || ![
+        !['preview.daedongmap.com', '127.0.0.1', 'localhost'].includes(window.location?.hostname)) return false;
+    return new URLSearchParams(window.location.search).get('food-rehearsal') === '1';
+  }
+
+  function rehearsalDirectOrder(store, item) {
+    if (!rehearsalView() || ![
       '7bc7239e6b509c44', '84c118675c0caa4c', 'd86586aaef8454c9',
       '04910f606ba038a6', '7697e395ee4399f2', 'f7385d8006310630'
     ].includes(store?.id)) return null;
@@ -1974,4 +1977,22 @@
   const menuEntryRoot = document.querySelector('#modalContent');
   if (menuEntryRoot) new MutationObserver(ensureMenuEntryButton).observe(menuEntryRoot, {childList: true, subtree: true});
   ensureMenuEntryButton();
+  if (rehearsalView()) {
+    const samples = [
+      ['.matjido-errand-home-entry-wrap','errand','심부름 예시 주문'],
+      ['.matjido-online-store-entry-wrap','market','지역마트 배송 예시 주문'],
+      ['.matjido-neighbor-entry--home','used','중고거래 배송 예시 주문']
+    ];
+    for (const [selector,service,label] of samples) {
+      const section = document.querySelector(selector);
+      if (!section) continue;
+      const link = document.createElement('a');
+      link.className = 'matjido-alley-entry';
+      link.href = 'http://127.0.0.1:9055/?service=' + service;
+      link.target = '_blank';
+      link.rel = 'noopener noreferrer';
+      link.textContent = label;
+      section.append(link);
+    }
+  }
 })();

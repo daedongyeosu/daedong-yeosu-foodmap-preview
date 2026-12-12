@@ -3,7 +3,7 @@ import {readFileSync} from 'node:fs';
 import vm from 'node:vm';
 
 const js = readFileSync(new URL('./store-menu-preview.js', import.meta.url), 'utf8');
-const start = js.indexOf('  function rehearsalDirectOrder(');
+const start = js.indexOf('  function rehearsalView(');
 const end = js.indexOf('  function primaryOrderMarkup(', start);
 const context = vm.createContext({window: {}, URL, URLSearchParams});
 const rehearsal = vm.runInContext(js.slice(start, end) + '\nrehearsalDirectOrder', context);
@@ -28,4 +28,5 @@ context.window.location = new URL('https://daedongmap.com/?food-rehearsal=1');
 assert.equal(rehearsal({id: stores[0]}), null);
 assert.match(js, /rehearsalDirectOrder\(store, selectedItem\)/);
 assert.match(js, /primaryOrderMarkup\(store, null, true, item\)/);
+for (const service of ['errand','market','used']) assert.match(js, new RegExp("'" + service + "','[^']+예시 주문'"));
 console.log('Food order rehearsal is limited to six stores and preserves the chosen menu on the preview route.');
