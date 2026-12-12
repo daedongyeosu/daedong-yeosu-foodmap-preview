@@ -7,6 +7,7 @@ const app = read('./app.js');
 const finalExperience = read('./final-experience.js');
 const rc2 = read('./rc2-fixes.js');
 const rc3 = read('./rc3-fixes.js');
+const rc6 = read('./rc6-fixes.js');
 
 const notice = '앱 이름은 주문 경로 안내를 위해 표시되며, 여수맛지도와 해당 앱의 공식 제휴·후원을 의미하지 않습니다.';
 const externalAssets = [
@@ -29,8 +30,10 @@ assert(rc2.includes('class="external-app-choice-label">요기요</span>'), '요�
 assert(rc2.includes('class="external-app-choice-label">쿠팡이츠</span>'), '쿠팡이츠 글자 선택지가 없습니다.');
 assert(rc2.includes('class="external-app-choice-label">배달의민족</span>'), '배달의민족 글자 선택지가 없습니다.');
 assert.match(rc3, /class="rc3-order-app-name"><img[^>]*src="\$\{RC3_EXTERNAL_ORDER_LOGOS\[route\.key\]\}"[^>]*alt=""><span>\$\{escapeHtml\(route\.name\)\}/, '가게별 다른 주문방법에서 로고와 앱 이름을 함께 표시해야 합니다.');
-for (const key of ['yogiyo', 'coupang', 'baemin']) {
-  const logo = `assets/order-app-icons/${key}.png`;
+const logoNames = {yogiyo: 'yogiyo', coupang: 'coupang-app-store', baemin: 'baemin'};
+assert.match(rc6, /key==='coupang'\?'coupang-app-store'/, '메인 슬라이드에도 동일한 쿠팡이츠 로고를 사용합니다.');
+for (const [key, name] of Object.entries(logoNames)) {
+  const logo = `assets/order-app-icons/${name}.png`;
   assert(rc3.includes(`${key}: '${logo}'`), `${key} 로고 연결이 없습니다.`);
   assert(fs.existsSync(new URL(`./${logo}`, import.meta.url)), `${key} 로고 파일이 없습니다.`);
 }

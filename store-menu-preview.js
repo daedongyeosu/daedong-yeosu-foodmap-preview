@@ -6,7 +6,9 @@
   const menuOrderLinkRequests = new Map();
   let menuOrderLinkIndex;
   let menuOrderSelection = 0;
-  const SHOW_MENU_PRICE_COMPARISON = (["daedongmap.com","www.daedongmap.com"].includes(window.location?.hostname) || ((['127.0.0.1', 'localhost', '[::1]'].includes(window.location?.hostname) && window.DAEDONG_MENU_COMPARISON_PREVIEW === true) || (window.location?.hostname === 'preview.daedongmap.com' && /(?:^|[?&])menu-review=1(?:&|$)/u.test(window.location?.search || ''))));
+  const SHOW_MENU_PRICE_COMPARISON =
+    ['daedongmap.com', 'www.daedongmap.com', 'preview.daedongmap.com'].includes(window.location?.hostname) ||
+    (['127.0.0.1', 'localhost', '[::1]'].includes(window.location?.hostname) && window.DAEDONG_MENU_COMPARISON_PREVIEW === true);
   const MENU_PRICE_NOTICE_KEY = 'daedongMenuPriceNoticeSeenV1';
   let menuPriceNoticeShown = false;
   const MENU_PRICE_APP_LABELS = {
@@ -214,7 +216,15 @@
     // The detail skeleton is already visible, so warm the menu in parallel
     // instead of waiting for a second network round trip after the tap.
     if (!menuCache.has(storeId) && !menuPending.has(storeId)) void loadMenu(storeId).catch(() => {});
-    if (detail.querySelector('[data-store-menu-preview]')) return;
+    const entry = detail.querySelector('[data-store-menu-preview]');
+    if (entry) {
+      const subtitle = entry.querySelector('small');
+      const comparisonLabel = '사진과 메뉴별 주문앱 가격 비교';
+      if (SHOW_MENU_PRICE_COMPARISON && subtitle && subtitle.textContent !== comparisonLabel) {
+        subtitle.textContent = comparisonLabel;
+      }
+      return;
+    }
     const topStatus = detail.querySelector('[data-store-service-top-status]');
     const target = topStatus
       || detail.querySelector('.detail-routes')

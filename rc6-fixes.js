@@ -135,7 +135,10 @@ function rc6HeroOrderFooter(store){
  const brand=fxBrandByStore.get(String(store.id));
  if(brand)methods.push({key:'brand',label:'브랜드앱',icon:brand.icon});
  const externalKeys=rc6HeroExternalOrderKeys(store);
- methods.push(...externalKeys.map(key=>({key,label:APP_META[key].label,icon:`assets/order-app-icons/${key}.png`})));
+ methods.push(...externalKeys.map(key=>{
+  const iconName=key==='coupang'?'coupang-app-store':key;
+  return {key,label:APP_META[key].label,icon:`assets/order-app-icons/${iconName}.png`};
+ }));
  const labels=methods.map(item=>item.label).join(' · ');
  const items=methods.map(item=>{
   const icon=item.icon?`<img class="rc6-hero-order-icon" src="${escapeHtml(item.key==='brand'?mobilePhotoPath(item.icon):item.icon)}" alt="">`:appIcon(item.key,'rc6-hero-order-icon');
