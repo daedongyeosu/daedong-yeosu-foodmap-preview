@@ -15,6 +15,59 @@
     'd86586aaef8454c9': 'S503551',
     '84c118675c0caa4c': 'S502719'
   });
+  const SHOW_REVIEW_ORDER_CONDITIONS = !IS_GOHEUNG && new URLSearchParams(window.location.search).get('menu-review') === '1';
+  const publicDeliveryConditionRequests = new Map();
+
+  function loadPublicDeliveryConditions(storeId) {
+    if (!/^[a-f0-9]{14,16}$/u.test(storeId)) return Promise.resolve({});
+    const bucket = storeId[0];
+    if (!publicDeliveryConditionRequests.has(bucket)) {
+      const request = fetch('data/delivery-store-order-conditions/' + bucket + '.json', {
+        cache: 'no-store', credentials: 'same-origin'
+      }).then(response => response.ok ? response.json() : {})
+        .then(payload => payload.stores || {}).catch(() => ({}));
+      publicDeliveryConditionRequests.set(bucket, request);
+    }
+    return publicDeliveryConditionRequests.get(bucket);
+  }
+
+  function publicMukkebiStoreId(address) {
+    try {
+      const url = new URL(address);
+      if (!['https:', 'http:'].includes(url.protocol) || url.username || url.password || url.port) return '';
+      let ids = [];
+      if (url.hostname === 'live-api.mukkebi.com' && url.pathname === '/web/deep-link/shops/open') {
+        ids = url.searchParams.getAll('shopId');
+      } else if (['mukkebi.com', 'www.mukkebi.com'].includes(url.hostname) && url.pathname === '/shop.php') {
+        ids = url.searchParams.getAll('data');
+      } else if (['mukkebi.com', 'www.mukkebi.com', 'app.mukkebi.com'].includes(url.hostname)) {
+        const match = url.pathname.match(/^\/store\/(\d+)\/?$/u);
+        if (match) ids = [match[1]];
+      }
+      return ids.length === 1 && /^\d{1,15}$/u.test(ids[0]) ? ids[0] : '';
+    } catch { return ''; }
+  }
+
+  function samePublicDeliveryStore(key, verifiedUrl, currentUrl) {
+    if (verifiedUrl && verifiedUrl === currentUrl) return true;
+    if (key !== 'mukkebi') return false;
+    const id = publicMukkebiStoreId(verifiedUrl);
+    return Boolean(id && id === publicMukkebiStoreId(currentUrl));
+  }
+
+  async function withReviewDeliveryConditions(detail) {
+    if (!SHOW_REVIEW_ORDER_CONDITIONS) return detail;
+    const id = String(detail.id || detail.store_id || '');
+    const facts = (await loadPublicDeliveryConditions(id))[id];
+    if (!facts) return detail;
+    const routes = (detail.routes || []).map(route => {
+      const value = facts[route.key];
+      return route.enabled !== false && samePublicDeliveryStore(route.key, value?.storeUrl, route.url)
+        ? {...route, deliveryConditions: value} : route;
+    });
+    return {...detail, routes};
+  }
+
   function isDirectOrderStoreId(value) {
     return !IS_GOHEUNG && Object.hasOwn(VERIFIED_DIRECT_ORDER_MERCHANTS, String(value || ''));
   }
@@ -461,7 +514,7 @@
     return Promise.all([
       request(`/api/store/${id}`, {cacheKey: `detail:${id}`, ...options}).catch(error=>{if(error.status===404)return null;throw error;}),
       nativeStoreDetail(id).catch(error=>{console.warn('자체 게시 내용 확인 실패',error);return null;})
-    ]).then(([base,patch])=>{if(!base&&!patch)throw new Error('가게 상세자료를 찾지 못했습니다.');return withVerifiedDirectOrderDetail(mergeNativeDetail(base,patch));});
+    ]).then(([base,patch])=>{if(!base&&!patch)throw new Error('가게 상세자료를 찾지 못했습니다.');return withReviewDeliveryConditions(withVerifiedDirectOrderDetail(mergeNativeDetail(base,patch)));});
   };
   const menu = (storeId, options = {}) => {
     const id = customerVisibleStoreId(storeId);

@@ -371,6 +371,73 @@ const RC3_EXTERNAL_ORDER_LOGOS = Object.freeze({
   baemin: 'assets/order-app-icons/baemin.png'
 });
 
+const RC3_BONJUK_DELIVERY_DETAILS = {
+  // 땡겨요 매장 배달 탭 화면, 2026-12-07.
+  ddangyo: {storeUrl: 'https://fdofd.ddangyo.com/gateway1.html?rjs5z3f', minimum: 12000, minimumCheckedAt: '2026-12-07'},
+  // 배민 매장 안내와 배달 주문 요약, 2026-11-17.
+  baemin: {storeUrl: 'https://s.baemin.com/M7000nheWE3mG', minimum: 20000, minimumCheckedAt: '2026-11-17', hoursCheckedAt: '2026-11-17',
+    weekday: '09:30~19:40', saturday: '09:30~19:40', sunday: '휴무'},
+  // 요기요 매장 정규 일정, 2026-12-07.
+  yogiyo: {storeUrl: 'https://ws.yogiyo.co.kr/mhyg8c', hoursCheckedAt: '2026-12-07',
+    weekday: '09:30~20:40', saturday: '09:30~20:30', sunday: '휴무'}
+};
+const RC3_DELIVERY_DETAIL_APPS = ['baemin', 'coupang', 'mukkebi', 'ddangyo', 'yogiyo'];
+const RC3_ORDER_FACT_DATE = new Intl.DateTimeFormat('ko-KR', {timeZone: 'Asia/Seoul', dateStyle: 'medium'});
+
+function rc3StoreOrderDetails(store, key) {
+  const channel = routeFor(store, key);
+  const appFacts = channel?.deliveryConditions;
+  const baseline = store?.id === 'ba870ddfedb99508' ? RC3_BONJUK_DELIVERY_DETAILS[key] : null;
+  const pilot = baseline?.storeUrl === channel?.url ? baseline : null;
+  if (!appFacts && !pilot) return null;
+  const day = new Date().toLocaleDateString('en-US', {weekday: 'short', timeZone: 'Asia/Seoul'});
+  const pilotHours = day === 'Sun' ? pilot?.sunday : day === 'Sat' ? pilot?.saturday : pilot?.weekday;
+  const regularHours = pilotHours || appFacts?.weekly?.[day];
+  const publishedHours = regularHours ? null : appFacts?.publishedHours;
+  return {
+    minimum: pilot?.minimum || appFacts?.minimum,
+    minimumCheckedAt: pilot?.minimum ? pilot.minimumCheckedAt : appFacts?.minimumCheckedAt,
+    hours: regularHours === '휴무' ? '정기휴무' : regularHours || publishedHours,
+    hoursCheckedAt: pilotHours ? pilot.hoursCheckedAt : regularHours ? appFacts?.weeklyCheckedAt : appFacts?.publishedHoursCheckedAt,
+    recordedHoursOnly: Boolean(publishedHours)
+  };
+}
+
+function rc3OrderFactDate(value) {
+  const date = Date.parse(value);
+  return Number.isFinite(date) ? ' · ' + RC3_ORDER_FACT_DATE.format(date) + ' 확인' : '';
+}
+
+function rc3OrderConditionLines(details) {
+  const minimum = details?.minimum;
+  return [
+    {text: '배달 최소 ' + (Number.isSafeInteger(minimum) && minimum > 0 ? minimum.toLocaleString('ko-KR') + '원' : '미확인'),
+      title: '배달 최소주문금액' + rc3OrderFactDate(details?.minimumCheckedAt)},
+    {text: '영업시간 ' + (details?.recordedHoursOnly ? '기록 ' : '') + (details?.hours || '미확인'),
+      title: (details?.recordedHoursOnly ? '확인 당시 주문시간' : '오늘 정규 주문시간') +
+        rc3OrderFactDate(details?.hoursCheckedAt)}
+  ];
+}
+
+function rc3StoreOrderDetailsMarkup(store, key) {
+  if (!RC3_DELIVERY_DETAIL_APPS.includes(key) || !(new URLSearchParams(window.location.search).get('menu-review') === '1')) return '';
+  const details = rc3StoreOrderDetails(store, key);
+  return '<small class="rc3-store-order-details" data-store-order-details="' + key + '">' +
+    rc3OrderConditionLines(details).map(line =>
+      '<span title="' + escapeHtml(line.title) + '">' + escapeHtml(line.text) + '</span>').join('') + '</small>';
+}
+
+function rc3CommunityOrderRoute(store, route) {
+  const details = rc3StoreOrderDetailsMarkup(store, route.key);
+  const markup = routeLink(route, 'local-order-route', details);
+  if (!details || markup.includes(details)) return markup;
+  // An active mobile web view may still have the older two-argument link renderer.
+  const template = document.createElement('template');
+  template.innerHTML = markup;
+  template.content.querySelector("a.detail-route > span")?.insertAdjacentHTML("beforeend", details);
+  return template.innerHTML;
+}
+
 function rc3RouteButton(store, route) {
   if (Object.hasOwn(RC3_EXTERNAL_ORDER_LOGOS, route.key)) {
     const lat = Number.isFinite(Number(store?.lat)) ? String(store.lat) : '';
@@ -870,7 +937,7 @@ function rc3EnhanceStoreDetail(store) {
   const gallery = detail.querySelector('.detail-meta');
   const utilities = [channels.utilities.naverMap].filter(Boolean).map(item => `<a class="detail-quick-link" data-detail-only="${escapeHtml(item.key)}" href="${escapeHtml(item.url)}" target="_blank" rel="noopener"><span class="quick-icon">🗺️</span><span>${escapeHtml(item.name)}</span></a>`).join('');
   const direct = [channels.primaryOrder.directOrder].filter(Boolean).map(route => routeLink(route, 'local-order-route')).join('');
-  const community = [channels.primaryOrder.mukkebi, channels.primaryOrder.ddangyo, channels.primaryOrder.ondongne, channels.primaryOrder.naverOrder].filter(Boolean).map(route => routeLink(route, 'local-order-route')).join('');
+  const community = [channels.primaryOrder.mukkebi, channels.primaryOrder.ddangyo, channels.primaryOrder.ondongne, channels.primaryOrder.naverOrder].filter(Boolean).map(route => rc3CommunityOrderRoute(store, route)).join('');
   const phoneOrder = channels.primaryOrder.phoneOrder;
   const phone = phoneOrder?.url
     ? routeLink(phoneOrder, 'local-order-route')
