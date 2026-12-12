@@ -244,10 +244,12 @@ async function checkStore(storeName, screenshotName, {nativeResume = false} = {}
   );
   await check(
     expanded.locator('.rc3-order-app-name').evaluateAll(elements => elements.length === 3
-      && elements.every(element => element.firstElementChild?.tagName === 'IMG'
-        && element.firstElementChild.getAttribute('src')?.endsWith(
-          `/${element.closest('[data-rc3-external-route]').dataset.rc3ExternalRoute}.png`
-        ))),
+      && elements.every(element => {
+        const route = element.closest('[data-rc3-external-route]').dataset.rc3ExternalRoute;
+        const icon = route === 'coupang' ? 'coupang-app-store' : route;
+        const image = element.firstElementChild;
+        return image?.tagName === 'IMG' && image.getAttribute('src')?.endsWith(`/${icon}.png`);
+      })),
     `${storeName} 앱 이름 앞에 각 주문앱 로고 표시`
   );
   await check(
