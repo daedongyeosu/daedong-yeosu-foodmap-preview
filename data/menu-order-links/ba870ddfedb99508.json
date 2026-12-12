@@ -1,0 +1,946 @@
+{
+  "storeId": "ba870ddfedb99508",
+  "baeminStoreUrl": "https://s.baemin.com/M7000nheWE3mG",
+  "menus": {
+    "ddangyo-1279791-30000003": {
+      "name": "불고기낙지비빔밥 (불낙)",
+      "links": {
+        "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=13583959&menuDetail_shopNo=13583959&menuDetail_menuNo=216484374&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1",
+        "yogiyo": "https://yogiyo.airbridge.io/push.page/vendor_detail?shop_id=1010834&menu_id=1738953086&product_name=%EB%B6%88%EA%B3%A0%EA%B8%B0%EB%82%99%EC%A7%80%EB%B9%84%EB%B9%94%EB%B0%A5+%28%EB%B6%88%EB%82%99%29&ref=web&https_deeplink=true",
+        "ddangyo": "https://fdofd.ddangyo.com/gateway2.html?menuUrl=/otc/sh/SH010M01.xml&patsto_no=1279791&service_type=0&gb=RE010S01&menu_id=30000003&ord_tp_cd=01",
+        "mukkebi": "https://app.mukkebi.com/store/147750/menu/286551632",
+        "coupang": "https://web.coupangeats.com/share?storeId=786031&dishId=99546244&key=4ea05f41-ccec-4399-88cd-1cd5939442ac"
+      }
+    },
+    "ddangyo-1279791-30000013": {
+      "name": "쇠고기듬뿍야채죽(소고기1.5배)",
+      "links": {
+        "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=13583959&menuDetail_shopNo=13583959&menuDetail_menuNo=213248520&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1",
+        "ddangyo": "https://fdofd.ddangyo.com/gateway2.html?menuUrl=/otc/sh/SH010M01.xml&patsto_no=1279791&service_type=0&gb=RE010S01&menu_id=30000013&ord_tp_cd=01",
+        "yogiyo": "https://yogiyo.airbridge.io/push.page/vendor_detail?shop_id=1010834&menu_id=1686916155&product_name=%EC%87%A0%EA%B3%A0%EA%B8%B0%EB%93%AC%EB%BF%8D%EC%95%BC%EC%B1%84%EC%A3%BD%28%EC%86%8C%EA%B3%A0%EA%B8%B01.5%EB%B0%B0%29&ref=web&https_deeplink=true",
+        "mukkebi": "https://app.mukkebi.com/store/147750/menu/286551643",
+        "coupang": "https://web.coupangeats.com/share?storeId=786031&dishId=98224005&key=6ba6890d-897a-443c-9fd1-4271c667e116"
+      }
+    },
+    "ddangyo-1279791-30000026": {
+      "name": "전복죽 (보양)",
+      "links": {
+        "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=13583959&menuDetail_shopNo=13583959&menuDetail_menuNo=203569185&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1",
+        "yogiyo": "https://yogiyo.airbridge.io/push.page/vendor_detail?shop_id=1010834&menu_id=803327041&product_name=%EC%A0%84%EB%B3%B5%EC%A3%BD+%EF%BC%88%EB%B3%B4%EC%96%91%EF%BC%89&ref=web&https_deeplink=true",
+        "coupang": "https://web.coupangeats.com/share?storeId=786031&dishId=86579645&key=53c3e9fa-bc4d-4df8-be36-f304d4197534",
+        "ddangyo": "https://fdofd.ddangyo.com/gateway2.html?menuUrl=/otc/sh/SH010M01.xml&patsto_no=1279791&service_type=0&gb=RE010S01&menu_id=30000026&ord_tp_cd=01",
+        "mukkebi": "https://app.mukkebi.com/store/147750/menu/286551656"
+      }
+    },
+    "ddangyo-1279791-30000040": {
+      "name": "홍게품은죽",
+      "links": {
+        "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=13583959&menuDetail_shopNo=13583959&menuDetail_menuNo=203569408&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1",
+        "yogiyo": "https://yogiyo.airbridge.io/push.page/vendor_detail?shop_id=1010834&menu_id=803348977&product_name=%ED%99%8D%EA%B2%8C%ED%92%88%EC%9D%80%EC%A3%BD&ref=web&https_deeplink=true",
+        "ddangyo": "https://fdofd.ddangyo.com/gateway2.html?menuUrl=/otc/sh/SH010M01.xml&patsto_no=1279791&service_type=0&gb=RE010S01&menu_id=30000040&ord_tp_cd=01",
+        "mukkebi": "https://app.mukkebi.com/store/147750/menu/286551670",
+        "coupang": "https://web.coupangeats.com/share?storeId=786031&dishId=86579721&key=9ede7b8a-d2f8-4b2d-b42c-05e96cccbe3a"
+      }
+    },
+    "ddangyo-1279791-30000038": {
+      "name": "삼계죽 (보양)",
+      "links": {
+        "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=13583959&menuDetail_shopNo=13583959&menuDetail_menuNo=203569383&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1",
+        "yogiyo": "https://yogiyo.airbridge.io/push.page/vendor_detail?shop_id=1010834&menu_id=803310589&product_name=%EC%82%BC%EA%B3%84%EC%A3%BD+%28%EB%B3%B4%EC%96%91%29&ref=web&https_deeplink=true",
+        "ddangyo": "https://fdofd.ddangyo.com/gateway2.html?menuUrl=/otc/sh/SH010M01.xml&patsto_no=1279791&service_type=0&gb=RE010S01&menu_id=30000038&ord_tp_cd=01",
+        "mukkebi": "https://app.mukkebi.com/store/147750/menu/286551666",
+        "coupang": "https://web.coupangeats.com/share?storeId=786031&dishId=86579719&key=4d4cfca9-a1ab-4038-b098-77c644d596e2"
+      }
+    },
+    "ddangyo-1279791-30000088": {
+      "name": "해물된장뚝배기",
+      "links": {
+        "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=13583959&menuDetail_shopNo=13583959&menuDetail_menuNo=219165509&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1",
+        "yogiyo": "https://yogiyo.airbridge.io/push.page/vendor_detail?shop_id=1010834&menu_id=1914523171&product_name=%ED%95%B4%EB%AC%BC%EB%90%9C%EC%9E%A5%EB%9A%9D%EB%B0%B0%EA%B8%B0&ref=web&https_deeplink=true",
+        "coupang": "https://web.coupangeats.com/share?storeId=786031&dishId=105892969&key=f6dcb423-a2a7-4962-b694-d211fb586b61",
+        "ddangyo": "https://fdofd.ddangyo.com/gateway2.html?menuUrl=/otc/sh/SH010M01.xml&patsto_no=1279791&service_type=0&gb=RE010S01&menu_id=30000088&ord_tp_cd=01",
+        "mukkebi": "https://app.mukkebi.com/store/147750/menu/286551639"
+      }
+    },
+    "ddangyo-1279791-30000057": {
+      "name": "푸팟퐁커리게살쮺 (카레)",
+      "links": {
+        "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=13583959&menuDetail_shopNo=13583959&menuDetail_menuNo=203568625&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1",
+        "ddangyo": "https://fdofd.ddangyo.com/gateway2.html?menuUrl=/otc/sh/SH010M01.xml&patsto_no=1279791&service_type=0&gb=RE010S01&menu_id=30000057&ord_tp_cd=01",
+        "mukkebi": "https://app.mukkebi.com/store/147750/menu/286551691"
+      }
+    },
+    "ddangyo-1279791-30000048": {
+      "name": "동지팥죽(담백한 밥알팥죽)",
+      "links": {
+        "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=13583959&menuDetail_shopNo=13583959&menuDetail_menuNo=203570045&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1",
+        "yogiyo": "https://yogiyo.airbridge.io/push.page/vendor_detail?shop_id=1010834&menu_id=803289567&product_name=%EB%8F%99%EC%A7%80%ED%8C%A5%EC%A3%BD%28%EB%8B%B4%EB%B0%B1%ED%95%9C+%EB%B0%A5%EC%95%8C%ED%8C%A5%EC%A3%BD%29&ref=web&https_deeplink=true",
+        "coupang": "https://web.coupangeats.com/share?storeId=786031&dishId=86579659&key=8234340d-0bbc-4bfa-b5eb-c1f1bf02f12f",
+        "ddangyo": "https://fdofd.ddangyo.com/gateway2.html?menuUrl=/otc/sh/SH010M01.xml&patsto_no=1279791&service_type=0&gb=RE010S01&menu_id=30000048&ord_tp_cd=01",
+        "mukkebi": "https://app.mukkebi.com/store/147750/menu/286551679"
+      }
+    },
+    "ddangyo-1279791-30000035": {
+      "name": "추어죽 (보양)",
+      "links": {
+        "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=13583959&menuDetail_shopNo=13583959&menuDetail_menuNo=207253409&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1",
+        "yogiyo": "https://yogiyo.airbridge.io/push.page/vendor_detail?shop_id=1010834&menu_id=1527016139&product_name=%EC%B6%94%EC%96%B4%EC%A3%BD+%28%EB%B3%B4%EC%96%91%29&ref=web&https_deeplink=true",
+        "ddangyo": "https://fdofd.ddangyo.com/gateway2.html?menuUrl=/otc/sh/SH010M01.xml&patsto_no=1279791&service_type=0&gb=RE010S01&menu_id=30000035&ord_tp_cd=01",
+        "mukkebi": "https://app.mukkebi.com/store/147750/menu/286551665",
+        "coupang": "https://web.coupangeats.com/share?storeId=786031&dishId=92370189&key=70248f1a-39eb-4454-ad60-549181951150"
+      }
+    },
+    "ddangyo-1279791-30000060": {
+      "name": "든든한끼 본쇠고기장조림(80g)",
+      "links": {
+        "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=13583959&menuDetail_shopNo=13583959&menuDetail_menuNo=203570169&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1",
+        "yogiyo": "https://yogiyo.airbridge.io/push.page/vendor_detail?shop_id=1010834&menu_id=803291395&product_name=%EB%93%A0%EB%93%A0%ED%95%9C%EB%81%BC+%EB%B3%B8%EC%87%A0%EA%B3%A0%EA%B8%B0%EC%9E%A5%EC%A1%B0%EB%A6%BC%EF%BC%8880g%EF%BC%89&ref=web&https_deeplink=true",
+        "ddangyo": "https://fdofd.ddangyo.com/gateway2.html?menuUrl=/otc/sh/SH010M01.xml&patsto_no=1279791&service_type=0&gb=RE010S01&menu_id=30000060&ord_tp_cd=01",
+        "mukkebi": "https://app.mukkebi.com/store/147750/menu/286551697",
+        "coupang": "https://web.coupangeats.com/share?storeId=786031&dishId=86579633&key=b1255942-3cf6-430b-bdb6-10d11b558b71"
+      }
+    },
+    "ddangyo-1279791-30000041": {
+      "name": "진홍게품은죽 (홍게다리살2배)",
+      "links": {
+        "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=13583959&menuDetail_shopNo=13583959&menuDetail_menuNo=203569434&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1",
+        "yogiyo": "https://yogiyo.airbridge.io/push.page/vendor_detail?shop_id=1010834&menu_id=803333439&product_name=%EC%A7%84%ED%99%8D%EA%B2%8C%ED%92%88%EC%9D%80%EC%A3%BD+%EF%BC%88%ED%99%8D%EA%B2%8C%EB%8B%A4%EB%A6%AC%EC%82%B4+2%EB%B0%B0%EF%BC%89&ref=web&https_deeplink=true",
+        "ddangyo": "https://fdofd.ddangyo.com/gateway2.html?menuUrl=/otc/sh/SH010M01.xml&patsto_no=1279791&service_type=0&gb=RE010S01&menu_id=30000041&ord_tp_cd=01",
+        "mukkebi": "https://app.mukkebi.com/store/147750/menu/286551671",
+        "coupang": "https://web.coupangeats.com/share?storeId=786031&dishId=86579722&key=567a3d47-31c2-4679-890c-c7b7b75918c7"
+      }
+    },
+    "ddangyo-1279791-30000010": {
+      "name": "뚝배기제육볶음",
+      "links": {
+        "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=13583959&menuDetail_shopNo=13583959&menuDetail_menuNo=216498956&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1",
+        "ddangyo": "https://fdofd.ddangyo.com/gateway2.html?menuUrl=/otc/sh/SH010M01.xml&patsto_no=1279791&service_type=0&gb=RE010S01&menu_id=30000010&ord_tp_cd=01",
+        "mukkebi": "https://app.mukkebi.com/store/147750/menu/286551642"
+      }
+    },
+    "ddangyo-1279791-30000049": {
+      "name": "단팥죽(달달한 새알팥죽)",
+      "links": {
+        "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=13583959&menuDetail_shopNo=13583959&menuDetail_menuNo=203570050&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1",
+        "yogiyo": "https://yogiyo.airbridge.io/push.page/vendor_detail?shop_id=1010834&menu_id=803285911&product_name=%EB%8B%A8%ED%8C%A5%EC%A3%BD%28%EB%8B%AC%EB%8B%AC%ED%95%9C+%EC%83%88%EC%95%8C%ED%8C%A5%EC%A3%BD%29&ref=web&https_deeplink=true",
+        "coupang": "https://web.coupangeats.com/share?storeId=786031&dishId=86579660&key=6b5d217d-d521-4fa5-9dc2-f57cfc537484",
+        "ddangyo": "https://fdofd.ddangyo.com/gateway2.html?menuUrl=/otc/sh/SH010M01.xml&patsto_no=1279791&service_type=0&gb=RE010S01&menu_id=30000049&ord_tp_cd=01",
+        "mukkebi": "https://app.mukkebi.com/store/147750/menu/286551680"
+      }
+    },
+    "ddangyo-1279791-30000081": {
+      "name": "쫄깃감자찐만두",
+      "links": {
+        "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=13583959&menuDetail_shopNo=13583959&menuDetail_menuNo=203570344&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1",
+        "yogiyo": "https://yogiyo.airbridge.io/push.page/vendor_detail?shop_id=1010834&menu_id=803334353&product_name=%EC%AB%84%EA%B9%83%EA%B0%90%EC%9E%90%EC%B0%90%EB%A7%8C%EB%91%90&ref=web&https_deeplink=true",
+        "ddangyo": "https://fdofd.ddangyo.com/gateway2.html?menuUrl=/otc/sh/SH010M01.xml&patsto_no=1279791&service_type=0&gb=RE010S01&menu_id=30000081&ord_tp_cd=01",
+        "mukkebi": "https://app.mukkebi.com/store/147750/menu/286551721",
+        "coupang": "https://web.coupangeats.com/share?storeId=786031&dishId=86579694&key=a43ecafb-dc55-4d40-9c7f-cd3dcb365633"
+      }
+    },
+    "ddangyo-1279791-30000027": {
+      "name": "진전복죽 (전복2배)",
+      "links": {
+        "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=13583959&menuDetail_shopNo=13583959&menuDetail_menuNo=203569202&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1",
+        "yogiyo": "https://yogiyo.airbridge.io/push.page/vendor_detail?shop_id=1010834&menu_id=803329783&product_name=%EC%A7%84%EC%A0%84%EB%B3%B5%EC%A3%BD+%EF%BC%88%EC%A0%84%EB%B3%B5+2%EB%B0%B0%EF%BC%89&ref=web&https_deeplink=true",
+        "ddangyo": "https://fdofd.ddangyo.com/gateway2.html?menuUrl=/otc/sh/SH010M01.xml&patsto_no=1279791&service_type=0&gb=RE010S01&menu_id=30000027&ord_tp_cd=01",
+        "mukkebi": "https://app.mukkebi.com/store/147750/menu/286551657",
+        "coupang": "https://web.coupangeats.com/share?storeId=786031&dishId=86579646&key=df0461c8-e7da-4ca1-8e3d-d50d30b6c71c"
+      }
+    },
+    "ddangyo-1279791-30000014": {
+      "name": "쇠고기야채죽",
+      "links": {
+        "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=13583959&menuDetail_shopNo=13583959&menuDetail_menuNo=203569510&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1",
+        "yogiyo": "https://ws.yogiyo.co.kr/j0wv4fg",
+        "ddangyo": "https://fdofd.ddangyo.com/gateway2.html?menuUrl=/otc/sh/SH010M01.xml&patsto_no=1279791&service_type=0&gb=RE010S01&menu_id=30000014&ord_tp_cd=01",
+        "coupang": "https://web.coupangeats.com/share?storeId=786031&dishId=86579680&key=3eaa2f91-5fcf-4259-a50e-92963bff4f26",
+        "mukkebi": "https://app.mukkebi.com/store/147750/menu/286551644"
+      }
+    },
+    "ddangyo-1279791-30000042": {
+      "name": "특홍게품은죽 (홍게다리살3배)",
+      "links": {
+        "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=13583959&menuDetail_shopNo=13583959&menuDetail_menuNo=203569453&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1",
+        "yogiyo": "https://yogiyo.airbridge.io/push.page/vendor_detail?shop_id=1010834&menu_id=803347149&product_name=%ED%8A%B9%ED%99%8D%EA%B2%8C%ED%92%88%EC%9D%80%EC%A3%BD+%EF%BC%88%ED%99%8D%EA%B2%8C%EB%8B%A4%EB%A6%AC%EC%82%B4+3%EB%B0%B0%EF%BC%89&ref=web&https_deeplink=true",
+        "ddangyo": "https://fdofd.ddangyo.com/gateway2.html?menuUrl=/otc/sh/SH010M01.xml&patsto_no=1279791&service_type=0&gb=RE010S01&menu_id=30000042&ord_tp_cd=01",
+        "mukkebi": "https://app.mukkebi.com/store/147750/menu/286551672",
+        "coupang": "https://web.coupangeats.com/share?storeId=786031&dishId=86579723&key=ddce85dc-2d43-4dcd-9a8e-2685e6f7e1e1"
+      }
+    },
+    "ddangyo-1279791-30000015": {
+      "name": "쇠고기듬뿍버섯죽(소고기1.5배)",
+      "links": {
+        "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=13583959&menuDetail_shopNo=13583959&menuDetail_menuNo=213251590&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1",
+        "yogiyo": "https://yogiyo.airbridge.io/push.page/vendor_detail?shop_id=1010834&menu_id=1686914911&product_name=%EC%87%A0%EA%B3%A0%EA%B8%B0%EB%93%AC%EB%BF%8D%EB%B2%84%EC%84%AF%EC%A3%BD%28%EC%86%8C%EA%B3%A0%EA%B8%B01.5%EB%B0%B0%29&ref=web&https_deeplink=true",
+        "ddangyo": "https://fdofd.ddangyo.com/gateway2.html?menuUrl=/otc/sh/SH010M01.xml&patsto_no=1279791&service_type=0&gb=RE010S01&menu_id=30000015&ord_tp_cd=01",
+        "mukkebi": "https://app.mukkebi.com/store/147750/menu/286551645",
+        "coupang": "https://web.coupangeats.com/share?storeId=786031&dishId=98224006&key=5d5ccaf4-5e08-4d64-a184-1a04bb934229"
+      }
+    },
+    "ddangyo-1279791-30000028": {
+      "name": "특전복죽 (전복3배)",
+      "links": {
+        "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=13583959&menuDetail_shopNo=13583959&menuDetail_menuNo=203569220&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1",
+        "yogiyo": "https://yogiyo.airbridge.io/push.page/vendor_detail?shop_id=1010834&menu_id=803343493&product_name=%ED%8A%B9%EC%A0%84%EB%B3%B5%EC%A3%BD+%EF%BC%88%EC%A0%84%EB%B3%B5+3%EB%B0%B0%EF%BC%89&ref=web&https_deeplink=true",
+        "ddangyo": "https://fdofd.ddangyo.com/gateway2.html?menuUrl=/otc/sh/SH010M01.xml&patsto_no=1279791&service_type=0&gb=RE010S01&menu_id=30000028&ord_tp_cd=01",
+        "mukkebi": "https://app.mukkebi.com/store/147750/menu/286551658",
+        "coupang": "https://web.coupangeats.com/share?storeId=786031&dishId=86579647&key=f0eaea02-3558-4381-a498-76a3bedb0fe5"
+      }
+    },
+    "ddangyo-1279791-30000036": {
+      "name": "자연송이쇠고기죽 (보양)",
+      "links": {
+        "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=13583959&menuDetail_shopNo=13583959&menuDetail_menuNo=203569147&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1",
+        "yogiyo": "https://yogiyo.airbridge.io/push.page/vendor_detail?shop_id=1010834&menu_id=803324299&product_name=%EC%9E%90%EC%97%B0%EC%86%A1%EC%9D%B4%EC%87%A0%EA%B3%A0%EA%B8%B0%EC%A3%BD+%28%EB%B3%B4%EC%96%91%29&ref=web&https_deeplink=true",
+        "ddangyo": "https://fdofd.ddangyo.com/gateway2.html?menuUrl=/otc/sh/SH010M01.xml&patsto_no=1279791&service_type=0&gb=RE010S01&menu_id=30000036&ord_tp_cd=01",
+        "mukkebi": "https://app.mukkebi.com/store/147750/menu/286551668",
+        "coupang": "https://web.coupangeats.com/share?storeId=786031&dishId=86579654&key=9453934a-4c71-4f3d-ad51-c17c02363328"
+      }
+    },
+    "ddangyo-1279791-30000050": {
+      "name": "단호박죽",
+      "links": {
+        "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=13583959&menuDetail_shopNo=13583959&menuDetail_menuNo=203570061&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1",
+        "yogiyo": "https://yogiyo.airbridge.io/push.page/vendor_detail?shop_id=1010834&menu_id=803288653&product_name=%EB%8B%A8%ED%98%B8%EB%B0%95%EC%A3%BD&ref=web&https_deeplink=true",
+        "ddangyo": "https://fdofd.ddangyo.com/gateway2.html?menuUrl=/otc/sh/SH010M01.xml&patsto_no=1279791&service_type=0&gb=RE010S01&menu_id=30000050&ord_tp_cd=01",
+        "mukkebi": "https://app.mukkebi.com/store/147750/menu/286551678",
+        "coupang": "https://web.coupangeats.com/share?storeId=786031&dishId=86579658&key=d976639e-e199-46ef-9804-8dc1f943a10d"
+      }
+    },
+    "ddangyo-1279791-30000061": {
+      "name": "든든한끼 본오징어초무침(80g)",
+      "links": {
+        "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=13583959&menuDetail_shopNo=13583959&menuDetail_menuNo=203570177&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1",
+        "yogiyo": "https://yogiyo.airbridge.io/push.page/vendor_detail?shop_id=1010834&menu_id=803292309&product_name=%EB%93%A0%EB%93%A0%ED%95%9C%EB%81%BC+%EB%B3%B8%EC%98%A4%EC%A7%95%EC%96%B4%EC%B4%88%EB%AC%B4%EC%B9%A8%EF%BC%8880g%EF%BC%89&ref=web&https_deeplink=true",
+        "ddangyo": "https://fdofd.ddangyo.com/gateway2.html?menuUrl=/otc/sh/SH010M01.xml&patsto_no=1279791&service_type=0&gb=RE010S01&menu_id=30000061&ord_tp_cd=01",
+        "mukkebi": "https://app.mukkebi.com/store/147750/menu/286551699",
+        "coupang": "https://web.coupangeats.com/share?storeId=786031&dishId=86579634&key=bb5a34ef-18f3-4c5f-8526-b701b91152fe"
+      }
+    },
+    "ddangyo-1279791-30000082": {
+      "name": "철판소불고기",
+      "links": {
+        "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=13583959&menuDetail_shopNo=13583959&menuDetail_menuNo=203570388&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1",
+        "yogiyo": "https://yogiyo.airbridge.io/push.page/vendor_detail?shop_id=1010834&menu_id=803337095&product_name=%EC%B2%A0%ED%8C%90%EC%86%8C%EB%B6%88%EA%B3%A0%EA%B8%B0&ref=web&https_deeplink=true",
+        "ddangyo": "https://fdofd.ddangyo.com/gateway2.html?menuUrl=/otc/sh/SH010M01.xml&patsto_no=1279791&service_type=0&gb=RE010S01&menu_id=30000082&ord_tp_cd=01",
+        "mukkebi": "https://app.mukkebi.com/store/147750/menu/286551722",
+        "coupang": "https://web.coupangeats.com/share?storeId=786031&dishId=86579696&key=00f840e1-7ade-46d9-a28a-c65714343ff5"
+      }
+    },
+    "ddangyo-1279791-30000062": {
+      "name": "키즈장조림(80g)",
+      "links": {
+        "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=13583959&menuDetail_shopNo=13583959&menuDetail_menuNo=203570190&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1",
+        "ddangyo": "https://fdofd.ddangyo.com/gateway2.html?menuUrl=/otc/sh/SH010M01.xml&patsto_no=1279791&service_type=0&gb=RE010S01&menu_id=30000062&ord_tp_cd=01",
+        "coupang": "https://web.coupangeats.com/share?storeId=786031&dishId=86579635&key=70ee8fe7-0a4b-4352-bd9a-ca128e4fc7d7"
+      }
+    },
+    "ddangyo-1279791-30000083": {
+      "name": "단호박고추장(25g)",
+      "links": {
+        "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=13583959&menuDetail_shopNo=13583959&menuDetail_menuNo=203570440&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1",
+        "yogiyo": "https://yogiyo.airbridge.io/push.page/vendor_detail?shop_id=1010834&menu_id=803286825&product_name=%EB%8B%A8%ED%98%B8%EB%B0%95%EA%B3%A0%EC%B6%94%EC%9E%A5%EF%BC%8825g%EF%BC%89&ref=web&https_deeplink=true",
+        "ddangyo": "https://fdofd.ddangyo.com/gateway2.html?menuUrl=/otc/sh/SH010M01.xml&patsto_no=1279791&service_type=0&gb=RE010S01&menu_id=30000083&ord_tp_cd=01",
+        "mukkebi": "https://app.mukkebi.com/store/147750/menu/286551723",
+        "coupang": "https://web.coupangeats.com/share?storeId=786031&dishId=86579697&key=65fd7e3d-90d0-4ad9-9272-e4cf18f06758"
+      }
+    },
+    "ddangyo-1279791-30000051": {
+      "name": "녹두죽",
+      "links": {
+        "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=13583959&menuDetail_shopNo=13583959&menuDetail_menuNo=203570080&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1",
+        "yogiyo": "https://yogiyo.airbridge.io/push.page/vendor_detail?shop_id=1010834&menu_id=803284997&product_name=%EB%85%B9%EB%91%90%EC%A3%BD&ref=web&https_deeplink=true",
+        "ddangyo": "https://fdofd.ddangyo.com/gateway2.html?menuUrl=/otc/sh/SH010M01.xml&patsto_no=1279791&service_type=0&gb=RE010S01&menu_id=30000051&ord_tp_cd=01",
+        "mukkebi": "https://app.mukkebi.com/store/147750/menu/286551681",
+        "coupang": "https://web.coupangeats.com/share?storeId=786031&dishId=86579661&key=e2047fa5-890c-47b2-826a-62464aa84181"
+      }
+    },
+    "ddangyo-1279791-30000002": {
+      "name": "낙지김치비빔밥",
+      "links": {
+        "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=13583959&menuDetail_shopNo=13583959&menuDetail_menuNo=216481241&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1",
+        "yogiyo": "https://yogiyo.airbridge.io/push.page/vendor_detail?shop_id=1010834&menu_id=1738950564&product_name=%EB%82%99%EC%A7%80%EA%B9%80%EC%B9%98%EB%B9%84%EB%B9%94%EB%B0%A5&ref=web&https_deeplink=true",
+        "coupang": "https://web.coupangeats.com/share?storeId=786031&dishId=99546242&key=4cdffa3d-8708-4b56-a34e-44891dd10c38",
+        "ddangyo": "https://fdofd.ddangyo.com/gateway2.html?menuUrl=/otc/sh/SH010M01.xml&patsto_no=1279791&service_type=0&gb=RE010S01&menu_id=30000002&ord_tp_cd=01",
+        "mukkebi": "https://app.mukkebi.com/store/147750/menu/286551631"
+      }
+    },
+    "ddangyo-1279791-30000043": {
+      "name": "낙지김치죽 (해장)",
+      "links": {
+        "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=13583959&menuDetail_shopNo=13583959&menuDetail_menuNo=203569780&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1",
+        "yogiyo": "https://yogiyo.airbridge.io/push.page/vendor_detail?shop_id=1010834&menu_id=803281341&product_name=%EB%82%99%EC%A7%80%EA%B9%80%EC%B9%98%EC%A3%BD+%EF%BC%88%ED%95%B4%EC%9E%A5%EF%BC%89&ref=web&https_deeplink=true",
+        "ddangyo": "https://fdofd.ddangyo.com/gateway2.html?menuUrl=/otc/sh/SH010M01.xml&patsto_no=1279791&service_type=0&gb=RE010S01&menu_id=30000043&ord_tp_cd=01",
+        "mukkebi": "https://app.mukkebi.com/store/147750/menu/286551673",
+        "coupang": "https://web.coupangeats.com/share?storeId=786031&dishId=86579701&key=7c613f97-4661-46b2-8898-6cdbfa613a78"
+      }
+    },
+    "ddangyo-1279791-30000016": {
+      "name": "쇠고기버섯죽",
+      "links": {
+        "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=13583959&menuDetail_shopNo=13583959&menuDetail_menuNo=203569517&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1",
+        "yogiyo": "https://yogiyo.airbridge.io/push.page/vendor_detail?shop_id=1010834&menu_id=803315159&product_name=%EC%87%A0%EA%B3%A0%EA%B8%B0%EB%B2%84%EC%84%AF%EC%A3%BD&ref=web&https_deeplink=true",
+        "ddangyo": "https://fdofd.ddangyo.com/gateway2.html?menuUrl=/otc/sh/SH010M01.xml&patsto_no=1279791&service_type=0&gb=RE010S01&menu_id=30000016&ord_tp_cd=01",
+        "mukkebi": "https://app.mukkebi.com/store/147750/menu/286551646",
+        "coupang": "https://web.coupangeats.com/share?storeId=786031&dishId=86579681&key=b0544434-c0c6-4e13-839f-06b095ef8ff2"
+      }
+    },
+    "ddangyo-1279791-30000037": {
+      "name": "특자연송이쇠고기죽 (송이2배)",
+      "links": {
+        "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=13583959&menuDetail_shopNo=13583959&menuDetail_menuNo=203569166&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1",
+        "yogiyo": "https://yogiyo.airbridge.io/push.page/vendor_detail?shop_id=1010834&menu_id=803341665&product_name=%ED%8A%B9%EC%9E%90%EC%97%B0%EC%86%A1%EC%9D%B4%EC%87%A0%EA%B3%A0%EA%B8%B0%EC%A3%BD+%EF%BC%88%EC%86%A1%EC%9D%B42%EB%B0%B0%EF%BC%89&ref=web&https_deeplink=true",
+        "ddangyo": "https://fdofd.ddangyo.com/gateway2.html?menuUrl=/otc/sh/SH010M01.xml&patsto_no=1279791&service_type=0&gb=RE010S01&menu_id=30000037&ord_tp_cd=01",
+        "mukkebi": "https://app.mukkebi.com/store/147750/menu/286551669",
+        "coupang": "https://web.coupangeats.com/share?storeId=786031&dishId=86579655&key=273f7ccb-c433-493f-b1db-78926d27944c"
+      }
+    },
+    "ddangyo-1279791-30000029": {
+      "name": "전복내장죽",
+      "links": {
+        "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=13583959&menuDetail_shopNo=13583959&menuDetail_menuNo=203569237&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1",
+        "yogiyo": "https://yogiyo.airbridge.io/push.page/vendor_detail?shop_id=1010834&menu_id=803326127&product_name=%EC%A0%84%EB%B3%B5%EB%82%B4%EC%9E%A5%EC%A3%BD&ref=web&https_deeplink=true",
+        "ddangyo": "https://fdofd.ddangyo.com/gateway2.html?menuUrl=/otc/sh/SH010M01.xml&patsto_no=1279791&service_type=0&gb=RE010S01&menu_id=30000029&ord_tp_cd=01",
+        "mukkebi": "https://app.mukkebi.com/store/147750/menu/286551659",
+        "coupang": "https://web.coupangeats.com/share?storeId=786031&dishId=86579648&key=07ad43b0-32f3-448a-bc9b-11522986accd"
+      }
+    },
+    "ddangyo-1279791-30000012": {
+      "name": "소불고기버섯뚝배기",
+      "links": {
+        "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=13583959&menuDetail_shopNo=13583959&menuDetail_menuNo=203569036&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1",
+        "yogiyo": "https://yogiyo.airbridge.io/push.page/vendor_detail?shop_id=1010834&menu_id=803312417&product_name=%EC%86%8C%EB%B6%88%EA%B3%A0%EA%B8%B0%EB%B2%84%EC%84%AF%EB%9A%9D%EB%B0%B0%EA%B8%B0&ref=web&https_deeplink=true",
+        "ddangyo": "https://fdofd.ddangyo.com/gateway2.html?menuUrl=/otc/sh/SH010M01.xml&patsto_no=1279791&service_type=0&gb=RE010S01&menu_id=30000012&ord_tp_cd=01",
+        "mukkebi": "https://app.mukkebi.com/store/147750/menu/286551641",
+        "coupang": "https://web.coupangeats.com/share?storeId=786031&dishId=86579715&key=d4ebba64-1374-49a2-a357-e1bbc58ca8fb"
+      }
+    },
+    "ddangyo-1279791-30000017": {
+      "name": "새우죽",
+      "links": {
+        "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=13583959&menuDetail_shopNo=13583959&menuDetail_menuNo=203569533&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1",
+        "yogiyo": "https://yogiyo.airbridge.io/push.page/vendor_detail?shop_id=1010834&menu_id=803311503&product_name=%EC%83%88%EC%9A%B0%EC%A3%BD&ref=web&https_deeplink=true",
+        "ddangyo": "https://fdofd.ddangyo.com/gateway2.html?menuUrl=/otc/sh/SH010M01.xml&patsto_no=1279791&service_type=0&gb=RE010S01&menu_id=30000017&ord_tp_cd=01",
+        "mukkebi": "https://app.mukkebi.com/store/147750/menu/286551647",
+        "coupang": "https://web.coupangeats.com/share?storeId=786031&dishId=86579682&key=35d150fe-6dba-4da3-9cea-29e475b4740f"
+      }
+    },
+    "ddangyo-1279791-30000044": {
+      "name": "(배달앱 전용) 치즈 낙지김치죽",
+      "links": {
+        "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=13583959&menuDetail_shopNo=13583959&menuDetail_menuNo=203569811&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1",
+        "yogiyo": "https://yogiyo.airbridge.io/push.page/vendor_detail?shop_id=1010834&menu_id=803272201&product_name=%EF%BC%88%EB%B0%B0%EB%8B%AC%EC%95%B1+%EC%A0%84%EC%9A%A9%EF%BC%89+%EC%B9%98%EC%A6%88+%EB%82%99%EC%A7%80%EA%B9%80%EC%B9%98%EC%A3%BD&ref=web&https_deeplink=true",
+        "ddangyo": "https://fdofd.ddangyo.com/gateway2.html?menuUrl=/otc/sh/SH010M01.xml&patsto_no=1279791&service_type=0&gb=RE010S01&menu_id=30000044&ord_tp_cd=01",
+        "mukkebi": "https://app.mukkebi.com/store/147750/menu/286551674",
+        "coupang": "https://web.coupangeats.com/share?storeId=786031&dishId=86579706&key=1bb00ebf-896c-455d-81e8-05fc32315337"
+      }
+    },
+    "ddangyo-1279791-30000030": {
+      "name": "진전복내장죽 (전복2배)",
+      "links": {
+        "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=13583959&menuDetail_shopNo=13583959&menuDetail_menuNo=203569255&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1",
+        "yogiyo": "https://yogiyo.airbridge.io/push.page/vendor_detail?shop_id=1010834&menu_id=803328869&product_name=%EC%A7%84%EC%A0%84%EB%B3%B5%EB%82%B4%EC%9E%A5%EC%A3%BD+%EF%BC%88%EC%A0%84%EB%B3%B5+2%EB%B0%B0%EF%BC%89&ref=web&https_deeplink=true",
+        "ddangyo": "https://fdofd.ddangyo.com/gateway2.html?menuUrl=/otc/sh/SH010M01.xml&patsto_no=1279791&service_type=0&gb=RE010S01&menu_id=30000030&ord_tp_cd=01",
+        "mukkebi": "https://app.mukkebi.com/store/147750/menu/286551660",
+        "coupang": "https://web.coupangeats.com/share?storeId=786031&dishId=86579649&key=13a4d5b4-be08-4b14-85bd-826abe0e7e0a"
+      }
+    },
+    "ddangyo-1279791-30000074": {
+      "name": "단호박식혜 238ml (건강음료)",
+      "links": {
+        "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=13583959&menuDetail_shopNo=13583959&menuDetail_menuNo=203570257&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1",
+        "ddangyo": "https://fdofd.ddangyo.com/gateway2.html?menuUrl=/otc/sh/SH010M01.xml&patsto_no=1279791&service_type=0&gb=RE010S01&menu_id=30000074&ord_tp_cd=01",
+        "mukkebi": "https://app.mukkebi.com/store/147750/menu/286551714"
+      }
+    },
+    "ddangyo-1279791-30000052": {
+      "name": "명품잣죽",
+      "links": {
+        "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=13583959&menuDetail_shopNo=13583959&menuDetail_menuNo=203570101&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1",
+        "yogiyo": "https://yogiyo.airbridge.io/push.page/vendor_detail?shop_id=1010834&menu_id=803325213&product_name=%EB%AA%85%ED%92%88%EC%9E%A3%EC%A3%BD&ref=web&https_deeplink=true",
+        "ddangyo": "https://fdofd.ddangyo.com/gateway2.html?menuUrl=/otc/sh/SH010M01.xml&patsto_no=1279791&service_type=0&gb=RE010S01&menu_id=30000052&ord_tp_cd=01",
+        "mukkebi": "https://app.mukkebi.com/store/147750/menu/286551682",
+        "coupang": "https://web.coupangeats.com/share?storeId=786031&dishId=86579663&key=47eaff46-164b-49ca-9033-90ce43c54350"
+      }
+    },
+    "ddangyo-1279791-30000063": {
+      "name": "든든한끼 본버터 쇠고기장조림(70g)",
+      "links": {
+        "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=13583959&menuDetail_shopNo=13583959&menuDetail_menuNo=203570199&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1",
+        "yogiyo": "https://yogiyo.airbridge.io/push.page/vendor_detail?shop_id=1010834&menu_id=803290481&product_name=%EB%93%A0%EB%93%A0%ED%95%9C%EB%81%BC+%EB%B3%B8%EB%B2%84%ED%84%B0+%EC%87%A0%EA%B3%A0%EA%B8%B0%EC%9E%A5%EC%A1%B0%EB%A6%BC%EF%BC%8870g%EF%BC%89&ref=web&https_deeplink=true",
+        "ddangyo": "https://fdofd.ddangyo.com/gateway2.html?menuUrl=/otc/sh/SH010M01.xml&patsto_no=1279791&service_type=0&gb=RE010S01&menu_id=30000063&ord_tp_cd=01",
+        "mukkebi": "https://app.mukkebi.com/store/147750/menu/286551701",
+        "coupang": "https://web.coupangeats.com/share?storeId=786031&dishId=86579636&key=b7f3d69f-acea-4fae-a646-e4f111a325af"
+      }
+    },
+    "ddangyo-1279791-30000018": {
+      "name": "특새우죽 (새우2배)",
+      "links": {
+        "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=13583959&menuDetail_shopNo=13583959&menuDetail_menuNo=203569561&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1",
+        "yogiyo": "https://yogiyo.airbridge.io/push.page/vendor_detail?shop_id=1010834&menu_id=803340751&product_name=%ED%8A%B9%EC%83%88%EC%9A%B0%EC%A3%BD+%EF%BC%88%EC%83%88%EC%9A%B0+2%EB%B0%B0%EF%BC%89&ref=web&https_deeplink=true",
+        "ddangyo": "https://fdofd.ddangyo.com/gateway2.html?menuUrl=/otc/sh/SH010M01.xml&patsto_no=1279791&service_type=0&gb=RE010S01&menu_id=30000018&ord_tp_cd=01",
+        "mukkebi": "https://app.mukkebi.com/store/147750/menu/286551648",
+        "coupang": "https://web.coupangeats.com/share?storeId=786031&dishId=86579683&key=a7c42d47-3007-4906-a999-ff22ec506ffb"
+      }
+    },
+    "ddangyo-1279791-30000045": {
+      "name": "신짬뽕죽 (해장)",
+      "links": {
+        "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=13583959&menuDetail_shopNo=13583959&menuDetail_menuNo=203569824&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1",
+        "yogiyo": "https://yogiyo.airbridge.io/push.page/vendor_detail?shop_id=1010834&menu_id=803316987&product_name=%EC%8B%A0%EC%A7%AC%EB%BD%95%EC%A3%BD+%EF%BC%88%ED%95%B4%EC%9E%A5%EF%BC%89&ref=web&https_deeplink=true",
+        "ddangyo": "https://fdofd.ddangyo.com/gateway2.html?menuUrl=/otc/sh/SH010M01.xml&patsto_no=1279791&service_type=0&gb=RE010S01&menu_id=30000045&ord_tp_cd=01",
+        "mukkebi": "https://app.mukkebi.com/store/147750/menu/286551675",
+        "coupang": "https://web.coupangeats.com/share?storeId=786031&dishId=86579702&key=6dbf7aa0-cc10-439f-91a3-94d0ce44e5e7"
+      }
+    },
+    "ddangyo-1279791-30000053": {
+      "name": "흑임자죽",
+      "links": {
+        "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=13583959&menuDetail_shopNo=13583959&menuDetail_menuNo=203570109&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1",
+        "yogiyo": "https://yogiyo.airbridge.io/push.page/vendor_detail?shop_id=1010834&menu_id=803349891&product_name=%ED%9D%91%EC%9E%84%EC%9E%90%EC%A3%BD&ref=web&https_deeplink=true",
+        "ddangyo": "https://fdofd.ddangyo.com/gateway2.html?menuUrl=/otc/sh/SH010M01.xml&patsto_no=1279791&service_type=0&gb=RE010S01&menu_id=30000053&ord_tp_cd=01",
+        "mukkebi": "https://app.mukkebi.com/store/147750/menu/286551683",
+        "coupang": "https://web.coupangeats.com/share?storeId=786031&dishId=86579664&key=170e9aa0-3bda-4f7c-a097-240ee4c598d8"
+      }
+    },
+    "ddangyo-1279791-30000004": {
+      "name": "신짬뽕비빔밥",
+      "links": {
+        "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=13583959&menuDetail_shopNo=13583959&menuDetail_menuNo=216488595&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1",
+        "yogiyo": "https://yogiyo.airbridge.io/push.page/vendor_detail?shop_id=1010834&menu_id=1738959391&product_name=%EC%8B%A0%EC%A7%AC%EB%BD%95%EB%B9%84%EB%B9%94%EB%B0%A5&ref=web&https_deeplink=true",
+        "coupang": "https://web.coupangeats.com/share?storeId=786031&dishId=99546246&key=328ef96a-2f39-48ad-944b-b9c4615eec3d",
+        "ddangyo": "https://fdofd.ddangyo.com/gateway2.html?menuUrl=/otc/sh/SH010M01.xml&patsto_no=1279791&service_type=0&gb=RE010S01&menu_id=30000004&ord_tp_cd=01",
+        "mukkebi": "https://app.mukkebi.com/store/147750/menu/286551633"
+      }
+    },
+    "ddangyo-1279791-30000064": {
+      "name": "본쇠고기장조림(300g)",
+      "links": {
+        "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=13583959&menuDetail_shopNo=13583959&menuDetail_menuNo=203570207&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1",
+        "yogiyo": "https://yogiyo.airbridge.io/push.page/vendor_detail?shop_id=1010834&menu_id=803299621&product_name=%EB%B3%B8%EC%87%A0%EA%B3%A0%EA%B8%B0%EC%9E%A5%EC%A1%B0%EB%A6%BC%EF%BC%88300g%EF%BC%89&ref=web&https_deeplink=true",
+        "ddangyo": "https://fdofd.ddangyo.com/gateway2.html?menuUrl=/otc/sh/SH010M01.xml&patsto_no=1279791&service_type=0&gb=RE010S01&menu_id=30000064&ord_tp_cd=01",
+        "mukkebi": "https://app.mukkebi.com/store/147750/menu/286551702",
+        "coupang": "https://web.coupangeats.com/share?storeId=786031&dishId=86579637&key=ce0154c1-efb8-402d-806c-db970940982f"
+      }
+    },
+    "ddangyo-1279791-30000075": {
+      "name": "우리 땅 청매실 100ml (건강음료)",
+      "links": {
+        "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=13583959&menuDetail_shopNo=13583959&menuDetail_menuNo=203570262&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1",
+        "ddangyo": "https://fdofd.ddangyo.com/gateway2.html?menuUrl=/otc/sh/SH010M01.xml&patsto_no=1279791&service_type=0&gb=RE010S01&menu_id=30000075&ord_tp_cd=01",
+        "mukkebi": "https://app.mukkebi.com/store/147750/menu/286551715"
+      }
+    },
+    "ddangyo-1279791-30000031": {
+      "name": "특전복내장죽 (전복3배)",
+      "links": {
+        "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=13583959&menuDetail_shopNo=13583959&menuDetail_menuNo=203569271&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1",
+        "yogiyo": "https://yogiyo.airbridge.io/push.page/vendor_detail?shop_id=1010834&menu_id=803342579&product_name=%ED%8A%B9%EC%A0%84%EB%B3%B5%EB%82%B4%EC%9E%A5%EC%A3%BD+%EF%BC%88%EC%A0%84%EB%B3%B5+3%EB%B0%B0%EF%BC%89&ref=web&https_deeplink=true",
+        "ddangyo": "https://fdofd.ddangyo.com/gateway2.html?menuUrl=/otc/sh/SH010M01.xml&patsto_no=1279791&service_type=0&gb=RE010S01&menu_id=30000031&ord_tp_cd=01",
+        "mukkebi": "https://app.mukkebi.com/store/147750/menu/286551661",
+        "coupang": "https://web.coupangeats.com/share?storeId=786031&dishId=86579650&key=31f306df-f4ff-4df8-b9af-b5cc564d1713"
+      }
+    },
+    "ddangyo-1279791-30000005": {
+      "name": "전복내장해물비빔밥",
+      "links": {
+        "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=13583959&menuDetail_shopNo=13583959&menuDetail_menuNo=216491665&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1",
+        "yogiyo": "https://yogiyo.airbridge.io/push.page/vendor_detail?shop_id=1010834&menu_id=1738963174&product_name=%EC%A0%84%EB%B3%B5%EB%82%B4%EC%9E%A5%ED%95%B4%EB%AC%BC%EB%B9%84%EB%B9%94%EB%B0%A5&ref=web&https_deeplink=true",
+        "coupang": "https://web.coupangeats.com/share?storeId=786031&dishId=99546248&key=969edf90-c15d-4dee-8b7f-736f98a0be2d",
+        "ddangyo": "https://fdofd.ddangyo.com/gateway2.html?menuUrl=/otc/sh/SH010M01.xml&patsto_no=1279791&service_type=0&gb=RE010S01&menu_id=30000005&ord_tp_cd=01",
+        "mukkebi": "https://app.mukkebi.com/store/147750/menu/286551634"
+      }
+    },
+    "ddangyo-1279791-30000076": {
+      "name": "양배추사과즙 100ml (건강음료)",
+      "links": {
+        "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=13583959&menuDetail_shopNo=13583959&menuDetail_menuNo=203570270&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1",
+        "ddangyo": "https://fdofd.ddangyo.com/gateway2.html?menuUrl=/otc/sh/SH010M01.xml&patsto_no=1279791&service_type=0&gb=RE010S01&menu_id=30000076&ord_tp_cd=01",
+        "mukkebi": "https://app.mukkebi.com/store/147750/menu/286551716"
+      }
+    },
+    "ddangyo-1279791-30000019": {
+      "name": "해물죽",
+      "links": {
+        "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=13583959&menuDetail_shopNo=13583959&menuDetail_menuNo=203569578&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1",
+        "yogiyo": "https://yogiyo.airbridge.io/push.page/vendor_detail?shop_id=1010834&menu_id=803348063&product_name=%ED%95%B4%EB%AC%BC%EC%A3%BD&ref=web&https_deeplink=true",
+        "ddangyo": "https://fdofd.ddangyo.com/gateway2.html?menuUrl=/otc/sh/SH010M01.xml&patsto_no=1279791&service_type=0&gb=RE010S01&menu_id=30000019&ord_tp_cd=01",
+        "mukkebi": "https://app.mukkebi.com/store/147750/menu/286551649",
+        "coupang": "https://web.coupangeats.com/share?storeId=786031&dishId=86579684&key=8041a800-4e07-4a0b-8ba4-256004472614"
+      }
+    },
+    "ddangyo-1279791-30000032": {
+      "name": "트러플전복죽",
+      "links": {
+        "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=13583959&menuDetail_shopNo=13583959&menuDetail_menuNo=203569286&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1",
+        "yogiyo": "https://yogiyo.airbridge.io/push.page/vendor_detail?shop_id=1010834&menu_id=803339837&product_name=%ED%8A%B8%EB%9F%AC%ED%94%8C%EC%A0%84%EB%B3%B5%EC%A3%BD&ref=web&https_deeplink=true",
+        "ddangyo": "https://fdofd.ddangyo.com/gateway2.html?menuUrl=/otc/sh/SH010M01.xml&patsto_no=1279791&service_type=0&gb=RE010S01&menu_id=30000032&ord_tp_cd=01",
+        "mukkebi": "https://app.mukkebi.com/store/147750/menu/286551662",
+        "coupang": "https://web.coupangeats.com/share?storeId=786031&dishId=86579651&key=03222d71-6dc4-4adb-96c9-f7085767535c"
+      }
+    },
+    "ddangyo-1279791-30000046": {
+      "name": "(배달앱 전용) 치즈 신짬뽕죽",
+      "links": {
+        "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=13583959&menuDetail_shopNo=13583959&menuDetail_menuNo=203569838&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1",
+        "yogiyo": "https://yogiyo.airbridge.io/push.page/vendor_detail?shop_id=1010834&menu_id=803273115&product_name=%EF%BC%88%EB%B0%B0%EB%8B%AC%EC%95%B1+%EC%A0%84%EC%9A%A9%EF%BC%89+%EC%B9%98%EC%A6%88+%EC%8B%A0%EC%A7%AC%EB%BD%95%EC%A3%BD&ref=web&https_deeplink=true",
+        "ddangyo": "https://fdofd.ddangyo.com/gateway2.html?menuUrl=/otc/sh/SH010M01.xml&patsto_no=1279791&service_type=0&gb=RE010S01&menu_id=30000046&ord_tp_cd=01",
+        "mukkebi": "https://app.mukkebi.com/store/147750/menu/286551676",
+        "coupang": "https://web.coupangeats.com/share?storeId=786031&dishId=86579707&key=72aebecd-f1ac-4921-a629-43abe6082a46"
+      }
+    },
+    "ddangyo-1279791-30000020": {
+      "name": "특해물죽 (해물2배)",
+      "links": {
+        "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=13583959&menuDetail_shopNo=13583959&menuDetail_menuNo=203569605&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1",
+        "yogiyo": "https://yogiyo.airbridge.io/push.page/vendor_detail?shop_id=1010834&menu_id=803346235&product_name=%ED%8A%B9%ED%95%B4%EB%AC%BC%EC%A3%BD+%EF%BC%88%ED%95%B4%EB%AC%BC+2%EB%B0%B0%EF%BC%89&ref=web&https_deeplink=true",
+        "ddangyo": "https://fdofd.ddangyo.com/gateway2.html?menuUrl=/otc/sh/SH010M01.xml&patsto_no=1279791&service_type=0&gb=RE010S01&menu_id=30000020&ord_tp_cd=01",
+        "mukkebi": "https://app.mukkebi.com/store/147750/menu/286551650",
+        "coupang": "https://web.coupangeats.com/share?storeId=786031&dishId=86579685&key=e8516c99-243a-4190-9d21-c6189c2bc5ce"
+      }
+    },
+    "ddangyo-1279791-30000006": {
+      "name": "참치야채비빔밥",
+      "links": {
+        "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=13583959&menuDetail_shopNo=13583959&menuDetail_menuNo=216495886&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1",
+        "ddangyo": "https://fdofd.ddangyo.com/gateway2.html?menuUrl=/otc/sh/SH010M01.xml&patsto_no=1279791&service_type=0&gb=RE010S01&menu_id=30000006&ord_tp_cd=01",
+        "mukkebi": "https://app.mukkebi.com/store/147750/menu/286551635"
+      }
+    },
+    "ddangyo-1279791-30000077": {
+      "name": "진짜배즙 100ml (건강음료)",
+      "links": {
+        "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=13583959&menuDetail_shopNo=13583959&menuDetail_menuNo=203570282&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1",
+        "ddangyo": "https://fdofd.ddangyo.com/gateway2.html?menuUrl=/otc/sh/SH010M01.xml&patsto_no=1279791&service_type=0&gb=RE010S01&menu_id=30000077&ord_tp_cd=01",
+        "mukkebi": "https://app.mukkebi.com/store/147750/menu/286551717"
+      }
+    },
+    "ddangyo-1279791-30000033": {
+      "name": "특트러플전복죽 (전복2배)",
+      "links": {
+        "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=13583959&menuDetail_shopNo=13583959&menuDetail_menuNo=203569314&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1",
+        "yogiyo": "https://yogiyo.airbridge.io/push.page/vendor_detail?shop_id=1010834&menu_id=803345321&product_name=%ED%8A%B9%ED%8A%B8%EB%9F%AC%ED%94%8C%EC%A0%84%EB%B3%B5%EC%A3%BD+%EF%BC%88%EC%A0%84%EB%B3%B5+2%EB%B0%B0%EF%BC%89&ref=web&https_deeplink=true",
+        "ddangyo": "https://fdofd.ddangyo.com/gateway2.html?menuUrl=/otc/sh/SH010M01.xml&patsto_no=1279791&service_type=0&gb=RE010S01&menu_id=30000033&ord_tp_cd=01",
+        "mukkebi": "https://app.mukkebi.com/store/147750/menu/286551663"
+      }
+    },
+    "ddangyo-1279791-30000007": {
+      "name": "6가지나물비빔밥",
+      "links": {
+        "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=13583959&menuDetail_shopNo=13583959&menuDetail_menuNo=203568894&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1",
+        "yogiyo": "https://yogiyo.airbridge.io/push.page/vendor_detail?shop_id=1010834&menu_id=803295051&product_name=6%EA%B0%80%EC%A7%80%EB%82%98%EB%AC%BC%EB%B9%84%EB%B9%94%EB%B0%A5&ref=web&https_deeplink=true",
+        "ddangyo": "https://fdofd.ddangyo.com/gateway2.html?menuUrl=/otc/sh/SH010M01.xml&patsto_no=1279791&service_type=0&gb=RE010S01&menu_id=30000007&ord_tp_cd=01",
+        "mukkebi": "https://app.mukkebi.com/store/147750/menu/286551636",
+        "coupang": "https://web.coupangeats.com/share?storeId=786031&dishId=86579665&key=1729ecd9-736b-488e-b521-30dc1b8de1d2"
+      }
+    },
+    "ddangyo-1279791-30000078": {
+      "name": "뽀로로 홍삼쏙쏙 100ml (건강음료)",
+      "links": {
+        "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=13583959&menuDetail_shopNo=13583959&menuDetail_menuNo=203570292&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1",
+        "ddangyo": "https://fdofd.ddangyo.com/gateway2.html?menuUrl=/otc/sh/SH010M01.xml&patsto_no=1279791&service_type=0&gb=RE010S01&menu_id=30000078&ord_tp_cd=01",
+        "mukkebi": "https://app.mukkebi.com/store/147750/menu/286551718"
+      }
+    },
+    "ddangyo-1279791-30000021": {
+      "name": "통영굴버섯죽",
+      "links": {
+        "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=13583959&menuDetail_shopNo=13583959&menuDetail_menuNo=203569624&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1",
+        "yogiyo": "https://yogiyo.airbridge.io/push.page/vendor_detail?shop_id=1010834&menu_id=803338923&product_name=%ED%86%B5%EC%98%81%EA%B5%B4%EB%B2%84%EC%84%AF%EC%A3%BD&ref=web&https_deeplink=true",
+        "ddangyo": "https://fdofd.ddangyo.com/gateway2.html?menuUrl=/otc/sh/SH010M01.xml&patsto_no=1279791&service_type=0&gb=RE010S01&menu_id=30000021&ord_tp_cd=01",
+        "mukkebi": "https://app.mukkebi.com/store/147750/menu/286551651",
+        "coupang": "https://web.coupangeats.com/share?storeId=786031&dishId=86579686&key=85a1539f-e3ac-40e0-b468-8e1894d2a3e2"
+      }
+    },
+    "ddangyo-1279791-30000034": {
+      "name": "삼계전복죽 (보양)",
+      "links": {
+        "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=13583959&menuDetail_shopNo=13583959&menuDetail_menuNo=203569336&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1",
+        "yogiyo": "https://yogiyo.airbridge.io/push.page/vendor_detail?shop_id=1010834&menu_id=803309675&product_name=%EC%82%BC%EA%B3%84%EC%A0%84%EB%B3%B5%EC%A3%BD+%EF%BC%88%EB%B3%B4%EC%96%91%EF%BC%89&ref=web&https_deeplink=true",
+        "ddangyo": "https://fdofd.ddangyo.com/gateway2.html?menuUrl=/otc/sh/SH010M01.xml&patsto_no=1279791&service_type=0&gb=RE010S01&menu_id=30000034&ord_tp_cd=01",
+        "mukkebi": "https://app.mukkebi.com/store/147750/menu/286551664",
+        "coupang": "https://web.coupangeats.com/share?storeId=786031&dishId=86579653&key=f3d2b915-6d90-4dd2-8405-581af193368a"
+      }
+    },
+    "ddangyo-1279791-30000022": {
+      "name": "특통영굴버섯죽 (굴2배)",
+      "links": {
+        "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=13583959&menuDetail_shopNo=13583959&menuDetail_menuNo=203569650&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1",
+        "yogiyo": "https://yogiyo.airbridge.io/push.page/vendor_detail?shop_id=1010834&menu_id=803344407&product_name=%ED%8A%B9%ED%86%B5%EC%98%81%EA%B5%B4%EB%B2%84%EC%84%AF%EC%A3%BD+%EF%BC%88%EA%B5%B4+2%EB%B0%B0%EF%BC%89&ref=web&https_deeplink=true",
+        "ddangyo": "https://fdofd.ddangyo.com/gateway2.html?menuUrl=/otc/sh/SH010M01.xml&patsto_no=1279791&service_type=0&gb=RE010S01&menu_id=30000022&ord_tp_cd=01",
+        "mukkebi": "https://app.mukkebi.com/store/147750/menu/286551652",
+        "coupang": "https://web.coupangeats.com/share?storeId=786031&dishId=86579687&key=c9d029eb-e05f-4936-ac65-4677b76bb6b2"
+      }
+    },
+    "ddangyo-1279791-30000079": {
+      "name": "본매실골드 500ml (건강음료)",
+      "links": {
+        "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=13583959&menuDetail_shopNo=13583959&menuDetail_menuNo=203570301&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1",
+        "ddangyo": "https://fdofd.ddangyo.com/gateway2.html?menuUrl=/otc/sh/SH010M01.xml&patsto_no=1279791&service_type=0&gb=RE010S01&menu_id=30000079&ord_tp_cd=01",
+        "mukkebi": "https://app.mukkebi.com/store/147750/menu/286551719"
+      }
+    },
+    "ddangyo-1279791-30000008": {
+      "name": "소불고기나물비빔밥",
+      "links": {
+        "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=13583959&menuDetail_shopNo=13583959&menuDetail_menuNo=203568934&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1",
+        "yogiyo": "https://yogiyo.airbridge.io/push.page/vendor_detail?shop_id=1010834&menu_id=803313331&product_name=%EC%86%8C%EB%B6%88%EA%B3%A0%EA%B8%B0%EB%82%98%EB%AC%BC%EB%B9%84%EB%B9%94%EB%B0%A5&ref=web&https_deeplink=true",
+        "coupang": "https://web.coupangeats.com/share?storeId=786031&dishId=86579667&key=28a38014-b3f8-4383-8ccf-83a95168ca45",
+        "ddangyo": "https://fdofd.ddangyo.com/gateway2.html?menuUrl=/otc/sh/SH010M01.xml&patsto_no=1279791&service_type=0&gb=RE010S01&menu_id=30000008&ord_tp_cd=01",
+        "mukkebi": "https://app.mukkebi.com/store/147750/menu/286551637"
+      }
+    },
+    "ddangyo-1279791-30000023": {
+      "name": "7가지야채죽",
+      "links": {
+        "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=13583959&menuDetail_shopNo=13583959&menuDetail_menuNo=203569669&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1",
+        "yogiyo": "https://yogiyo.airbridge.io/push.page/vendor_detail?shop_id=1010834&menu_id=803279513&product_name=7%EA%B0%80%EC%A7%80%EC%95%BC%EC%B1%84%EC%A3%BD&ref=web&https_deeplink=true",
+        "ddangyo": "https://fdofd.ddangyo.com/gateway2.html?menuUrl=/otc/sh/SH010M01.xml&patsto_no=1279791&service_type=0&gb=RE010S01&menu_id=30000023&ord_tp_cd=01",
+        "mukkebi": "https://app.mukkebi.com/store/147750/menu/286551653",
+        "coupang": "https://web.coupangeats.com/share?storeId=786031&dishId=86579688&key=e84bd478-6cf8-40ea-baae-79e862d7e447"
+      }
+    },
+    "ddangyo-1279791-30000009": {
+      "name": "제육볶음나물비빔밥",
+      "links": {
+        "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=13583959&menuDetail_shopNo=13583959&menuDetail_menuNo=203568911&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1",
+        "yogiyo": "https://yogiyo.airbridge.io/push.page/vendor_detail?shop_id=1010834&menu_id=803327955&product_name=%EC%A0%9C%EC%9C%A1%EB%B3%B6%EC%9D%8C%EB%82%98%EB%AC%BC%EB%B9%84%EB%B9%94%EB%B0%A5&ref=web&https_deeplink=true",
+        "coupang": "https://web.coupangeats.com/share?storeId=786031&dishId=86579666&key=8d0f78fe-8dd7-4966-9144-69162ca7322e",
+        "ddangyo": "https://fdofd.ddangyo.com/gateway2.html?menuUrl=/otc/sh/SH010M01.xml&patsto_no=1279791&service_type=0&gb=RE010S01&menu_id=30000009&ord_tp_cd=01",
+        "mukkebi": "https://app.mukkebi.com/store/147750/menu/286551638"
+      }
+    },
+    "ddangyo-1279791-30000024": {
+      "name": "참치야채죽",
+      "links": {
+        "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=13583959&menuDetail_shopNo=13583959&menuDetail_menuNo=203569680&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1",
+        "yogiyo": "https://yogiyo.airbridge.io/push.page/vendor_detail?shop_id=1010834&menu_id=803336181&product_name=%EC%B0%B8%EC%B9%98%EC%95%BC%EC%B1%84%EC%A3%BD&ref=web&https_deeplink=true",
+        "ddangyo": "https://fdofd.ddangyo.com/gateway2.html?menuUrl=/otc/sh/SH010M01.xml&patsto_no=1279791&service_type=0&gb=RE010S01&menu_id=30000024&ord_tp_cd=01",
+        "mukkebi": "https://app.mukkebi.com/store/147750/menu/286551654",
+        "coupang": "https://web.coupangeats.com/share?storeId=786031&dishId=86579689&key=6f130cdb-09a0-4bfe-96e3-e4b70fff9407"
+      }
+    },
+    "ddangyo-1279791-30000025": {
+      "name": "흰죽",
+      "links": {
+        "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=13583959&menuDetail_shopNo=13583959&menuDetail_menuNo=203569720&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1",
+        "yogiyo": "https://yogiyo.airbridge.io/push.page/vendor_detail?shop_id=1010834&menu_id=803350805&product_name=%ED%9D%B0%EC%A3%BD&ref=web&https_deeplink=true",
+        "ddangyo": "https://fdofd.ddangyo.com/gateway2.html?menuUrl=/otc/sh/SH010M01.xml&patsto_no=1279791&service_type=0&gb=RE010S01&menu_id=30000025&ord_tp_cd=01",
+        "mukkebi": "https://app.mukkebi.com/store/147750/menu/286551655",
+        "coupang": "https://web.coupangeats.com/share?storeId=786031&dishId=86579691&key=32eb1872-d8ec-4e23-826e-54e9ada7a4c3"
+      }
+    },
+    "baemin-13583959-241207793": {
+      "name": "[NEW] 버섯들깨산나물죽(정담)",
+      "links": {
+        "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=13583959&menuDetail_shopNo=13583959&menuDetail_menuNo=241207793&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1",
+        "yogiyo": "https://yogiyo.airbridge.io/push.page/vendor_detail?shop_id=1010834&menu_id=2625671858&product_name=%5BNEW%5D+%EB%B2%84%EC%84%AF%EB%93%A4%EA%B9%A8%EC%82%B0%EB%82%98%EB%AC%BC%EC%A3%BD%28%EC%A0%95%EB%8B%B4%29&ref=web&https_deeplink=true",
+        "coupang": "https://web.coupangeats.com/share?storeId=786031&dishId=127999450&key=f3e35dc6-b9e2-4e01-b248-ea995e7efa06",
+        "mukkebi": "https://app.mukkebi.com/store/147750/menu/286551729"
+      }
+    },
+    "baemin-13583959-241209841": {
+      "name": "[NEW] 버섯산나물된장비빔밥(정담)",
+      "links": {
+        "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=13583959&menuDetail_shopNo=13583959&menuDetail_menuNo=241209841&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1",
+        "yogiyo": "https://yogiyo.airbridge.io/push.page/vendor_detail?shop_id=1010834&menu_id=2625674858&product_name=%5BNEW%5D+%EB%B2%84%EC%84%AF%EC%82%B0%EB%82%98%EB%AC%BC%EB%90%9C%EC%9E%A5%EB%B9%84%EB%B9%94%EB%B0%A5%28%EC%A0%95%EB%8B%B4%29&ref=web&https_deeplink=true",
+        "mukkebi": "https://app.mukkebi.com/store/147750/menu/286551731",
+        "coupang": "https://web.coupangeats.com/share?storeId=786031&dishId=127999451&key=617dc756-0d21-419a-a1ec-0379acb69647"
+      }
+    },
+    "baemin-13583959-216477020": {
+      "name": "[시그니처] 장조림버터비빔밥",
+      "links": {
+        "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=13583959&menuDetail_shopNo=13583959&menuDetail_menuNo=216477020&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1",
+        "mukkebi": "https://app.mukkebi.com/store/147750/menu/286551630"
+      }
+    },
+    "baemin-13583959-203569394": {
+      "name": "불고기낙지죽 (수능선물)",
+      "links": {
+        "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=13583959&menuDetail_shopNo=13583959&menuDetail_menuNo=203569394&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1"
+      }
+    },
+    "baemin-13583959-241201649": {
+      "name": "[NEW] 저당 단호박죽(정담)",
+      "links": {
+        "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=13583959&menuDetail_shopNo=13583959&menuDetail_menuNo=241201649&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1",
+        "yogiyo": "https://yogiyo.airbridge.io/push.page/vendor_detail?shop_id=1010834&menu_id=2625673358&product_name=%5BNEW%5D+%EC%A0%80%EB%8B%B9+%EB%8B%A8%ED%98%B8%EB%B0%95%EC%A3%BD%28%EC%A0%95%EB%8B%B4%29&ref=web&https_deeplink=true",
+        "mukkebi": "https://app.mukkebi.com/store/147750/menu/286551685",
+        "coupang": "https://web.coupangeats.com/share?storeId=786031&dishId=127999452&key=412fd25b-787e-45d2-8c28-fd4a89f6d55f"
+      }
+    },
+    "baemin-13583959-241203697": {
+      "name": "[NEW] 저당 단팥죽(정담)",
+      "links": {
+        "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=13583959&menuDetail_shopNo=13583959&menuDetail_menuNo=241203697&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1",
+        "yogiyo": "https://yogiyo.airbridge.io/push.page/vendor_detail?shop_id=1010834&menu_id=2625677858&product_name=%5BNEW%5D+%EC%A0%80%EB%8B%B9+%EB%8B%A8%ED%8C%A5%EC%A3%BD%28%EC%A0%95%EB%8B%B4%29&ref=web&https_deeplink=true",
+        "mukkebi": "https://app.mukkebi.com/store/147750/menu/286551687",
+        "coupang": "https://web.coupangeats.com/share?storeId=786031&dishId=127999453&key=bdc20d09-d7e0-4265-8325-38a700a81fe7"
+      }
+    },
+    "baemin-13583959-237768307": {
+      "name": "팥칼국수",
+      "links": {
+        "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=13583959&menuDetail_shopNo=13583959&menuDetail_menuNo=237768307&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1"
+      }
+    },
+    "baemin-13583959-203568637": {
+      "name": "참깨계란새우쮺(반반죽)",
+      "links": {
+        "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=13583959&menuDetail_shopNo=13583959&menuDetail_menuNo=203568637&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1",
+        "mukkebi": "https://app.mukkebi.com/store/147750/menu/286551693"
+      }
+    },
+    "baemin-13583959-203570235": {
+      "name": "본오징어젓갈(130g)",
+      "links": {
+        "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=13583959&menuDetail_shopNo=13583959&menuDetail_menuNo=203570235&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1",
+        "mukkebi": "https://app.mukkebi.com/store/147750/menu/286551706"
+      }
+    },
+    "baemin-13583959-203570240": {
+      "name": "본낙지젓갈(130g)",
+      "links": {
+        "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=13583959&menuDetail_shopNo=13583959&menuDetail_menuNo=203570240&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1",
+        "mukkebi": "https://app.mukkebi.com/store/147750/menu/286551707"
+      }
+    },
+    "baemin-13583959-207541454": {
+      "name": "코카콜라 355ml",
+      "links": {
+        "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=13583959&menuDetail_shopNo=13583959&menuDetail_menuNo=207541454&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1",
+        "yogiyo": "https://yogiyo.airbridge.io/push.page/vendor_detail?shop_id=1010834&menu_id=1528754484&product_name=%EC%BD%94%EC%B9%B4%EC%BD%9C%EB%9D%BC+%28355ml%29&ref=web&https_deeplink=true",
+        "mukkebi": "https://app.mukkebi.com/store/147750/menu/286551710",
+        "coupang": "https://web.coupangeats.com/share?storeId=786031&dishId=92746959&key=95a82194-aef8-4500-b2ad-a57780a38c19"
+      }
+    },
+    "baemin-13583959-207544414": {
+      "name": "코카콜라 제로 355ml",
+      "links": {
+        "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=13583959&menuDetail_shopNo=13583959&menuDetail_menuNo=207544414&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1",
+        "yogiyo": "https://yogiyo.airbridge.io/push.page/vendor_detail?shop_id=1010834&menu_id=1528755681&product_name=%EC%BD%94%EC%B9%B4%EC%BD%9C%EB%9D%BC+%EC%A0%9C%EB%A1%9C+%28355ml%29&ref=web&https_deeplink=true",
+        "mukkebi": "https://app.mukkebi.com/store/147750/menu/286551711",
+        "coupang": "https://web.coupangeats.com/share?storeId=786031&dishId=92746960&key=997a6566-94d5-4d41-b758-e2999f78fdb0"
+      }
+    },
+    "baemin-13583959-203570523": {
+      "name": "베이비 한우참깨애호박죽 (후기 이유식)",
+      "links": {
+        "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=13583959&menuDetail_shopNo=13583959&menuDetail_menuNo=203570523&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1",
+        "mukkebi": "https://app.mukkebi.com/store/147750/menu/286551725"
+      }
+    },
+    "baemin-13583959-203570556": {
+      "name": "베이비 한우야채진밥 (완료기 이유식)",
+      "links": {
+        "baemin": "https://www.baemin.com/shopDetail/menuDetail?shopDetail_shopNo=13583959&menuDetail_shopNo=13583959&menuDetail_menuNo=203570556&bm_rfr=SHARE&shopDetail_campaignId=-1&menuDetail_campaignId=-1",
+        "mukkebi": "https://app.mukkebi.com/store/147750/menu/286551726"
+      }
+    },
+    "ddangyo-1279791-30000001": {
+      "name": "[시그니처] 본죽장조림버터비빔밥",
+      "links": {
+        "yogiyo": "https://yogiyo.airbridge.io/push.page/vendor_detail?shop_id=1010834&menu_id=1738958130&product_name=%5B%EC%8B%9C%EA%B7%B8%EB%8B%88%EC%B2%98%5D+%EB%B3%B8%EC%A3%BD%EC%9E%A5%EC%A1%B0%EB%A6%BC%EB%B2%84%ED%84%B0%EB%B9%84%EB%B9%94%EB%B0%A5&ref=web&https_deeplink=true",
+        "coupang": "https://web.coupangeats.com/share?storeId=786031&dishId=99546241&key=d7828ba0-799a-4b38-a257-71a5ce971bcb",
+        "ddangyo": "https://fdofd.ddangyo.com/gateway2.html?menuUrl=/otc/sh/SH010M01.xml&patsto_no=1279791&service_type=0&gb=RE010S01&menu_id=30000001&ord_tp_cd=01"
+      }
+    },
+    "ddangyo-1279791-30000058": {
+      "name": "참깨계란새우쮺(본죽 반반죽)",
+      "links": {
+        "yogiyo": "https://yogiyo.airbridge.io/push.page/vendor_detail?shop_id=1010834&menu_id=990909577&product_name=%EC%B0%B8%EA%B9%A8%EA%B3%84%EB%9E%80%EC%83%88%EC%9A%B0%EC%AE%BA%28%EB%B3%B8%EC%A3%BD+%EB%B0%98%EB%B0%98%EC%A3%BD%29&ref=web&https_deeplink=true",
+        "ddangyo": "https://fdofd.ddangyo.com/gateway2.html?menuUrl=/otc/sh/SH010M01.xml&patsto_no=1279791&service_type=0&gb=RE010S01&menu_id=30000058&ord_tp_cd=01",
+        "coupang": "https://web.coupangeats.com/share?storeId=786031&dishId=86579724&key=336fdcfe-07ee-4072-80db-b6dfa412a630"
+      }
+    },
+    "ddangyo-1279791-30000039": {
+      "name": "불고기낙지죽 (불낙죽)",
+      "links": {
+        "yogiyo": "https://yogiyo.airbridge.io/push.page/vendor_detail?shop_id=1010834&menu_id=803307847&product_name=%EB%B6%88%EA%B3%A0%EA%B8%B0%EB%82%99%EC%A7%80%EC%A3%BD+%28%EB%B6%88%EB%82%99%EC%A3%BD%29&ref=web&https_deeplink=true",
+        "ddangyo": "https://fdofd.ddangyo.com/gateway2.html?menuUrl=/otc/sh/SH010M01.xml&patsto_no=1279791&service_type=0&gb=RE010S01&menu_id=30000039&ord_tp_cd=01",
+        "mukkebi": "https://app.mukkebi.com/store/147750/menu/286551667",
+        "coupang": "https://web.coupangeats.com/share?storeId=786031&dishId=86579720&key=a1f75835-a0f1-458e-b256-7526af9183fa"
+      }
+    },
+    "ddangyo-1279791-30000068": {
+      "name": "본죽오징어젓갈(130g)",
+      "links": {
+        "yogiyo": "https://yogiyo.airbridge.io/push.page/vendor_detail?shop_id=1010834&menu_id=803306933&product_name=%EB%B3%B8%EC%A3%BD%EC%98%A4%EC%A7%95%EC%96%B4%EC%A0%93%EA%B0%88%EF%BC%88130g%EF%BC%89&ref=web&https_deeplink=true",
+        "ddangyo": "https://fdofd.ddangyo.com/gateway2.html?menuUrl=/otc/sh/SH010M01.xml&patsto_no=1279791&service_type=0&gb=RE010S01&menu_id=30000068&ord_tp_cd=01",
+        "coupang": "https://web.coupangeats.com/share?storeId=786031&dishId=86579640&key=5b38aa63-42ae-4f5c-a58b-c19ac1e71729"
+      }
+    },
+    "ddangyo-1279791-30000069": {
+      "name": "본죽낙지젓갈(130g)",
+      "links": {
+        "yogiyo": "https://yogiyo.airbridge.io/push.page/vendor_detail?shop_id=1010834&menu_id=803306019&product_name=%EB%B3%B8%EC%A3%BD%EB%82%99%EC%A7%80%EC%A0%93%EA%B0%88%EF%BC%88130g%EF%BC%89&ref=web&https_deeplink=true",
+        "ddangyo": "https://fdofd.ddangyo.com/gateway2.html?menuUrl=/otc/sh/SH010M01.xml&patsto_no=1279791&service_type=0&gb=RE010S01&menu_id=30000069&ord_tp_cd=01",
+        "coupang": "https://web.coupangeats.com/share?storeId=786031&dishId=86579641&key=d2927061-3b31-4869-b840-db07a042d4b9"
+      }
+    },
+    "coupang-786031-4": {
+      "name": "[NEW] 본죽팥칼국수",
+      "links": {
+        "yogiyo": "https://yogiyo.airbridge.io/push.page/vendor_detail?shop_id=1010834&menu_id=2472487121&product_name=%EB%B3%B8%EC%A3%BD%ED%8C%A5%EC%B9%BC%EA%B5%AD%EC%88%98&ref=web&https_deeplink=true",
+        "mukkebi": "https://app.mukkebi.com/store/147750/menu/286551689",
+        "coupang": "https://web.coupangeats.com/share?storeId=786031&dishId=124073714&key=b5c27923-8abf-46d5-9cba-957cec0ff30b"
+      }
+    },
+    "ddangyo-1279791-30000093": {
+      "name": "[NEW] 열무칼비빔면",
+      "links": {
+        "ddangyo": "https://fdofd.ddangyo.com/gateway2.html?menuUrl=/otc/sh/SH010M01.xml&patsto_no=1279791&service_type=0&gb=RE010S01&menu_id=30000093&ord_tp_cd=01"
+      }
+    },
+    "ddangyo-1279791-30000092": {
+      "name": "[NEW] 열무돈불백비빔밥",
+      "links": {
+        "ddangyo": "https://fdofd.ddangyo.com/gateway2.html?menuUrl=/otc/sh/SH010M01.xml&patsto_no=1279791&service_type=0&gb=RE010S01&menu_id=30000092&ord_tp_cd=01"
+      }
+    },
+    "ddangyo-1279791-30000084": {
+      "name": "베이비본죽 한우참깨애호박죽 (후기 이유식)",
+      "links": {
+        "ddangyo": "https://fdofd.ddangyo.com/gateway2.html?menuUrl=/otc/sh/SH010M01.xml&patsto_no=1279791&service_type=0&gb=RE010S01&menu_id=30000084&ord_tp_cd=01"
+      }
+    },
+    "ddangyo-1279791-30000085": {
+      "name": "베이비본죽 한우야채진밥 (완료기 이유식)",
+      "links": {
+        "ddangyo": "https://fdofd.ddangyo.com/gateway2.html?menuUrl=/otc/sh/SH010M01.xml&patsto_no=1279791&service_type=0&gb=RE010S01&menu_id=30000085&ord_tp_cd=01"
+      }
+    },
+    "ddangyo-1279791-30000067": {
+      "name": "본비트동치미(1kg)",
+      "links": {
+        "ddangyo": "https://fdofd.ddangyo.com/gateway2.html?menuUrl=/otc/sh/SH010M01.xml&patsto_no=1279791&service_type=0&gb=RE010S01&menu_id=30000067&ord_tp_cd=01"
+      }
+    },
+    "coupang-verified-786031-120205503": {
+      "name": "[아침추천] 쇠고기야채죽",
+      "links": {
+        "coupang": "https://web.coupangeats.com/share?storeId=786031&dishId=120205503&key=43b27496-4a08-4185-a565-f2ece4387bf2"
+      }
+    },
+    "coupang-verified-786031-120205504": {
+      "name": "[아침추천] 전복죽",
+      "links": {
+        "coupang": "https://web.coupangeats.com/share?storeId=786031&dishId=120205504&key=c64a3bb9-ef7a-4a06-9ab4-2c30d209cdb3"
+      }
+    },
+    "coupang-verified-786031-120205505": {
+      "name": "[아침추천] 낙지김치죽",
+      "links": {
+        "coupang": "https://web.coupangeats.com/share?storeId=786031&dishId=120205505&key=74286c90-4cb1-485e-8853-f09c5f1b219f"
+      }
+    },
+    "coupang-verified-786031-120205506": {
+      "name": "[아침추천] 단호박죽",
+      "links": {
+        "coupang": "https://web.coupangeats.com/share?storeId=786031&dishId=120205506&key=5f278fd6-8f64-4608-a3ac-9e97d9d6c4d9"
+      }
+    },
+    "coupang-verified-786031-120205507": {
+      "name": "[아침추천] 흰죽",
+      "links": {
+        "coupang": "https://web.coupangeats.com/share?storeId=786031&dishId=120205507&key=3da08ee9-72f8-4d9c-9aec-da47b29080e4"
+      }
+    },
+    "coupang-verified-786031-130062174": {
+      "name": "[NEW] 황태김치해장죽",
+      "links": {
+        "coupang": "https://web.coupangeats.com/share?storeId=786031&dishId=130062174&key=9c8b0abf-cef1-4446-a3a0-8c63c2dffbe6"
+      }
+    },
+    "coupang-786031-36": {
+      "name": "트러플전복죽 (특) (전복2배)",
+      "links": {
+        "coupang": "https://web.coupangeats.com/share?storeId=786031&dishId=86579652&key=5c74308a-8e7a-4c2d-a79a-f592b99ea437"
+      }
+    },
+    "coupang-verified-786031-86579726": {
+      "name": "푸팟퐁커리게살쮺(본죽 반반죽)(카레)",
+      "links": {
+        "coupang": "https://web.coupangeats.com/share?storeId=786031&dishId=86579726&key=7f770619-42a4-455d-8961-c503412fb707"
+      }
+    },
+    "coupang-verified-786031-115959742": {
+      "name": "호두정과(30g)",
+      "links": {
+        "coupang": "https://web.coupangeats.com/share?storeId=786031&dishId=115959742&key=7401d263-5c13-4928-b412-acc7a3b83ce0"
+      }
+    },
+    "coupang-verified-786031-86579708": {
+      "name": "단호박식혜(238ml)",
+      "links": {
+        "coupang": "https://web.coupangeats.com/share?storeId=786031&dishId=86579708&key=911ea81e-0cff-46e9-8939-b1d84708d5ea"
+      }
+    },
+    "coupang-verified-786031-86579709": {
+      "name": "우리 땅, 청매실(100ml)",
+      "links": {
+        "coupang": "https://web.coupangeats.com/share?storeId=786031&dishId=86579709&key=e2df4902-8e14-4f0c-8859-1a3d8b08fd9d"
+      }
+    },
+    "coupang-verified-786031-86579710": {
+      "name": "양배추사과즙(100ml)",
+      "links": {
+        "coupang": "https://web.coupangeats.com/share?storeId=786031&dishId=86579710&key=63c4ae5c-8db4-40e4-ac80-643fc809c729"
+      }
+    },
+    "coupang-verified-786031-86579711": {
+      "name": "진짜배즙(100ml)",
+      "links": {
+        "coupang": "https://web.coupangeats.com/share?storeId=786031&dishId=86579711&key=f31a531c-1d2c-46bb-932f-6f77d05585bb"
+      }
+    },
+    "coupang-verified-786031-86579712": {
+      "name": "본매실골드(500ml)",
+      "links": {
+        "coupang": "https://web.coupangeats.com/share?storeId=786031&dishId=86579712&key=36a44646-d561-411b-8bc3-2107ab58ae12"
+      }
+    },
+    "coupang-verified-786031-86579713": {
+      "name": "뽀로로 홍삼쏙쏙 (100ml)",
+      "links": {
+        "coupang": "https://web.coupangeats.com/share?storeId=786031&dishId=86579713&key=7744d410-bb9a-49e4-9c88-0575b6d2d569"
+      }
+    },
+    "coupang-verified-786031-86579692": {
+      "name": "[이유식] 베이비본죽 한우참깨애호박죽(후기)",
+      "links": {
+        "coupang": "https://web.coupangeats.com/share?storeId=786031&dishId=86579692&key=992eb766-0b8e-4b28-af92-80bcb811059a"
+      }
+    },
+    "coupang-verified-786031-86579693": {
+      "name": "[이유식] 베이비본죽 한우야채진밥(완료기)",
+      "links": {
+        "coupang": "https://web.coupangeats.com/share?storeId=786031&dishId=86579693&key=3e1dc606-5598-4fbf-bfc7-2bc7797a6d71"
+      }
+    }
+  },
+  "yogiyoStoreUrl": "https://ws.yogiyo.co.kr/mhyg8c",
+  "coupangStoreUrl": "https://web.coupangeats.com/share?storeId=786031&dishId&key=34e06c83-57dc-4a4b-995c-4f4ca690eead",
+  "ddangyoStoreUrl": "https://fdofd.ddangyo.com/gateway1.html?rjs5z3f",
+  "mukkebiStoreUrl": "http://mukkebi.com/shop.php?data=147750",
+  "coupangExtraMenuIds": [
+    "coupang-verified-786031-120205503",
+    "coupang-verified-786031-120205504",
+    "coupang-verified-786031-120205505",
+    "coupang-verified-786031-120205506",
+    "coupang-verified-786031-120205507",
+    "coupang-verified-786031-130062174",
+    "coupang-verified-786031-86579726",
+    "coupang-verified-786031-115959742",
+    "coupang-verified-786031-86579708",
+    "coupang-verified-786031-86579709",
+    "coupang-verified-786031-86579710",
+    "coupang-verified-786031-86579711",
+    "coupang-verified-786031-86579712",
+    "coupang-verified-786031-86579713",
+    "coupang-verified-786031-86579692",
+    "coupang-verified-786031-86579693"
+  ]
+}

@@ -3,7 +3,7 @@ import fs from 'node:fs';
 import vm from 'node:vm';
 
 const app = fs.readFileSync(new URL('./app.js', import.meta.url), 'utf8');
-const source = fs.readFileSync(new URL('./baemin-menu-order-links.js', import.meta.url), 'utf8');
+const source = fs.readFileSync(new URL('./baemin-menu-order-links.js', import.meta.url), 'utf8').replace(/\r\n/g, '\n');
 const intents = app.slice(app.indexOf('const ANDROID_ROUTE_PACKAGES'), app.indexOf('async function launchMobileRoute'));
 const context = vm.createContext({
   window: {}, URL, URLSearchParams, location: {href: 'https://daedongmap.com/'},
