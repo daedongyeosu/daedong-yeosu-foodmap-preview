@@ -28,10 +28,12 @@ for (const image of ['', '/fixture.webp']) {
     storeById: () => store,
     menuCache: new Set([store.id]),
     photoResolver: {resolve: () => ({src: image})},
+    SHOW_MENU_PRICE_COMPARISON: Boolean(image),
     escapeMenuHtml: String
   };
   vm.runInNewContext(`${renderMenu}\nensureMenuEntryButton()`, context);
   assert.equal(target.html.includes('<img '), Boolean(image));
+  assert.equal(target.html.includes('주문앱 가격 비교'), Boolean(image));
 }
 assert.match(styles, /^\.store-menu-preview-entry\s*{[^}]*grid-template-columns: auto minmax\(0, 1fr\) auto;/s);
 assert.match(styles, /\.store-menu-preview-entry span\s*{[^}]*grid-area: 1 \/ 2;/s);
