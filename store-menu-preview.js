@@ -579,10 +579,30 @@
     return resolveStoreChannels(store) || {primaryOrder: {}, externalOrder: {}};
   }
 
-  function primaryOrderMarkup(store, menuLinks, excludeComparisonApps = false) {
+  function rehearsalView() {
+    if (typeof window === 'undefined' ||
+        !['preview.daedongmap.com', '127.0.0.1', 'localhost'].includes(window.location?.hostname)) return false;
+    return new URLSearchParams(window.location.search).get('food-rehearsal') === '1';
+  }
+
+  function rehearsalDirectOrder(store, item) {
+    if (!rehearsalView() || ![
+      '7bc7239e6b509c44', '84c118675c0caa4c', 'd86586aaef8454c9',
+      '04910f606ba038a6', '7697e395ee4399f2', 'f7385d8006310630'
+    ].includes(store?.id)) return null;
+    const url = new URL('http://127.0.0.1:9055/');
+    url.searchParams.set('store', store.id);
+    if (item?.name) url.searchParams.set('menuName', item.name);
+    return {url: url.href, directOrderVerified: true};
+  }
+
+  function primaryOrderMarkup(store, menuLinks, excludeComparisonApps = false, selectedItem = null) {
     const channels = orderChannels(store);
+    const rehearsal = rehearsalDirectOrder(store, selectedItem);
     const definitions = [
-      ['direct', channels.primaryOrder?.directOrder, '가게바로주문 결제하기', '가게가 등록한 주문 페이지로 이동'],
+      ['direct', rehearsal || channels.primaryOrder?.directOrder,
+        rehearsal ? '가게바로주문 · 시연' : '가게바로주문 결제하기',
+        rehearsal ? '여기서저기로 시연 주문' : '가게가 등록한 주문 페이지로 이동'],
       ['brand', channels.primaryOrder?.brandApp, '브랜드앱', '브랜드 공식 앱으로 이동'],
       ['mukkebi', channels.primaryOrder?.mukkebi, '먹깨비', '먹깨비로 주문'],
       ['ddangyo', channels.primaryOrder?.ddangyo, '땡겨요', '땡겨요로 주문'],
@@ -742,8 +762,9 @@
 
   function stickyOrderMarkup(store) {
     const channels = orderChannels(store);
+    const rehearsal = rehearsalDirectOrder(store);
     const primaryDefinitions = [
-      ['direct', channels.primaryOrder?.directOrder, '가게바로주문'],
+      ['direct', rehearsal || channels.primaryOrder?.directOrder, rehearsal ? '가게바로주문 · 시연' : '가게바로주문'],
       ['brand', channels.primaryOrder?.brandApp, '브랜드앱'],
       ['mukkebi', channels.primaryOrder?.mukkebi, '먹깨비'],
       ['ddangyo', channels.primaryOrder?.ddangyo, '땡겨요'],
@@ -1590,7 +1611,7 @@
     const comparison = sheet.querySelector('[data-menu-price-comparison]');
     if (comparison) {
       comparison.innerHTML = menuPriceComparisonMarkup(store, null, null, true);
-      primary.innerHTML = primaryOrderMarkup(store, null, true);
+      primary.innerHTML = primaryOrderMarkup(store, null, true, item);
       secondary.replaceChildren();
       const comparisonItem = item === family && family.__variants?.length > 1 ? null : linkItem;
       const knownLinks = knownProductionMenuLinks(store, comparisonItem);
@@ -1603,14 +1624,14 @@
       });
     } else {
       const knownLinks = knownProductionMenuLinks(store, family.__variants?.length > 1 && !variant ? null : linkItem);
-      if (primary) primary.innerHTML = primaryOrderMarkup(store, knownLinks);
+      if (primary) primary.innerHTML = primaryOrderMarkup(store, knownLinks, false, item);
       if (secondary) secondary.innerHTML = otherOrderMarkup(store, knownLinks);
       if (linkItem && !(family.__variants?.length > 1 && !variant)) void loadMenuOrderLinks(store.id).then(data => {
         if (!data || selection !== menuOrderSelection || sheet.hidden || !sheet.isConnected) return;
         const links = menuLinksForStore(store, linkItem, data);
         if (Object.keys(links).every(key => knownLinks[key])) return;
         const menuLinks = {...links, ...knownLinks};
-        if (primary) primary.innerHTML = primaryOrderMarkup(store, menuLinks);
+        if (primary) primary.innerHTML = primaryOrderMarkup(store, menuLinks, false, item);
         if (secondary) {
           const wasExpanded = secondary.querySelector('[data-menu-other-toggle]')?.getAttribute('aria-expanded') === 'true';
           secondary.innerHTML = otherOrderMarkup(store, menuLinks);
@@ -1956,4 +1977,22 @@
   const menuEntryRoot = document.querySelector('#modalContent');
   if (menuEntryRoot) new MutationObserver(ensureMenuEntryButton).observe(menuEntryRoot, {childList: true, subtree: true});
   ensureMenuEntryButton();
+  if (rehearsalView()) {
+    const samples = [
+      ['.matjido-errand-home-entry-wrap','errand','심부름 예시 주문'],
+      ['.matjido-online-store-entry-wrap','market','지역마트 배송 예시 주문'],
+      ['.matjido-neighbor-entry--home','used','중고거래 배송 예시 주문']
+    ];
+    for (const [selector,service,label] of samples) {
+      const section = document.querySelector(selector);
+      if (!section) continue;
+      const link = document.createElement('a');
+      link.className = 'matjido-alley-entry';
+      link.href = 'http://127.0.0.1:9055/?service=' + service;
+      link.target = '_blank';
+      link.rel = 'noopener noreferrer';
+      link.textContent = label;
+      section.append(link);
+    }
+  }
 })();
