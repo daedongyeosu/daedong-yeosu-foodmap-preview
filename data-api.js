@@ -15,7 +15,7 @@
     'd86586aaef8454c9': 'S503551',
     '84c118675c0caa4c': 'S502719'
   });
-  const SHOW_REVIEW_ORDER_CONDITIONS = !IS_GOHEUNG && typeof location !== 'undefined' &&
+  const SHOW_REVIEW_ORDER_CONDITIONS = !IS_GOHEUNG && typeof location !== 'undefined' && typeof location.search === 'string' &&
     new URLSearchParams(location.search).get('menu-review') === '1';
   const publicDeliveryConditionRequests = new Map();
 
