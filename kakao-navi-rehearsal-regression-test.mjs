@@ -16,4 +16,5 @@ assert.match(html, /kakao-web-config\.js/);
 const code = readFileSync(new URL('./navi-rehearsal/view.js', import.meta.url), 'utf8');
 assert.match(code, /Navi\.start\(\{name: destination\.name, x: destination\.lng, y: destination\.lat/);
 assert.match(code, /coordType: 'wgs84'/);
+assert.match(code, /addEventListener\('hashchange',[\s\S]*?disabled = true;[\s\S]*?location\.reload\(\)/);
 console.log('PASS verified Kakao navigation coordinate order, SDK version, and rejected incomplete or out-of-area routes');

@@ -74,4 +74,8 @@ function mount() {
 if (typeof window !== 'undefined') {
   if (document.readyState === 'complete') mount();
   else window.addEventListener('load', mount, {once: true});
+  window.addEventListener('hashchange', () => {
+    document.querySelector('#start-navigation').disabled = true;
+    location.reload();
+  });
 }
