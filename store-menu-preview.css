@@ -1563,3 +1563,5 @@ body.store-menu-open {
   color: #126246;
   text-decoration: underline;
 }
+
+.menu-price-row-notes .kong-menu-original { display:block; white-space:normal; overflow-wrap:anywhere; color:#445860; line-height:1.35; margin:3px 0; }

@@ -244,6 +244,28 @@
   }
 
   function reviewedComparisonMenu(menu, prices) {
+    // Match both fields so a reused ID or a renamed dish survives a catalog refresh.
+    if (menu?.storeId === '6df173b638236d49' && Array.isArray(menu.items)) {
+      const retired = {
+        "yogiyo-6df173b638236d49-6": "열무비빔국수 (소면,단무지)",
+        "yogiyo-6df173b638236d49-14": "[산소 콩나물 넣은] 돼지 김치찌개",
+        "yogiyo-6df173b638236d49-15": "비빔국수(소면,단무지,국물)",
+        "yogiyo-6df173b638236d49-16": "열무 물국수(소면,깍두기)",
+        "yogiyo-6df173b638236d49-23": "[고기폭탄 300g] 진국 토종순대국밥",
+        "yogiyo-6df173b638236d49-25": "토종순대 380g + 양파지+양념순대",
+        "yogiyo-6df173b638236d49-26": "사태 수육 300g+양파지 +초장",
+        "coupang-656708-10": "[Best] 콩국수+ 떡갈비 세트",
+        "coupang-656708-11": "[Best] 냉면+떡갈비 세트",
+        "coupang-656708-12": "[Best] 쌀국수 + 떡갈비 세트",
+        "coupang-656708-13": "[Best] 콩나물국밥 + 떡갈비 세트",
+        "coupang-656708-14": "[Best] 메밀막국수 + 떡갈비 세트",
+        "coupang-656708-23": "비빔국수(소면,국물)",
+        "ddangyo-1136055-10000083": "열무비빔국수 (소면,깍두기)",
+        "coupang-656708-17": "[산소 콩나물] 돼지 김치찌개"
+      };
+      const current = menu.items.filter(item => retired[item.id] !== item.name);
+      if (current.length !== menu.items.length) menu = {...menu, items: current};
+    }
     const review = prices?.comparisonMenu;
     if (!review || menu?.storeId !== prices.storeId || !Array.isArray(menu.items)) return menu;
     const originals = new Map(menu.items.map(item => [item.id, item]));
@@ -258,6 +280,9 @@
       item.__sourceIds = [row.id, ...sources.map(alias => alias.id)];
       for (const id of item.__sourceIds) merged.add(id);
       if (!item.image) item.image = sources.map(alias => originals.get(alias.id).image).find(Boolean) || '';
+      if (menu.storeId === '6df173b638236d49' && /^store-menu-content\/6df173b638236d49\/[a-z0-9-]+\.jpg$/.test(row.photo || '')) {
+        item.image = row.photo;
+      }
       if (row.note) item.description = [row.note, item.description].filter(Boolean).join(' · ');
       items.push(item);
     }
@@ -759,8 +784,12 @@
         ${lines.map(line => `<span title="${escapeMenuHtml(line.title)}">${escapeMenuHtml(line.text)}</span>`).join('')}
       </small>` : '';
       const benefitText = benefitVisible ? `<small>${escapeMenuHtml(benefit.label)}</small>` : '';
-      const notes = conditions || benefitText
-        ? `<span class="menu-price-row-notes">${conditions}${benefitText}</span>` : '';
+      const providerName = store.id === '6df173b638236d49' && amount &&
+        prices?.catalogPrices?.[key]?.items?.[item?.id]?.providerName;
+      const appMenu = providerName && providerName !== item.name
+        ? `<small class="kong-menu-original">${escapeMenuHtml(providerName)}</small>` : '';
+      const notes = conditions || benefitText || appMenu
+        ? `<span class="menu-price-row-notes">${appMenu}${conditions}${benefitText}</span>` : '';
       const content = `
         ${appIcon ? `<span class="menu-price-row-icon">${appIcon}</span>` : ''}
         <span class="menu-price-row-label"><b>${label}</b>${notes}</span>

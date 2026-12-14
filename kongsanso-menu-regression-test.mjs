@@ -31,6 +31,89 @@ for (const app of apps) {
 }
 const complete = rows.filter(row => apps.every(app => prices.catalogPrices[app].items[row.id]));
 assert.equal(complete.length,34);
+assert.equal(rows.length,91);
+const photos = rows.filter(row => row.photo);
+assert.equal(photos.length,31);
+assert.equal(new Set(photos.map(row => row.photo)).size,photos.length);
+for (const {id:key,photo} of photos) {
+  assert.equal(result.items.find(item=>item.id===key).image,photo);
+  assert.ok(photo.startsWith('store-menu-content/'+id+'/'));
+  assert.ok(fs.statSync(photo).size>1000);
+}
+for (const row of rows) {
+  assert.ok(apps.some(key => prices.catalogPrices[key].items[row.id]?.providerName));
+}
+const removed = [
+  {
+    "id": "yogiyo-6df173b638236d49-6",
+    "name": "열무비빔국수 (소면,단무지)"
+  },
+  {
+    "id": "yogiyo-6df173b638236d49-14",
+    "name": "[산소 콩나물 넣은] 돼지 김치찌개"
+  },
+  {
+    "id": "yogiyo-6df173b638236d49-15",
+    "name": "비빔국수(소면,단무지,국물)"
+  },
+  {
+    "id": "yogiyo-6df173b638236d49-16",
+    "name": "열무 물국수(소면,깍두기)"
+  },
+  {
+    "id": "yogiyo-6df173b638236d49-23",
+    "name": "[고기폭탄 300g] 진국 토종순대국밥"
+  },
+  {
+    "id": "yogiyo-6df173b638236d49-25",
+    "name": "토종순대 380g + 양파지+양념순대"
+  },
+  {
+    "id": "yogiyo-6df173b638236d49-26",
+    "name": "사태 수육 300g+양파지 +초장"
+  },
+  {
+    "id": "coupang-656708-10",
+    "name": "[Best] 콩국수+ 떡갈비 세트"
+  },
+  {
+    "id": "coupang-656708-11",
+    "name": "[Best] 냉면+떡갈비 세트"
+  },
+  {
+    "id": "coupang-656708-12",
+    "name": "[Best] 쌀국수 + 떡갈비 세트"
+  },
+  {
+    "id": "coupang-656708-13",
+    "name": "[Best] 콩나물국밥 + 떡갈비 세트"
+  },
+  {
+    "id": "coupang-656708-14",
+    "name": "[Best] 메밀막국수 + 떡갈비 세트"
+  },
+  {
+    "id": "coupang-656708-23",
+    "name": "비빔국수(소면,국물)"
+  },
+  {
+    "id": "ddangyo-1136055-10000083",
+    "name": "열무비빔국수 (소면,깍두기)"
+  },
+  {
+    "id": "coupang-656708-17",
+    "name": "[산소 콩나물] 돼지 김치찌개"
+  }
+];
+const renamed = {...removed[0], name:'새로운 구성'};
+for (const payload of [prices, null]) {
+  const sample = {...menu,items:[...menu.items,...removed,renamed]};
+  const visible = project(sample,payload).items;
+  assert.equal(visible.some(item=>removed.some(r=>item.id===r.id && item.name===r.name)),false);
+  assert.ok(visible.includes(renamed));
+  const other = {...sample,storeId:'other'};
+  assert.equal(project(other,payload),other);
+}
 console.log('Verified KongSansO menus',rows.length,complete.length);
 const alternate = read('data/delivery-store-order-conditions/c.json').stores.cfde2617224f33a0;
 assert.equal(prices.catalogPrices.mukkebi.verifiedAlternateUrl, alternate.mukkebi.storeUrl);
