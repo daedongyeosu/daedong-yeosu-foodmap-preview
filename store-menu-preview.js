@@ -23,7 +23,7 @@
   const menuPriceRequests = new Map();
   let activeMenuCardPrices = null;
   const MENU_ORDER_LINK_ROOT = 'data/menu-order-links/';
-  const MENU_ORDER_LINK_VERSION = 'menu-delta-20261214-1';
+  const MENU_ORDER_LINK_VERSION = 'kong-age-20261214-4';
   const MENU_ORDER_LINK_HOSTS = {
     baemin: ['www.baemin.com', 's.baemin.com'],
     coupang: ['web.coupangeats.com'],
@@ -243,12 +243,66 @@
     `);
   }
 
+  function reviewedComparisonMenu(menu, prices) {
+    // Match both fields so a reused ID or a renamed dish survives a catalog refresh.
+    if (menu?.storeId === '6df173b638236d49' && Array.isArray(menu.items)) {
+      const retired = {
+        "yogiyo-6df173b638236d49-6": "열무비빔국수 (소면,단무지)",
+        "yogiyo-6df173b638236d49-14": "[산소 콩나물 넣은] 돼지 김치찌개",
+        "yogiyo-6df173b638236d49-15": "비빔국수(소면,단무지,국물)",
+        "yogiyo-6df173b638236d49-16": "열무 물국수(소면,깍두기)",
+        "yogiyo-6df173b638236d49-23": "[고기폭탄 300g] 진국 토종순대국밥",
+        "yogiyo-6df173b638236d49-25": "토종순대 380g + 양파지+양념순대",
+        "yogiyo-6df173b638236d49-26": "사태 수육 300g+양파지 +초장",
+        "coupang-656708-10": "[Best] 콩국수+ 떡갈비 세트",
+        "coupang-656708-11": "[Best] 냉면+떡갈비 세트",
+        "coupang-656708-12": "[Best] 쌀국수 + 떡갈비 세트",
+        "coupang-656708-13": "[Best] 콩나물국밥 + 떡갈비 세트",
+        "coupang-656708-14": "[Best] 메밀막국수 + 떡갈비 세트",
+        "coupang-656708-23": "비빔국수(소면,국물)",
+        "ddangyo-1136055-10000083": "열무비빔국수 (소면,깍두기)",
+        "coupang-656708-17": "[산소 콩나물] 돼지 김치찌개"
+      };
+      const current = menu.items.filter(item => retired[item.id] !== item.name);
+      if (current.length !== menu.items.length) menu = {...menu, items: current};
+    }
+    const review = prices?.comparisonMenu;
+    if (!review || menu?.storeId !== prices.storeId || !Array.isArray(menu.items)) return menu;
+    const originals = new Map(menu.items.map(item => [item.id, item]));
+    const merged = new Set();
+    const items = [];
+    for (const row of review.rows) {
+      const original = originals.get(row.id);
+      if (original && original.name !== (row.originalName || row.name)) continue;
+      if (!original && !row.added) continue;
+      const item = original ? {...original} : {id: row.id, name: row.name, category: row.category, image: ''};
+      if (row.originalName) item.name = row.name;
+      item.__providerNames = Object.values(prices.catalogPrices || {})
+        .map(catalog => catalog.items?.[row.id]?.providerName).filter(Boolean).join(' ');
+      const sources = (row.aliases || []).filter(alias => originals.get(alias.id)?.name === alias.name);
+      item.__sourceIds = [row.id, ...sources.map(alias => alias.id)];
+      for (const id of item.__sourceIds) merged.add(id);
+      if (!item.image) item.image = sources.map(alias => originals.get(alias.id).image).find(Boolean) || '';
+      if (menu.storeId === '6df173b638236d49' && /^store-menu-content\/6df173b638236d49\/[a-z0-9-]+\.jpg$/.test(row.photo || '')) {
+        item.image = row.photo;
+      }
+      if (row.note) item.description = [row.note, item.description].filter(Boolean).join(' · ');
+      items.push(item);
+    }
+    for (const item of menu.items) {
+      if (!merged.has(item.id) && review.nonFood[item.id] !== item.name &&
+          review.optionParents?.[item.id] !== item.name) items.push(item);
+    }
+    return {...menu, items};
+  }
+
   async function loadMenu(storeId) {
     if (menuCache.has(storeId)) return menuCache.get(storeId);
     if (menuPending.has(storeId)) return menuPending.get(storeId);
     void loadMenuOrderLinks(storeId);
-    const pending = window.daedongDataApi.menu(storeId).then(menu => {
-      const safeMenu = menuWithoutQuarantinedImages(menu);
+    const comparison = storeId === '6df173b638236d49' ? loadMenuPriceComparison(storeId) : null;
+    const pending = window.daedongDataApi.menu(storeId).then(async menu => {
+      const safeMenu = menuWithoutQuarantinedImages(reviewedComparisonMenu(menu, await comparison));
       menuCache.set(storeId, safeMenu);
       return safeMenu;
     }).finally(() => menuPending.delete(storeId));
@@ -408,8 +462,12 @@
     if (data.coupangStoreUrl && (!android || data.coupangStoreUrl !== channelUrl(channels.externalOrder?.coupangEats))) {
       delete links.coupang;
     }
-    if (data.mukkebiStoreUrl && links.mukkebi &&
-        data.mukkebiStoreUrl.replace(/^http:/i, 'https:') !== channelUrl(channels.primaryOrder?.mukkebi).replace(/^http:/i, 'https:')) {
+    const mukkebiUrl = channelUrl(channels.primaryOrder?.mukkebi).replace(/^http:/i, 'https:');
+    const kongAlternate = data.storeId === '6df173b638236d49' &&
+      data.mukkebiStoreUrl === 'https://bit.ly/4metw3L' && mukkebiUrl === 'https://mukkebi.com/shop.php?data=96830' &&
+      /^https:\/\/app\.mukkebi\.com\/store\/96830\/menu\/\d+$/.test(links.mukkebi || '');
+    if (data.mukkebiStoreUrl && links.mukkebi && !kongAlternate &&
+        data.mukkebiStoreUrl.replace(/^http:/i, 'https:') !== mukkebiUrl) {
       delete links.mukkebi;
     }
     return links;
@@ -661,7 +719,9 @@
     const amount = formattedMenuAppPrice(prices, key, link);
     if (amount) return {amount, checked: priceCheckedLabel(prices?.priceCheckedAt?.[key]?.[link] || prices?.checkedAt?.[key])};
     const catalog = prices?.catalogPrices?.[key];
-    if (!item || !catalog || catalog.storeUrl !== channelUrl(channel)) return {};
+    const routeUrl = channelUrl(channel);
+    if (!item || !catalog || !routeUrl ||
+        (catalog.storeUrl !== routeUrl && catalog.verifiedAlternateUrl !== routeUrl)) return {};
     const entries = (item.__sourceIds || [item.id]).map(id => catalog.items?.[id]).filter(entry => entry?.name === item.name)
       .map(entry => ({amount: formatMenuAppAmount(entry.amount),
         checkedAt: entry.checkedAt})).filter(entry => entry.amount);
@@ -710,7 +770,17 @@
       const benefit = prices?.benefits?.[key];
       const benefitVisible = benefit && (!benefit.startsAt || benefit.startsAt <= today) &&
         (!benefit.endsAt || today <= benefit.endsAt);
-      const target = loading ? '주문 경로 확인 중' : detail ? '메뉴 상세로 이동' : href ? '가게에서 메뉴 선택' : '주문 경로 없음';
+      const drinkChoice = store.id === '6df173b638236d49' && key === 'ddangyo' && detail &&
+        ['코카콜라', '스프라이트', '환타 파인맛'].includes(item?.name);
+      const webMenu = key === 'mukkebi' && store.id === '6df173b638236d49' && detail;
+      const ageCheck = store.id === '6df173b638236d49' && key === 'baemin' && detail &&
+        prices?.catalogPrices?.baemin?.items?.[item?.id]?.ageCheck;
+      const target = loading ? '주문 경로 확인 중' : ageCheck ? '연령 확인 필요' :
+        webMenu ? '웹 로그인 후 확인' :
+        drinkChoice ? '음료수에서 맛 선택' :
+        store.id === '6df173b638236d49' && key === 'baemin' && detail && item?.name === '공기밥 2개 추가'
+          ? '공기밥 2그릇 선택' :
+        detail ? '메뉴 상세로 이동' : href ? '가게에서 메뉴 선택' : '주문 경로 없음';
       const appAssets = {baemin: 'baemin.jpg', coupang: 'coupang-eats.jpg', yogiyo: 'yogiyo.jpg'};
       const appIcon = channelIcon(key, channel) || (appAssets[key] ? `<img src="assets/${appAssets[key]}" alt="">` : '');
       const publicApp = key === 'mukkebi' || key === 'ddangyo';
@@ -721,15 +791,24 @@
         ${lines.map(line => `<span title="${escapeMenuHtml(line.title)}">${escapeMenuHtml(line.text)}</span>`).join('')}
       </small>` : '';
       const benefitText = benefitVisible ? `<small>${escapeMenuHtml(benefit.label)}</small>` : '';
-      const notes = conditions || benefitText
-        ? `<span class="menu-price-row-notes">${conditions}${benefitText}</span>` : '';
+      const providerItem = store.id === '6df173b638236d49' && amount &&
+        prices?.catalogPrices?.[key]?.items?.[item?.id];
+      const providerName = providerItem?.providerName;
+      const providerPhoto = /^store-menu-content\/6df173b638236d49\/[a-f0-9]{20}\.jpg$/.test(providerItem?.photo || '')
+        ? `<img class="kong-provider-photo" src="${escapeMenuHtml(providerItem.photo)}" alt="" width="48" height="40">` : '';
+      const appMenu = providerName && providerName !== item.name
+        ? `<small class="kong-menu-original">${escapeMenuHtml(providerName)}</small>` : '';
+      const notes = conditions || benefitText || appMenu
+        ? `<span class="menu-price-row-notes">${appMenu}${conditions}${benefitText}</span>` : '';
       const content = `
         ${appIcon ? `<span class="menu-price-row-icon">${appIcon}</span>` : ''}
-        <span class="menu-price-row-label"><b>${label}</b>${notes}</span>
-        <span class="menu-price-row-amount"><strong>${price}</strong><small>${target}</small>${checked ? `<small>${checked}</small>` : ''}</span>`;
+        <span class="menu-price-row-label">${providerPhoto}<b>${label}</b>${notes}</span>
+        <span class="menu-price-row-amount"><strong>${price}</strong><small>${target}</small>${checked ? `<small>${store.id === '6df173b638236d49' ? '가격 ' : ''}${checked}</small>` : ''}</span>`;
       if (!href) return `<div class="${className}">${content}</div>`;
       const orderAttribute = publicApp ? 'data-menu-order' : 'data-menu-external-key';
-      return `<a class="${className}" data-menu-price-app="${key}" ${orderAttribute}="${key}" href="${escapeMenuHtml(href)}" target="_blank" rel="noopener">${content}</a>`;
+      const row = `<a class="${className}" data-menu-price-app="${key}" ${orderAttribute}="${key}" href="${escapeMenuHtml(href)}" target="_blank" rel="noopener">${content}</a>`;
+      if (!webMenu) return row;
+      return `<div>${row}<a class="kong-store-route" data-menu-order="mukkebi" target="_blank" rel="noopener" href="${escapeMenuHtml(channelUrl(channel))}">먹깨비 가게에서 직접 선택 ›</a></div>`;
     }).join('');
   }
 
@@ -833,6 +912,11 @@
     `;
   }
 
+  function allMenuPricesVisible(item) {
+    const prices = activeMenuCardPrices?.items.get(String(item.id));
+    return Object.keys(MENU_PRICE_APP_LABELS).every(key => Boolean(prices?.[key]?.amount));
+  }
+
   function menuCardPriceRows(menuId) {
     const prices = activeMenuCardPrices?.items.get(menuId);
     return Object.entries(MENU_PRICE_APP_LABELS).map(([key, label]) => {
@@ -867,6 +951,14 @@
         }
       }
       activeMenuCardPrices = {items, channels};
+      if (store.id === '6df173b638236d49') {
+        const complete = menu.items.filter(item => allMenuPricesVisible(item)).length;
+        const toggle = preview.querySelector('[data-menu-compare-all]');
+        if (toggle && complete) {
+          toggle.textContent = `5개 앱 가격 비교 · ${complete}`;
+          toggle.hidden = false;
+        }
+      }
       for (const list of preview.querySelectorAll('[data-menu-card-prices]')) {
         list.innerHTML = menuCardPriceRows(list.dataset.menuCardPrices);
       }
@@ -1294,6 +1386,8 @@
             </div>
             <nav aria-label="메뉴 분류">
               ${menu.categories.map((category, index) => `
+                ${index === 1 && store.id === '6df173b638236d49' && SHOW_MENU_PRICE_COMPARISON
+                  ? '<button type="button" data-menu-category="5개 앱 가격 비교" data-menu-compare-all hidden>5개 앱 가격 비교</button>' : ''}
                 <button type="button" data-menu-category="${escapeMenuHtml(category)}" class="${index === 0 ? 'active' : ''}">
                   ${escapeMenuHtml(category)}
                 </button>
@@ -1602,7 +1696,7 @@
         image.hidden = true;
       }
     }
-    if (category) category.textContent = item.category;
+    if (category) category.textContent = activeStore?.id === '6df173b638236d49' ? '콩산소 · 문수동' : item.category;
     if (name) name.textContent = item.name;
     const store = activeStore;
     const selection = ++menuOrderSelection;
@@ -1748,8 +1842,14 @@
       ? '전체'
       : root.querySelector('[data-menu-category].active')?.dataset.menuCategory || '전체';
     const matchingItems = activeMenu.items.filter(item => {
-      const matchesCategory = category === '전체' || String(item.category || '') === category;
+      const matchesCategory = category === '전체' || String(item.category || '') === category ||
+        (activeStore?.id === '6df173b638236d49' && category === '5개 앱 가격 비교' && allMenuPricesVisible(item));
       const searchText = `${item.name || ''} ${item.description || ''} ${item.category || ''} ${item.__searchText || ''}`.toLocaleLowerCase('ko-KR');
+      if (matchesCategory && query && item.__providerNames && activeStore?.id === '6df173b638236d49') {
+        const compact = value => value.normalize('NFKC').toLowerCase().replace(/[^가-힣a-z0-9]/g, '');
+        const needle = compact(query);
+        if (needle && [item.name, item.__providerNames].some(value => compact(value).includes(needle))) return true;
+      }
       return matchesCategory && (!query || searchText.includes(query));
     });
     const visible = matchingItems.length;
@@ -1757,7 +1857,7 @@
     const count = root.querySelector('[data-menu-result-count]');
     if (count) count.textContent = String(visible);
     const label = root.querySelector('[data-menu-result-label]');
-    if (label) label.textContent = rawQuery ? '검색 결과' : '전체 메뉴';
+    if (label) label.textContent = rawQuery ? '검색 결과' : category === '5개 앱 가격 비교' ? category : '전체 메뉴';
     const clear = root.querySelector('[data-menu-search-clear]');
     if (clear) clear.hidden = !rawQuery;
     const empty = root.querySelector('[data-menu-no-results]');
