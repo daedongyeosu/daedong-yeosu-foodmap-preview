@@ -173,8 +173,15 @@ const optionParents = Object.entries(prices.comparisonMenu.optionParents).map(([
 assert.equal(project({...menu,items:[...menu.items,...optionParents]},prices).items.length,result.items.length);
 const all = Object.values(links.menus);
 assert.equal(all.filter(r=>Object.keys(r.links).length===5).length,32);
-assert.equal(all.reduce((sum,r)=>sum+Object.keys(r.links).length,0),274);
-assert.equal(new Set(all.flatMap(r=>Object.values(r.links))).size,271);
+assert.equal(all.reduce((sum,r)=>sum+Object.keys(r.links).length,0),278);
+assert.equal(new Set(all.flatMap(r=>Object.values(r.links))).size,275);
+const ageChecked = Object.entries(prices.catalogPrices.baemin.items).filter(([,entry])=>entry.ageCheck);
+assert.equal(ageChecked.length,4);
+const byName = {'잎새주':'1045202045','진로':'1045202049','카스':'1045184224','여수생 막걸리 750ml':'1050893987'};
+for(const [key,entry] of ageChecked) {
+  assert.equal(new URL(links.menus[key].links.baemin).searchParams.get('menuDetail_menuNo'),byName[entry.name]);
+}
+assert.ok(source.includes('연령 확인 필요'));
 const model = (await import('./menu-family-model.js')).default;
 const cards = model.project({...result,items:result.items.slice(0,-1)}, {store:{id,name:'콩산소'}}).items;
 assert.equal(cards.length,87);
@@ -193,7 +200,7 @@ for (const card of cards) {
     assert.equal(actual,entry?entry.amount.toLocaleString('ko-KR')+'원':undefined,card.name+' '+app);
     if(!entry) continue;
     if (!expected[app]) {
-      assert.ok(['baemin','coupang'].includes(app) && /잎새주|진로|카스|참이슬|막걸리|모주/.test(card.name));
+      assert.ok(app==='coupang' && /잎새주|진로|카스|참이슬|막걸리|모주/.test(card.name));
     }
     if(entry.photo) assert.ok(fs.statSync(entry.photo).size>1000);
     assert.equal(selected[app],expected[app],card.name+' '+app);

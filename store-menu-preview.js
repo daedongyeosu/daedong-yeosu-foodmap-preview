@@ -23,7 +23,7 @@
   const menuPriceRequests = new Map();
   let activeMenuCardPrices = null;
   const MENU_ORDER_LINK_ROOT = 'data/menu-order-links/';
-  const MENU_ORDER_LINK_VERSION = 'kong-join-20261214-3';
+  const MENU_ORDER_LINK_VERSION = 'kong-age-20261214-4';
   const MENU_ORDER_LINK_HOSTS = {
     baemin: ['www.baemin.com', 's.baemin.com'],
     coupang: ['web.coupangeats.com'],
@@ -773,7 +773,10 @@
       const drinkChoice = store.id === '6df173b638236d49' && key === 'ddangyo' && detail &&
         ['코카콜라', '스프라이트', '환타 파인맛'].includes(item?.name);
       const webMenu = key === 'mukkebi' && store.id === '6df173b638236d49' && detail;
-      const target = loading ? '주문 경로 확인 중' : webMenu ? '웹 로그인 후 확인' :
+      const ageCheck = store.id === '6df173b638236d49' && key === 'baemin' && detail &&
+        prices?.catalogPrices?.baemin?.items?.[item?.id]?.ageCheck;
+      const target = loading ? '주문 경로 확인 중' : ageCheck ? '연령 확인 필요' :
+        webMenu ? '웹 로그인 후 확인' :
         drinkChoice ? '음료수에서 맛 선택' :
         store.id === '6df173b638236d49' && key === 'baemin' && detail && item?.name === '공기밥 2개 추가'
           ? '공기밥 2그릇 선택' :
