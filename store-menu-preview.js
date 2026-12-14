@@ -23,7 +23,7 @@
   const menuPriceRequests = new Map();
   let activeMenuCardPrices = null;
   const MENU_ORDER_LINK_ROOT = 'data/menu-order-links/';
-  const MENU_ORDER_LINK_VERSION = 'kong-links-20261214-1';
+  const MENU_ORDER_LINK_VERSION = 'kong-join-20261214-3';
   const MENU_ORDER_LINK_HOSTS = {
     baemin: ['www.baemin.com', 's.baemin.com'],
     coupang: ['web.coupangeats.com'],
@@ -273,9 +273,12 @@
     const items = [];
     for (const row of review.rows) {
       const original = originals.get(row.id);
-      if (original && original.name !== row.name) continue;
+      if (original && original.name !== (row.originalName || row.name)) continue;
       if (!original && !row.added) continue;
       const item = original ? {...original} : {id: row.id, name: row.name, category: row.category, image: ''};
+      if (row.originalName) item.name = row.name;
+      item.__providerNames = Object.values(prices.catalogPrices || {})
+        .map(catalog => catalog.items?.[row.id]?.providerName).filter(Boolean).join(' ');
       const sources = (row.aliases || []).filter(alias => originals.get(alias.id)?.name === alias.name);
       item.__sourceIds = [row.id, ...sources.map(alias => alias.id)];
       for (const id of item.__sourceIds) merged.add(id);
@@ -287,7 +290,8 @@
       items.push(item);
     }
     for (const item of menu.items) {
-      if (!merged.has(item.id) && review.nonFood[item.id] !== item.name) items.push(item);
+      if (!merged.has(item.id) && review.nonFood[item.id] !== item.name &&
+          review.optionParents?.[item.id] !== item.name) items.push(item);
     }
     return {...menu, items};
   }
@@ -784,15 +788,18 @@
         ${lines.map(line => `<span title="${escapeMenuHtml(line.title)}">${escapeMenuHtml(line.text)}</span>`).join('')}
       </small>` : '';
       const benefitText = benefitVisible ? `<small>${escapeMenuHtml(benefit.label)}</small>` : '';
-      const providerName = store.id === '6df173b638236d49' && amount &&
-        prices?.catalogPrices?.[key]?.items?.[item?.id]?.providerName;
+      const providerItem = store.id === '6df173b638236d49' && amount &&
+        prices?.catalogPrices?.[key]?.items?.[item?.id];
+      const providerName = providerItem?.providerName;
+      const providerPhoto = /^store-menu-content\/6df173b638236d49\/[a-f0-9]{20}\.jpg$/.test(providerItem?.photo || '')
+        ? `<img class="kong-provider-photo" src="${escapeMenuHtml(providerItem.photo)}" alt="" width="48" height="40">` : '';
       const appMenu = providerName && providerName !== item.name
         ? `<small class="kong-menu-original">${escapeMenuHtml(providerName)}</small>` : '';
       const notes = conditions || benefitText || appMenu
         ? `<span class="menu-price-row-notes">${appMenu}${conditions}${benefitText}</span>` : '';
       const content = `
         ${appIcon ? `<span class="menu-price-row-icon">${appIcon}</span>` : ''}
-        <span class="menu-price-row-label"><b>${label}</b>${notes}</span>
+        <span class="menu-price-row-label">${providerPhoto}<b>${label}</b>${notes}</span>
         <span class="menu-price-row-amount"><strong>${price}</strong><small>${target}</small>${checked ? `<small>${store.id === '6df173b638236d49' ? '가격 ' : ''}${checked}</small>` : ''}</span>`;
       if (!href) return `<div class="${className}">${content}</div>`;
       const orderAttribute = publicApp ? 'data-menu-order' : 'data-menu-external-key';
@@ -1835,6 +1842,11 @@
       const matchesCategory = category === '전체' || String(item.category || '') === category ||
         (activeStore?.id === '6df173b638236d49' && category === '5개 앱 가격 비교' && allMenuPricesVisible(item));
       const searchText = `${item.name || ''} ${item.description || ''} ${item.category || ''} ${item.__searchText || ''}`.toLocaleLowerCase('ko-KR');
+      if (matchesCategory && query && item.__providerNames && activeStore?.id === '6df173b638236d49') {
+        const compact = value => value.normalize('NFKC').toLowerCase().replace(/[^가-힣a-z0-9]/g, '');
+        const needle = compact(query);
+        if (needle && [item.name, item.__providerNames].some(value => compact(value).includes(needle))) return true;
+      }
       return matchesCategory && (!query || searchText.includes(query));
     });
     const visible = matchingItems.length;

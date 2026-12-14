@@ -12,7 +12,7 @@ const source = fs.readFileSync('store-menu-preview.js', 'utf8');
 const start = source.indexOf('function reviewedComparisonMenu(');
 const end = source.indexOf('async function loadMenu(', start);
 const project = Function('return ' + source.slice(start, end))();
-const menu = {storeId: id, items: [...rows.flatMap(row => [row, ...(row.aliases || [])]),
+const menu = {storeId: id, items: [...rows.flatMap(row => [{...row,name:row.originalName || row.name}, ...(row.aliases || [])]),
   ...Object.entries(nonFood).map(([id,name]) => ({id,name})), {id:'unseen',name:'신규메뉴'}]};
 assert.equal(project(menu,null),menu);
 const result = project(menu,prices);
@@ -30,10 +30,10 @@ for (const app of apps) {
   }
 }
 const complete = rows.filter(row => apps.every(app => prices.catalogPrices[app].items[row.id]));
-assert.equal(complete.length,34);
-assert.equal(rows.length,91);
+assert.equal(complete.length,36);
+assert.equal(rows.length,87);
 const photos = rows.filter(row => row.photo);
-assert.equal(photos.length,31);
+assert.equal(photos.length,28);
 assert.equal(new Set(photos.map(row => row.photo)).size,photos.length);
 for (const {id:key,photo} of photos) {
   assert.equal(result.items.find(item=>item.id===key).image,photo);
@@ -168,4 +168,39 @@ const viaMk = url => choose({...store,primaryOrder:{...channels,mukkebi:{url}}},
 assert.ok(viaMk(conditions.mukkebi.storeUrl));
 assert.equal(viaMk(conditions.mukkebi.storeUrl),viaMk(alternate.mukkebi.storeUrl));
 assert.equal(viaMk('http://mukkebi.com/shop.php?data=96831'),undefined);
-assert.equal(apps.reduce((sum,key)=>sum+Object.keys(prices.catalogPrices[key].items).length,0),285);
+assert.equal(apps.reduce((sum,key)=>sum+Object.keys(prices.catalogPrices[key].items).length,0),284);
+const optionParents = Object.entries(prices.comparisonMenu.optionParents).map(([id,name])=>({id,name}));
+assert.equal(project({...menu,items:[...menu.items,...optionParents]},prices).items.length,result.items.length);
+const all = Object.values(links.menus);
+assert.equal(all.filter(r=>Object.keys(r.links).length===5).length,32);
+assert.equal(all.reduce((sum,r)=>sum+Object.keys(r.links).length,0),274);
+assert.equal(new Set(all.flatMap(r=>Object.values(r.links))).size,271);
+const model = (await import('./menu-family-model.js')).default;
+const cards = model.project({...result,items:result.items.slice(0,-1)}, {store:{id,name:'콩산소'}}).items;
+assert.equal(cards.length,87);
+const getPrice = Function('menuPriceFormatter','menuPriceDateFormatter','channelUrl',
+  block(source,'function formattedMenuAppPrice(', 'function knownProductionMenuLinks(')+';return menuAppPrice;')(
+  new Intl.NumberFormat('ko-KR'),new Intl.DateTimeFormat('ko-KR'),c=>c.url);
+for (const card of cards) {
+  assert.ok(card.__providerNames);
+  const expected=links.menus[card.id]?.links || {};
+  assert.equal(card.__variants.length,1);
+  const original=card.__variants[0];
+  const selected=choose(store,original,links);
+  for(const app of apps) {
+    const entry=prices.catalogPrices[app].items[card.id];
+    const actual=getPrice(prices,app,selected[app],original,channels[app]).amount;
+    assert.equal(actual,entry?entry.amount.toLocaleString('ko-KR')+'원':undefined,card.name+' '+app);
+    if(!entry) continue;
+    if (!expected[app]) {
+      assert.ok(['baemin','coupang'].includes(app) && /잎새주|진로|카스|참이슬|막걸리|모주/.test(card.name));
+    }
+    if(entry.photo) assert.ok(fs.statSync(entry.photo).size>1000);
+    assert.equal(selected[app],expected[app],card.name+' '+app);
+  }
+}
+for (const [name,app,idText] of [['감자 튀김만두 8알','mukkebi','겨자간장'],['고기 튀김왕만두 5알','mukkebi','겨자간장'],['메밀 튀김전병','baemin','2p']]) {
+  const card=cards.find(c=>c.name===name);
+  assert.ok(card && card.__providerNames.includes(idText));
+  assert.equal(Object.keys(links.menus[card.id].links).length,app==='baemin'?2:5);
+}
