@@ -62,7 +62,19 @@
     const id = String(detail.id || detail.store_id || '');
     const facts = (await loadPublicDeliveryConditions(id))[id];
     if (!facts) return detail;
-    const routes = (detail.routes || []).map(route => {
+    const reviewed = [...(detail.routes || [])];
+    // The Baemin and Yogiyo listings are the same Munsu restaurant.
+    // Preserve upstream routes, including explicitly disabled ones.
+    if (id === '6df173b638236d49') {
+      for (const [key, name] of [['baemin', '배달의민족'], ['yogiyo', '요기요']]) {
+        const url = facts[key]?.storeUrl;
+        if (!detail.nativeOverrideRoutes?.includes(key) && !reviewed.some(route => route.key === key) &&
+            /^https:\/\/(?:s\.baemin\.com|ws\.yogiyo\.co\.kr)\/[a-zA-Z0-9]+$/.test(url)) {
+          reviewed.push({key, name, enabled: true, url});
+        }
+      }
+    }
+    const routes = reviewed.map(route => {
       const value = facts[route.key];
       return route.enabled !== false && samePublicDeliveryStore(route.key, value?.storeUrl, route.url)
         ? {...route, deliveryConditions: value} : route;

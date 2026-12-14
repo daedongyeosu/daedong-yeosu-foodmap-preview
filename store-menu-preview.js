@@ -243,12 +243,37 @@
     `);
   }
 
+  function reviewedComparisonMenu(menu, prices) {
+    const review = prices?.comparisonMenu;
+    if (!review || menu?.storeId !== prices.storeId || !Array.isArray(menu.items)) return menu;
+    const originals = new Map(menu.items.map(item => [item.id, item]));
+    const merged = new Set();
+    const items = [];
+    for (const row of review.rows) {
+      const original = originals.get(row.id);
+      if (original && original.name !== row.name) continue;
+      if (!original && !row.added) continue;
+      const item = original ? {...original} : {id: row.id, name: row.name, category: row.category, image: ''};
+      const sources = (row.aliases || []).filter(alias => originals.get(alias.id)?.name === alias.name);
+      item.__sourceIds = [row.id, ...sources.map(alias => alias.id)];
+      for (const id of item.__sourceIds) merged.add(id);
+      if (!item.image) item.image = sources.map(alias => originals.get(alias.id).image).find(Boolean) || '';
+      if (row.note) item.description = [row.note, item.description].filter(Boolean).join(' · ');
+      items.push(item);
+    }
+    for (const item of menu.items) {
+      if (!merged.has(item.id) && review.nonFood[item.id] !== item.name) items.push(item);
+    }
+    return {...menu, items};
+  }
+
   async function loadMenu(storeId) {
     if (menuCache.has(storeId)) return menuCache.get(storeId);
     if (menuPending.has(storeId)) return menuPending.get(storeId);
     void loadMenuOrderLinks(storeId);
-    const pending = window.daedongDataApi.menu(storeId).then(menu => {
-      const safeMenu = menuWithoutQuarantinedImages(menu);
+    const comparison = storeId === '6df173b638236d49' ? loadMenuPriceComparison(storeId) : null;
+    const pending = window.daedongDataApi.menu(storeId).then(async menu => {
+      const safeMenu = menuWithoutQuarantinedImages(reviewedComparisonMenu(menu, await comparison));
       menuCache.set(storeId, safeMenu);
       return safeMenu;
     }).finally(() => menuPending.delete(storeId));
@@ -661,7 +686,9 @@
     const amount = formattedMenuAppPrice(prices, key, link);
     if (amount) return {amount, checked: priceCheckedLabel(prices?.priceCheckedAt?.[key]?.[link] || prices?.checkedAt?.[key])};
     const catalog = prices?.catalogPrices?.[key];
-    if (!item || !catalog || catalog.storeUrl !== channelUrl(channel)) return {};
+    const routeUrl = channelUrl(channel);
+    if (!item || !catalog || !routeUrl ||
+        (catalog.storeUrl !== routeUrl && catalog.verifiedAlternateUrl !== routeUrl)) return {};
     const entries = (item.__sourceIds || [item.id]).map(id => catalog.items?.[id]).filter(entry => entry?.name === item.name)
       .map(entry => ({amount: formatMenuAppAmount(entry.amount),
         checkedAt: entry.checkedAt})).filter(entry => entry.amount);
