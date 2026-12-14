@@ -1187,6 +1187,12 @@ function ddangyoShortCode(value) {
 function ddangyoDirectOrigin(value) {
   let url;
   try { url = new URL(String(value || '')); } catch { return ''; }
+  // Only the verified delivery menu route for the Munsu store.
+  if (url.origin === 'https://fdofd.ddangyo.com' && url.pathname === '/gateway2.html' &&
+      !url.username && !url.password && !url.hash &&
+      /^\?menuUrl=\/otc\/sh\/SH010M01\.xml&patsto_no=1136055&service_type=0&gb=RE010S01&menu_id=\d{1,12}&ord_tp_cd=01$/.test(url.search)) {
+    return url.search.slice(1);
+  }
   if (url.origin !== `https://${DDANGYO_SHORT_HOST}` || url.pathname !== '/index.html' ||
       url.username || url.password || url.hash) return '';
   const query = url.searchParams;
@@ -1288,6 +1294,10 @@ function coupangDirectStoreIntent(url, browserFallbackUrl) {
   const storeId = String(url.searchParams.get('storeId') || '');
   const rawDishId = String(url.searchParams.get('dishId') || '');
   if (!/^\d{1,12}$/.test(storeId) || (rawDishId && !/^\d{1,12}$/.test(rawDishId))) return '';
+  if (storeId === '656708' && rawDishId && url.searchParams.getAll('storeId').length === 1 &&
+      url.searchParams.getAll('dishId').length === 1 && !url.username && !url.password && !url.port) {
+    return `intent://MenuDetail?storeId=${storeId}&dishId=${rawDishId}#Intent;scheme=coupangeats;action=android.intent.action.VIEW;category=android.intent.category.BROWSABLE;package=${ANDROID_ROUTE_PACKAGES.coupang};S.browser_fallback_url=${encodeURIComponent(browserFallbackUrl)};end;`;
+  }
   const dishId = rawDishId || 'null';
   // Coupang Eats only registers the public web host for its auth callback.
   // Its store links are resolved by the web fallback into this installed-app
@@ -1352,6 +1362,9 @@ function androidPackageIntent(key, href) {
   try {
     let url = new URL(href, location.href);
     if (!['http:', 'https:'].includes(url.protocol)) return '';
+    // These verified menu URLs use the web sign-in flow, not the native store intent.
+    if (key === 'mukkebi' && url.origin === 'https://app.mukkebi.com' &&
+        /^\/store\/96830\/menu\/\d+$/.test(url.pathname)) return '';
     // The Yogiyo Android package handles the store redirect, not this short-link host.
     if (key === 'yogiyo' && url.origin === 'https://ws.yogiyo.co.kr' &&
         /^\/[a-z0-9]+$/i.test(url.pathname) && !url.username && !url.password && !url.search && !url.hash) return '';

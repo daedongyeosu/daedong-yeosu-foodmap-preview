@@ -1538,3 +1538,28 @@ body.store-menu-open {
     transition: none;
   }
 }
+
+/* KongSansO: keep the won suffix and time ranges together. */
+.store-menu-preview[data-store-id="6df173b638236d49"] .menu-price-row-conditions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 10px;
+}
+.store-menu-preview[data-store-id="6df173b638236d49"] .menu-price-row-conditions span {
+  word-break: keep-all;
+  overflow-wrap: normal;
+}
+.store-menu-preview[data-store-id="6df173b638236d49"] [data-menu-compare-all]:not(.active) {
+  color: #066449;
+  background: #e6f7ef;
+  border-color: #94d7b9;
+}
+
+.kong-store-route {
+  display: block;
+  padding: 8px 12px;
+  font-size: 13px;
+  text-align: right;
+  color: #126246;
+  text-decoration: underline;
+}
