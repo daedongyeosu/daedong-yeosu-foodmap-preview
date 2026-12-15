@@ -7,12 +7,12 @@ const js = fs.readFileSync('mukkebi-summer-event.js', 'utf8');
 
 assert.match(
   html,
-  /class="mukkebi-summer-partners"><span>여수시<\/span><strong>먹깨비<\/strong>/,
-  '기관명과 먹깨비 이름은 화면 확대 시 글자 중간이 잘리지 않도록 분리해야 합니다.',
+  /class="mukkebi-summer-partners"><span>🎄 여수맛지도가 알려드립니다!<\/span>/,
+  '연말 행사 안내 주체를 표시해야 합니다.',
 );
 assert.match(
   html,
-  /mukkebi-summer-event\.css\?v=20260807-viewport-fit-1-close-glow-removed-1-immediate-close-1-island-expo-coupon-2/,
+  /mukkebi-summer-event\.css\?v=20260807-viewport-fit-1-close-glow-removed-1-immediate-close-1-year-end-20261216/,
   '수정된 팝업 스타일이 고객 브라우저 캐시에 가려지지 않아야 합니다.',
 );
 assert.match(css, /\.mukkebi-summer-head\{[^}]*padding:76px 22px 25px/, '일반 화면에서는 닫기 버튼 전용 상단 공간을 유지해야 합니다.');

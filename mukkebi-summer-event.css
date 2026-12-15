@@ -54,3 +54,28 @@
   .mukkebi-summer-order{padding:7px 10px;font-size:15px}
   .mukkebi-summer-hide{margin-top:3px;font-size:11px}
 }
+
+/* Year-end offer: keep the close control clear of the title on narrow phones. */
+.mukkebi-summer-event{grid-template-columns:minmax(0,1fr);padding:12px}
+.mukkebi-summer-card{max-height:calc(100dvh - 24px);overscroll-behavior:contain}
+.mukkebi-summer-head{padding:68px 12px 18px}
+.mukkebi-summer-partners{margin-bottom:10px}
+.mukkebi-summer-head h2{font-size:clamp(28px,9vw,40px);letter-spacing:-.05em}
+.mukkebi-summer-condition{flex-direction:column;gap:4px;padding:12px 4px}
+.mukkebi-summer-condition strong{font-size:clamp(16px,5vw,21px);letter-spacing:-.05em}
+.mukkebi-summer-condition span{font-size:14px}
+.mukkebi-summer-hide{min-height:40px;margin-top:5px;color:#465e78}
+.mukkebi-summer-body{padding:16px 14px 6px}
+.mukkebi-summer-details li{line-height:1.45;padding:9px 2px}
+@media(max-height:700px),(max-width:350px){
+  .mukkebi-summer-event{padding:8px}
+  .mukkebi-summer-card{max-height:calc(100dvh - 16px)}
+  .mukkebi-summer-head{padding:58px 8px 12px}
+  .mukkebi-summer-close{top:6px;right:6px}
+  .mukkebi-summer-partners{margin-bottom:5px}
+  .mukkebi-summer-body{padding:10px 10px 3px}
+  .mukkebi-summer-condition{padding:7px 2px}
+  .mukkebi-summer-details{margin:8px 0;gap:5px}
+  .mukkebi-summer-details li{font-size:12px;padding:6px 2px}
+  .mukkebi-summer-order{min-height:44px}
+}
