@@ -26,7 +26,7 @@ if (proxyApiOrigin) {
     await route.fulfill({response, headers: {...response.headers(), 'access-control-allow-origin': localOrigin}});
   });
 }
-await context.addInitScript(() => sessionStorage.setItem('daedongMukkebiIslandExpoEventSeenSessionV1', '1'));
+await context.addInitScript(() => sessionStorage.setItem('daedongMukkebiYearEnd2026EventSeenSessionV1', '1'));
 await context.route('**/api/events', route => route.fulfill({status: 204, body: ''}));
 await context.route('**/api/native/public/catalog', route => route.fulfill({status: 200, contentType: 'application/json', body: '{"items":[],"cursor":null}'}));
 await context.route('**/api/native/public/store/*', route => route.fulfill({status: 404, contentType: 'application/json', body: '{}'}));

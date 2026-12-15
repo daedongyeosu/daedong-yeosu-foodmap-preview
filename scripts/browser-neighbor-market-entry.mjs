@@ -50,7 +50,7 @@ try {
     const context = await browser.newContext({viewport:{width,height:width === 320 ? 568 : width === 390 ? 844 : 900},isMobile:width < 500,hasTouch:width < 500,locale:'ko-KR',serviceWorkers:'block'});
     const errors = [], suppressed = [];
     await context.addInitScript(() => {
-      sessionStorage.setItem('daedongMukkebiIslandExpoEventSeenSessionV1','1');
+      sessionStorage.setItem('daedongMukkebiYearEnd2026EventSeenSessionV1','1');
       sessionStorage.setItem('daedongCommunityIntroPlayedV4','1');
     });
     await context.route('**/*', async route => {

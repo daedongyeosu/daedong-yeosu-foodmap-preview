@@ -19,7 +19,7 @@ if(!process.env.BASE_URL){
 }
 const browser=await chromium.launch({headless:true,args:['--disable-features=BackForwardCache'],...(process.env.CODEX_BROWSER_EXECUTABLE_PATH?{executablePath:process.env.CODEX_BROWSER_EXECUTABLE_PATH}:{})});
 const context=await browser.newContext({viewport:{width:390,height:844},isMobile:true,hasTouch:true,locale:'ko-KR',timezoneId:'Asia/Seoul',serviceWorkers:'block'});
-await context.addInitScript(()=>{sessionStorage.setItem('daedongCommunityIntroPlayedV4','1');sessionStorage.setItem('daedongMukkebiIslandExpoEventSeenSessionV1','1');});
+await context.addInitScript(()=>{sessionStorage.setItem('daedongCommunityIntroPlayedV4','1');sessionStorage.setItem('daedongMukkebiYearEnd2026EventSeenSessionV1','1');});
 await context.route('**/api/events',route=>route.fulfill({status:204,body:''}));
 if(['localhost','127.0.0.1'].includes(new URL(base).hostname)){
  await context.route(/https:\/\/daedong-yeosu-data-api(?:-preview)?\.sisakim\.workers\.dev\/api\//,async route=>{

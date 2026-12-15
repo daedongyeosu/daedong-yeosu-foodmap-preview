@@ -69,7 +69,7 @@ if (/^https?:\/\/(?:127\.0\.0\.1|localhost)/.test(baseURL)) {
 }
 
 await context.addInitScript(({previousStoreId, requestedStoreId}) => {
-  sessionStorage.setItem('daedongMukkebiIslandExpoEventSeenSessionV1', '1');
+  sessionStorage.setItem('daedongMukkebiYearEnd2026EventSeenSessionV1', '1');
   sessionStorage.setItem('daedongCommunityIntroPlayedV4', '1');
   Object.defineProperty(window, 'launchQueue', {
     configurable: true,
@@ -102,7 +102,7 @@ await context.addInitScript(({previousStoreId, requestedStoreId}) => {
     storage.setItem('daedongExternalReturnRc2', saved);
     storage.setItem('daedongExternalAppDepartureV1', marker);
   }
-  sessionStorage.setItem('daedongMukkebiIslandExpoEventSeenSessionV1', '1');
+  sessionStorage.setItem('daedongMukkebiYearEnd2026EventSeenSessionV1', '1');
   sessionStorage.setItem('daedongCommunityIntroPlayedV4', '1');
 }, {previousStoreId, requestedStoreId});
 

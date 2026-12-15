@@ -91,7 +91,7 @@ if (proxyApiOrigin) {
   });
 }
 await context.addInitScript(() => {
-  sessionStorage.setItem('daedongMukkebiIslandExpoEventSeenSessionV1', '1');
+  sessionStorage.setItem('daedongMukkebiYearEnd2026EventSeenSessionV1', '1');
   window.__qaLongTasks = [];
   window.__qaRawPhotoMutations = [];
   const recordRawPhotos = (root) => {

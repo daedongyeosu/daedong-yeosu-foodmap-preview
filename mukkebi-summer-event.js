@@ -13,13 +13,13 @@
   const hideTodayButton = document.getElementById('mukkebiSummerHideToday');
   const orderButton = document.getElementById('mukkebiSummerOrder');
   const communityIntro = document.getElementById('communityIntro');
-  const HIDE_DATE_KEY = 'daedongMukkebiIslandExpoEventHiddenDateV1';
-  const SEEN_SESSION_KEY = 'daedongMukkebiIslandExpoEventSeenSessionV1';
+  const HIDE_DATE_KEY = 'daedongMukkebiYearEnd2026EventHiddenDateV1';
+  const SEEN_SESSION_KEY = 'daedongMukkebiYearEnd2026EventSeenSessionV1';
   const COMMUNITY_INTRO_SESSION_KEY = 'daedongCommunityIntroPlayedV4';
   const EXTERNAL_APP_DEPARTURE_KEY = 'daedongExternalAppDepartureV1';
   const FOLLOWUP_CAMPAIGN_DELAY = 3000;
-  const EVENT_START = new Date('2026-09-01T00:00:00+09:00').getTime();
-  const EVENT_END = new Date('2026-11-01T00:00:00+09:00').getTime();
+  const EVENT_START = new Date('2026-12-09T00:00:00+09:00').getTime();
+  const EVENT_END = new Date('2027-01-01T00:00:00+09:00').getTime();
   const AUTO_OPEN_ENABLED = true;
   const RETURN_QUERY_KEYS = ['store', 'hero', '__ddret', '__ddom', '__ddappfallback'];
   const entryUrl = new URL(location.href);
@@ -196,6 +196,7 @@
     eventLayer.dataset.controllerState = 'open';
     try { sessionStorage.setItem(SEEN_SESSION_KEY, '1'); } catch {}
     eventLayer.hidden = false;
+    checkExpiry();
     eventLayer.setAttribute('aria-hidden', 'false');
     closeButton?.focus({preventScroll:true});
   }
@@ -229,7 +230,19 @@
     }, FOLLOWUP_CAMPAIGN_DELAY);
   }
 
+  let expiryTimer;
+  function checkExpiry() {
+    if (eventLayer.hidden) return;
+    clearTimeout(expiryTimer);
+    const remaining = EVENT_END - Date.now();
+    if (remaining <= 0) return closeEvent();
+    expiryTimer = window.setTimeout(checkExpiry, Math.min(remaining, 86400000));
+  }
+  window.addEventListener('pageshow', checkExpiry);
+  document.addEventListener('visibilitychange', checkExpiry);
+
   function closeEvent() {
+    clearTimeout(expiryTimer);
     if (eventLayer.hidden) return;
     eventLayer.hidden = true;
     eventLayer.setAttribute('aria-hidden', 'true');
