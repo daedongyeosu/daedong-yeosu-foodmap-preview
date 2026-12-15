@@ -11,7 +11,7 @@ const output=process.env.REPORT_DIR||path.join(root,'artifacts/benefit-dedupe');
 fs.mkdirSync(output,{recursive:true});
 const browser=await chromium.launch({headless:true,...(process.env.BROWSER_EXECUTABLE?{executablePath:process.env.BROWSER_EXECUTABLE}:{})});
 const context=await browser.newContext({viewport:{width:390,height:844},isMobile:true,hasTouch:true,locale:'ko-KR',serviceWorkers:'block'});
-await context.addInitScript(()=>{sessionStorage.setItem('daedongCommunityIntroPlayedV4','1');sessionStorage.setItem('daedongMukkebiIslandExpoEventSeenSessionV1','1');});
+await context.addInitScript(()=>{sessionStorage.setItem('daedongCommunityIntroPlayedV4','1');sessionStorage.setItem('daedongMukkebiYearEnd2026EventSeenSessionV1','1');});
 await context.route('**/api/events',r=>r.fulfill({status:204,body:''}));
 await context.route('**/*posthog.com/**',r=>r.abort());
 // Test-only exports in an isolated browser; production exports remain unchanged.

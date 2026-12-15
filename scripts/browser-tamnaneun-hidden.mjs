@@ -38,7 +38,7 @@ const json = value => ({status: 200, contentType: 'application/json; charset=utf
 await context.addInitScript(({hidden, normalId}) => {
   navigator.sendBeacon = () => true;
   sessionStorage.setItem('daedongCommunityIntroPlayedV4', '1');
-  sessionStorage.setItem('daedongMukkebiIslandExpoEventSeenSessionV1', '1');
+  sessionStorage.setItem('daedongMukkebiYearEnd2026EventSeenSessionV1', '1');
   localStorage.setItem('daedongFavoriteStoresV2', JSON.stringify([...hidden, normalId]));
   localStorage.setItem('daedongRecentStoresV2', JSON.stringify([...hidden, normalId].map(storeId => ({storeId, visitedAt: new Date().toISOString()}))));
 }, {hidden, normalId});

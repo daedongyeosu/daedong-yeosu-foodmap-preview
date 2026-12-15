@@ -23,7 +23,7 @@ const browser = await playwright.chromium.launch({headless:true});
 const context = await browser.newContext({viewport:{width:390,height:844},isMobile:true,hasTouch:true,locale:'ko-KR',serviceWorkers:'block'});
 await context.addInitScript(() => {
   sessionStorage.setItem('daedongCommunityIntroPlayedV4', '1');
-  sessionStorage.setItem('daedongMukkebiIslandExpoEventSeenSessionV1', '1');
+  sessionStorage.setItem('daedongMukkebiYearEnd2026EventSeenSessionV1', '1');
 });
 await context.route('**/api/events', route => route.fulfill({status:204,body:''}));
 await context.route('**/*posthog.com/**', route => route.abort());

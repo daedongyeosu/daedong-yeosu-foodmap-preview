@@ -91,7 +91,7 @@ const context = await browser.newContext({
 });
 await context.addInitScript(() => {
   sessionStorage.setItem('daedongCommunityIntroPlayedV4', '1');
-  sessionStorage.setItem('daedongMukkebiIslandExpoEventSeenSessionV1', '1');
+  sessionStorage.setItem('daedongMukkebiYearEnd2026EventSeenSessionV1', '1');
   window.__returnedOrderMethodTouchState = [];
   window.__orderRouteLaunches = [];
   const nativeOpen = window.open;

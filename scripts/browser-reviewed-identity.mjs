@@ -20,7 +20,7 @@ if(proxy) await context.route(proxy+'/api/**',async route=>{
 });
 await context.route('**/api/events',route=>route.fulfill({status:204,body:''}));
 await context.route(url=>/(^|\.)(posthog\.com|google-analytics\.com|googletagmanager\.com)$/.test(url.hostname),route=>route.abort());
-await context.addInitScript(()=>sessionStorage.setItem('daedongMukkebiIslandExpoEventSeenSessionV1','1'));
+await context.addInitScript(()=>sessionStorage.setItem('daedongMukkebiYearEnd2026EventSeenSessionV1','1'));
 const page = await context.newPage();
 page.on('pageerror',e=>report.errors.push(e.message));
 async function verify(id,place,entry) {

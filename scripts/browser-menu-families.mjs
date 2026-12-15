@@ -34,7 +34,7 @@ const browser = await chromium.launch({headless: true, ...(process.env.CODEX_BRO
 const context = await browser.newContext({viewport: {width: 390, height: 844}, isMobile: true, hasTouch: true, locale: 'ko-KR'});
 await context.addInitScript(() => {
   sessionStorage.setItem('daedongCommunityIntroPlayedV4', '1');
-  sessionStorage.setItem('daedongMukkebiIslandExpoEventSeenSessionV1', '1');
+  sessionStorage.setItem('daedongMukkebiYearEnd2026EventSeenSessionV1', '1');
 });
 const json = value => ({status: 200, contentType: 'application/json', body: JSON.stringify(value)});
 await context.route('**/api/events', route => route.fulfill({status: 204, body: ''}));
