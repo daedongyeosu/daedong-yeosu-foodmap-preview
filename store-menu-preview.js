@@ -9,6 +9,8 @@
   const SHOW_MENU_PRICE_COMPARISON =
     ['daedongmap.com', 'www.daedongmap.com', 'preview.daedongmap.com'].includes(window.location?.hostname) ||
     (['127.0.0.1', 'localhost', '[::1]'].includes(window.location?.hostname) && window.DAEDONG_MENU_COMPARISON_PREVIEW === true);
+  const entryCaption = SHOW_MENU_PRICE_COMPARISON ? '메뉴 사진 · 주문앱별 가격 비교' : '메뉴 사진과 설명 보기';
+  window.storeMenuEntryCaption = entryCaption;
   const MENU_PRICE_NOTICE_KEY = 'daedongMenuPriceNoticeSeenV1';
   let menuPriceNoticeShown = false;
   const MENU_PRICE_APP_LABELS = {
@@ -219,9 +221,8 @@
     const entry = detail.querySelector('[data-store-menu-preview]');
     if (entry) {
       const subtitle = entry.querySelector('small');
-      const comparisonLabel = '사진과 메뉴별 주문앱 가격 비교';
-      if (SHOW_MENU_PRICE_COMPARISON && subtitle && subtitle.textContent !== comparisonLabel) {
-        subtitle.textContent = comparisonLabel;
+      if (SHOW_MENU_PRICE_COMPARISON && subtitle && subtitle.textContent !== entryCaption) {
+        subtitle.textContent = entryCaption;
       }
       return;
     }
@@ -236,7 +237,7 @@
         ${entryImage ? `<img src="${escapeMenuHtml(entryImage)}" alt="" data-photo-kind="menu-entry" data-photo-store-id="${escapeMenuHtml(storeId)}">` : ''}
         <span>
           <b>음식보기</b>
-          <small>${SHOW_MENU_PRICE_COMPARISON ? '사진과 메뉴별 주문앱 가격 비교' : '사진과 설명으로 전체 메뉴 미리보기 · 가격 미표시'}</small>
+          <small>${entryCaption}</small>
         </span>
         <strong>메뉴 보기 ›</strong>
       </button>
@@ -706,7 +707,7 @@
       const href = loading ? '' : detail || channelUrl(channel);
       const {amount, checked} = menuAppPrice(prices, key, priceLinks?.[key], item, channel);
       const hasRoute = href || priceLinks?.[key];
-      const price = amount || (loading ? '확인 중' : hasRoute ? '가격 확인 필요' : '연결 없음');
+      const price = amount || (loading ? '확인 중' : href ? '앱에서 확인' : hasRoute ? '가격 확인 필요' : '연결 없음');
       const benefit = prices?.benefits?.[key];
       const benefitVisible = benefit && (!benefit.startsAt || benefit.startsAt <= today) &&
         (!benefit.endsAt || today <= benefit.endsAt);
@@ -838,7 +839,7 @@
     return Object.entries(MENU_PRICE_APP_LABELS).map(([key, label]) => {
       const {amount: price, checked} = prices?.[key] || {};
       const hasRoute = Object.hasOwn(prices || {}, key) || channelUrl(activeMenuCardPrices?.channels[key]);
-      const status = activeMenuCardPrices ? (hasRoute ? '미확인' : '연결 없음') : '확인 중';
+      const status = activeMenuCardPrices ? (hasRoute ? '앱에서 확인' : '연결 없음') : '확인 중';
       return `<div class="store-menu-card-price-row" data-menu-card-price-app="${key}">
         <dt>${key === 'baemin' ? '배민' : label}</dt>
         <dd${price ? '' : ' class="is-unconfirmed"'}${checked ? ` title="${checked}"` : ''}>${price || status}</dd>

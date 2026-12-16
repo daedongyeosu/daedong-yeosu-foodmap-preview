@@ -2789,7 +2789,7 @@ function orderAppContinueLabel(key, fallback = '') {
 function storeMenuPreviewEntryMarkup(store) {
   if (store?.hasMenu !== true) return '';
   const entryImage = photoResolver?.resolve?.(store)?.src || '';
-  return `<button class="store-menu-preview-entry" type="button" data-store-menu-preview="${escapeHtml(store.id)}">${entryImage ? `<img src="${escapeHtml(entryImage)}" alt="" data-photo-kind="menu-entry" data-photo-store-id="${escapeHtml(store.id)}">` : ''}<span><b>음식보기</b><small>사진과 설명으로 전체 메뉴 미리보기 · 가격 미표시</small></span><strong>메뉴 보기 ›</strong></button>`;
+  return `<button class="store-menu-preview-entry" type="button" data-store-menu-preview="${escapeHtml(store.id)}">${entryImage ? `<img src="${escapeHtml(entryImage)}" alt="" data-photo-kind="menu-entry" data-photo-store-id="${escapeHtml(store.id)}">` : ''}<span><b>음식보기</b><small>${escapeHtml(window.storeMenuEntryCaption || '메뉴 사진과 설명 보기')}</small></span><strong>메뉴 보기 ›</strong></button>`;
 }
 function onlineShopEntryMarkup(store){
   if(window.daedongDataApi?.regionCode!=='yeosu'||!window.MatjidoOnlineShop?.id(store?.id))return '';
