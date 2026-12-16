@@ -468,7 +468,13 @@ async function checkConditionalOrderLabel(storeName, expectedLabel, {singleYogiy
 
   const trigger = page.locator('#modal:not([hidden]) [data-rc3-other-methods]');
   await trigger.waitFor({state: 'visible', timeout: 10000});
-  await check(trigger.locator('span').innerText().then(text => text.trim() === expectedLabel), `${storeName} 버튼 문구가 ${expectedLabel}`);
+  await check(trigger.locator(':scope > span').evaluate(label => {
+    // The inline order conditions are separate from the button's action label.
+    if (!label.getClientRects().length) return '';
+    return Array.from(label.childNodes)
+      .filter(node => node.nodeType === Node.TEXT_NODE)
+      .map(node => node.textContent).join('').trim();
+  }).then(text => text === expectedLabel), `${storeName} 버튼 문구가 ${expectedLabel}`);
   await check(
     trigger.getAttribute('data-rc3-single-external').then(value => singleYogiyo ? value === 'yogiyo' : value === null),
     `${storeName} 주문앱 구성에 맞는 버튼 동작 지정`
