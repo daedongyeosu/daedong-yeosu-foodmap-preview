@@ -22,7 +22,7 @@ const target = {
 const store = {id: '99465fbf6ad47954', name: '투다리 부영6차풍성점', hasMenu: true};
 for (const image of ['', '/fixture.webp']) {
   const detail = {dataset: {storeId: store.id}, querySelector: value => value === '.detail-routes' ? target : null};
-  const renderMenu = sourceOf(menu, 'ensureMenuEntryButton');
+  const renderMenu = menu.match(/const entryCaption = [^;]+;/)[0] + sourceOf(menu, 'ensureMenuEntryButton');
   const context = {
     document: {querySelector: () => detail},
     storeById: () => store,
@@ -33,7 +33,7 @@ for (const image of ['', '/fixture.webp']) {
   };
   vm.runInNewContext(`${renderMenu}\nensureMenuEntryButton()`, context);
   assert.equal(target.html.includes('<img '), Boolean(image));
-  assert.equal(target.html.includes('주문앱 가격 비교'), Boolean(image));
+  assert.equal(target.html.includes('주문앱별 가격 비교'), Boolean(image));
 }
 assert.match(styles, /^\.store-menu-preview-entry\s*{[^}]*grid-template-columns: auto minmax\(0, 1fr\) auto;/s);
 assert.match(styles, /\.store-menu-preview-entry span\s*{[^}]*grid-area: 1 \/ 2;/s);
