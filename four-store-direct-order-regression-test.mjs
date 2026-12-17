@@ -56,7 +56,10 @@ for(const id of Object.keys(merchants)){
   const row=updated.stores[id];
   for(const day of ['mon','tue','wed','thu','fri','sat'])assert.deepEqual(plain(row.hours.weekly[day]),[{open:'11:00',close:'01:00'}]);
   assert.deepEqual(plain(row.hours.weekly.sun),[{open:'15:00',close:'01:00'}],'일요일 오전 시간 중복을 제거합니다.');
-  assert.deepEqual(plain(row.hours.closures),[closure],'기존 확인된 휴무일은 보존합니다.');
+  assert.deepEqual(plain(row.hours.closures),[
+    {type:'date-range', start:'2026-12-17', end:'2026-12-22', label:'임시휴무 · 12월 23일부터 정상 영업'}, closure
+  ],'한시 휴무와 기존 휴무일을 함께 보존합니다.');
+  assert(row.hours.displayLines.includes(row.hours.closures[0].label));
   assert.deepEqual(plain(row.benefits),[{id:'kept'}]);
 }
 assert.deepEqual(plain(updated.stores[otherId]),services.stores[otherId]);
