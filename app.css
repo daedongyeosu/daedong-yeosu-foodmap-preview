@@ -115,7 +115,16 @@ html.modal-open,body.modal-open{overflow:hidden!important;overscroll-behavior:no
 .other-app-choice-grid .external-app-choice-label{
   font-size:clamp(15px,4vw,18px);
 }
-.other-app-choice-grid img{display:none!important}
+.other-app-choice-grid img.external-app-choice-icon,
+.external-apps img.external-app-choice-icon{
+  display:block;
+  width:clamp(40px,12vw,50px);
+  height:clamp(40px,12vw,50px);
+  object-fit:contain;
+  border-radius:22%;
+  pointer-events:none;
+}
+.external-apps button[data-global-external]{flex-direction:column;gap:8px}
 .external-app-browser-head{
   grid-template-columns:minmax(0,1fr);
 }
