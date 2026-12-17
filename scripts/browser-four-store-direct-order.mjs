@@ -41,6 +41,10 @@ const out='artifacts/four-direct';fs.mkdirSync(out,{recursive:true});
 try{
  await page.goto(base,{waitUntil:'domcontentloaded'});
  await page.waitForFunction(ids=>typeof openAppBrowser==='function'&&window.__daedongCatalogProgress?.complete===true&&ids.every(id=>stores.some(s=>s.id===id)),Object.keys(targets),{timeout:45000});
+ // The direct tile is below the fold. Navigate past the fresh-entry scroll guard first.
+ await page.waitForFunction(()=>typeof rc2OpenOtherApps==='function');
+ await page.mouse.wheel(0, 360);
+ await page.waitForFunction(()=>window.daedongEarlyHomeInteraction===true);
  await page.locator('[data-order-key="direct"]').click();
  await page.waitForSelector('#modal[data-app-browser-key="direct"]:not([hidden])');
  const listed=await page.locator('#modal [data-app-store-order]').evaluateAll(nodes=>nodes.map(node=>node.dataset.appStoreOrder));
