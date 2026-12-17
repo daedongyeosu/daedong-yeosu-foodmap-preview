@@ -89,11 +89,14 @@
     for (const id of Object.keys(VERIFIED_DIRECT_ORDER_MERCHANTS)) {
       if (!stores[id]) continue;
       const previous = stores[id].hours || {};
+      const holiday = {type:'date-range', start:'2026-12-17', end:'2026-12-22', label:'임시휴무 · 12월 23일부터 정상 영업'};
+      const closures = [holiday, ...(previous.closures || []).filter(rule =>
+        rule.type !== holiday.type || rule.start !== holiday.start || rule.end !== holiday.end)];
       const weekly = Object.fromEntries(['sun','mon','tue','wed','thu','fri','sat'].map(day =>
         [day, [{open:day === 'sun' ? '15:00' : '11:00', close:'01:00'}]]));
       const displayLines = ['월–토 11:00–다음 날 01:00', '일요일 15:00–다음 날 01:00',
-        ...(previous.closures || []).map(rule => rule.label).filter(Boolean)];
-      stores[id] = {...stores[id], hours:{...previous, timezone:'Asia/Seoul', weekly, partialWeekly:false, displayLines}};
+        ...closures.map(rule => rule.label).filter(Boolean)];
+      stores[id] = {...stores[id], hours:{...previous, timezone:'Asia/Seoul', weekly, closures, partialWeekly:false, displayLines}};
     }
     return {...payload, stores};
   }

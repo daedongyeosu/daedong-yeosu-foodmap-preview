@@ -96,11 +96,15 @@ try{
   await page.waitForSelector('[data-store-menu-overlay]',{state:'hidden'});
   await page.evaluate(()=>hardClose({fromPop:true}));
  }
- const scenarios=[['2026-11-07T10:59:00+09:00','closed'],['2026-11-07T11:00:00+09:00','open'],['2026-11-08T00:59:00+09:00','closing-soon'],['2026-11-08T01:00:00+09:00','closed'],['2026-11-08T12:00:00+09:00','closed'],['2026-11-08T15:00:00+09:00','open'],['2026-11-09T00:59:00+09:00','closing-soon'],['2026-11-09T01:00:00+09:00','closed']];
+ const scenarios=[
+  ['2026-12-17T19:40:00+09:00','closed'],['2026-12-20T16:00:00+09:00','closed'],
+  ['2026-12-22T23:59:00+09:00','closed'],['2026-12-23T00:30:00+09:00','closed'],
+  ['2026-12-23T10:59:00+09:00','closed'],['2026-12-23T11:00:00+09:00','open'],
+  ['2026-11-07T10:59:00+09:00','closed'],['2026-11-07T11:00:00+09:00','open'],['2026-11-08T00:59:00+09:00','closing-soon'],['2026-11-08T01:00:00+09:00','closed'],['2026-11-08T12:00:00+09:00','closed'],['2026-11-08T15:00:00+09:00','open'],['2026-11-09T00:59:00+09:00','closing-soon'],['2026-11-09T01:00:00+09:00','closed']];
  report.hours=await page.evaluate(({ids,scenarios})=>ids.flatMap(id=>scenarios.map(([at,expected])=>({id,at,expected,actual:window.daedongStoreServiceInfo.status(id,new Date(at)).state}))),{ids:Object.keys(targets),scenarios});
  for(const result of report.hours)assert.equal(result.actual,result.expected,JSON.stringify(result));
  assert.deepEqual(report.errors,[]);
  report.success=true;
- console.log('PASS 390×844: exactly four stores; original provider routes on store detail and menu; 32 opening/midnight/Sunday boundary checks');
+ console.log('PASS 390×844: exactly four stores; original provider routes on store detail and menu; 56 opening/midnight/Sunday and temporary closure boundary checks');
 }catch(error){report.failure=error.stack||String(error);await page.screenshot({path:out+'/failure.png'}).catch(()=>{});throw error;}
 finally{fs.writeFileSync(out+'/report.json',JSON.stringify(report,null,2));await context.unrouteAll({behavior:'wait'});await browser.close();if(server){server.closeAllConnections();await new Promise(resolve=>server.close(resolve));}}
