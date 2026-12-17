@@ -134,7 +134,7 @@ await page.locator('#chakBenefitBtn').click();
 const chakModal = page.locator('#modal:not([hidden]) .chak-guide');
 await chakModal.waitFor({state: 'visible'});
 const chakText = await chakModal.innerText();
-for (const text of ['주문앱이 아닙니다', '최대 20% 혜택', 'CHAK 앱에서 최종 확인', '먹깨비나 땡겨요 주문 결제에 자동으로 적용된다고 표시하지 않습니다.']) {
+for (const text of ['주문앱이 아닙니다', '충전 할인율과 판매 여부', 'CHAK 앱에서 반드시 확인', '먹깨비나 땡겨요 주문 결제에 자동으로 적용된다고 표시하지 않습니다.']) {
   if (!chakText.includes(text)) throw new Error(`missing CHAK safeguard: ${text}`);
 }
 if (await chakModal.locator('[data-life-url]').count() !== 3) throw new Error('CHAK install/official links missing');
@@ -146,8 +146,8 @@ const lifeModal = page.locator('#modal:not([hidden]) .yeosu-life-modal');
 await lifeModal.waitFor({state: 'visible'});
 if (await lifeModal.locator('.yeosu-life-tabs button').count() !== 6) throw new Error('life news category tabs missing');
 await lifeModal.locator('[data-life-filter="교통"]').click();
-const trafficText = await page.locator('#modal:not([hidden]) .life-news-list').innerText();
-if (!trafficText.includes('여객선 운임 반값') || trafficText.includes('숙박 할인')) throw new Error('category filtering failed');
+const trafficLabels = await page.locator('#modal:not([hidden]) .life-news-list .life-news-category').allTextContents();
+if (!trafficLabels.length || trafficLabels.some(category => category !== '교통')) throw new Error('category filtering failed');
 
 if (pageErrors.length) throw new Error(`page errors: ${pageErrors.join(' | ')}`);
 console.log(JSON.stringify({success: true, homeAudit, pageErrors}, null, 2));

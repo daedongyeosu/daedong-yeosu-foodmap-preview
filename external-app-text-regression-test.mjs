@@ -34,6 +34,9 @@ const logoNames = {yogiyo: 'yogiyo', coupang: 'coupang-app-store', baemin: 'baem
 assert.match(rc6, /key==='coupang'\?'coupang-app-store'/, '메인 슬라이드에도 동일한 쿠팡이츠 로고를 사용합니다.');
 for (const [key, name] of Object.entries(logoNames)) {
   const logo = `assets/order-app-icons/${name}.png`;
+  for (const source of [index, rc2]) {
+    assert(source.includes(`data-global-external="${key}"><img class="external-app-choice-icon" src="${logo}"`), `${key} 팝업 로고가 다릅니다.`);
+  }
   assert(rc3.includes(`${key}: '${logo}'`), `${key} 로고 연결이 없습니다.`);
   assert(fs.existsSync(new URL(`./${logo}`, import.meta.url)), `${key} 로고 파일이 없습니다.`);
 }
