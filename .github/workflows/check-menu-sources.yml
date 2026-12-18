@@ -1,0 +1,31 @@
+name: Check menu refresh sources
+on:
+  workflow_dispatch:
+  push:
+    branches: [agent/server-menu-1218]
+permissions:
+  contents: read
+jobs:
+  check-menu-sources:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Check customer catalog reachability
+        run: |
+          node --input-type=module <<'NODE'
+          import fs from 'node:fs';
+          import assert from 'node:assert/strict';
+          const js=fs.readFileSync('data-api.js','utf8');
+          const api=js.match(/const BASE_URL = .*?\x27(https:\/\/[^']+)\x27/)[1];
+          const headers={Origin:'https://'+fs.readFileSync('CNAME','utf8').trim(),'X-Daedong-Client':js.match(/const CLIENT_HEADER = '([^']+)'/)[1]};
+          const res=await fetch(api+'/api/catalog',{headers,redirect:'error'});
+          assert(res.ok,'catalog HTTP '+res.status);
+          const stores=await res.json();
+          assert(Array.isArray(stores)&&stores.length>2000);
+          const native=await fetch('https://daedong-yeosu-admin.sisakim.chatgpt.site/api/native/public/catalog',{redirect:'error'});
+          assert(native.ok&&Array.isArray((await native.json()).items),'public changes HTTP '+native.status);
+          console.log('Public catalogs ready',stores.length);
+          NODE
