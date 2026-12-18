@@ -28,4 +28,8 @@ assert.equal(q('0','18000').total,0);
 const panel=src.slice(src.indexOf('  function mountMenuTotals('),src.indexOf('  function menuPriceComparisonMarkup('));
 assert.match(panel,/quotes\.map\(/);
 assert.doesNotMatch(panel,/\.sort\(|\.toSorted\(|rankMenuTotals|mt-best|공동 최저|위보다/);
+assert.match(panel,/class="mt-edit"[\s\S]*class="mt-mode"/);
+assert.match(panel,/class="mt-info"[\s\S]*class="mt-breakdown"/);
+assert.match(panel,/mt-order[\s\S]*panel\.open = false/);
+assert.match(fs.readFileSync('store-menu-preview.css','utf8'),/\.menu-totals\[open\] ~ \.menu-price-row \{display:none\}/);
 console.log('customer total OK');

@@ -1553,14 +1553,18 @@ body.store-menu-open {
 .mt-line input {box-sizing:border-box;min-width:0;width:100%;height:42px;text-align:right;padding:5px;border:1px solid #aec5ce;background:white;border-radius:9px;color:#18354a;font-size:16px}
 .mt-line input:disabled {opacity:.5}
 .menu-totals small {display:block;color:#526878;font-weight:400;font-size:12px}
-.mt-results {margin-top:14px;font-size:13px}
-.mt-results>div {display:grid;grid-template-columns:auto 1fr;gap:3px;padding:9px 6px;border-bottom:1px solid #d9e7eb}
-.mt-results strong {display:block;margin-bottom:6px}
-.mt-results b,.mt-results small {text-align:right}
-.mt-results small {grid-column:1/-1}
-.mt-area {font-size:12px;color:#435e70;margin-bottom:8px}
-.mt-mode {display:flex;align-items:center;justify-content:space-between;margin-top:9px;font-weight:700;font-size:13px}
+.mt-results {font-size:14px}
+.mt-results>div {display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:6px;padding:11px 0;border-bottom:1px solid #d9e7eb}
+.mt-results b {font-size:16px;text-align:right;overflow-wrap:anywhere}
+.menu-totals .mt-results small {display:inline-block;margin-right:5px;color:#08665e}
+.mt-area {font-size:12px;color:#435e70;margin:4px 0}
+.mt-mode {display:flex;align-items:center;justify-content:space-between;margin:8px 0;font-weight:700;font-size:13px}
 .mt-mode select {border:1px solid #aec5ce;border-radius:10px;padding:8px;background:white;color:#164d54;font-size:16px}
-.menu-totals .mt-edit summary {font-size:13px;padding:12px 0;border:0}
-.mt-results>div {align-items:center;grid-template-columns:auto minmax(0,1fr);gap:5px;padding:12px 6px}
-.mt-results b {font-size:16px;overflow-wrap:anywhere}
+.menu-totals .mt-edit summary,.menu-totals .mt-info summary {font-size:13px;padding:13px 0;border:0}
+.menu-totals .mt-edit:not([open]) {float:left}
+.menu-totals .mt-info:not([open]) {text-align:right}
+.menu-totals .mt-info[open] {clear:both}
+.menu-totals .mt-body {display:flow-root}
+.menu-price-rows .menu-totals[open] ~ .menu-price-row {display:none}
+.menu-totals .mt-order {display:block;clear:both;width:100%;min-height:44px;border:0;border-radius:10px;background:#08665e;color:white;font-size:14px;font-weight:700;cursor:pointer}
+.menu-price-comparison:has(.menu-totals[open]) .menu-price-heading {display:none}
