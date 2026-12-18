@@ -91,10 +91,10 @@ export function renderMenu(store,rows,date,preview=false,legacy=false){
       assert(Object.values(apps).includes(label)&&amountPattern.test(amount));
       return label+' '+amount;
     }).join(' · ');
-    return '<li id="m-'+anchor+'"><b>'+escape(name)+'</b><span>'+(text||'가격은 주문앱에서 확인')+'</span></li>';
+    return '<li id="m-'+anchor+'"><b>'+escape(name)+'</b>'+(legacy?'':' ')+'<span>'+(text||'가격은 주문앱에서 확인')+'</span></li>';
   }).join('\n');
   const back='<a class="open" href="/?store='+id+'">맛지도에서 가게 보기 →</a>';
-  const body='<nav><a href="/">여수맛지도</a> / <a href="/menus/">가게 목록</a></nav>'+
+  const body='<nav><a href="/">여수맛지도</a> / <a href="/menus/">가게 목록</a>'+(legacy?'':' / <a href="/compare/">가격 비교</a>')+'</nav>'+
     '<header><p>'+escape(where)+'</p><h1>'+escape(name)+'</h1>'+back+'</header>'+
     '<main id="menu"><h2>메뉴'+(rows.length?' <small>'+rows.length+'개</small>':'')+'</h2>'+
     (rows.length?'<p class="note">'+escape(range||'주문앱별 확인 가격')+'<br>옵션과 배달비는 별도입니다. 현재 가격과 주문 가능 여부는 주문앱에서 확인해 주세요.</p><ul>'+menu+'</ul>':'<p>아직 등록된 메뉴가 없습니다.</p>')+
@@ -104,16 +104,20 @@ export function renderMenu(store,rows,date,preview=false,legacy=false){
     if(districtName)info.containedInPlace={'@type':'Place',name:'전라남도 여수시 '+districtName};
     if(rows.length)info.hasMenu.hasMenuItem=rows.map(structuredItem);
   }
-  return layout({url,title,description,info,body,preview});
+  const sample=!legacy&&rows.find(r=>r.offers.length>0);
+  const summary=sample ? where+' '+name+' '+sample.name+' — '+sample.offers.map(o=>o.label+' '+o.amount).join(' · ')+'. 옵션·배달비 별도. '+range : description;
+  return layout({url,title,description:summary,info,body,preview,legacy});
 }
 
-function layout({url,title,description,info,body,preview}){
+function layout({url,title,description,info,body,preview,legacy}){
+  // A reader with a small byte budget should see the actual menu before the full offer graph.
+  const graph=info?'<script type="application/ld+json">'+schema(info)+'</script>':'';
   return '<!doctype html>\n<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'+
     '<title>'+escape(title)+'</title><meta name="description" content="'+escape(description)+'">'+
     '<meta name="robots" content="'+(preview?'noindex,follow':'index,follow,max-snippet:-1')+'">'+
     '<link rel="canonical" href="'+url+'"><link rel="stylesheet" href="/menus/menu.css">'+
-    (info?'<script type="application/ld+json">'+schema(info)+'</script>':'')+
-    '</head><body>'+body+'</body></html>\n';
+    (legacy?graph:'<meta property="og:title" content="'+escape(title)+'"><meta property="og:description" content="'+escape(description)+'"><meta property="og:url" content="'+url+'">')+
+    '</head><body>'+body+(legacy?'':graph)+'</body></html>\n';
 }
 
 
@@ -128,7 +132,7 @@ function directory(stores,preview){
   }).join('\n');
   return layout({url:origin+'/menus/',title:'여수 음식점 메뉴와 주문앱 가격 | 여수맛지도',
     description:'여수시 음식점 메뉴판을 업종별로 살펴보고 주문앱별 가격을 비교하세요.',preview,
-    body:'<nav id="top"><a href="/">여수맛지도</a></nav><header><p>여수시 · '+stores.length.toLocaleString('ko-KR')+'곳</p><h1>가게별 메뉴와 가격</h1></header><main><div class="chips">'+nav+'</div>'+sections+'</main>'});
+    body:'<nav id="top"><a href="/">여수맛지도</a> / <a href="/compare/">동네별 가격 비교</a></nav><header><p>여수시 · '+stores.length.toLocaleString('ko-KR')+'곳</p><h1>가게별 메뉴와 가격</h1></header><main><div class="chips">'+nav+'</div>'+sections+'</main>'});
 }
 
 export function build(folder){

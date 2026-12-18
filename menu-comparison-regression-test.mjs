@@ -40,7 +40,7 @@ if(process.argv.includes('--published')){
     const s=read('menus/'+id+'/index.html');
     const data=ld(s);
     const items=data.hasMenu?.hasMenuItem||[];
-    const rows=[...s.matchAll(/<li id="(m-[a-f0-9]+)"><b>([^<]+)<\/b><span>([^<]*)<\/span>/g)];
+    const rows=[...s.matchAll(/<li id="(m-[a-f0-9]+)"><b>([^<]+)<\/b> ?<span>([^<]*)<\/span>/g)];
     assert.equal(items.length,rows.length);
     for(const [i,r] of rows.entries()){
       const item=items[i];
@@ -76,7 +76,7 @@ if(process.argv.includes('--published')){
     const data=ld(s);
     assert.equal(data.url,url);
     if(url===home.url)continue;
-    const rows=[...s.matchAll(/<b><a href="([^"]+)">[^<]+<\/a><\/b><strong>([\d,]+)원부터/g)];
+    const rows=[...s.matchAll(/<b><a href="([^"]+)">[^<]+<\/a><\/b> ?<strong>([\d,]+)원부터/g)];
     assert(rows.length>1&&rows.length===data.numberOfItems);
     for(const [i,[,link,amount]] of rows.entries()){
       const value=Number(amount.replaceAll(',',''));

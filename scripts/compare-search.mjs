@@ -92,10 +92,11 @@ export function comparisons(catalog,preview){
       '<title>'+esc(title)+' | 여수맛지도</title><meta name="description" content="'+esc(description)+'">'+
       '<meta name="robots" content="'+(preview?'noindex,follow':'index,follow,max-snippet:-1')+'">'+
       '<link rel="canonical" href="'+url+'"><link rel="stylesheet" href="/menus/menu.css">'+
-      '<script type="application/ld+json">'+JSON.stringify(list).replaceAll('<','\\u003c')+'</script></head><body>'+
+      '<meta property="og:title" content="'+esc(title)+' | 여수맛지도"><meta property="og:description" content="'+esc(description)+'"></head><body>'+
       '<nav id="top"><a href="/">여수맛지도</a> / <a href="/menus/">가게 목록</a>'+(slug?' / <a href="/compare/">가격 비교</a>':'')+'</nav>'+
       '<header><p>여수맛지도 · 주문앱별 메뉴 가격</p><h1>'+esc(title)+'</h1></header><main>'+body+
-      '</main><footer><p>배달비·쿠폰·추가 옵션은 제외했습니다. 주문 전 앱에서 현재 가격과 최소 주문금액을 확인하세요.</p><a href="#top">위로 ↑</a></footer></body></html>\n';
+      '</main><footer><p>배달비·쿠폰·추가 옵션은 제외했습니다. 주문 전 앱에서 현재 가격과 최소 주문금액을 확인하세요.</p><a href="#top">위로 ↑</a></footer>'+
+      '<script type="application/ld+json">'+JSON.stringify(list).replaceAll('<','\\u003c')+'</script></body></html>\n';
     assert(!pages.has(slug)&&/^[a-z0-9-]*$/.test(slug));
     pages.set(slug,html);
   }
@@ -114,7 +115,7 @@ export function comparisons(catalog,preview){
         const name=store.name+' · '+item.name;
         items.push({name,url});
         const apps=prices.sort((a,b)=>(a.price??a.minPrice)-(b.price??b.minPrice)).map(o=>esc(o.label+' '+o.amount)+(when(o.checked)?' <small>('+when(o.checked)+' 확인)</small>':'')).join('<br>');
-        return '<li><small>'+esc(district||'여수시')+'</small><b><a href="'+url+'">'+esc(name)+'</a></b><strong>'+low.toLocaleString('ko-KR')+'원부터</strong><span>'+apps+'</span></li>';
+        return '<li><small>'+esc(district||'여수시')+'</small> <b><a href="'+url+'">'+esc(name)+'</a></b> <strong>'+low.toLocaleString('ko-KR')+'원부터</strong> <span>'+apps+'</span></li>';
       }).join('\n');
       return '<section id="g-'+key(label)+'"><h2>'+esc(label)+' <small>'+values.length+'개</small></h2><ul>'+lis+'</ul><a href="#top">위로 ↑</a></section>';
     }).join('');

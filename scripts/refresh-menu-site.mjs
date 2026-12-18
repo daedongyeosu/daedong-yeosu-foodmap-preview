@@ -77,6 +77,7 @@ const removed=Object.keys(initial.pages).filter(id=>!next.pages[id]);
 assert(removed.length<=25&&changed.length<=300,'Unexpected batch size');
 execFileSync(process.execPath,['search-menus-regression-test.mjs'],{cwd:site,stdio:'inherit'});
 execFileSync(process.execPath,['menu-comparison-regression-test.mjs','--published'],{cwd:site,stdio:'inherit'});
+execFileSync(process.execPath,['menu-discovery-regression-test.mjs','--published'],{cwd:site,stdio:'inherit'});
 await checkMobile(ids);
 fs.writeFileSync(path.join(site,stampFile),JSON.stringify(next)+'\n');
 const publish=prior?.revision!==next.revision;
