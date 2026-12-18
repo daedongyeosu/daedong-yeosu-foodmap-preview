@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import {fingerprint,sitemap,verifyRange,countOffers} from './scripts/menu-revision.mjs';
+import {fingerprint,sitemap,verifyRange,countOffers,verifyMenuBatch} from './scripts/menu-revision.mjs';
 assert.deepEqual(countOffers('<b>1,000원 · 추가</b><span>땡겨요 7,000원 · 배민 7,000~8,000원</span><span>가격은 주문앱에서 확인</span>'),{priced:1,prices:2});
 const input='가게 7,000원 <p>여수맛지도 · 목록 작성 2026-12-18</p></footer>';
 const old=fingerprint(input,null,'2026-12-18');
@@ -58,3 +58,21 @@ await check('schedule',5,['disabled_manually'],['GET']);
 await check('schedule',1,['active',403],['GET','PUT'],true);
 await check('schedule',1,['active',204,'disabled_manually'],renew,true);
 console.log('PASS isolated renewal, daily window, manual stop and API failure');
+
+// Arbitrary large changes and removals still fail, even with the same count.
+{
+  const keys=Array.from({length:420},(_,i)=>i.toString(16).padStart(16,'0'));
+  const pages=Object.fromEntries(keys.map(k=>[k,{hash:'a'}]));
+  const prior={pages};
+  const test=n=>({pages,sources:Object.fromEntries(keys.map((k,i)=>[k,i<n?'b':'a']))});
+  assert.equal(verifyMenuBatch('preview',prior,test(300)).changed.length,300);
+  for(const count of [301,410,411,412])for(const mode of ['preview','live'])
+    assert.throws(()=>verifyMenuBatch(mode,prior,test(count)),/Unexpected/);
+  const partial=test(411);
+  partial.pages={...pages};delete partial.pages[keys.at(-1)];
+  assert.throws(()=>verifyMenuBatch('preview',prior,partial),/Unexpected/);
+  const deleted=test(1);
+  deleted.pages=Object.fromEntries(Object.entries(pages).slice(0,-26));
+  assert.throws(()=>verifyMenuBatch('live',prior,deleted),/Unexpected/);
+  console.log('PASS ordinary 300-store limit and strict approved price backfill');
+}

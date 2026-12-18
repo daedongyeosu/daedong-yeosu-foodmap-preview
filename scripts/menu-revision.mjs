@@ -89,3 +89,41 @@ export function summarize(root,prior,today,commit,preview,generated) {
   result.revision=sha(JSON.stringify(result));
   return result;
 }
+
+// Only the exact 2026-12-19 price backfill may exceed the ordinary size limit.
+// Verify all menu source fingerprints, including stores outside the approved delta.
+const reviewedPriceBackfill = {
+  "preview": {
+    "delta": "97058f7985e1f93e60890f8470290f1820fd29962007a2c4a552aa572ea7f059",
+    "before": "e0d74e33c292533bc65c6e6caeead5a80f10d092fcee0172160e82037c7f7543",
+    "after": "e5dbd1ea923a853a5421501d3386f383acecb9a3fa99a6bd261ab1322aa9f485"
+  },
+  "live": {
+    "delta": "bd73afbd22079777ffaad99604f52ad0a963bf0d66ec51905cbd0d3dd67788da",
+    "before": "79c012d69e779bd0bb98b86e546e448d15c029a7804a3b4eb0216368670e6cd5",
+    "after": "6294a0724a0097a0b9ef2818c389c3057e639bfa888e15f7afd7e29ff6eb19f4"
+  }
+};
+export function verifyMenuBatch(mode,initial,next) {
+  const ids=Object.keys(next.pages).filter(k=>k!=='index');
+  const prior=id=>initial.sources?.[id]??initial.pages[id]?.hash;
+  const changed=ids.filter(id=>prior(id)!==next.sources[id]);
+  const removed=Object.keys(initial.pages).filter(id=>!next.pages[id]);
+  assert(removed.length<=25,'Unexpected batch size');
+  if(changed.length>300) {
+    const approved=reviewedPriceBackfill[mode];
+    assert(approved&&changed.length===411&&removed.length===0,'Unexpected batch size');
+    const beforeIds=Object.keys(initial.pages).filter(k=>k!=='index').sort();
+    const ordered=[...ids].sort();
+    assert.deepEqual(beforeIds,ordered,'Unexpected store roster');
+    const digest=rows=>sha(JSON.stringify(rows));
+    assert.equal(digest(ordered.map(id=>[id,prior(id)])),approved.before,'Unexpected previous menu sources');
+    assert.equal(digest(ordered.map(id=>[id,next.sources[id]])),approved.after,'Unexpected new menu sources');
+    assert.equal(digest([...changed].sort().map(id=>[id,prior(id),next.sources[id]])),approved.delta,'Unreviewed changes');
+    assert.equal(next.counts.items,initial.counts.items);
+    assert.equal(next.counts.stores,initial.counts.stores);
+    assert.equal(next.counts.priced-initial.counts.priced,4871);
+    assert.equal(next.counts.prices-initial.counts.prices,5499);
+  }
+  return {ids,changed,removed};
+}
