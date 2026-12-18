@@ -729,8 +729,20 @@
     return sorted;
   }
 
+  function hasMenuTerms(o) {
+    return !o.closed && Number.isSafeInteger(o.unit) && o.unit > 0 &&
+      Number.isSafeInteger(o.minimum) && o.minimum > 0;
+  }
+
   function mountMenuTotals(container, offers) {
     if (!offers.some(o => o.unit)) return;
+    if (offers.filter(hasMenuTerms).length < 2) {
+      const notice = document.createElement('div');
+      notice.className = 'menu-totals';
+      notice.innerHTML = '<div class="mt-body">예상 결제액 비교 대기 · 정기휴무를 제외하고 가격과 최소주문금액이 확인된 앱이 두 곳 이상 필요해요.</div>';
+      container.prepend(notice);
+      return;
+    }
     const panel = document.createElement('details');
     panel.className = 'menu-totals';
     const won = n => menuPriceFormatter.format(n) + '원';
@@ -747,7 +759,7 @@
         ${offers.map(o => `<div class="mt-line"><span>${o.label}<small></small></span>
           ${field(o.label,'배달비','미확인')}${field(o.label,'즉시 할인','0')}</div>`).join('')}
         <div class="mt-results" aria-live="polite"></div>
-        <p>선택 메뉴 기준 · 추가 옵션 제외. 수량 변경 시 배달비와 할인을 다시 확인하세요. 영업 여부와 최종 금액은 주문앱에서 확인하세요.</p>
+        <p>선택 메뉴 기준 · 추가 옵션 제외. 수량을 바꾸면 입력값이 초기화돼요. 영업 여부와 최종 금액은 주문앱에서 확인하세요.</p>
       </div>`;
     const [minus, plus] = panel.querySelectorAll('button');
     const rows = [...panel.querySelectorAll('.mt-line')].slice(1);
@@ -759,12 +771,14 @@
       const quotes = offers.map((o,i) => {
         const [fee,discount] = rows[i].querySelectorAll('input');
         rows[i].querySelector('small').textContent = o.unit ? won(o.unit * count) : '가격 미확인';
-        fee.disabled = discount.disabled = !o.unit || o.closed || !o.minimum || o.unit * count < o.minimum;
+        fee.disabled = discount.disabled = !hasMenuTerms(o) || o.unit * count < o.minimum;
         return estimateMenuTotal(o, count, fee.value, discount.value);
       });
       const sorted = rankMenuTotals(quotes);
       const valid = sorted.filter(q => q.total != null);
-      const title = valid.length < 2 ? '비교하려면 두 앱 이상 입력하세요' :
+      const eligible = offers.filter(o => hasMenuTerms(o) && o.unit * count >= o.minimum);
+      const title = eligible.length < 2 ? '비교하려면 두 앱의 최소금액을 충족해야 해요' :
+        valid.length < 2 ? '비교하려면 두 앱 이상 입력하세요' :
         '입력한 ' + valid.length + '개 앱 비교' + (valid[0].total === valid[1].total ? ' · 공동 최저' :
           ' · 2위보다 ' + won(valid[1].total - valid[0].total) + ' 저렴');
       panel.querySelector('.mt-results').innerHTML = `<strong>${title}</strong>` + sorted.map(q => {

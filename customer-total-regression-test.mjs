@@ -3,8 +3,12 @@ import fs from 'node:fs';
 import vm from 'node:vm';
 const src = fs.readFileSync('store-menu-preview.js','utf8');
 const code = src.slice(src.indexOf('  function estimateMenuTotal('), src.indexOf('  function mountMenuTotals('));
-const {estimateMenuTotal: quote, rankMenuTotals: rank} = vm.runInNewContext(code + '\n({estimateMenuTotal, rankMenuTotals})');
+const {estimateMenuTotal: quote, rankMenuTotals: rank, hasMenuTerms} = vm.runInNewContext(code + '\n({estimateMenuTotal, rankMenuTotals, hasMenuTerms})');
 const item = {unit:6000, minimum:13000};
+assert.equal(hasMenuTerms(item),true);
+for (const v of [{minimum:null},{unit:null},{closed:true},{minimum:0},{minimum:'13000'}]) {
+  assert.equal(hasMenuTerms({...item,...v}),false);
+}
 const q = (fee, discount='', count=3, overrides={}) => quote({...item,...overrides},count,fee,discount);
 assert.equal(q('0').total,18000);
 assert.equal(q('2000','3000').total,17000);
