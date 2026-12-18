@@ -22,3 +22,39 @@ assert(workflow.includes('*/6')&&workflow.includes("github.ref == 'refs/heads/ma
 assert(!workflow.includes('contents: write')&&!workflow.includes('pull_request_target'));
 assert(workflow.includes('actions/deploy-pages')&&workflow.includes('Verify published menu'));
 console.log('PASS menu refresh date, volume guards, sitemap and publication boundary');
+
+// Run the actual inline job with a fake API, token and clock. Never contact GitHub here.
+const renewal=workflow.replaceAll('\r\n','\n').split('\n  renew-menu-schedule:\n')[1]?.split('\n  build-menu-pages:')[0];
+assert(renewal,'Missing independent schedule renewal');
+const repo='daedongyeosu/daedong-yeosu-foodmap'+(fs.readFileSync(new URL('./CNAME',import.meta.url),'utf8').trim().startsWith('preview.')?'-preview':'');
+assert(renewal.includes("if: github.repository == '"+repo+"' && github.ref == 'refs/heads/main' && (github.event_name == 'schedule' || github.event_name == 'push')"));
+assert.equal(workflow.match(/actions: write/g)?.length,1);
+assert.match(renewal,/permissions:\n      actions: write\n    steps:/);
+assert.doesNotMatch(renewal,/uses:|needs:|contents:|pages:|checkout/);
+const script=renewal.split("node --input-type=module <<'NODE'\n")[1].split('\n          NODE')[0];
+const simulate=new (async()=>{}).constructor('process','fetch','Date','console',script);
+const api='https://api.github.com/repos/'+repo+'/actions/workflows/check-menu-sources.yml';
+async function check(event,hour,states,expected,fail=false){
+  const calls=[];
+  const fetch=async(url,options)=>{
+    const method=options.method;
+    calls.push(method);
+    assert.equal(url,api+(method==='PUT'?'/enable':''));
+    assert.equal(options.redirect,'error');
+    const state=states.shift();
+    if(typeof state==='number')return new Response(null,{status:state});
+    return Response.json({path:'.github/workflows/check-menu-sources.yml',state});
+  };
+  const env={GITHUB_EVENT_NAME:event,GITHUB_REPOSITORY:repo,GH_TOKEN:'fake'};
+  const task=simulate({env},fetch,class {getUTCHours(){return hour}}, {log(){}});
+  if(fail)await assert.rejects(task,/HTTP|inactive/);else await task;
+  assert.deepEqual(calls,expected);
+}
+const renew=['GET','PUT','GET'];
+await check('push',14,['active',204,'active'],renew);
+await check('schedule',0,['active',204,'active'],renew);
+await check('schedule',6,[],[]);
+await check('schedule',5,['disabled_manually'],['GET']);
+await check('schedule',1,['active',403],['GET','PUT'],true);
+await check('schedule',1,['active',204,'disabled_manually'],renew,true);
+console.log('PASS isolated renewal, daily window, manual stop and API failure');

@@ -3,7 +3,7 @@ on:
   schedule:
     - cron: '13 */6 * * *'
   push:
-    branches: [main, agent/server-menu-1218]
+    branches: [main, agent/menu-renew-1218]
   workflow_dispatch:
 
 permissions:
@@ -13,6 +13,47 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  renew-menu-schedule:
+    if: github.repository == 'daedongyeosu/daedong-yeosu-foodmap-preview' && github.ref == 'refs/heads/main' && (github.event_name == 'schedule' || github.event_name == 'push')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    permissions:
+      actions: write
+    steps:
+      - name: Renew only the active menu workflow
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          node --input-type=module <<'NODE'
+          const {GITHUB_EVENT_NAME,GITHUB_REPOSITORY,GH_TOKEN}=process.env;
+          // Use the morning run (09:00–14:59 KST) and verify on main pushes.
+          if(GITHUB_EVENT_NAME==='schedule' && new Date().getUTCHours()>=6){
+            console.log('Outside daily renewal window');
+          }else{
+            const file='check-menu-sources.yml';
+            const url='https://api.github.com/repos/'+GITHUB_REPOSITORY+'/actions/workflows/'+file;
+            async function request(method){
+              const write=method==='PUT';
+              const response=await fetch(url+(write?'/enable':''),{
+                method,redirect:'error',signal:AbortSignal.timeout(20000),
+                headers:{Authorization:'Bearer '+GH_TOKEN,Accept:'application/vnd.github+json'}
+              });
+              if(response.status!==(write?204:200))throw Error(method+' HTTP '+response.status);
+              if(write)return;
+              const workflow=await response.json();
+              if(workflow.path!=='.github/workflows/'+file)throw Error('Workflow path mismatch');
+              return workflow.state;
+            }
+            if(await request('GET')==='active'){
+              await request('PUT');
+              if(await request('GET')!=='active')throw Error('Menu workflow inactive after renewal');
+              console.log('Menu schedule renewal confirmed: HTTP 204, active');
+            }else{
+              console.log('Inactive workflow left unchanged');
+            }
+          }
+          NODE
+
   build-menu-pages:
     if: github.repository == 'daedongyeosu/daedong-yeosu-foodmap-preview'
     runs-on: ubuntu-24.04
