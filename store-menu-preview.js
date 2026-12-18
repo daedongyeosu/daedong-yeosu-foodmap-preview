@@ -717,18 +717,6 @@
     return {total, formula: won(subtotal) + ' + ' + won(delivery) + ' − ' + won(saving)};
   }
 
-  function rankMenuTotals(quotes) {
-    const sorted = quotes.map((q,index) => ({...q,index})).sort((a,b) =>
-      (a.total ?? Infinity) - (b.total ?? Infinity));
-    let rank;
-    sorted.forEach((q,i) => {
-      if (q.total == null) return;
-      if (q.total !== sorted[i-1]?.total) rank = i + 1;
-      q.rank = rank;
-    });
-    return sorted;
-  }
-
   function hasMenuTerms(o) {
     return !o.closed && Number.isSafeInteger(o.unit) && o.unit > 0 &&
       Number.isSafeInteger(o.minimum) && o.minimum > 0;
@@ -848,19 +836,13 @@
       panel.querySelector('.mt-area').textContent = !area ? '홈에서 여수 배달 주소를 설정해 주세요' :
         area + (date ? ' · ' + date + ' 한 지점 참고 요금' : ' · 이 배달지의 요금 자료가 없어요');
       panel.querySelector('.mt-rules').innerHTML = rules.join('') || '<p>이 조건의 배달비는 주문앱에서 확인해 주세요.</p>';
-      const sorted = rankMenuTotals(quotes);
-      const valid = sorted.filter(q => q.total != null);
-      const title = valid.length < 2 ? '두 앱 이상 금액이 확인되면 비교해요' :
-        '확인된 ' + valid.length + '개 앱 기준' + (valid[0].total === valid[1].total ? ' · 공동 최저' :
-          ' · 2위보다 ' + won(valid[1].total - valid[0].total) + ' 저렴');
-      panel.querySelector('.mt-results').innerHTML = `<strong>${title}</strong>` + sorted.map(q => {
-        const o = offers[q.index];
-        const prefix = valid.length > 1 && q.rank ? q.rank + '위 ' : '';
-        const label = q.index === bm ? '배민 · ' + q.method : o.label;
+      panel.querySelector('.mt-results').innerHTML = '<strong>앱별 예상 결제액</strong>' + quotes.map((q,index) => {
+        const o = offers[index];
+        const label = index === bm ? '배민 · ' + q.method : o.label;
         const formula = q.total == null ? '' : '음식 ' + won(o.unit * count) + ' + 배달 ' +
           won(Number(q.delivery.replaceAll(',',''))) + (q.manual ? ' (입력)' : ' (참고)') +
-          (rows[q.index].querySelectorAll('input')[1].value ? ' − 할인 ' + q.formula.split(' − ')[1] : '');
-        return `<div class="${prefix && q.rank === 1 ? 'mt-best' : ''}"><span>${prefix}${label}</span>
+          (rows[index].querySelectorAll('input')[1].value ? ' − 할인 ' + q.formula.split(' − ')[1] : '');
+        return `<div><span>${label}</span>
           <b>${q.reason || won(q.total)}</b>${formula ? '<small>' + formula + '</small>' : ''}</div>`;
       }).join('');
     }
