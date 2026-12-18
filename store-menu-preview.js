@@ -912,6 +912,55 @@
     return {baemin:11500, yogiyo:11500, mukkebi:10000, ddangyo:10000, coupang:14500}[key] || null;
   }
 
+  function mountFeeHistory(container, store) {
+    const id = String(store.id);
+    if (!/^[a-f0-9]{16}$/.test(id) || !globalThis.crypto?.subtle) return;
+    const channels = menuPriceChannels(store);
+    const verified = Object.entries(MENU_PRICE_APP_LABELS).filter(([key]) => {
+      const ch = channels[key];
+      return ch?.deliveryConditions?.storeUrl && ch.deliveryConditions.storeUrl === channelUrl(ch);
+    });
+    if (!verified.length) return;
+    const details = document.createElement('details');
+    details.className = 'mt-history';
+    details.innerHTML = '<summary>이전 배달비 기록 보기</summary><div></div>';
+    const body = details.lastElementChild;
+    let busy = false;
+    details.ontoggle = async () => {
+      if (!details.open || busy) return;
+      busy = true;
+      body.textContent = '이전 기록 확인 중…';
+      try {
+        const response = await fetch('data/fee-history-1219/' + id[0] + '.json');
+        if (!response.ok) throw new Error('history');
+        const history = (await response.json())[id];
+        const lines = [];
+        for (const [key,label] of verified) {
+          const record = history?.[key];
+          if (!record) continue;
+          const url = channelUrl(channels[key]);
+          const digest = await crypto.subtle.digest('SHA-256',new TextEncoder().encode(url));
+          const tag = Array.from(new Uint8Array(digest,0,12), n=>n.toString(16).padStart(2,'0')).join('');
+          if (tag !== record[0]) continue;
+          const title = document.createElement('strong');
+          title.textContent = label + (key === 'mukkebi' ? ' · 지역·시간 추가금 별도' : '');
+          lines.push(title);
+          for (const text of record[1]) {
+            const p = document.createElement('p');
+            p.textContent = text;
+            lines.push(p);
+          }
+        }
+        body.textContent = lines.length ? '과거 조회 당시의 표시예요. 현재 주소의 예상 합계에는 넣지 않아요.' : '이 가게와 일치하는 이전 기록이 없어요.';
+        body.append(...lines);
+      } catch {
+        body.textContent = '기록을 불러오지 못했어요. 닫았다가 다시 열어 주세요.';
+        busy = false;
+      }
+    };
+    container.append(details);
+  }
+
   function mountMenuTotals(container, offers, storeId, menu) {
     if (!offers.some(o => o.unit)) return;
     if (offers.some(o => o.reference)) menu = '[해장 추천] 콩나물국밥 얼큰';
@@ -1956,6 +2005,7 @@
         comparison.innerHTML = menuPriceComparisonMarkup(store, {...links, ...knownLinks}, prices, false,
           {...knownLinks, ...priceLinks}, comparisonItem, offers);
         mountMenuTotals(comparison, offers, store.id, comparisonItem?.name);
+        mountFeeHistory(comparison, store);
       });
     } else {
       const knownLinks = knownProductionMenuLinks(store, family.__variants?.length > 1 && !variant ? null : linkItem);

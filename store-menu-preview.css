@@ -1567,3 +1567,9 @@ body.store-menu-open {
 .mt-cost small {font-size:12px}
 .mt-cost strong + small {flex-basis:100%;text-align:right}
 @media(max-width:360px){.mt-count {grid-template-columns:auto 32px 18px 32px;gap:3px}.menu-totals summary {font-size:12px}.mt-cost,.menu-price-row .menu-price-row-notes {grid-column:1/4}}
+
+.mt-history {color:#435e70;font-size:13px;line-height:1.6;text-align:left;overflow-wrap:anywhere}
+.mt-history summary {padding:10px 0;color:#08665e;cursor:pointer;font-weight:700}
+.mt-history > div {padding:12px;background:#f3f8fa;border-radius:12px}
+.mt-history strong {display:block;margin-top:10px;color:#18354a}
+.mt-history p {margin:3px 0}
