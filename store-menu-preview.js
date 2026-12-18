@@ -734,6 +734,138 @@
     }
   };
 
+  // Public store ID, minimum order and fixed fee at one Yeoseo-dong lookup point.
+  // Only use the store conditions attached to the verified app URL.
+  const yeoseoDdFees = {
+    "0104c356b7c6428c": ["1268766", 20000, 0, "V6AXOD7", "2026-12-19"],
+    "04036067da3dde5f": ["1226830", 20000, 0, "3Ji3crc", "2026-12-19"],
+    "04910f606ba038a6": ["1215130", 15000, 100, "5Jdwduf", "2026-12-19"],
+    "0619092f600c5be4": ["1180349", 18500, 3000, "TtesUwr", "2026-12-19"],
+    "068b2ae8fe32874a": ["1131475", 12900, 2000, "5enh7ye", "2026-12-19"],
+    "06f2a251304b0a51": ["1290610", 12000, 0, "37n4Mfq", "2026-12-19"],
+    "0a4aaf8ee1103e4f": ["1139341", 30000, 0, "mJCLG0Y", "2026-12-19"],
+    "113625d415b9f815": ["1174655", 30000, 0, "", "2026-12-19"],
+    "11442d3b3328f951": ["1176615", 20000, 0, "UgtJvrk", "2026-12-19"],
+    "13c8e99cd1a7d7a1": ["1135861", 15000, 1000, "68EyqLO", "2026-12-19"],
+    "20c4d1a484e47732": ["1175137", 20900, 0, "jQUo677", "2026-12-19"],
+    "21a676f860851a5a": ["1259766", 15000, 0, "vUEUPCH", "2026-12-19"],
+    "28d026e568750a34": ["1138804", 18000, 3000, "", "2026-12-19"],
+    "295dc97b6abaf2e2": ["1199090", 12000, 1000, "", "2026-12-19"],
+    "2a9d8cca37c85154": ["1175149", 19900, 1900, "FUg3pNF", "2026-12-19"],
+    "2d02a2e077e2f5b7": ["1175582", 12000, 0, "", "2026-12-19"],
+    "301ec0c8f43636c7": ["1339102", 11900, 1400, "bBEemjf", "2026-12-19"],
+    "3100ee478d0cde1f": ["1316816", 25000, 1000, "", "2026-12-19"],
+    "315dee55700b0a02": ["1134988", 15000, 0, "xoXbBjx", "2026-12-19"],
+    "3163472c4122fa8e": ["1268825", 3000, 0, "Tz1yRQf", "2026-12-19"],
+    "36d31c0f01bd0e9a": ["1164372", 14000, 0, "4Vr4NEF", "2026-12-19"],
+    "3733c57e37212005": ["1132821", 20000, 0, "RzfP680", "2026-12-19"],
+    "39b2241021f9616c": ["1228889", 15000, 0, "oTJnS5x", "2026-12-19"],
+    "39f3c8acab504b00": ["1175656", 18000, 0, "12cwC5U", "2026-12-19"],
+    "3a6078da746f1953": ["1208725", 12000, 0, "ec6qGUs", "2026-12-19"],
+    "3ca0807ea15bebda": ["1363469", 14000, 2000, "", "2026-12-19"],
+    "404f1649d53b97eb": ["1134869", 15000, 3000, "JdHJpCo", "2026-12-19"],
+    "424a3dadd34b19fa": ["1314426", 14000, 3500, "LCROEJo", "2026-12-19"],
+    "455d17a622d0d0e8": ["1175142", 3000, 0, "H1mraoW", "2026-12-19"],
+    "4597954f924a4979": ["1208489", 20000, 0, "QbTvzo3", "2026-12-19"],
+    "47b56ab22cab7ce0": ["1216241", 25000, 1000, "1rGPLwo", "2026-12-19"],
+    "48033be58064b50c": ["1175814", 15900, 2000, "kt935VK", "2026-12-19"],
+    "49470f61773e41e2": ["1152791", 18000, 3000, "cQumn1y", "2026-12-19"],
+    "4c6d5dcf82e3e56b": ["1250110", 21000, 0, "hFVFPF9", "2026-12-19"],
+    "4ec7dd8e93675267": ["1135872", 10000, 3000, "uYufo8k", "2026-12-19"],
+    "508a76b426a6dc38": ["1278967", 12000, 1000, "", "2026-12-19"],
+    "5715d93adf0f739c": ["1137928", 17900, 0, "", "2026-12-19"],
+    "585904750de0000c": ["1204994", 23000, 0, "r7ihWQo", "2026-12-19"],
+    "5c623277799849cd": ["1214497", 14000, 1900, "", "2026-12-19"],
+    "6047251f50214125": ["1178291", 12900, 2000, "Yk74iGN", "2026-12-19"],
+    "60ea2342c71bd2f6": ["1175120", 15900, 0, "d4AymKz", "2026-12-19"],
+    "6390834d3238c3eb": ["1175753", 26000, 0, "51LzxQf", "2026-12-19"],
+    "68ba9ebef219905e": ["1164193", 11000, 0, "moUx7v1", "2026-12-19"],
+    "6b9cd0db516caad6": ["1360110", 5000, 500, "", "2026-12-19"],
+    "6c0bbc178676cb2e": ["1316862", 15000, 1000, "", "2026-12-19"],
+    "6c346115a1a4bed3": ["1234759", 12900, 2000, "", "2026-12-19"],
+    "6d48c7e2bca79c18": ["1169335", 19000, 0, "J1z92gs", "2026-12-19"],
+    "6ff53b9e03316347": ["1118264", 15000, 3000, "UFJHLBR", "2026-12-19"],
+    "709d27cafd434e30": ["1227793", 15000, 500, "Vw7j0wR", "2026-12-19"],
+    "796e9fd8e3672604": ["1134984", 15000, 0, "O8tUXsc", "2026-12-19"],
+    "7ab5118c20f82e1b": ["1216966", 20000, 0, "0rRhSmR", "2026-12-19"],
+    "7bc7239e6b509c44": ["1176197", 15000, 0, "4kCXp4R", "2026-12-19"],
+    "7c03a236a9c011b4": ["1198511", 15000, 2000, "F23gMS2", "2026-12-19"],
+    "7c9ca9471d15acc4": ["1175221", 16000, 0, "PxRU11i", "2026-12-19"],
+    "7d9f7e5be4bb49db": ["1133515", 23500, 1500, "zHZtp7U", "2026-12-19"],
+    "7e19c55f7f55538d": ["1118777", 15000, 3000, "Ms92vsH", "2026-12-19"],
+    "7f48f499a367b2b8": ["1134874", 25000, 0, "", "2026-12-19"],
+    "814e74bdb10935c0": ["1137877", 7500, 2500, "", "2026-12-19"],
+    "81f4a2d7ef343793": ["1285790", 25000, 0, "RT91cbq", "2026-12-19"],
+    "82fb6c389b7aced5": ["1259768", 14900, 0, "dGJ5tvE", "2026-12-19"],
+    "83a409add1950550": ["1138020", 20000, 2000, "huYbT4F", "2026-12-19"],
+    "83efed7d2768d111": ["1244259", 15000, 3000, "", "2026-12-19"],
+    "84c118675c0caa4c": ["1176199", 15000, 0, "HEM8Sgo", "2026-12-19"],
+    "851e8e945b0281ea": ["1176298", 18900, 0, "", "2026-12-19"],
+    "869f7cbe9df9ca9a": ["1118830", 15000, 3000, "Z8LgRUy", "2026-12-19"],
+    "86df23f2e79b3bb8": ["1290928", 20000, 2000, "jx3D338", "2026-12-19"],
+    "879de86ac80a2c3d": ["1225957", 22900, 0, "", "2026-12-19"],
+    "884076b36adf9697": ["1216979", 17000, 0, "", "2026-12-19"],
+    "884d23981fd2429a": ["1195676", 20000, 0, "fFJkCjM", "2026-12-19"],
+    "895a9425dc41ddf7": ["1224730", 20000, 1000, "BmWhhb7", "2026-12-19"],
+    "8c32ac5fa89bf428": ["1175144", 20900, 0, "Svirsbs", "2026-12-19"],
+    "90808050c7cbff32": ["1343509", 15000, 2900, "YaN3xHB", "2026-12-19"],
+    "91622c10687d56dd": ["1179824", 17000, 0, "c8CbNp7", "2026-12-19"],
+    "925f6f828599eb4f": ["1207373", 18000, 0, "d6SWtRV", "2026-12-19"],
+    "92c0c6cc2688ef0d": ["1221801", 18000, 2500, "JvenUEh", "2026-12-19"],
+    "9846929c4427576a": ["1120968", 19900, 0, "LGe0H32", "2026-12-19"],
+    "996f54c7c66ec979": ["1170019", 23000, 2000, "fAaRsnt", "2026-12-19"],
+    "9a8243a043f3735c": ["1202670", 15000, 0, "mZp0KYT", "2026-12-19"],
+    "9c7b5c85a8c79a6a": ["1340232", 11900, 0, "4cm0Vkw", "2026-12-19"],
+    "9cb90900e5057c72": ["1317745", 13000, 4000, "ZTMYH2M", "2026-12-19"],
+    "9dcbffc6c6a5ba77": ["1355630", 20000, 0, "", "2026-12-19"],
+    "9dfd510d9bacac38": ["1175140", 3000, 0, "XsQjmkF", "2026-12-19"],
+    "a031d396da0bd915": ["1137901", 14000, 3000, "", "2026-12-19"],
+    "a089d1d54720b48e": ["1138433", 14900, 1500, "KLHLcXa", "2026-12-19"],
+    "a694212fc736ef45": ["1235826", 8000, 3500, "", "2026-12-19"],
+    "a6f3cc0da6d5c044": ["1273824", 19000, 2000, "VFGnKkP", "2026-12-19"],
+    "a6ff0bcfc0afe5b6": ["1138331", 19000, 0, "vYrtFPS", "2026-12-19"],
+    "abd3c4c1fae55d22": ["1157494", 10000, 3500, "222yGDP", "2026-12-19"],
+    "ac32669b8752e48b": ["1133573", 9900, 3000, "", "2026-12-19"],
+    "ac8d6d71732856d2": ["1218753", 25000, 0, "71QYhRw", "2026-12-19"],
+    "b5e31af3d61fc8fe": ["1133399", 16000, 0, "5hQT0hN", "2026-12-19"],
+    "b9501772f0f6b1fb": ["1135973", 15000, 2000, "F6b6Lk7", "2026-12-19"],
+    "ba7577041d64a394": ["1216108", 13000, 0, "acPAmKj", "2026-12-19"],
+    "bb036844c501c40a": ["1335915", 15000, 500, "HwuCmTH", "2026-12-19"],
+    "bc6152833cd076f5": ["1273830", 19000, 2000, "3QxZyDN", "2026-12-19"],
+    "bc89627508bf7a16": ["1210893", 15000, 0, "EV4M2qT", "2026-12-19"],
+    "bceccf3d5d1009d1": ["1142817", 10000, 2900, "", "2026-12-19"],
+    "bd9e87dc55b20b99": ["1211442", 13000, 1000, "AOUHuML", "2026-12-19"],
+    "c057c0a0076a8eb1": ["1339406", 14000, 2000, "", "2026-12-19"],
+    "c56d65926bf2b224": ["1173653", 17000, 2000, "h3rPiwO", "2026-12-19"],
+    "c7a234ae0185bdee": ["1339404", 15000, 2000, "", "2026-12-19"],
+    "c8633f33e72e2e0a": ["1271705", 15000, 2000, "8NzkSL0", "2026-12-19"],
+    "cd2ecfcd707cd2c7": ["1196077", 18000, 3000, "3BOtGLO", "2026-12-19"],
+    "cfbe5cf5a951a422": ["1259578", 13000, 0, "", "2026-12-19"],
+    "d09fa15da80ff88e": ["1246432", 15000, 1000, "uwWsdEZ", "2026-12-19"],
+    "d556f1478e479e75": ["1116741", 18000, 1000, "J2cjSq6", "2026-12-19"],
+    "d5a91ccf9edca566": ["1138779", 19000, 0, "vxJ15LZ", "2026-12-19"],
+    "d63ddce8d5bb466b": ["1175145", 24900, 0, "VajhuVo", "2026-12-19"],
+    "d79722d51c71da59": ["1213984", 22000, 0, "o4Uozqi", "2026-12-19"],
+    "d86586aaef8454c9": ["1176198", 15000, 0, "SAORPPi", "2026-12-19"],
+    "dabbebff4fca3c56": ["1192583", 11900, 2500, "GesMowg", "2026-12-19"],
+    "dba6beeeb774318f": ["1218502", 17000, 0, "SvxiM0o", "2026-12-19"],
+    "dddbfea45ca50ef8": ["1360111", 5000, 500, "", "2026-12-19"],
+    "df0dbbc6c7f50e68": ["1139342", 14300, 0, "", "2026-12-19"],
+    "e4d80f7d9fe12291": ["1211445", 13000, 1000, "Hcoo3qg", "2026-12-19"],
+    "e6ac7de74abcd1d9": ["1138000", 15000, 0, "jJUpis6", "2026-12-19"],
+    "e9987143c4d2590a": ["1137900", 15000, 2500, "", "2026-12-19"],
+    "eb850ecfb17945a7": ["1312282", 12800, 0, "sA5Rs9Q", "2026-12-19"],
+    "ec911391ba907955": ["1360107", 5000, 500, "tFzvjae", "2026-12-19"],
+    "ecbf6e38294f1f79": ["1353929", 15900, 3500, "q7FLqba", "2026-12-19"],
+    "ed2d9957f0a6e2a9": ["1187275", 25000, 1000, "mpvA4wQ", "2026-12-19"],
+    "edd16499c460ff96": ["1210307", 23900, 3500, "Sn7wQk1", "2026-12-19"],
+    "eece2e5afa1bbfcd": ["1133220", 10500, 2000, "", "2026-12-19"],
+    "fa5bca3967c25462": ["1175790", 17000, 0, "AkdMHga", "2026-12-19"],
+    "fbf90dcb8bf85a24": ["1138553", 18000, 0, "uW07D2N", "2026-12-19"],
+    "fe09f5cbf190ca3d": ["1135719", 13000, 0, "", "2026-12-19"],
+    "fe6328f970d2d3e2": ["1360103", 5000, 500, "", "2026-12-19"],
+  };
+
   function menuFeeArea(saved) {
     if (!saved?.address || !/(?:^|\s)여수시(?:\s|$)/u.test(saved.address)) return '';
     const area = String(saved.area || '').trim();
@@ -742,8 +874,24 @@
     return district || (/^[가-힣]{1,12}(동|읍|면)$/u.test(area) ? area : '');
   }
 
-  function feeReference(storeId, area, key, mode, menu, unit, count, now = Date.now()) {
-    const record = menuFeeAreas[storeId]?.[area];
+  function feeReference(storeId, area, key, mode, menu, unit, count, now = Date.now(), offer = {}) {
+    const dd = area === '여서동' && key === 'ddangyo' && mode === '가게배달'
+      ? yeoseoDdFees[storeId] : null;
+    let record = menuFeeAreas[storeId]?.[area];
+    if (dd) {
+      const [shopId, minimum, fee, shortCode, date] = dd;
+      if (offer.minimum !== minimum || !offer.verifiedUrl || !Number.isSafeInteger(fee) || fee < 0) return null;
+      try {
+        const url = new URL(offer.verifiedUrl);
+        if (url.origin !== 'https://fdofd.ddangyo.com') return null;
+        const ids = url.searchParams.getAll('patsto_no');
+        const same = shortCode
+          ? url.pathname === '/gateway1.html' && url.search === '?' + shortCode
+          : url.pathname === '/index.html' && ids.length === 1 && ids[0] === shopId;
+        if (!same) return null;
+      } catch { return null; }
+      record = {date, ddangyo: {가게배달: [[minimum, fee]]}};
+    }
     const rule = record?.[key]?.[mode];
     if (!rule || !Number.isSafeInteger(unit) || unit < 1 || !Number.isInteger(count) || count < 1) return null;
     const age = now - Date.parse(record.date + 'T00:00:00+09:00');
@@ -819,7 +967,7 @@
       const quotes = offers.map((o,i) => {
         const [fee,discount] = rows[i].querySelectorAll('input');
         const method = i === bm ? mode.value : o.key === 'mukkebi' ? '배달' : '가게배달';
-        const ref = feeReference(storeId,area,o.key,method,menu,o.unit,count);
+        const ref = feeReference(storeId,area,o.key,method,menu,o.unit,count,Date.now(),o);
         if (ref) {
           date = ref.date;
           rules.push('<p><b>' + o.label + ' · ' + method + '</b><br>' +
@@ -843,7 +991,10 @@
         const o = offers[i];
         const feeLabel = i === bm ? q.method + '비' : '배달비';
         const price = line.closest('.menu-price-row').querySelector('.menu-price-row-amount strong');
-        price.textContent = count > 1 ? count + '개 ' + won(o.unit * count) : won(o.unit);
+        // Leave option-dependent ranges intact until one exact unit price is known.
+        if (Number.isSafeInteger(o.unit) && o.unit > 0) {
+          price.textContent = count > 1 ? count + '개 ' + won(o.unit * count) : won(o.unit);
+        }
         const missing = q.reason === '배달비 미확인';
         const fee = q.total == null ? '' : won(Number(q.delivery.replaceAll(',','')));
         const coupon = q.saving > 0 ? '<small>적용 전 ' + won(q.before) + ' − 쿠폰 ' + won(q.saving) + '</small>' : '';
@@ -883,6 +1034,7 @@
       if (offers && (href || reference) && item) {
         const unit = /^[\d,]+원$/.test(amount) ? Number(amount.replace(/[,원]/g, '')) : null;
         offers.push({key, label, unit: unit ?? reference, minimum: facts?.minimum,
+          verifiedUrl: channel?.deliveryConditions?.storeUrl === channelUrl(channel) ? channelUrl(channel) : '',
           reference: Boolean(reference), closed: facts?.hours === '정기휴무'});
       }
       const price = amount || (reference ? formatMenuAppAmount(reference) : '') || (loading ? '확인 중' : href ? '앱에서 확인' : hasRoute ? '가격 확인 필요' : '연결 없음');

@@ -20,14 +20,43 @@
       (typeof location.search === 'string' && new URLSearchParams(location.search).get('menu-review') === '1'));
   const publicDeliveryConditionRequests = new Map();
 
+  // Public GETs only. Share the caller's deadline and never replay mutations.
+  async function readPublicWithRetry(url, options) {
+    const first = await fetch(url, options);
+    const signal = options.signal;
+    if ((options.method || 'GET') !== 'GET' || signal?.aborted ||
+        ![502, 503, 504].includes(first.status)) return first;
+    const after = first.headers?.get?.('retry-after');
+    const wait = !after ? 400 + Math.floor(Math.random() * 250)
+      : /^\d+$/.test(after) ? Number(after) * 1000 : Date.parse(after) - Date.now();
+    if (!Number.isFinite(wait) || wait > 2000) return first;
+    await new Promise(resolve => {
+      const done = () => {
+        clearTimeout(timer);
+        signal?.removeEventListener('abort', done);
+        resolve();
+      };
+      const timer = setTimeout(done, Math.max(250, wait));
+      signal?.addEventListener('abort', done, {once:true});
+    });
+    if (signal?.aborted) throw signal.reason || new DOMException('Aborted', 'AbortError');
+    return fetch(url, options);
+  }
+
   function loadPublicDeliveryConditions(storeId) {
     if (!/^[a-f0-9]{14,16}$/u.test(storeId)) return Promise.resolve({});
     const bucket = storeId[0];
     if (!publicDeliveryConditionRequests.has(bucket)) {
-      const request = fetch('data/delivery-store-order-conditions/' + bucket + '.json', {
+      const request = readPublicWithRetry('data/delivery-store-order-conditions/' + bucket + '.json', {
         cache: 'no-store', credentials: 'same-origin'
-      }).then(response => response.ok ? response.json() : {})
-        .then(payload => payload.stores || {}).catch(() => ({}));
+      }).then(response => response.ok ? response.json() : null)
+        .then(payload => {
+          if (!payload?.stores) publicDeliveryConditionRequests.delete(bucket);
+          return payload?.stores || {};
+        }).catch(() => {
+          publicDeliveryConditionRequests.delete(bucket);
+          return {};
+        });
       publicDeliveryConditionRequests.set(bucket, request);
     }
     return publicDeliveryConditionRequests.get(bucket);
@@ -399,7 +428,9 @@
     if (cacheKey) requestFailures.delete(cacheKey);
     const requestAbort = createRequestAbort(signal, timeoutMs);
     const ownerPath=IS_OWNER_HOST&&/^\/api\/store\/[a-f0-9]{16}(?:\/menu)?$/i.test(path)?'/api/online-shops/source/'+path.slice('/api/store/'.length):'';
-    const pending = fetch(ownerPath||`${BASE_URL}${path}`, {
+    const read = ownerPath || !/^\/api\/(?:catalog(?:\/bootstrap)?|services|store\/[a-f0-9]{16}(?:\/menu)?)$/.test(path)
+      ? fetch : readPublicWithRetry;
+    const pending = read(ownerPath||`${BASE_URL}${path}`, {
       method: 'GET',
       mode: 'cors',
       credentials: ownerPath?'same-origin':'omit',
