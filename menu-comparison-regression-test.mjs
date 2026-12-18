@@ -114,3 +114,13 @@ assert(page.match(/<title>([^<]+)<\/title>/)[1].includes('상호 0점 황금올�
 assert(page.includes('상호 0점 황금올리브치킨™')&&page.includes('땡겨요 23,000원 (2026-12-01 확인)'));
 assert(!page.includes('먹깨비 25,000원 (2026-12-01 확인)'));
 console.log('PASS exact dish, district, branch context, price dates and menu links');
+for(const name of ['한마리통닭','1마리 통닭','바싹옛날통닭','찹쌀통닭(전기구이)','가마솥치킨'])assert.equal(food(name),'치킨',name);
+for(const name of ['반마리통닭','바싹옛날통닭+떡볶이','치킨텐더','후라이드윙(3조각)','찹쌀통닭 세트'])assert.equal(food(name),'',name);
+const birds=exactShops.map(({store,items},i)=>({store,items:[...items,
+ {...item,anchor:'aa11223344556b',name:i?'바싹옛날통닭':'한마리통닭',offers:[
+   {label:'배민',amount:i?'12,000~23,000원':'12,000원'},{label:'쿠팡이츠',amount:i?'12,000원':'11,500원'}
+ ]}
+]}));
+const town=[...comparisons(birds,true)].find(([slug])=>slug.startsWith('local-'))[1];
+assert(town.indexOf('한마리통닭')<town.indexOf('바싹옛날통닭')&&town.includes('쿠팡이츠 11,500원'));
+assert(town.includes('배민 12,000~23,000원')&&!town.includes('18,000원'));

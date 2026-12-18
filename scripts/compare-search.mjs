@@ -34,6 +34,7 @@ const groups=[
 ];
 export function food(name){
   const n=name.replace(/[\s™®]/gu,'');
+  if(/^(?:(?:한|1)마리통닭|바싹옛날통닭(?:\(기름에튀긴닭\))?|찹쌀통닭(?:구이)?(?:\(전기구이\)|\(전기로구운닭\))?|(?:가마솥|크리스피|반반순살)치킨)$/.test(n))return '치킨';
   if(!/치킨|통닭/.test(n)&&groups[0][2].test(n))return '';
   return groups.find(([,label,re])=>re.test(n))?.[1]||'';
 }
