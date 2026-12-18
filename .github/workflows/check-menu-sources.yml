@@ -1,0 +1,111 @@
+name: Refresh published menu pages
+on:
+  schedule:
+    - cron: '13 */6 * * *'
+  push:
+    branches: [main, agent/server-menu-1218]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+concurrency:
+  group: refresh-search-menus-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  build-menu-pages:
+    if: github.repository == 'daedongyeosu/daedong-yeosu-foodmap-preview'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    outputs:
+      publish: ${{ steps.refresh.outputs.publish }}
+      origin: ${{ steps.refresh.outputs.origin }}
+      revision: ${{ steps.refresh.outputs.revision }}
+      sample: ${{ steps.refresh.outputs.sample }}
+      expected: ${{ steps.refresh.outputs.expected }}
+      map: ${{ steps.refresh.outputs.map }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+      - name: Install mobile browser
+        run: |
+          npm install --no-save --no-package-lock --ignore-scripts playwright@1.55.0
+          npx playwright install --with-deps chromium
+      - name: Check refresh rules
+        run: |
+          node server-menu-regression-test.mjs
+          node scripts/audit-public-repository.mjs
+      - name: Read and validate current public menus
+        id: refresh
+        run: node scripts/refresh-menu-site.mjs
+      - name: Upload only the checked website
+        if: github.ref == 'refs/heads/main' && steps.refresh.outputs.publish == 'true'
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: ${{ runner.temp }}/menu-site
+          include-hidden-files: true
+          retention-days: 1
+
+  publish-menu-pages:
+    needs: build-menu-pages
+    if: github.ref == 'refs/heads/main' && needs.build-menu-pages.outputs.publish == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    environment:
+      name: github-pages
+      url: ${{ steps.pages.outputs.page_url }}
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+      checks: read
+    steps:
+      - name: Check main and its Pages deployment
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -eu
+          for attempt in {1..25}; do
+            test "$(gh api "repos/$GITHUB_REPOSITORY/commits/main" --jq .sha)" = "$GITHUB_SHA" || exit 1
+            if gh api "repos/$GITHUB_REPOSITORY/commits/$GITHUB_SHA/check-runs?per_page=100" --jq '.check_runs[]|select(.name=="deploy" and .conclusion=="success")|.id' | grep -q '[0-9]'; then exit 0; fi
+            sleep 12
+          done
+          exit 1
+      - name: Publish checked artifact from main
+        uses: actions/deploy-pages@v4
+        id: pages
+      - name: Verify published menu, revision and sitemap
+        env:
+          ORIGIN: ${{ needs.build-menu-pages.outputs.origin }}
+          REVISION: ${{ needs.build-menu-pages.outputs.revision }}
+          SAMPLE: ${{ needs.build-menu-pages.outputs.sample }}
+          EXPECTED: ${{ needs.build-menu-pages.outputs.expected }}
+          MAP: ${{ needs.build-menu-pages.outputs.map }}
+        run: |
+          node --input-type=module <<'NODE'
+          import {createHash} from 'node:crypto';
+          import {setTimeout as wait} from 'node:timers/promises';
+          const {ORIGIN,REVISION,SAMPLE,EXPECTED,MAP}=process.env;
+          if (!/^https:\/\/(preview\.)?daedongmap\.com$/.test(ORIGIN)||!/^[0-9a-f]{16}$/.test(SAMPLE)) throw Error('Invalid website');
+          const hash=s=>createHash('sha256').update(s.replace(/\r\n/g,'\n')).digest('hex');
+          async function get(p){
+            const r=await fetch(ORIGIN+p+'?check='+Date.now(),{signal:AbortSignal.timeout(12000),redirect:'error'});
+            if(!r.ok)throw Error('HTTP '+r.status);
+            return r.text();
+          }
+          for(let n=0;n<18;n++){
+            try{
+              if(JSON.parse(await get('/menus/revision.json')).revision===REVISION &&
+                 hash(await get('/menus/'+SAMPLE+'/'))===EXPECTED &&
+                 hash(await get('/sitemap.xml'))===MAP){
+                console.log('Published revision verified',REVISION);process.exit(0);
+              }
+            }catch(e){console.warn(e.message)}
+            await wait(10000);
+          }
+          throw Error('Published revision did not match');
+          NODE

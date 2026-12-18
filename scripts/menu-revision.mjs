@@ -1,0 +1,67 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
+import {createHash} from 'node:crypto';
+
+export const sha=s=>createHash('sha256').update(s.replace(/\r\n/g,'\n')).digest('hex');
+const time=/(여수맛지도 · 목록 작성 )\d{4}-\d\d-\d\d(?=<\/p><\/footer>)/;
+const validDate=s=>/^\d{4}-\d{2}-\d{2}$/.test(s);
+export function fingerprint(html,previous,today) {
+  assert(validDate(today));
+  const hash=sha(html.replace(time,'$1'));
+  const date=previous?.hash===hash && validDate(previous.date) && previous.date<=today ? previous.date : today;
+  return {hash,date};
+}
+
+export function verifyRange(old,next) {
+  for(const key of ['stores','items','priced','prices']){
+    assert(Number.isSafeInteger(next[key])&&next[key]>0);
+    assert(next[key]>=old[key]*0.97&&next[key]<=old[key]*1.1,'Unexpected change in '+key);
+  }
+}
+export function sitemap(xml,pages) {
+  const ids=new Set();
+  const updated=xml.replace(/(<url><loc>https:\/\/daedongmap\.com\/menus\/(?:([a-f0-9]{16})\/)?<\/loc>)(?:<lastmod>[^<]+<\/lastmod>)?<\/url>/g,
+    (_,open,id='index')=>{
+      assert(!ids.has(id)&&validDate(pages[id]?.date));
+      ids.add(id);
+      return open+'<lastmod>'+pages[id].date+'</lastmod></url>';
+    });
+  assert.equal(ids.size,Object.keys(pages).length);
+  return updated;
+}
+export function countOffers(html){
+  let priced=0,prices=0;
+  for(const [,text] of html.matchAll(/<span>([^<]*)<\/span>/g)){
+    if(!text.endsWith('원'))continue;
+    priced++;
+    prices+=text.split(' · ').length;
+  }
+  return {priced,prices};
+}
+export function summarize(root,prior,today,commit,preview) {
+  const read=f=>fs.readFileSync(path.join(root,f),'utf8');
+  const write=(f,s)=>fs.writeFileSync(path.join(root,f),s);
+  const ids=fs.readdirSync(path.join(root,'menus')).filter(id=>/^[0-9a-f]{16}$/.test(id)).sort();
+  const pages={},counts={stores:ids.length,items:0,priced:0,prices:0};
+  for(const id of ['index',...ids]){
+    const f=id==='index'?'menus/index.html':'menus/'+id+'/index.html';
+    const html=read(f);
+    if(id!=='index'){
+      assert(time.test(html));
+      counts.items+=(html.match(/<li id="m-/g)||[]).length;
+      const offers=countOffers(html);
+      counts.priced+=offers.priced;
+      counts.prices+=offers.prices;
+    }
+    const entry=fingerprint(html,prior?.pages?.[id],today);
+    const stable=html.replace(time,(_,prefix)=>prefix+entry.date);
+    if(stable!==html)write(f,stable);
+    pages[id]=entry;
+  }
+  if(prior) verifyRange(prior.counts,counts);
+  if(!preview)write('sitemap.xml',sitemap(read('sitemap.xml'),pages));
+  const result={format:1,commit,counts,pages,sitemap:sha(read('sitemap.xml'))};
+  result.revision=sha(JSON.stringify(result));
+  return result;
+}
