@@ -90,3 +90,27 @@ if(process.argv.includes('--published')){
   }
   console.log('PASS published data',{count,priced,comparisonPages:home.numberOfItems+1});
 }
+const exactShops=shops.map(({store},i)=>({store:{...store,name:'상호 '+i+'점'},items:[
+  {...item,name:i===2?'황금올리브 치킨':'황금올리브치킨™',anchor:'aa112233445566',offers:[{label:'먹깨비',amount:'25,000원'},{label:'땡겨요',amount:'23,000원',checked:'2026. 12. 1.'}]},
+  {...item,name:'후라이드치킨',anchor:'aa112233445567',offers:[{label:'배민',amount:'18,000원'}]},
+  {...item,name:'황금올리브치킨 핫크리스피',anchor:'aa112233445568'},
+  {...item,name:'양념치킨',anchor:'aa112233445569',offers:[{label:'배민',amount:'12,000~14,000원'}]}
+]}));
+const linked=new Map();
+const expanded=comparisons(exactShops,false,linked);
+const exactPage=[...expanded].find(([slug,s])=>slug.startsWith('dish-')&&s.includes('황금올리브치킨'));
+assert(exactPage,'Exact dish comparison missing for a non-cheapest menu');
+assert(!exactPage[1].includes('핫크리스피')&&!exactPage[1].includes('후라이드치킨'));
+assert(exactPage[1].includes('땡겨요 23,000원')&&exactPage[1].includes('먹깨비 25,000원'));
+assert(![...expanded.keys()].some(k=>k.startsWith('dish-')&&expanded.get(k).includes('양념치킨')));
+const localPage=[...expanded].find(([slug,s])=>slug.startsWith('local-')&&s.includes('학동 치킨'));
+assert(localPage&&localPage[1].includes('18,000원')&&!localPage[1].includes('황금올리브치킨'));
+assert(![...comparisons(exactShops.slice(0,1),true)].some(([k])=>k.startsWith('dish-')||k.startsWith('local-')));
+const first=exactShops[0],links=linked.get(first.store.id);
+const page=renderMenu(first.store,first.items,'2026-12-19',false,false,links);
+assert(page.includes('href="/compare/'+exactPage[0]+'/"'));
+assert(page.includes('href="/compare/'+localPage[0]+'/"'));
+assert(page.match(/<title>([^<]+)<\/title>/)[1].includes('상호 0점 황금올리브치킨'));
+assert(page.includes('상호 0점 황금올리브치킨™')&&page.includes('땡겨요 23,000원 (2026-12-01 확인)'));
+assert(!page.includes('먹깨비 25,000원 (2026-12-01 확인)'));
+console.log('PASS exact dish, district, branch context, price dates and menu links');

@@ -4,7 +4,7 @@ import vm from 'node:vm';
 import {createHash} from 'node:crypto';
 import {fileURLToPath} from 'node:url';
 import assert from 'node:assert/strict';
-import {area,structuredItem,comparisons} from './compare-search.mjs';
+import {area,structuredItem,comparisons,when} from './compare-search.mjs';
 import {fingerprint} from './menu-revision.mjs';
 
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
@@ -73,11 +73,14 @@ function project(ctx,store,items,links,prices,extras){
   });
 }
 
-export function renderMenu(store,rows,date,preview=false,legacy=false){
+export function renderMenu(store,rows,date,preview=false,legacy=false,related=[]){
   const {id,name,district,category}=store;
   assert(idPattern.test(id));
   const url=origin+'/menus/'+id+'/';
-  const title=name+' 메뉴·가격 | 여수맛지도';
+  const featured=!legacy&&rows.find(r=>r.offers.length>0);
+  const place=['여수',area(district)].filter(Boolean).join(' ');
+  const title=legacy?name+' 메뉴·가격 | 여수맛지도':
+    place+' '+name+(featured&&featured.name.length<=40?' '+featured.name:'')+' 메뉴·가격 | 여수맛지도';
   const where=['여수시',district,category].filter(Boolean).join(' · ');
   const description=where+' '+name+'의 '+(rows.length?rows.slice(0,3).map(r=>r.name).join(', ')+' 등 메뉴와 주문앱별 확인 가격입니다.':'가게 정보와 주문 방법입니다.');
   const checked=new Set(rows.flatMap(r=>r.offers.map(o=>o.checked).filter(Boolean)));
@@ -94,18 +97,22 @@ export function renderMenu(store,rows,date,preview=false,legacy=false){
     return '<li id="m-'+anchor+'"><b>'+escape(name)+'</b>'+(legacy?'':' ')+'<span>'+(text||'가격은 주문앱에서 확인')+'</span></li>';
   }).join('\n');
   const back='<a class="open" href="/?store='+id+'">맛지도에서 가게 보기 →</a>';
+  const relatedLinks=related.length?'<h2>이 가게가 포함된 가격 비교</h2><div class="chips">'+
+    related.map(link=>'<a href="'+escape(link.url)+'">'+escape(link.title)+'</a>').join('')+'</div>':'';
+  const amounts=featured?featured.offers.map(o=>o.label+' '+o.amount+(when(o.checked)?' ('+when(o.checked)+' 확인)':'')).join(' · '):'';
+  const lead=featured?name+' '+featured.name+' — '+amounts:'';
   const body='<nav><a href="/">여수맛지도</a> / <a href="/menus/">가게 목록</a>'+(legacy?'':' / <a href="/compare/">가격 비교</a>')+'</nav>'+
     '<header><p>'+escape(where)+'</p><h1>'+escape(name)+'</h1>'+back+'</header>'+
     '<main id="menu"><h2>메뉴'+(rows.length?' <small>'+rows.length+'개</small>':'')+'</h2>'+
+    (lead?'<p class="note">'+escape(lead)+'</p>':'')+
     (rows.length?'<p class="note">'+escape(range||'주문앱별 확인 가격')+'<br>옵션과 배달비는 별도입니다. 현재 가격과 주문 가능 여부는 주문앱에서 확인해 주세요.</p><ul>'+menu+'</ul>':'<p>아직 등록된 메뉴가 없습니다.</p>')+
-    '</main><footer>'+back+'<p>여수맛지도 · 목록 작성 '+escape(date)+'</p></footer>';
+    relatedLinks+'</main><footer>'+back+'<p>여수맛지도 · 목록 작성 '+escape(date)+'</p></footer>';
   if(!legacy){
     const districtName=area(district);
     if(districtName)info.containedInPlace={'@type':'Place',name:'전라남도 여수시 '+districtName};
     if(rows.length)info.hasMenu.hasMenuItem=rows.map(structuredItem);
   }
-  const sample=!legacy&&rows.find(r=>r.offers.length>0);
-  const summary=sample ? where+' '+name+' '+sample.name+' — '+sample.offers.map(o=>o.label+' '+o.amount).join(' · ')+'. 옵션·배달비 별도. '+range : description;
+  const summary=lead?place+' '+lead+'. 옵션·배달비 별도.':description;
   return layout({url,title,description:summary,info,body,preview,legacy});
 }
 
@@ -190,8 +197,12 @@ export function build(folder){
     }
     // Preserve the original content fingerprint across the initial schema migration.
     sources[id]=fingerprint(renderMenu(store,items,date,preview,true),null,date).hash;
-    pages.set(id+'/index.html',renderMenu(store,items,date,preview));
     catalog.push({store,items});
+  }
+  const related=new Map();
+  const comparison=comparisons(catalog,preview,related);
+  for(const {store,items} of catalog){
+    pages.set(store.id+'/index.html',renderMenu(store,items,date,preview,false,related.get(store.id)));
   }
   const dest=path.join(root,'menus');
   const save=(file,content)=>{
@@ -217,6 +228,6 @@ export function build(folder){
     fs.writeFileSync(path.join(root,'sitemap.xml'),xml.replace('</urlset>',loc+'\n</urlset>'));
   }
   console.log(JSON.stringify(stats));
-  return {sources,comparison:comparisons(catalog,preview)};
+  return {sources,comparison};
 }
 if(process.argv[1]&&path.resolve(process.argv[1])===fileURLToPath(import.meta.url))build(process.argv[2]);
