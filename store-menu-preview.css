@@ -1559,3 +1559,10 @@ body.store-menu-open {
 .mt-results b,.mt-results small {text-align:right}
 .mt-results small {grid-column:1/-1}
 .mt-results .mt-best {background:#d6f5e9;color:#005848;border-radius:9px;font-weight:800}
+.mt-area {font-size:12px;color:#435e70;margin-bottom:8px}
+.mt-mode {display:flex;align-items:center;justify-content:space-between;margin-top:9px;font-weight:700;font-size:13px}
+.mt-mode select {border:1px solid #aec5ce;border-radius:10px;padding:8px;background:white;color:#164d54;font-size:16px}
+.menu-totals .mt-edit summary {font-size:13px;padding:12px 0;border:0}
+.mt-results>div {align-items:center;grid-template-columns:auto minmax(0,1fr);gap:5px;padding:12px 6px}
+.mt-results b {font-size:15px;overflow-wrap:anywhere}
+.mt-results .mt-best b {font-size:18px}
