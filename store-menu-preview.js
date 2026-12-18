@@ -762,11 +762,10 @@
     if (storeId !== '6df173b638236d49' || !item?.name ||
         ![item.id, ...(item.__sourceIds || [])].some(id => names[id] === item.name) ||
         now < Date.parse('2026-12-18T00:00:00+09:00') || now >= Date.parse('2026-12-25T00:00:00+09:00')) return null;
-    return {baemin:11500, yogiyo:11500, mukkebi:10000, ddangyo:10000}[key] || null;
+    return {baemin:11500, yogiyo:11500, mukkebi:10000, ddangyo:10000, coupang:14500}[key] || null;
   }
 
-  function mountMenuTotals(container, allOffers, storeId, menu) {
-    const offers = allOffers.filter(o => o.key !== 'coupang');
+  function mountMenuTotals(container, offers, storeId, menu) {
     if (!offers.some(o => o.unit)) return;
     if (offers.some(o => o.reference)) menu = '[해장 추천] 콩나물국밥 얼큰';
     const panel = document.createElement('details');
@@ -850,11 +849,19 @@
       panel.querySelector('.mt-rules').innerHTML = rules.join('') || '<p>이 조건의 배달비는 주문앱에서 확인해 주세요.</p>';
       const label = i => i === bm ? '배민 · ' + mode.value : offers[i].label;
       panel.querySelector('.mt-results').innerHTML = quotes.map((q,index) => {
+        if (offers[index].key === 'coupang' && offers[index].unit) {
+          const food = won(offers[index].unit * count);
+          const cost = q.total == null ? '' : ' + 배달 ' + won(Number(q.delivery.replaceAll(',','')));
+          const summary = q.total == null ? '음식 ' + food : (q.saving ? '쿠폰 적용 시 ' : '') + won(q.total);
+          const detail = q.total == null ? (q.reason === '배달비 미확인' ? '일반 배달비 확인 필요' : q.reason) : '음식 ' + food + cost;
+          return `<div><span>${label(index)}</span><b>${summary}</b><small style="grid-column:1/-1;text-align:right">${detail}</small></div>`;
+        }
         const coupon = q.saving > 0 ? '<small>쿠폰 적용 시 </small>' : '';
         return `<div><span>${label(index)}</span><b>${coupon}${q.reason || won(q.total)}</b></div>`;
       }).join('');
       panel.querySelector('.mt-breakdown').innerHTML = quotes.map((q,index) => {
-        const formula = q.total == null ? q.reason : '음식 ' + won(offers[index].unit * count) + ' + 배달 ' +
+        const formula = q.total == null ? (offers[index].key === 'coupang' && offers[index].unit ?
+          '음식 ' + won(offers[index].unit * count) + ' · ' + q.reason : q.reason) : '음식 ' + won(offers[index].unit * count) + ' + 배달 ' +
           won(Number(q.delivery.replaceAll(',',''))) + (q.manual ? ' (입력)' : ' (참고)');
         const coupon = q.saving > 0 ? '<br>적용 전 ' + won(q.before) + ' − 쿠폰 ' + won(q.saving) + ' = ' + won(q.total) : '';
         return `<p><b>${label(index)}</b><br>${formula}${coupon}</p>`;
@@ -887,12 +894,12 @@
       if (offers && (href || reference) && item) {
         const facts = typeof rc3StoreOrderDetails === 'function' ? rc3StoreOrderDetails(store, key) : null;
         const unit = /^[\d,]+원$/.test(amount) ? Number(amount.replace(/[,원]/g, '')) : null;
-        offers.push({key, label, unit: unit ?? reference, minimum: facts?.minimum ?? (reference ? 13000 : null),
+        offers.push({key, label, unit: unit ?? reference, minimum: facts?.minimum ?? (reference && key !== 'coupang' ? 13000 : null),
           reference: Boolean(reference), closed: facts?.hours === '정기휴무'});
       }
       const price = amount || (loading ? '확인 중' : href ? '앱에서 확인' : hasRoute ? '가격 확인 필요' : '연결 없음');
       const benefit = prices?.benefits?.[key];
-      const benefitVisible = benefit && (!benefit.startsAt || benefit.startsAt <= today) &&
+      const benefitVisible = benefit && !(key === 'coupang' && /와우|wow|무료배달|배달비\s*0원/iu.test(benefit.label)) && (!benefit.startsAt || benefit.startsAt <= today) &&
         (!benefit.endsAt || today <= benefit.endsAt);
       const target = loading ? '주문 경로 확인 중' : detail ? '메뉴 상세로 이동' : href ? '가게에서 메뉴 선택' : '주문 경로 없음';
       const appAssets = {baemin: 'baemin.jpg', coupang: 'coupang-eats.jpg', yogiyo: 'yogiyo.jpg'};
