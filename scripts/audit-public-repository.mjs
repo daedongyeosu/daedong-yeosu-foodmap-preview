@@ -1,7 +1,7 @@
 import {execFileSync} from 'node:child_process';
 import fs from 'node:fs';
 
-const tracked = execFileSync('git', ['ls-files', '-z'], {encoding: 'utf8'})
+const tracked = execFileSync('git', ['ls-files', '-z'], {encoding: 'utf8', maxBuffer: 16 * 1024 * 1024})
   .split('\0')
   .filter(Boolean);
 const errors = [];

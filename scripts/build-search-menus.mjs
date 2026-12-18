@@ -1,0 +1,207 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import vm from 'node:vm';
+import {createHash} from 'node:crypto';
+import {fileURLToPath} from 'node:url';
+import assert from 'node:assert/strict';
+
+const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
+const read=f=>fs.readFileSync(path.join(root,f),'utf8');
+const load=f=>JSON.parse(read(f));
+const hash=s=>createHash('sha256').update(s).digest('hex').slice(0,14);
+const origin='https://daedongmap.com';
+const idPattern=/^[a-f0-9]{16}$/;
+const apps={mukkebi:'먹깨비',ddangyo:'땡겨요',baemin:'배민',coupang:'쿠팡이츠',yogiyo:'요기요'};
+const escape=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+const schema=value=>JSON.stringify(value).replaceAll('<','\\u003c');
+const amountPattern=/^[1-9]\d{0,2}(?:,\d{3})*(?:~[1-9]\d{0,2}(?:,\d{3})*)?원$/;
+function part(src,from,to){
+  const i=src.indexOf(from),j=src.indexOf(to,i+from.length);
+  assert(i>=0&&j>i,'Client projection changed: '+from);
+  return src.slice(i,j);
+}
+
+// Reuse the production display logic. No network, app startup or purchase code runs here.
+function client(){
+  const src=read('store-menu-preview.js');
+  const ctx=vm.createContext({URL,Intl,location:new URL(origin),navigator:{userAgent:'Android'},
+    storeById:id=>ctx.store,
+    resolveStoreChannels(store){
+      const route=key=>store.routes[key]?{url:store.routes[key]}:null;
+      return {primaryOrder:{mukkebi:route('mukkebi'),ddangyo:route('ddangyo')},
+        externalOrder:{baemin:route('baemin'),coupangEats:route('coupang'),yogiyo:route('yogiyo')}};
+    }});
+  ctx.window=ctx;
+  const safeHref=read('app.js').match(/^function safeHref\(value\).*$/mu)?.[0];
+  assert(safeHref);
+  const app=read('app.js');
+  vm.runInContext(safeHref+'\n'+app.match(/^const EXTERNAL_APP_KEYS = .*$/mu)[0]+'\n'+
+    part(app,'function isCustomerUsableExternalRoute(','function isPlaceholderAreaLabel('),ctx);
+  for(const f of ['menu-family-model.js','baemin-menu-order-links.js','provider-menu-order-links.js'])vm.runInContext(read(f),ctx);
+  const slices=[
+    ['const menuPriceFormatter =','const menuPriceRequests ='],
+    ['const MENU_ORDER_LINK_HOSTS =','const INITIAL_MENU_RENDER_COUNT'],
+    ['const MENU_PREFIX_PRICE_PATTERN =','let menuCloseActivatedAt'],
+    ['function isQuarantinedMenuImage(','function menuHeroImage('],
+    ['function menuDisplayPriority(','async function fetchMenuOrderLinkData('],
+    ['function appendCoupangMenuAdditions(','function phoneHref('],
+    ['function orderChannels(','function primaryOrderMarkup('],
+    ['function formattedMenuAppPrice(','function menuPriceComparisonMarkup(']
+  ];
+  vm.runInContext(slices.map(([a,b])=>part(src,a,b)).join('\n'),ctx);
+  return ctx;
+}
+
+function project(ctx,store,items,links,prices,extras){
+  ctx.store=store;
+  const menu=ctx.menuWithoutQuarantinedImages({storeId:store.id,storeName:store.name,items});
+  const ordered=ctx.orderedMenu(extras?ctx.appendCoupangMenuAdditions(menu,store,links):menu);
+  const channels=ctx.menuPriceChannels(store);
+  return ordered.items.flatMap(card=>card.__variants?.length?card.__variants:[card]).map(item=>{
+    const routes={...ctx.knownProductionMenuLinks(store,item),...(links?ctx.menuLinksForStore(store,item,links,true):{})};
+    const offers=[];
+    for(const [key,label] of Object.entries(apps)){
+      if(!routes[key]&&!ctx.channelUrl(channels[key]))continue;
+      const {amount,checked}=ctx.menuAppPrice(prices,key,routes[key],item,channels[key]);
+      if(!amount)continue;
+      assert(amountPattern.test(amount));
+      offers.push({label,amount,checked});
+    }
+    return {anchor:hash(store.id+'|'+item.id),name:item.name,offers};
+  });
+}
+
+export function renderMenu(store,rows,date,preview=false){
+  const {id,name,district,category}=store;
+  assert(idPattern.test(id));
+  const url=origin+'/menus/'+id+'/';
+  const title=name+' 메뉴·가격 | 여수맛지도';
+  const where=['여수시',district,category].filter(Boolean).join(' · ');
+  const description=where+' '+name+'의 '+(rows.length?rows.slice(0,3).map(r=>r.name).join(', ')+' 등 메뉴와 주문앱별 확인 가격입니다.':'가게 정보와 주문 방법입니다.');
+  const checked=new Set(rows.flatMap(r=>r.offers.map(o=>o.checked).filter(Boolean)));
+  const dates=[...checked].map(v=>v.match(/(\d{4})\.\s*(\d+)\.\s*(\d+)\./)).filter(Boolean).map(m=>m[1]+'-'+m[2].padStart(2,'0')+'-'+m[3].padStart(2,'0')).sort();
+  const range=dates.length?'가격 확인 '+dates[0]+(dates[0]!==dates.at(-1)?' ~ '+dates.at(-1):''):'';
+  const info={'@context':'https://schema.org','@type':'Restaurant',name,url,areaServed:'전라남도 여수시',
+    ...(rows.length?{hasMenu:{'@type':'Menu',name:name+' 메뉴',url:url+'#menu',inLanguage:'ko-KR'}}:{})};
+  const menu=rows.map(({name,offers,anchor})=>{
+    assert(/^[0-9a-f]{14}$/.test(anchor)&&name?.trim());
+    const text=offers.map(({label,amount})=>{
+      assert(Object.values(apps).includes(label)&&amountPattern.test(amount));
+      return label+' '+amount;
+    }).join(' · ');
+    return '<li id="m-'+anchor+'"><b>'+escape(name)+'</b><span>'+(text||'가격은 주문앱에서 확인')+'</span></li>';
+  }).join('\n');
+  const back='<a class="open" href="/?store='+id+'">맛지도에서 가게 보기 →</a>';
+  const body='<nav><a href="/">여수맛지도</a> / <a href="/menus/">가게 목록</a></nav>'+
+    '<header><p>'+escape(where)+'</p><h1>'+escape(name)+'</h1>'+back+'</header>'+
+    '<main id="menu"><h2>메뉴'+(rows.length?' <small>'+rows.length+'개</small>':'')+'</h2>'+
+    (rows.length?'<p class="note">'+escape(range||'주문앱별 확인 가격')+'<br>옵션과 배달비는 별도입니다. 현재 가격과 주문 가능 여부는 주문앱에서 확인해 주세요.</p><ul>'+menu+'</ul>':'<p>아직 등록된 메뉴가 없습니다.</p>')+
+    '</main><footer>'+back+'<p>여수맛지도 · 목록 작성 '+escape(date)+'</p></footer>';
+  return layout({url,title,description,info,body,preview});
+}
+
+function layout({url,title,description,info,body,preview}){
+  return '<!doctype html>\n<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'+
+    '<title>'+escape(title)+'</title><meta name="description" content="'+escape(description)+'">'+
+    '<meta name="robots" content="'+(preview?'noindex,follow':'index,follow,max-snippet:-1')+'">'+
+    '<link rel="canonical" href="'+url+'"><link rel="stylesheet" href="/menus/menu.css">'+
+    (info?'<script type="application/ld+json">'+schema(info)+'</script>':'')+
+    '</head><body>'+body+'</body></html>\n';
+}
+
+
+function directory(stores,preview){
+  const byCategory=Map.groupBy(stores,s=>s.category||'기타');
+  const groups=[...byCategory.keys()].sort((a,b)=>a.localeCompare(b,'ko'));
+  const nav=groups.map(g=>'<a href="#c-'+hash(g)+'">'+escape(g)+'</a>').join(' ');
+  const sections=groups.map(g=>{
+    const list=byCategory.get(g).sort((a,b)=>a.name.localeCompare(b.name,'ko'));
+    return '<section id="c-'+hash(g)+'"><h2>'+escape(g)+' <small>'+list.length+'곳</small></h2><ul class="directory">'+
+      list.map(s=>'<li><a href="/menus/'+s.id+'/">'+escape(s.name)+'</a><small>'+escape(s.district)+'</small></li>').join('\n')+'</ul><a href="#top">위로 ↑</a></section>';
+  }).join('\n');
+  return layout({url:origin+'/menus/',title:'여수 음식점 메뉴와 주문앱 가격 | 여수맛지도',
+    description:'여수시 음식점 메뉴판을 업종별로 살펴보고 주문앱별 가격을 비교하세요.',preview,
+    body:'<nav id="top"><a href="/">여수맛지도</a></nav><header><p>여수시 · '+stores.length.toLocaleString('ko-KR')+'곳</p><h1>가게별 메뉴와 가격</h1></header><main><div class="chips">'+nav+'</div>'+sections+'</main>'});
+}
+
+export function build(folder){
+  assert(!path.resolve(folder).startsWith(root+path.sep),'Keep input outside the web root');
+  const input=f=>fs.readFileSync(path.join(folder,f),'utf8');
+  const stores=JSON.parse(input('initial-stores.json'));
+  const scope=JSON.parse(input('public-scope.json'));
+  const date=new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Seoul'}).format(new Date(scope.checkedAt));
+  const rows=input('public-store-menu-snapshot.jsonl').trim().split('\n').map(JSON.parse);
+  const records=new Map(rows.map(r=>[r.id,r]));
+  const visible=new Set(scope.ids);
+  const forbidden=new Set([...part(read('data-api.js'),'const CUSTOMER_HIDDEN_STORE_IDS = new Set([',']);').matchAll(/'([0-9a-f]{16})'/g)].map(m=>m[1]));
+  assert(!scope.nativeError&&stores.length>2000&&new Set(stores.map(x=>x.id)).size===stores.length);
+  assert([...visible,...scope.aliasIds].every(id=>records.has(id)&&!records.get(id).error),'Incomplete input');
+  const index=load('data/menu-order-links/index.json');
+  const indexed=Object.fromEntries(['stores','storesWithPrices','storesWithCoupangAdditions'].map(k=>[k,new Set(index[k])]));
+  function overlay(id,kind,key){
+    if(!indexed[key].has(id))return null;
+    const rec=load('data/menu-order-'+kind+'/'+id+'.json');
+    assert.equal(rec.storeId,id);
+    return rec;
+  }
+  const ctx=client();
+  const preview=read('CNAME').trim()==='preview.daedongmap.com';
+  const stats={date,preview,stores:stores.length,menus:0,items:0,priced:0,prices:0,pricedStores:0};
+  const pages=new Map();
+  pages.set('index.html',directory(stores,preview));
+  for(const store of stores){
+    const {id}=store;
+    assert(idPattern.test(id)&&visible.has(id)&&!forbidden.has(id)&&store.visible&&store.name.trim(),id);
+    const rec=records.get(id);
+    const routes={};
+    for(const key of [id,...store.aliases]){
+      assert(idPattern.test(key)&&!forbidden.has(key)&&records.has(key),key);
+      for(const [provider,address] of Object.entries(records.get(key).routes)){
+        const url=ctx.safeHref(address);
+        if(url!=='#'&&ctx.isCustomerUsableExternalRoute(provider,url))routes[provider]=url;
+        else delete routes[provider];
+      }
+    }
+    let items=[];
+    if(store.hasMenu){
+      assert(rec.items?.length,'Missing menu '+id);
+      const links=overlay(id,'links','stores');
+      const prices=overlay(id,'prices','storesWithPrices');
+      items=project(ctx,{...store,routes},rec.items,links,prices,indexed.storesWithCoupangAdditions.has(id));
+      assert.equal(new Set(items.map(x=>x.anchor)).size,items.length,id);
+    }
+    if(items.length)stats.menus++;
+    if(items.some(x=>x.offers.length))stats.pricedStores++;
+    for(const item of items){
+      stats.items++;
+      if(item.offers.length)stats.priced++;
+      stats.prices+=item.offers.length;
+    }
+    pages.set(id+'/index.html',renderMenu(store,items,date,preview));
+  }
+  const dest=path.join(root,'menus');
+  const save=(file,content)=>{
+    const full=path.join(dest,file);
+    fs.mkdirSync(path.dirname(full),{recursive:true});
+    fs.writeFileSync(full,content);
+  };
+  const keep=new Set(stores.map(x=>x.id));
+  if(fs.existsSync(dest))for(const dir of fs.readdirSync(dest,{withFileTypes:true})){
+    if(dir.isDirectory()&&idPattern.test(dir.name)&&!keep.has(dir.name)){
+      const file=path.join(dest,dir.name,'index.html');
+      assert(fs.readFileSync(file,'utf8').includes('href="'+origin+'/menus/'+dir.name+'/"'));
+      fs.unlinkSync(file);
+      const empty=path.dirname(file);
+      if(fs.readdirSync(empty).length===0)fs.rmdirSync(empty);
+    }
+  }
+  for(const [file,html] of pages)save(file,html);
+  if(!preview){
+    const xml=read('sitemap.xml').replace(/\r\n?/g,'\n').replace(/^[ \t]*<url><loc>https:\/\/daedongmap\.com\/menus\/(?:[a-f0-9]{16}\/)?<\/loc>.*<\/url>\n/gm,'');
+    const loc=[...pages.keys()].map(k=>'  <url><loc>'+origin+'/menus/'+k.replace('index.html','')+'</loc></url>').join('\n');
+    assert(xml.includes('</urlset>'));
+    fs.writeFileSync(path.join(root,'sitemap.xml'),xml.replace('</urlset>',loc+'\n</urlset>'));
+  }
+  console.log(JSON.stringify(stats));
+}
+if(process.argv[1]&&path.resolve(process.argv[1])===fileURLToPath(import.meta.url))build(process.argv[2]);

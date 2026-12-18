@@ -1,0 +1,28 @@
+:root { color-scheme:light; font:16px/1.65 "Pretendard","Apple SD Gothic Neo","Malgun Gothic",sans-serif; color:#152f3d; background:#f3f7f9 }
+* { box-sizing:border-box }
+body { margin:auto; max-width:780px; padding:22px clamp(12px,3vw,24px) 60px; word-break:keep-all; overflow-wrap:anywhere }
+a { color:#00655e; text-underline-offset:4px; font-weight:700 }
+nav { display:flex; gap:12px; color:#80919a; padding:0 6px 18px }
+nav a { text-decoration:none }
+header { padding:clamp(20px,5vw,36px); border-radius:22px; color:white; background:#073d43 }
+header p { margin:0; color:#a9eee1; letter-spacing:.03em; font-size:.95rem }
+h1 { margin:6px 0 0; font-size:clamp(1.5rem,5vw,2.15rem); line-height:1.35; letter-spacing:-.045em }
+h2 { font-size:1.27rem; margin:24px 4px 10px }
+small { color:#566974; font-size:.91rem; font-weight:500 }
+h2 small { margin-left:4px; color:#007269; font-weight:bold }
+.open { background:#b8f9db; color:#073d43; display:inline-block; margin-top:20px; text-decoration:none; padding:10px 16px; border-radius:12px }
+.note,footer p { margin:0 5px 16px; color:#4b606d; font-size:.93rem }
+ul { background:white; border-radius:18px; border:1px solid #dae6e9; list-style:none; margin:0 0 16px; padding:0 }
+li { padding:16px 18px; border-bottom:1px solid #e5ecef }
+li:last-child { border-bottom:0 }
+li:target { background:#e6fff4 }
+b { display:block; font-size:1.08rem; line-height:1.48; letter-spacing:-.02em }
+li span { display:block; margin-top:5px; color:#355466; font-size:.97rem; font-variant-numeric:tabular-nums }
+footer { text-align:center }
+footer p { margin-top:16px }
+.directory li { display:flex; align-items:center; justify-content:space-between; gap:10px }
+.directory li small { flex:none; max-width:35% }
+.chips { margin:20px 0; display:flex; gap:8px; flex-wrap:wrap }
+.chips a { border-radius:20px; padding:8px 14px; border:1px solid #c1dddc; background:white; text-decoration:none }
+a:hover { text-decoration:underline }
+a:focus-visible { outline:3px solid #f49832; outline-offset:3px }
