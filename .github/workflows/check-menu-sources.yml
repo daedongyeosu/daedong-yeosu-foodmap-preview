@@ -3,7 +3,7 @@ on:
   schedule:
     - cron: '13 */6 * * *'
   push:
-    branches: [main, agent/menu-local-1218]
+    branches: [main, agent/menu-local-1218, agent/menu-discovery-1219]
   workflow_dispatch:
 
 permissions:
@@ -59,7 +59,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 35
     outputs:
-      publish: ${{ steps.refresh.outputs.publish }}
+      publish: ${{ steps.refresh.outputs.publish == 'true' || steps.proof.outputs.newproof == 'true' }}
       origin: ${{ steps.refresh.outputs.origin }}
       revision: ${{ steps.refresh.outputs.revision }}
       sample: ${{ steps.refresh.outputs.sample }}
@@ -80,12 +80,23 @@ jobs:
         run: |
           node server-menu-regression-test.mjs
           node menu-comparison-regression-test.mjs
+          node menu-discovery-regression-test.mjs
+          node menu-indexnow-regression-test.mjs
           node scripts/audit-public-repository.mjs
       - name: Read and validate current public menus
         id: refresh
         run: node scripts/refresh-menu-site.mjs
+      - uses: actions/cache@v4
+        if: github.repository == 'daedongyeosu/daedong-yeosu-foodmap' && github.ref == 'refs/heads/main'
+        with:
+          path: ${{ runner.temp }}/indexnow-proof
+          key: matjido-indexnow-proof-v1
+      - name: Add public search verification file to production artifact
+        id: proof
+        if: github.repository == 'daedongyeosu/daedong-yeosu-foodmap' && github.ref == 'refs/heads/main'
+        run: node scripts/notify-menu-search.mjs prepare
       - name: Upload only the checked website
-        if: github.ref == 'refs/heads/main' && steps.refresh.outputs.publish == 'true'
+        if: github.ref == 'refs/heads/main' && (steps.refresh.outputs.publish == 'true' || steps.proof.outputs.newproof == 'true')
         uses: actions/upload-pages-artifact@v3
         with:
           path: ${{ runner.temp }}/menu-site
@@ -154,3 +165,46 @@ jobs:
           }
           throw Error('Published revision did not match');
           NODE
+
+  notify-search:
+    needs: [build-menu-pages, publish-menu-pages]
+    if: >-
+      always() && !cancelled() && github.repository == 'daedongyeosu/daedong-yeosu-foodmap' && github.ref == 'refs/heads/main' &&
+      needs.build-menu-pages.result == 'success' &&
+      (needs.publish-menu-pages.result == 'success' ||
+      (needs.publish-menu-pages.result == 'skipped' && needs.build-menu-pages.outputs.publish == 'false'))
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            scripts/notify-menu-search.mjs
+            scripts/menu-revision.mjs
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+      - uses: actions/cache/restore@v4
+        with:
+          path: ${{ runner.temp }}/indexnow-proof
+          key: matjido-indexnow-proof-v1
+          fail-on-cache-miss: true
+      - uses: actions/cache/restore@v4
+        with:
+          path: ${{ runner.temp }}/last-accepted.json
+          key: matjido-indexnow-sent-v1-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: matjido-indexnow-sent-v1-
+      - name: Submit changed public URLs after checking production
+        id: submit
+        env:
+          EXPECTED_REVISION: ${{ needs.build-menu-pages.outputs.revision }}
+        run: node scripts/notify-menu-search.mjs notify
+      - uses: actions/cache/save@v4
+        if: steps.submit.outputs.accepted == 'true'
+        with:
+          path: ${{ runner.temp }}/last-accepted.json
+          key: matjido-indexnow-sent-v1-${{ github.run_id }}-${{ github.run_attempt }}
