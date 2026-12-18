@@ -10,6 +10,12 @@ GitHub Actions의 Refresh published menu pages가 main 반영 시와 6시간마�
 
 수집 실패, 조회 중 목록 변동, 과도한 건수 변화, 가게 식별 오류, 모바일 또는 회귀검사 실패 시 새 묶음을 배포하지 않는다. Actions의 해당 실행을 확인하고 원인이 해소된 뒤 main에서 다시 실행한다. 별도 PC 작업과 중복 실행하지 않는다. 검색엔진의 수집 시점과 주문앱 실시간 가격은 이 작업이 제어하지 않는다.
 
+## 장기 미사용 시 예약 유지
+
+매일 한국 시간 오전 9시대의 예약 실행(오후 3시 전까지)과 main 반영 때 독립 작업 renew-menu-schedule이 이 저장소의 check-menu-sources.yml 상태를 확인한다. 활성 상태에서만 GitHub의 [워크플로 활성화 API](https://docs.github.com/en/rest/actions/workflows#enable-a-workflow)를 호출한 뒤 HTTP 204와 active를 확인한다. 이 작업에만 Actions 쓰기 권한을 주며 코드나 게시물에 쓰지 않는다. 다른 워크플로와 수동 중지 상태는 건드리지 않는다. 메뉴 수집이나 게시가 실패해도 예약 유지 작업은 별도로 실행된다.
+
+GitHub는 공개 저장소의 60일 미활동 기준을 적용하며 활성화 요청의 연장 효과를 보장하지 않는다. 이미 중단된 예약은 스스로 실행할 수 없으므로 Actions에서 중단 원인을 확인한다. 미활동으로 중지된 경우 해당 작업에서 Enable workflow 뒤 Run workflow를 선택한다.
+
 ## 로컬 자료 갱신
 
 다음 절차로 서버의 검색 자료 생성을 로컬에서 재현할 수 있다.
