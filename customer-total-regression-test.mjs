@@ -12,6 +12,11 @@ for (const v of [{minimum:null},{unit:null},{closed:true},{minimum:0},{minimum:'
 const q = (fee, discount='', count=3, overrides={}) => quote({...item,...overrides},count,fee,discount);
 assert.equal(q('0').total,18000);
 assert.equal(q('2000','3000').total,17000);
+const coupon=q('1900','5000',2,{unit:10000});
+assert.equal(coupon.before,21900);
+assert.equal(coupon.saving,5000);
+assert.equal(coupon.total,16900);
+assert.equal(q('1900','').saving,0);
 assert.match(q('0','',2).reason,/1,000원/);
 for (const f of ['', '-1','1.2','1e3','30,00',' ']) assert.equal(q(f).total,undefined);
 assert.equal(q('2,000').total,20000);

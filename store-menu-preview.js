@@ -714,7 +714,7 @@
     if (!Number.isFinite(saving) || saving > subtotal + delivery) return {reason: '할인액 확인 필요'};
     const total = subtotal + delivery - saving;
     if (!Number.isSafeInteger(total)) return {reason: '금액 확인 필요'};
-    return {total, formula: won(subtotal) + ' + ' + won(delivery) + ' − ' + won(saving)};
+    return {total, before: subtotal + delivery, saving};
   }
 
   function hasMenuTerms(o) {
@@ -776,10 +776,10 @@
     let address = JSON.stringify(saved());
     let area = menuFeeArea(saved());
     let count = 1;
-    panel.innerHTML = `<summary>배달비 포함 예상 결제액</summary>
+    panel.innerHTML = `<summary>배달비·쿠폰 포함 예상 결제액</summary>
       <div class="mt-body">
         <div class="mt-area"></div>
-        ${offers.some(o=>o.reference) ? '<small>12월 14일 대조한 같은 메뉴의 단가와 18일 최소주문 기록으로 빈 항목을 보완했어요. 주문 가능 여부는 앱에서 확인하세요.</small>' : ''}
+        ${offers.some(o=>o.reference) ? '<small>12월 14일 메뉴 가격과 18일 최소주문금액을 참고했어요.</small>' : ''}
         <div class="mt-count">같은 메뉴 수량
           <button type="button" aria-label="수량 줄이기">−</button><b>1</b>
           <button type="button" aria-label="수량 늘리기">+</button>
@@ -788,13 +788,13 @@
           <option>가게배달</option><option>알뜰배달</option><option>한집배달</option>
         </select></label>
         <div class="mt-results" aria-live="polite"></div>
-        <details class="mt-edit"><summary>배달비 기준 · 직접 확인한 금액 입력</summary>
+        <details class="mt-edit"><summary>쿠폰 할인 입력 · 배달비 기준 보기</summary>
         <div class="mt-rules"></div>
-        <p>같은 배달지로 앱에서 확인한 금액만 입력하세요. 무료는 0, 빈칸은 동네 참고 요금을 사용해요. 수량이나 배달지가 바뀌면 입력값을 지워요.</p>
-        <div class="mt-line"><span>주문앱</span><span>배달비</span><span>즉시 할인</span></div>
+        <p>주문앱에서 사용 가능한 쿠폰의 실제 할인액을 입력하세요. 이미 반영된 할인은 제외해 주세요. 배달비는 무료일 때 0, 빈칸은 동네 참고 요금을 사용해요. 수량이나 배달지가 바뀌면 입력값을 지워요.</p>
+        <div class="mt-line"><span>주문앱</span><span>배달비</span><span>쿠폰 할인</span></div>
         ${offers.map(o => `<div class="mt-line"><span>${o.label}</span>
           <input inputmode="numeric" maxlength="10" autocomplete="off" aria-label="${o.label} 배달비">
-          <input inputmode="numeric" maxlength="10" autocomplete="off" aria-label="${o.label} 즉시 할인" placeholder="0"></div>`).join('')}
+          <input inputmode="numeric" maxlength="10" autocomplete="off" aria-label="${o.label} 쿠폰 할인" placeholder="0"></div>`).join('')}
         </details>
         <p>추가 옵션 제외 · 같은 동에서도 거리와 시간, 회원 혜택에 따라 달라져요. 최종 금액은 주문앱에서 확인하세요.</p>
       </div>`;
@@ -840,10 +840,11 @@
         const o = offers[index];
         const label = index === bm ? '배민 · ' + q.method : o.label;
         const formula = q.total == null ? '' : '음식 ' + won(o.unit * count) + ' + 배달 ' +
-          won(Number(q.delivery.replaceAll(',',''))) + (q.manual ? ' (입력)' : ' (참고)') +
-          (rows[index].querySelectorAll('input')[1].value ? ' − 할인 ' + q.formula.split(' − ')[1] : '');
+          won(Number(q.delivery.replaceAll(',',''))) + (q.manual ? ' (입력)' : ' (참고)');
+        const coupon = q.saving > 0
+          ? '<small class="mt-coupon">적용 전 ' + won(q.before) + ' − 쿠폰 ' + won(q.saving) + '</small>' : '';
         return `<div><span>${label}</span>
-          <b>${q.reason || won(q.total)}</b>${formula ? '<small>' + formula + '</small>' : ''}</div>`;
+          <b>${q.reason || (coupon ? '쿠폰 적용 시 ' : '') + won(q.total)}</b>${formula ? '<small>' + formula + '</small>' : ''}${coupon}</div>`;
       }).join('');
     }
     function change(delta) {
@@ -1520,7 +1521,7 @@
               <p>주문앱을 선택하면 메뉴 상세 또는 가게 화면이 열립니다.</p>
             </div>
             ${SHOW_MENU_PRICE_COMPARISON ? `<div class="menu-price-comparison">
-              <div class="menu-price-heading"><h3>주문앱별 메뉴 가격</h3><p>가격과 주문 조건은 확인 당시 기준 · 옵션·배달비 별도</p></div>
+              <div class="menu-price-heading"><h3>주문앱별 메뉴 가격</h3><p>${escapeMenuHtml(store.name || "가게")} · 메뉴 단가는 옵션과 배달비 제외</p></div>
               <div class="menu-price-rows" data-menu-price-comparison></div>
             </div>` : ''}
             <div class="menu-order-grid" data-menu-primary-orders>${primaryOrderMarkup(store)}</div>
