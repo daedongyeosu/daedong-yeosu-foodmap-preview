@@ -30,6 +30,15 @@ export function sitemap(xml,pages) {
   assert.equal(ids.size,Object.keys(pages).length);
   return updated;
 }
+export function countOffers(html){
+  let priced=0,prices=0;
+  for(const [,text] of html.matchAll(/<span>([^<]*)<\/span>/g)){
+    if(!text.endsWith('원'))continue;
+    priced++;
+    prices+=text.split(' · ').length;
+  }
+  return {priced,prices};
+}
 export function summarize(root,prior,today,commit,preview) {
   const read=f=>fs.readFileSync(path.join(root,f),'utf8');
   const write=(f,s)=>fs.writeFileSync(path.join(root,f),s);
@@ -41,8 +50,9 @@ export function summarize(root,prior,today,commit,preview) {
     if(id!=='index'){
       assert(time.test(html));
       counts.items+=(html.match(/<li id="m-/g)||[]).length;
-      counts.priced+=(html.match(/원<\/span>/g)||[]).length;
-      counts.prices+=(html.match(/원(?: · |<\/span>)/g)||[]).length;
+      const offers=countOffers(html);
+      counts.priced+=offers.priced;
+      counts.prices+=offers.prices;
     }
     const entry=fingerprint(html,prior?.pages?.[id],today);
     const stable=html.replace(time,(_,prefix)=>prefix+entry.date);
