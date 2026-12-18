@@ -138,7 +138,13 @@ const readyPage = async () => {
   const page = await context.newPage();
   page.on('pageerror', error => report.errors.push(error.message));
   await page.goto(baseURL, {waitUntil: 'domcontentloaded'});
-  await page.evaluate(() => window.daedongCatalogReady);
+  // A fresh entry can navigate while the catalog is loading. Wait for the
+  // current document instead of transferring the old document's store array.
+  await page.waitForFunction(async () => {
+    if (!window.daedongCatalogReady || !window.__daedongCatalogProgress?.complete) return false;
+    await window.daedongCatalogReady;
+    return true;
+  }, null, {timeout: 25000});
   await page.waitForFunction(() => typeof window.openAppBrowser === 'function' && document.querySelectorAll('#storeGrid .store-card').length > 0, null, {timeout: 20000});
   return page;
 };
