@@ -24,3 +24,10 @@ assert.equal(lookup('ddangyo',20000,'가게배달',area,t+7*86400000),undefined)
 const mk=(n,name=menu)=>feeReference(id,area,'mukkebi','배달',name,10000,n,t)?.fee;
 assert.deepEqual([mk(2),mk(3),mk(4),mk(5),mk(2,'다른 메뉴')],[2900,undefined,1900,1000,null]);
 console.log('delivery area and methods OK');
+const soup=vm.runInNewContext(code+'\nreferenceSoupPrice');
+const item={id:'yogiyo-6df173b638236d49-1',name:menu};
+assert.equal(soup(id,item,'baemin',t),11500);
+assert.equal(soup(id,item,'coupang',t),null);
+assert.equal(soup(id,{...item,name:'담백'},'baemin',t),null);
+assert.equal(soup('wrong',item,'baemin',t),null);
+assert.equal(soup(id,item,'baemin',t+7*86400000),null);

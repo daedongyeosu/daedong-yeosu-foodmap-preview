@@ -766,9 +766,21 @@
     return {fee, rule, date:record.date};
   }
 
+  function referenceSoupPrice(storeId, item, key, now = Date.now()) {
+    const names = {
+      'yogiyo-6df173b638236d49-1': '[해장 추천] 콩나물국밥 얼큰',
+      'ddangyo-1136055-10000007': '해장 콩나물국밥 얼큰'
+    };
+    if (storeId !== '6df173b638236d49' || !item?.name ||
+        ![item.id, ...(item.__sourceIds || [])].some(id => names[id] === item.name) ||
+        now < Date.parse('2026-12-18T00:00:00+09:00') || now >= Date.parse('2026-12-25T00:00:00+09:00')) return null;
+    return {baemin:11500, yogiyo:11500, mukkebi:10000, ddangyo:10000}[key] || null;
+  }
+
   function mountMenuTotals(container, allOffers, storeId, menu) {
     const offers = allOffers.filter(o => o.key !== 'coupang');
     if (!offers.some(o => o.unit)) return;
+    if (offers.some(o => o.reference)) menu = '[해장 추천] 콩나물국밥 얼큰';
     const panel = document.createElement('details');
     panel.className = 'menu-totals';
     const won = n => menuPriceFormatter.format(n) + '원';
@@ -779,6 +791,7 @@
     panel.innerHTML = `<summary>배달비 포함 예상 결제액</summary>
       <div class="mt-body">
         <div class="mt-area"></div>
+        ${offers.some(o=>o.reference) ? '<small>12월 14일 대조한 같은 메뉴의 단가와 18일 최소주문 기록으로 빈 항목을 보완했어요. 주문 가능 여부는 앱에서 확인하세요.</small>' : ''}
         <div class="mt-count">같은 메뉴 수량
           <button type="button" aria-label="수량 줄이기">−</button><b>1</b>
           <button type="button" aria-label="수량 늘리기">+</button>
@@ -874,10 +887,12 @@
       const href = loading ? '' : detail || channelUrl(channel);
       const {amount, checked} = menuAppPrice(prices, key, priceLinks?.[key], item, channel);
       const hasRoute = href || priceLinks?.[key];
-      if (offers && href && item) {
+      const reference = offers && referenceSoupPrice(store.id,item,key);
+      if (offers && (href || reference) && item) {
         const facts = typeof rc3StoreOrderDetails === 'function' ? rc3StoreOrderDetails(store, key) : null;
         const unit = /^[\d,]+원$/.test(amount) ? Number(amount.replace(/[,원]/g, '')) : null;
-        offers.push({key, label, unit, minimum: facts?.minimum, closed: facts?.hours === '정기휴무'});
+        offers.push({key, label, unit: unit ?? reference, minimum: facts?.minimum ?? (reference ? 13000 : null),
+          reference: Boolean(reference), closed: facts?.hours === '정기휴무'});
       }
       const price = amount || (loading ? '확인 중' : href ? '앱에서 확인' : hasRoute ? '가격 확인 필요' : '연결 없음');
       const benefit = prices?.benefits?.[key];
