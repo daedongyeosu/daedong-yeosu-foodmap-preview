@@ -528,6 +528,15 @@ const YEOSU_LIFE_NEWS = [
     url: 'https://news.yeosu.go.kr/news/articleView.html?idxno=42066', featured: true, guide: 'chak'
   },
   {
+    id: 'child-morning-202701', category: '뉴스', icon: '🏥', period: '2027년 1월 4일부터', expiresAt: '2027-02-01T00:00:00+09:00',
+    title: '여수문화병원, 1월 4일부터 평일 아침 7시 소아 진료',
+    summary: '새벽별어린이병원에서 경증 소아 환자를 진료합니다. 주말과 공휴일은 제외됩니다.',
+    detail: '여수문화병원 소아청소년과는 대치3길 26(061-650-5000)에 있습니다. 협력 약국은 소화온누리약국(대치3길 24, 061-655-0900)입니다.',
+    warning: '방문 전 병원에 접수 가능 여부를 확인하세요. 운영 문의는 여수시 보건행정과(061-659-4236)로 하세요.',
+    source: '여수시 보건행정과', verified: '2026.12.18 확인',
+    url: 'https://www.yeosu.go.kr/www/govt/news/notice?idx=586135&mode=view', featured: true
+  },
+  {
     id: 'yeosuen-dec26', category: '혜택', icon: '🎟️', period: '12월 31일까지', expiresAt: '2027-01-01T00:00:00+09:00',
     title: '여수엔 음식점 20% 할인 쿠폰',
     summary: '여수엔 회원은 앱에서 음식점·관광지 등 7개 분야 쿠폰을 확인하세요.',
