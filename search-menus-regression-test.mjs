@@ -30,7 +30,12 @@ for(const id of ids){
   assert.equal(info.url,url);
   assert.equal(info['@type'],'Restaurant');
   assert(info.name.trim());
-  assert.doesNotMatch(s.replace(/id="m-[a-f0-9]{14}"|[0-9a-f]{16}/g,""),/https?:\/\/(?!daedongmap\.com\/menus\/|schema\.org")|<script src|<iframe|tel:|한집배달|알뜰배달|와우\s*회원|(?:^|\D)01[016789][- ]?\d{3,4}[- ]?\d{4}(?!\d)/iu);
+  const anchorsInPage=new Set([...s.matchAll(/<li id="(m-[a-f0-9]{14})">/g)].map(m=>m[1]));
+  const checked=s.replace(/"url":"#(m-[a-f0-9]{14})"/g,(_,anchor)=>{
+    assert(anchorsInPage.has(anchor));
+    return '';
+  });
+  assert.doesNotMatch(checked.replace(/id="m-[a-f0-9]{14}"|[0-9a-f]{16}/g,""),/https?:\/\/(?!daedongmap\.com\/menus\/|schema\.org")|<script src|<iframe|tel:|한집배달|알뜰배달|와우\s*회원|(?:^|\D)01[016789][- ]?\d{3,4}[- ]?\d{4}(?!\d)/iu);
   const anchors=new Set();
   for(const [,anchor,menu,pricesText] of s.matchAll(/<li id="m-([a-f0-9]{14})"><b>([^<]+)<\/b><span>([^<]+)<\/span><\/li>/g)){
     assert(!anchors.has(anchor)&&menu.trim());

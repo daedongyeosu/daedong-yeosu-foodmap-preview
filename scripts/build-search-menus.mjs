@@ -4,6 +4,8 @@ import vm from 'node:vm';
 import {createHash} from 'node:crypto';
 import {fileURLToPath} from 'node:url';
 import assert from 'node:assert/strict';
+import {area,structuredItem,comparisons} from './compare-search.mjs';
+import {fingerprint} from './menu-revision.mjs';
 
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
 const read=f=>fs.readFileSync(path.join(root,f),'utf8');
@@ -71,7 +73,7 @@ function project(ctx,store,items,links,prices,extras){
   });
 }
 
-export function renderMenu(store,rows,date,preview=false){
+export function renderMenu(store,rows,date,preview=false,legacy=false){
   const {id,name,district,category}=store;
   assert(idPattern.test(id));
   const url=origin+'/menus/'+id+'/';
@@ -97,6 +99,11 @@ export function renderMenu(store,rows,date,preview=false){
     '<main id="menu"><h2>메뉴'+(rows.length?' <small>'+rows.length+'개</small>':'')+'</h2>'+
     (rows.length?'<p class="note">'+escape(range||'주문앱별 확인 가격')+'<br>옵션과 배달비는 별도입니다. 현재 가격과 주문 가능 여부는 주문앱에서 확인해 주세요.</p><ul>'+menu+'</ul>':'<p>아직 등록된 메뉴가 없습니다.</p>')+
     '</main><footer>'+back+'<p>여수맛지도 · 목록 작성 '+escape(date)+'</p></footer>';
+  if(!legacy){
+    const districtName=area(district);
+    if(districtName)info.containedInPlace={'@type':'Place',name:'전라남도 여수시 '+districtName};
+    if(rows.length)info.hasMenu.hasMenuItem=rows.map(structuredItem);
+  }
   return layout({url,title,description,info,body,preview});
 }
 
@@ -147,7 +154,7 @@ export function build(folder){
   const ctx=client();
   const preview=read('CNAME').trim()==='preview.daedongmap.com';
   const stats={date,preview,stores:stores.length,menus:0,items:0,priced:0,prices:0,pricedStores:0};
-  const pages=new Map();
+  const pages=new Map(),catalog=[],sources={};
   pages.set('index.html',directory(stores,preview));
   for(const store of stores){
     const {id}=store;
@@ -177,7 +184,10 @@ export function build(folder){
       if(item.offers.length)stats.priced++;
       stats.prices+=item.offers.length;
     }
+    // Preserve the original content fingerprint across the initial schema migration.
+    sources[id]=fingerprint(renderMenu(store,items,date,preview,true),null,date).hash;
     pages.set(id+'/index.html',renderMenu(store,items,date,preview));
+    catalog.push({store,items});
   }
   const dest=path.join(root,'menus');
   const save=(file,content)=>{
@@ -203,5 +213,6 @@ export function build(folder){
     fs.writeFileSync(path.join(root,'sitemap.xml'),xml.replace('</urlset>',loc+'\n</urlset>'));
   }
   console.log(JSON.stringify(stats));
+  return {sources,comparison:comparisons(catalog,preview)};
 }
 if(process.argv[1]&&path.resolve(process.argv[1])===fileURLToPath(import.meta.url))build(process.argv[2]);

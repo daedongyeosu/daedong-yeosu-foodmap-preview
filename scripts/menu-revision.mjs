@@ -39,7 +39,7 @@ export function countOffers(html){
   }
   return {priced,prices};
 }
-export function summarize(root,prior,today,commit,preview) {
+export function summarize(root,prior,today,commit,preview,generated) {
   const read=f=>fs.readFileSync(path.join(root,f),'utf8');
   const write=(f,s)=>fs.writeFileSync(path.join(root,f),s);
   const ids=fs.readdirSync(path.join(root,'menus')).filter(id=>/^[0-9a-f]{16}$/.test(id)).sort();
@@ -61,7 +61,31 @@ export function summarize(root,prior,today,commit,preview) {
   }
   if(prior) verifyRange(prior.counts,counts);
   if(!preview)write('sitemap.xml',sitemap(read('sitemap.xml'),pages));
-  const result={format:1,commit,counts,pages,sitemap:sha(read('sitemap.xml'))};
+  const result={format:1,commit,counts,pages};
+  if(generated){
+    const {sources,comparison}=generated;
+    assert.deepEqual(Object.keys(sources).sort(),ids);
+    assert(comparison.size>=10&&comparison.has('')&&comparison.has('chicken')&&comparison.has('under-10000'));
+    result.sources=sources;
+    result.comparison={};
+    const locations=[];
+    for(const [slug,html] of comparison){
+      assert(/^[a-z0-9-]*$/.test(slug));
+      const relative='compare/'+(slug?slug+'/':'');
+      const hash=sha(html),old=prior?.comparison?.[relative];
+      const date=old?.hash===hash&&validDate(old.date)&&old.date<=today?old.date:today;
+      result.comparison[relative]={hash,date};
+      fs.mkdirSync(path.join(root,relative),{recursive:true});
+      write(relative+'index.html',html);
+      locations.push('  <url><loc>https://daedongmap.com/'+relative+'</loc><lastmod>'+date+'</lastmod></url>');
+    }
+    if(!preview){
+      const xml=read('sitemap.xml').replace(/^ *<url><loc>https:\/\/daedongmap\.com\/compare\/[^<]*<\/loc>.*<\/url>\r?\n/gm,'');
+      assert(xml.includes('</urlset>'));
+      write('sitemap.xml',xml.replace('</urlset>',locations.join('\n')+'\n</urlset>'));
+    }
+  }
+  result.sitemap=sha(read('sitemap.xml'));
   result.revision=sha(JSON.stringify(result));
   return result;
 }

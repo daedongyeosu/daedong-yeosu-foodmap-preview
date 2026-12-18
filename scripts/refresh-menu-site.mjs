@@ -36,11 +36,17 @@ async function checkMobile(ids){
     const page=await browser.newPage({viewport:{width:390,height:844},hasTouch:true,isMobile:true,javaScriptEnabled:false});
     await page.route('**/*',route=>{
       const u=new URL(route.request().url());
-      if(u.origin!==c.origin||!/^\/menus\/(?:[a-f0-9]{16}\/|menu\.css)?$/.test(u.pathname))return route.abort();
+      if(u.origin!==c.origin||!/^\/(?:menus\/(?:[a-f0-9]{16}\/|menu\.css)?|compare\/(?:[a-z0-9-]+\/)?)$/.test(u.pathname))return route.abort();
       return route.fulfill({path:path.join(site,u.pathname+(u.pathname.endsWith('/')?'index.html':''))});
     });
     await page.goto(c.origin+'/menus/');
     assert.equal(await page.locator('ul.directory a').count(),ids.length);
+    await page.goto(c.origin+'/compare/');
+    await page.locator('a[href="/compare/chicken/"]').click();
+    assert(await page.locator('li strong').count()>1);
+    assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+    await page.locator('li b a').first().click();
+    assert.equal(await page.locator('li:target').count(),1);
     for(const id of [ids[0],ids[Math.floor(ids.length/2)],ids.at(-1)]){
       await page.goto(c.origin+'/menus/'+id+'/');
       assert((await page.locator('h1').innerText()).trim());
@@ -63,18 +69,19 @@ fs.unlinkSync(archive);
 // Every input and test report stays outside the published tree.
 const initial=prior||summarize(site,null,today,commit,mode==='preview');
 const {build}=await import(pathToFileURL(path.join(site,'scripts/build-search-menus.mjs')));
-build(raw);
-const next=summarize(site,initial,today,commit,mode==='preview');
+const generated=build(raw);
+const next=summarize(site,initial,today,commit,mode==='preview',generated);
 const ids=Object.keys(next.pages).filter(k=>k!=='index');
-const changed=ids.filter(id=>initial.pages[id]?.hash!==next.pages[id].hash);
+const changed=ids.filter(id=>(initial.sources?.[id]??initial.pages[id]?.hash)!==next.sources[id]);
 const removed=Object.keys(initial.pages).filter(id=>!next.pages[id]);
 assert(removed.length<=25&&changed.length<=300,'Unexpected batch size');
 execFileSync(process.execPath,['search-menus-regression-test.mjs'],{cwd:site,stdio:'inherit'});
+execFileSync(process.execPath,['menu-comparison-regression-test.mjs','--published'],{cwd:site,stdio:'inherit'});
 await checkMobile(ids);
 fs.writeFileSync(path.join(site,stampFile),JSON.stringify(next)+'\n');
 const publish=prior?.revision!==next.revision;
 const sample=changed[0]||ids[0];
-const summary={mode,commit,publish,changed:changed.length,removed:removed.length,...next.counts,revision:next.revision};
+const summary={mode,commit,publish,changed:changed.length,removed:removed.length,comparisons:generated.comparison.size,...next.counts,revision:next.revision};
 console.log(summary);
 for(const [key,val] of Object.entries({publish,origin:c.origin,revision:next.revision,sample,expected:sha(read('menus/'+sample+'/index.html')),map:next.sitemap}))out(key,val);
 if(process.env.GITHUB_STEP_SUMMARY)fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY,'### Search menus\n\n'+Object.entries(summary).map(([k,v])=>'- '+k+' = '+v).join('\n')+'\n');
