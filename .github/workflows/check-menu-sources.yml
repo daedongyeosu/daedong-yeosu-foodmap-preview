@@ -3,7 +3,7 @@ on:
   schedule:
     - cron: '13 */6 * * *'
   push:
-    branches: [main, agent/menu-renew-1218]
+    branches: [main, agent/menu-local-1218]
   workflow_dispatch:
 
 permissions:
@@ -79,6 +79,7 @@ jobs:
       - name: Check refresh rules
         run: |
           node server-menu-regression-test.mjs
+          node menu-comparison-regression-test.mjs
           node scripts/audit-public-repository.mjs
       - name: Read and validate current public menus
         id: refresh
@@ -140,7 +141,10 @@ jobs:
           }
           for(let n=0;n<18;n++){
             try{
-              if(JSON.parse(await get('/menus/revision.json')).revision===REVISION &&
+              const report=JSON.parse(await get('/menus/revision.json'));
+              if(report.revision===REVISION &&
+                 hash(await get('/compare/'))===report.comparison['compare/'].hash &&
+                 hash(await get('/compare/chicken/'))===report.comparison['compare/chicken/'].hash &&
                  hash(await get('/menus/'+SAMPLE+'/'))===EXPECTED &&
                  hash(await get('/sitemap.xml'))===MAP){
                 console.log('Published revision verified',REVISION);process.exit(0);
