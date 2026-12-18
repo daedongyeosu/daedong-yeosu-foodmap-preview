@@ -34,3 +34,26 @@ assert.match(src,/class="mt-cost" data-app-cost/);
 assert.doesNotMatch(panel,/mt-results|mt-order|mt-breakdown/);
 assert.doesNotMatch(fs.readFileSync('store-menu-preview.css','utf8'),/menu-totals.*menu-price-row.*display:none/);
 console.log('customer total OK');
+
+// A previous lifetime dismissal must not suppress the next Korean day.
+const noticeSource = src.slice(src.indexOf('  function showMenuPriceNotice('), src.indexOf('  function isQuarantinedMenuImage('));
+const saved = new Map([['daedongMenuPriceNoticeSeenV1','1']]);
+let clock = Date.parse('2026-12-18T14:59:59Z'), shown = 0;
+class TestDate extends Date {static now(){return clock;}}
+const fakeDialog = {isConnected:true, closest:()=>null, addEventListener(){}, showModal(){shown++;}};
+const openNotice = () => vm.runInNewContext(
+  src.slice(src.indexOf('  const MENU_PRICE_NOTICE_KEY'),src.indexOf('  const MENU_PRICE_APP_LABELS')) +
+  noticeSource + '\nshowMenuPriceNotice',
+  {Date:TestDate, window:{localStorage:{getItem:k=>saved.get(k),setItem:(k,v)=>saved.set(k,v)}}});
+const preview = {querySelector:()=>fakeDialog};
+const first = openNotice();
+first(preview);
+openNotice()(preview);
+assert.equal(shown,1);
+clock += 1000;
+first(preview);
+first(preview);
+assert.equal(shown,2);
+assert.match(src,/메뉴 가격과 배달 조건을 계속 업데이트하고 있어요/);
+assert.match(src,/가격·배달 조건 업데이트 중/);
+assert.match(src,/if \(!options.returnState\).*showMenuPriceNotice/);

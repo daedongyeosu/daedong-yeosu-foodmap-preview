@@ -11,8 +11,8 @@
     (['127.0.0.1', 'localhost', '[::1]'].includes(window.location?.hostname) && window.DAEDONG_MENU_COMPARISON_PREVIEW === true);
   const entryCaption = SHOW_MENU_PRICE_COMPARISON ? '메뉴 사진 · 주문앱별 가격 비교' : '메뉴 사진과 설명 보기';
   window.storeMenuEntryCaption = entryCaption;
-  const MENU_PRICE_NOTICE_KEY = 'daedongMenuPriceNoticeSeenV1';
-  let menuPriceNoticeShown = false;
+  const MENU_PRICE_NOTICE_KEY = 'daedongMenuPriceNoticeDayV2';
+  let menuPriceNoticeDay = '';
   const MENU_PRICE_APP_LABELS = {
     mukkebi: '먹깨비',
     ddangyo: '땡겨요',
@@ -75,25 +75,24 @@
 
   function showMenuPriceNotice(preview) {
     const dialog = preview?.querySelector('[data-menu-price-notice]');
-    if (!dialog || !dialog.isConnected || dialog.closest('[hidden]') || menuPriceNoticeShown ||
+    const today = new Date(Date.now() + 9 * 3600000).toISOString().slice(0, 10); // 한국 날짜
+    if (!dialog || !dialog.isConnected || dialog.closest('[hidden]') || menuPriceNoticeDay === today ||
         typeof dialog.showModal !== 'function') return;
     try {
-      if (window.localStorage.getItem(MENU_PRICE_NOTICE_KEY) === '1') return;
+      if (window.localStorage.getItem(MENU_PRICE_NOTICE_KEY) === today) return;
     } catch {
-      // Keep the one-time notice available when browser storage is restricted.
+      // Keep the daily notice available when browser storage is restricted.
     }
     dialog.addEventListener('keydown', event => {
       if (event.key === 'Escape') event.stopPropagation();
     });
-    dialog.addEventListener('close', () => {
-      try {
-        window.localStorage.setItem(MENU_PRICE_NOTICE_KEY, '1');
-      } catch {
-        // The in-memory flag still prevents repeats on this page.
-      }
-    }, {once: true});
     dialog.showModal();
-    menuPriceNoticeShown = true;
+    menuPriceNoticeDay = today;
+    try {
+      window.localStorage.setItem(MENU_PRICE_NOTICE_KEY, today);
+    } catch {
+      // Storage may be blocked. Avoid repeats in this page until tomorrow.
+    }
   }
 
   function isQuarantinedMenuImage(value) {
@@ -1453,7 +1452,7 @@
               <span>${escapeMenuHtml(window.DAEDONG_REGION?.mapName || '여수맛지도')} · 음식 미리보기</span>
               <p>${featuredCategories.map(escapeMenuHtml).join(' · ')}</p>
               <h1 id="storeMenuTitle">${escapeMenuHtml(menu.displayName)}</h1>
-              <p>주문방법을 고르기 전에 사진과 설명으로 메뉴를 먼저 살펴보세요.</p>
+              <p>${SHOW_MENU_PRICE_COMPARISON ? '메뉴 가격과 배달 조건을 계속 업데이트하고 있어요.' : '주문방법을 고르기 전에 사진과 설명으로 메뉴를 먼저 살펴보세요.'}</p>
               <dl>
                 <div><dt>${menu.items.length}</dt><dd>전체 메뉴</dd></div>
                 ${featuredCategories.map(category => `
@@ -1503,8 +1502,8 @@
 
         ${SHOW_MENU_PRICE_COMPARISON ? `<dialog class="menu-price-notice-dialog" data-menu-price-notice
           aria-labelledby="menuPriceNoticeTitle" aria-describedby="menuPriceNoticeText">
-          <h2 id="menuPriceNoticeTitle">메뉴 가격 안내</h2>
-          <p id="menuPriceNoticeText">맛지도는 주문앱별 메뉴 가격을 계속 업데이트하고 있어요. 표시된 가격은 확인 당시 기준이에요. 주문 전 해당 앱에서 최종 가격을 확인해 주세요.</p>
+          <h2 id="menuPriceNoticeTitle">메뉴 가격과 배달 안내</h2>
+          <p id="menuPriceNoticeText">주문앱별 메뉴 가격과 배달비, 최소주문금액, 영업시간을 계속 업데이트하고 있어요. 배달지와 할인에 따라 금액이 달라질 수 있으니 주문 전 앱에서 최종 금액을 확인해 주세요.</p>
           <form method="dialog"><button type="submit" autofocus>확인</button></form>
         </dialog>` : ''}
 
@@ -1532,7 +1531,7 @@
               <p>주문앱을 선택하면 메뉴 상세 또는 가게 화면이 열립니다.</p>
             </div>
             ${SHOW_MENU_PRICE_COMPARISON ? `<div class="menu-price-comparison">
-              <div class="menu-price-heading"><h3>주문앱별 메뉴 가격</h3><p>${escapeMenuHtml(store.name || "가게")} · 메뉴 단가는 옵션과 배달비 제외</p></div>
+              <div class="menu-price-heading"><h3>주문앱별 메뉴 가격</h3><p>${escapeMenuHtml(store.name || "가게")} · 가격·배달 조건 업데이트 중<br>메뉴 단가는 옵션과 배달비 제외</p></div>
               <div class="menu-price-rows" data-menu-price-comparison></div>
             </div>` : ''}
             <div class="menu-order-grid" data-menu-primary-orders>${primaryOrderMarkup(store)}</div>
