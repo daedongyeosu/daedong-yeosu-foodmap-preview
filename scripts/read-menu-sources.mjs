@@ -19,7 +19,9 @@ export function config(mode){
  const read=f=>fs.readFileSync(path.join(root,f),'utf8');
  assert.equal(read('CNAME').trim(),hostname);
  const source=read('data-api.js');
- assert(source.includes(api)&&source.includes(headers['X-Daedong-Client'])&&source.includes(native));
+ assert.equal(source.match(/^\s*const BASE_URL = IS_GOHEUNG \? '' : '([^']+)';\s*$/m)?.[1],api);
+ assert.equal(source.match(/^\s*const CLIENT_HEADER = '([^']+)';\s*$/m)?.[1],headers['X-Daedong-Client']);
+ assert.equal(source.match(/^\s*const NATIVE_BASE = '([^']+)';\s*$/m)?.[1],native);
  return {mode,root,api,origin,headers,source,read};
 }
 function reader(c){
@@ -31,7 +33,11 @@ function reader(c){
    await wait(next-Date.now());
    if(pause>Date.now())await wait(pause-Date.now());
    try{
-    const r=await fetch(url,{headers:url.startsWith(c.api+'/')?c.headers:{Origin:c.origin},redirect:'error',signal:AbortSignal.timeout(16000)});
+    const target=new URL(url);
+    const primary=target.origin===c.api && target.pathname.startsWith('/api/');
+    const secondary=target.origin===new URL(native).origin && target.pathname.startsWith('/api/native/public/');
+    assert((primary||secondary)&&!target.username&&!target.password);
+    const r=await fetch(target,{headers:primary?c.headers:{Origin:c.origin},redirect:'error',signal:AbortSignal.timeout(16000)});
     if(r.status===404&&optional)return null;
     if([401,403].includes(r.status))blocked=true;
     if(r.status===429)pause=Date.now()+1000*Math.max(60,+r.headers.get('retry-after')||0);
