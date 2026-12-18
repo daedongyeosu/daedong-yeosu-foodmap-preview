@@ -1,0 +1,80 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
+import {execFileSync} from 'node:child_process';
+import {fileURLToPath,pathToFileURL} from 'node:url';
+import {chromium} from 'playwright';
+import {collect,config} from './read-menu-sources.mjs';
+import {sha,summarize} from './menu-revision.mjs';
+
+const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
+const mode=fs.readFileSync(path.join(root,'CNAME'),'utf8').trim()==='preview.daedongmap.com'?'preview':'live';
+const c=config(mode);
+const git=(...args)=>execFileSync('git',args,{cwd:root,encoding:'utf8',maxBuffer:32*1024*1024}).trimEnd();
+const commit=git('rev-parse','HEAD');
+assert(process.env.RUNNER_TEMP && process.env.GITHUB_OUTPUT);
+assert.equal(commit,process.env.GITHUB_SHA);
+const temp=path.resolve(process.env.RUNNER_TEMP);
+assert(!temp.startsWith(root+path.sep)&&temp!==root);
+const site=path.join(temp,'menu-site');
+const raw=fs.mkdtempSync(path.join(temp,'customer-source-'));
+const stampFile='menus/revision.json';
+const read=f=>fs.readFileSync(path.join(site,f),'utf8');
+const out=(k,v)=>fs.appendFileSync(process.env.GITHUB_OUTPUT,k+'='+v+'\n');
+const fresh=async p=>fetch(c.origin+'/'+p+'?refresh='+Date.now(),{redirect:'error',signal:AbortSignal.timeout(25000)});
+async function previous(){
+  const r=await fresh(stampFile);
+  if(r.status===404)return null;
+  assert(r.ok,'Published revision HTTP '+r.status);
+  const {revision,...body}=await r.json();
+  assert(body.format===1&&body.pages?.index&&body.counts?.stores>2000&&sha(JSON.stringify(body))===revision);
+  return {...body,revision};
+}
+async function checkMobile(ids){
+  const browser=await chromium.launch({headless:true});
+  try{
+    const page=await browser.newPage({viewport:{width:390,height:844},hasTouch:true,isMobile:true,javaScriptEnabled:false});
+    await page.route('**/*',route=>{
+      const u=new URL(route.request().url());
+      if(u.origin!==c.origin||!/^\/menus\/(?:[a-f0-9]{16}\/|menu\.css)?$/.test(u.pathname))return route.abort();
+      return route.fulfill({path:path.join(site,u.pathname+(u.pathname.endsWith('/')?'index.html':''))});
+    });
+    await page.goto(c.origin+'/menus/');
+    assert.equal(await page.locator('ul.directory a').count(),ids.length);
+    for(const id of [ids[0],ids[Math.floor(ids.length/2)],ids.at(-1)]){
+      await page.goto(c.origin+'/menus/'+id+'/');
+      assert((await page.locator('h1').innerText()).trim());
+      assert.equal(await page.locator('.open').first().getAttribute('href'),'/?store='+id);
+      assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+    }
+  }finally{await browser.close()}
+}
+
+assert(!git('status','--porcelain','--untracked-files=no'));
+assert(!/^(120000|160000) /m.test(git('ls-files','--stage')));
+await collect(c,raw);
+const prior=await previous();
+const today=new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Seoul'}).format(new Date());
+fs.mkdirSync(site);
+const archive=path.join(temp,'checked-code.tar');
+git('archive','--format=tar','-o',archive,'HEAD');
+execFileSync('tar',['-xf',archive,'-C',site]);
+fs.unlinkSync(archive);
+// Every input and test report stays outside the published tree.
+const initial=prior||summarize(site,null,today,commit,mode==='preview');
+const {build}=await import(pathToFileURL(path.join(site,'scripts/build-search-menus.mjs')));
+build(raw);
+const next=summarize(site,initial,today,commit,mode==='preview');
+const ids=Object.keys(next.pages).filter(k=>k!=='index');
+const changed=ids.filter(id=>initial.pages[id]?.hash!==next.pages[id].hash);
+const removed=Object.keys(initial.pages).filter(id=>!next.pages[id]);
+assert(removed.length<=25&&changed.length<=300,'Unexpected batch size');
+execFileSync(process.execPath,['search-menus-regression-test.mjs'],{cwd:site,stdio:'inherit'});
+await checkMobile(ids);
+fs.writeFileSync(path.join(site,stampFile),JSON.stringify(next)+'\n');
+const publish=prior?.revision!==next.revision;
+const sample=changed[0]||ids[0];
+const summary={mode,commit,publish,changed:changed.length,removed:removed.length,...next.counts,revision:next.revision};
+console.log(summary);
+for(const [key,val] of Object.entries({publish,origin:c.origin,revision:next.revision,sample,expected:sha(read('menus/'+sample+'/index.html')),map:next.sitemap}))out(key,val);
+if(process.env.GITHUB_STEP_SUMMARY)fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY,'### Search menus\n\n'+Object.entries(summary).map(([k,v])=>'- '+k+' = '+v).join('\n')+'\n');
