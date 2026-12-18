@@ -698,7 +698,94 @@
     };
   }
 
-  function menuPriceComparisonMarkup(store, menuLinks, prices, loading = false, priceLinks = menuLinks, item = null) {
+  function estimateMenuTotal({unit, minimum, closed}, count, fee, discount) {
+    const won = n => n.toLocaleString('ko-KR') + '원';
+    const parse = s => /^(?:\d{1,8}|\d{1,2},\d{3}(?:,\d{3})?)$/.test(s) ? Number(s.replaceAll(',', '')) : NaN;
+    if (closed) return {reason: '오늘 정기휴무'};
+    if (!Number.isSafeInteger(unit) || unit <= 0) return {reason: '단가 확인 필요'};
+    if (!Number.isInteger(count) || count < 1 || count > 99) return {reason: '수량 확인 필요'};
+    const subtotal = unit * count;
+    if (!Number.isSafeInteger(minimum) || minimum <= 0) return {reason: '최소금액 미확인'};
+    if (subtotal < minimum) return {reason: won(minimum - subtotal) + ' 더 담아야 해요'};
+    if (!fee) return {reason: '배달비 입력 필요'};
+    const delivery = parse(fee);
+    const saving = discount === '' ? 0 : parse(discount);
+    if (!Number.isFinite(delivery)) return {reason: '배달비 확인 필요'};
+    if (!Number.isFinite(saving) || saving > subtotal + delivery) return {reason: '할인액 확인 필요'};
+    const total = subtotal + delivery - saving;
+    if (!Number.isSafeInteger(total)) return {reason: '금액 확인 필요'};
+    return {total, formula: won(subtotal) + ' + ' + won(delivery) + ' − ' + won(saving)};
+  }
+
+  function rankMenuTotals(quotes) {
+    const sorted = quotes.map((q,index) => ({...q,index})).sort((a,b) =>
+      (a.total ?? Infinity) - (b.total ?? Infinity));
+    let rank;
+    sorted.forEach((q,i) => {
+      if (q.total == null) return;
+      if (q.total !== sorted[i-1]?.total) rank = i + 1;
+      q.rank = rank;
+    });
+    return sorted;
+  }
+
+  function mountMenuTotals(container, offers) {
+    if (!offers.some(o => o.unit)) return;
+    const panel = document.createElement('details');
+    panel.className = 'menu-totals';
+    const won = n => menuPriceFormatter.format(n) + '원';
+    const field = (label, name, hint) => `<input inputmode="numeric" type="text" autocomplete="off"
+      maxlength="10" aria-label="${label} ${name}" placeholder="${hint}">`;
+    panel.innerHTML = `<summary>배달비·할인 포함 예상 결제액</summary>
+      <div class="mt-body">
+        <div class="mt-count">같은 메뉴 수량
+          <button type="button" aria-label="수량 줄이기">−</button><b>1</b>
+          <button type="button" aria-label="수량 늘리기">+</button>
+        </div>
+        <p>같은 주소로 각 앱에서 확인한 금액을 원 단위로 입력하세요. 무료배달은 0, 할인은 없으면 비워 두세요.</p>
+        <div class="mt-line"><span>앱 · 음식값</span><span>배달비</span><span>즉시 할인</span></div>
+        ${offers.map(o => `<div class="mt-line"><span>${o.label}<small></small></span>
+          ${field(o.label,'배달비','미확인')}${field(o.label,'즉시 할인','0')}</div>`).join('')}
+        <div class="mt-results" aria-live="polite"></div>
+        <p>선택 메뉴 기준 · 추가 옵션 제외. 수량 변경 시 배달비와 할인을 다시 확인하세요. 영업 여부와 최종 금액은 주문앱에서 확인하세요.</p>
+      </div>`;
+    const [minus, plus] = panel.querySelectorAll('button');
+    const rows = [...panel.querySelectorAll('.mt-line')].slice(1);
+    let count = 1;
+    function render() {
+      minus.disabled = count === 1;
+      plus.disabled = count === 99;
+      panel.querySelector('.mt-count b').textContent = count;
+      const quotes = offers.map((o,i) => {
+        const [fee,discount] = rows[i].querySelectorAll('input');
+        rows[i].querySelector('small').textContent = o.unit ? won(o.unit * count) : '가격 미확인';
+        fee.disabled = discount.disabled = !o.unit || o.closed || !o.minimum || o.unit * count < o.minimum;
+        return estimateMenuTotal(o, count, fee.value, discount.value);
+      });
+      const sorted = rankMenuTotals(quotes);
+      const valid = sorted.filter(q => q.total != null);
+      const title = valid.length < 2 ? '비교하려면 두 앱 이상 입력하세요' :
+        '입력한 ' + valid.length + '개 앱 비교' + (valid[0].total === valid[1].total ? ' · 공동 최저' :
+          ' · 2위보다 ' + won(valid[1].total - valid[0].total) + ' 저렴');
+      panel.querySelector('.mt-results').innerHTML = `<strong>${title}</strong>` + sorted.map(q => {
+        const prefix = valid.length > 1 && q.rank ? q.rank + '위 ' : '';
+        return `<div class="${prefix && q.rank === 1 ? 'mt-best' : ''}"><span>${prefix}${offers[q.index].label}</span>
+          <b>${q.reason || won(q.total)}</b>${q.formula ? '<small>' + q.formula + '</small>' : ''}</div>`;
+      }).join('');
+    }
+    function change(delta) {
+      count = Math.min(99, Math.max(1, count + delta));
+      panel.querySelectorAll('input').forEach(input => { input.value = ''; });
+      render();
+    }
+    minus.onclick = () => change(-1);
+    plus.onclick = () => change(1);
+    panel.addEventListener('input', render);
+    render();
+    container.prepend(panel);
+  }
+
+  function menuPriceComparisonMarkup(store, menuLinks, prices, loading = false, priceLinks = menuLinks, item = null, offers = null) {
     const channels = menuPriceChannels(store);
     const today = new Intl.DateTimeFormat('sv-SE', {timeZone: 'Asia/Seoul'}).format(new Date());
     return Object.entries(MENU_PRICE_APP_LABELS).map(([key, label]) => {
@@ -707,6 +794,11 @@
       const href = loading ? '' : detail || channelUrl(channel);
       const {amount, checked} = menuAppPrice(prices, key, priceLinks?.[key], item, channel);
       const hasRoute = href || priceLinks?.[key];
+      if (offers && href && item) {
+        const facts = typeof rc3StoreOrderDetails === 'function' ? rc3StoreOrderDetails(store, key) : null;
+        const unit = /^[\d,]+원$/.test(amount) ? Number(amount.replace(/[,원]/g, '')) : null;
+        offers.push({label, unit, minimum: facts?.minimum, closed: facts?.hours === '정기휴무'});
+      }
       const price = amount || (loading ? '확인 중' : href ? '앱에서 확인' : hasRoute ? '가격 확인 필요' : '연결 없음');
       const benefit = prices?.benefits?.[key];
       const benefitVisible = benefit && (!benefit.startsAt || benefit.startsAt <= today) &&
@@ -1620,8 +1712,10 @@
         if (selection !== menuOrderSelection || sheet.hidden || !sheet.isConnected) return;
         const links = data && comparisonItem ? menuLinksForStore(store, comparisonItem, data) : null;
         const priceLinks = data && comparisonItem ? menuLinksForStore(store, comparisonItem, data, true) : null;
+        const offers = [];
         comparison.innerHTML = menuPriceComparisonMarkup(store, {...links, ...knownLinks}, prices, false,
-          {...knownLinks, ...priceLinks}, comparisonItem);
+          {...knownLinks, ...priceLinks}, comparisonItem, offers);
+        mountMenuTotals(comparison, offers);
       });
     } else {
       const knownLinks = knownProductionMenuLinks(store, family.__variants?.length > 1 && !variant ? null : linkItem);
@@ -1665,6 +1759,7 @@
     const sheet = preview?.querySelector('[data-menu-order-sheet]');
     if (!sheet || sheet.hidden) return false;
     sheet.hidden = true;
+    sheet.querySelector('.menu-totals')?.remove();
     preview.classList.remove('menu-order-sheet-open');
     if (restoreFocus) lastMenuSelection?.focus?.();
     lastMenuSelection = null;
