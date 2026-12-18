@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import {fingerprint,sitemap,verifyRange} from './scripts/menu-revision.mjs';
+import {fingerprint,sitemap,verifyRange,countOffers} from './scripts/menu-revision.mjs';
+assert.deepEqual(countOffers('<b>1,000원 · 추가</b><span>땡겨요 7,000원 · 배민 7,000~8,000원</span><span>가격은 주문앱에서 확인</span>'),{priced:1,prices:2});
 const input='가게 7,000원 <p>여수맛지도 · 목록 작성 2026-12-18</p></footer>';
 const old=fingerprint(input,null,'2026-12-18');
 assert.deepEqual(fingerprint(input.replace('12-18','12-19'),old,'2026-12-19'),old);
