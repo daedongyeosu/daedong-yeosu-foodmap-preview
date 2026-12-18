@@ -2041,7 +2041,25 @@ function finalImageFallback(image) {
   }
   image.replaceWith(document.createRange().createContextualFragment(placeholderMarkup(image.dataset.photoKind || 'card')));
 }
+// Keep the advertised dish paired with its own photo on transient HTTP failures.
+const retriedCampaignPhotos = new WeakSet();
+function retryCampaignPhoto(image) {
+  if (image.dataset.photoSource !== 'hero' || !image.isConnected ||
+      retriedCampaignPhotos.has(image) || !image.closest('#heroTrack .rc6-campaign-hero')) return false;
+  const src = image.src;
+  if (!src || (image.currentSrc && image.currentSrc !== src)) return false;
+  const entries = window.performance?.getEntriesByName?.(src, 'resource');
+  const status = entries?.[entries.length - 1]?.responseStatus;
+  if (![502, 503, 504].includes(status)) return false;
+  retriedCampaignPhotos.add(image);
+  window.setTimeout(() => {
+    if (image.isConnected && image.src === src && !image.naturalWidth) image.src = src;
+  }, 650);
+  return true;
+}
+
 async function handleImageError(image) {
+  if (retryCampaignPhoto(image)) return;
   // Dish images own their bounded retries; a store-gallery fallback could
   // replace one menu's photo with a different dish and race that loader.
   if (image.dataset.menuImageManaged === '1') return;

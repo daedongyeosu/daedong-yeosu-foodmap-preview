@@ -266,6 +266,15 @@ try {
   for (const entry of selectedCampaigns) {
     const page = await context.newPage();
     activePage = page;
+    page.on('response', response => {
+      if (response.status() < 500) return;
+      const url = new URL(response.url());
+      // Do not log query parameters, customer addresses, headers or signed paths.
+      const asset = url.origin === new URL(baseURL).origin && /^\/(?:assets|images|data)\/[a-zA-Z0-9._/-]+$/.test(url.pathname)
+        ? url.pathname : '/' + url.pathname.split('/')[1].replace(/[^a-zA-Z_-]/g, '').slice(0, 32);
+      console.warn('campaign-resource', entry.storeId, response.status(),
+        response.request().resourceType(), url.hostname, asset);
+    });
     page.on('pageerror', (error) => report.errors.push(`${entry.name}: ${error.message}`));
     page.on('console', (message) => {
       if (message.type() === 'error') report.errors.push(`${entry.name}: ${message.text()}`);

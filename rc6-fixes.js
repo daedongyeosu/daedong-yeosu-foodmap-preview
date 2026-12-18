@@ -214,11 +214,22 @@ function rc6CampaignMenuImage(value){
  if(!image||/^(?:\.\/|\/)?assets\/logo\.png(?:[?#].*)?$/i.test(image)||/(?:^|\/)assets\/app-icons\/daedong-app-icon/i.test(image))return'';
  return image;
 }
+function rc6ExcludeHeroItem(name,category=''){
+ const clean=value=>String(value||'').normalize('NFKC').toLowerCase().replace(/[\s()[\]{}·,._-]/gu,'');
+ const n=clean(name),c=clean(category);
+ // Keep meal bundles and dishes such as 맥주안주, 소주찜 and 콜라겐아구찜.
+ const drink=/음료|주류|맥주|소주|막걸리|하이볼|와인|사케|위스키|생수|탄산수|토닉워터|콜라(?!겐|보)|펩시|사이다|환타|스프라이트|웰치스|밀키스|탐스제로|초록매실|솔의눈|리얼깔라만시|쿨피스|제로슈거|아메리카노|카페라떼|아이스티|레몬에이드|오렌지주스|참이슬|잎새주|처음처럼|복분자주|기네스|일품진로|칭따오|하이네켄|cassbeer|cocacola|pepsi|sprite|^beer$/u;
+ const food=/치킨|피자|버거|샌드위치|닭|떡볶이|떡튀순|떡꼬치|밥|볶음|안주|김치|찜|면|구이|갈비|스테이크|고기|순대|족발|튀김|탕|찐빵|케이크|빙수|샤베트|돈까스|돈가스|오징어|소시지|샐러드|만두|콜라겐|콜라보|카스테라|제로콜라겐/u;
+ if(food.test(n.replace(/무설탕|저당|설탕/g,'')))return false;
+ if(/^(?:음료|주류|주류및음료|마실거리|술메뉴|탄산|커피|맥주|소주|drinks?|beverages?)/u.test(c))return true;
+ return drink.test(n)||/^(?:카스|테라|켈리|진로|청하|새로|화요|참소주|한맥|클라우드|좋은데이|복분자|매화수|커피|물)(?:병|캔|페트|오리지널|라이트|후레쉬|fresh|제로|이즈백|\d|$)/u.test(n)||
+  /^(?:일회용)?(?:수저|숟가락|젓가락|포크|나무젓가락|물티슈|종이컵|얼음컵|비닐봉투|포장용기|아이스팩|배달비|배달팁|포장비|보증금|리뷰이벤트|공지사항)(?:세트|추가|요청|필요|선택|안내|\d|$)/u.test(n);
+}
 function rc6BuildCampaignMenuSlides(menu,campaign,store){
  const items=Array.isArray(menu?.items)?menu.items:[],slides=[],seen=new Set();
  for(const item of items){
   const image=rc6CampaignMenuImage(item?.image),key=image.toLowerCase();
-  if(!image||seen.has(key))continue;
+  if(!image||seen.has(key)||rc6ExcludeHeroItem(item.name,item.category))continue;
   seen.add(key);
   slides.push({storeId:String(campaign.storeId||store.id),image,title:campaign.title||store.name,meta:String(item?.name||'메뉴 사진').trim()||'메뉴 사진'});
   if(slides.length>=14)break;
@@ -261,7 +272,7 @@ function rc6CampaignHeroEntries(){
  return entries.concat(specialQueue);
 }
 function rc6HeroEntries(){
- const campaignEntries=rc6CampaignHeroEntries();if(campaignEntries.length)return campaignEntries;
+ const campaignEntries=rc6CampaignHeroEntries().filter(entry=>entry.kind!=="store"||!rc6ExcludeHeroItem(entry.campaignMeta));if(campaignEntries.length)return campaignEntries;
  return rc6InterleaveHeroEntries(rc6DailyHeroOrder(rc6ManagedStoreHeroEntries()),rc6SpecialHeroEntries());
 }
 function rc6RenderHero(){
