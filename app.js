@@ -730,6 +730,7 @@ function analyticsSessionId() {
   }
 }
 function analyticsOwnerExcluded() {
+  if (typeof navigator !== 'undefined' && navigator.webdriver === true) return true;
   try { return localStorage.getItem(ANALYTICS_OWNER_EXCLUSION_KEY) === '1'; }
   catch { return false; }
 }
@@ -756,20 +757,56 @@ function analyticsEntryContext() {
   const storeId = String(params.get('hero') || params.get('store') || '').trim();
   let entrySource = 'direct';
   const shared = /^\/s(?:\/index\.html|\/)?$/.test(location.pathname);
-  // Both markers together are ambiguous; never guess SMS versus QR.
-  const medium = params.has('m') !== params.has('q') ? (params.has('m') ? 'sms' : 'qr') : '';
-  if (shared) entrySource = medium ? `partner_${medium}` : 'partner_link';
-  else if (medium) entrySource = `map_${medium}`;
+  const m = params.has('m'), q = params.has('q');
+  const tag = String(params.get('utm_medium') || '').trim().toLowerCase();
+  const sms = ['delivery_sms','driver_sms','sms','lms','mms'].includes(explicit)
+    || ['sms','mms','lms'].includes(tag);
+  const qr = ['qr','flyer_qr','store_qr','store_qr_legacy'].includes(explicit) || tag === 'qr';
+  const medium = (m || sms) === (q || qr) ? '' : (m || sms) ? 'sms' : 'qr';
+  // Store a category only. Do not persist the referring URL, path or keywords.
+  function knownSource(value, campaign) {
+    const host = value.toLowerCase().replace(/\.$/, '');
+    const match = (...roots) => roots.some(root => host === root || host.endsWith('.' + root));
+    if (campaign && ['chatgpt','openai','gemini','perplexity','claude','copilot','grok'].includes(host))
+      return 'ai_' + (host === 'openai' ? 'chatgpt' : host);
+    if (campaign && ['google','naver','daum','bing'].includes(host)) return 'search_' + host;
+    if (match('com.samsung.android.messaging','com.google.android.apps.messaging','com.android.mms')) return 'map_sms';
+    if (match('chatgpt.com', 'chat.openai.com', 'com.openai.chatgpt')) return 'ai_chatgpt';
+    if (match('gemini.google.com', 'bard.google.com', 'com.google.android.apps.bard')) return 'ai_gemini';
+    if (match('perplexity.ai')) return 'ai_perplexity';
+    if (match('claude.ai')) return 'ai_claude';
+    if (match('copilot.microsoft.com')) return 'ai_copilot';
+    if (match('grok.com')) return 'ai_grok';
+    if (match('search.naver.com', 'naver.com', 'com.nhn.android.search')) return 'search_naver';
+    if (match('google.com', 'google.co.kr', 'google.co.jp', 'google.co.uk', 'com.google.android.googlequicksearchbox')) return 'search_google';
+    if (match('search.daum.net', 'daum.net')) return 'search_daum';
+    if (match('bing.com')) return 'search_bing';
+    if (match('duckduckgo.com', 'search.yahoo.com', 'search.yahoo.co.jp', 'zum.com')) return 'search_other';
+    if (match('bit.ly','bitly.com')) return 'legacy-bitly';
+    return '';
+  }
+  let ref = '';
+  try {
+    const url = new URL(document.referrer);
+    if (['https:', 'http:', 'android-app:'].includes(url.protocol)) {
+      if (url.origin === location.origin) {
+        if (/^\/(menus|compare|guide|delivery|en\/guide)(\/|$)/.test(url.pathname)) ref = 'site_info';
+      } else ref = knownSource(url.hostname, false) || 'external_web';
+    }
+  } catch {}
+  const conflict = (m || sms) && (q || qr);
+  if (conflict) entrySource = shared ? 'partner_link' : 'direct';
+  else if (medium === 'sms') entrySource = shared ? 'partner_sms' : 'map_sms';
+  else if (medium === 'qr') entrySource = shared ? 'partner_qr'
+    : ['store_qr','store_qr_legacy'].includes(explicit) ? explicit : 'map_qr';
+  else if (shared) entrySource = ref === 'map_sms' ? 'partner_sms' : 'partner_link';
   else if (explicit === 'bitly' || explicit === 'legacy-bitly') entrySource = 'legacy-bitly';
-  else if (explicit === 'store_qr_legacy') entrySource = 'store_qr_legacy';
-  else if (explicit === 'store_qr') entrySource = 'store_qr';
-  else if (params.has('hero')) entrySource = 'store_link';
-  else if (params.has('store')) entrySource = 'shared_link';
   else {
-    try {
-      const referrerHost = document.referrer ? new URL(document.referrer).hostname.toLowerCase() : '';
-      if (referrerHost === 'bit.ly' || referrerHost.endsWith('.bitly.com')) entrySource = 'legacy-bitly';
-    } catch {}
+    const known = knownSource(explicit, true) || (ref === 'external_web' ? '' : ref);
+    if (known) entrySource = known;
+    else if (params.has('hero')) entrySource = 'store_link';
+    else if (ref) entrySource = ref;
+    else if (params.has('store')) entrySource = 'shared_link';
   }
   analyticsInitialEntry = Object.freeze({entrySource, storeId});
   return analyticsInitialEntry;
