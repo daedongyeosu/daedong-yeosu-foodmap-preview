@@ -91,7 +91,11 @@ for(const [id,store] of Object.entries(published.stores))for(const [itemId,p] of
     assert.match(p.descriptionHash,/^[0-9a-f]{1,8}$/);
     const sharedPhoto=published.sharedAssets?.[p.image];
     const sharedStoreId=String(sharedPhoto?.sourceStoreId||'');
-    const owned=p.image.startsWith('assets/reviewed-menu-photos/'+id+'/');
+    const owned=p.image.startsWith('assets/reviewed-menu-photos/'+id+'/')
+      || (p.image.startsWith('assets/campaigns/shared-store-menus/'+id+'/')
+          && !p.image.includes('..') && !p.image.includes('\\')
+          && Object.entries(store.items).some(([sourceId,source])=>
+            sourceId!==itemId && source.image===p.image && source.source?.startsWith('https://')));
     const isShared=!owned&&sharedPhoto?.matchMethod==='same-brand-exact-menu'
       && /^[a-f0-9]{16}$/.test(sharedStoreId)
       && p.image.startsWith('assets/reviewed-menu-photos/'+sharedStoreId+'/')
@@ -111,7 +115,8 @@ for(const [id,store] of Object.entries(published.stores))for(const [itemId,p] of
     }
   }
 }
-assert.equal(guarded,7921,'all newly reviewed mappings keep composition guards');
+assert.deepEqual(published.stores['b8267998349b16e1'].items['baemin-14758980-235706033'],{"nameHash":"8a3a2eb9","descriptionHash":"14a64ca4","image":"assets/campaigns/shared-store-menus/b8267998349b16e1/08.webp"},'keep exact five-piece photo and composition');
+assert.equal(guarded,7922,'all newly reviewed mappings keep composition guards');
 assert.equal(sharedCount,247,'only audited same-brand exact-menu batches use shared reviewed photos');
 assert.match(source,/reviewed-menu-photo-links\/\$\{bucket\}\.json\?v=[^'`]*coupang-exact-20261024/);
 assert.doesNotMatch(source,/fetch\('data\/reviewed-menu-photo-links\.json/,'detail/search must never download the whole inventory');
