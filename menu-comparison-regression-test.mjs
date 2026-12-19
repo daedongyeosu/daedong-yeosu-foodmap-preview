@@ -22,6 +22,13 @@ assert.equal(food('치킨무'),'');
 assert.equal(food('짜장면 곱빼기 + 탕수육'),'');
 const shops=[0,1,2].map(i=>({store:{...store,id:String(i).padStart(16,'0')},items:[item]}));
 const pages=comparisons(shops,true);
+const policy=fs.readFileSync(new URL('./privacy/index.html',import.meta.url),'utf8');
+for(const text of ['Google AdSense','쿠키','웹 비콘','myadcenter.google.com','policies.google.com/technologies/partner-sites','optout.aboutads.info']) assert(policy.includes(text),text);
+for(const doc of [html,...pages.values(),policy]){
+  if(doc!==policy) assert.equal(doc.split('<a href="/privacy/">개인정보처리방침</a>').length,2);
+  assert(!/adsbygoogle|pagead2\.googlesyndication|data-ad-client|ca-pub-\d+/.test(doc));
+}
+assert(!renderMenu(store,[item],'2026-12-18',false,true).includes('/privacy/'));
 const all=[...pages.values()].join('');
 assert(all.includes('학동')&&all.includes('1만 원 이하')&&all.includes('9,900원'));
 assert(!all.includes('12,000원부터')&&!all.includes('<가게>'));
