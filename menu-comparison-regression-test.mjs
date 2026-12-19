@@ -19,6 +19,7 @@ assert.equal(price('12,000~15,000원').maxPrice,15000);
 assert.throws(()=>price('0원'));
 assert.equal(area('웅천'),'웅천동');
 assert.equal(area('상가동'),'');
+for(const district of ['돌산읍','소라면','율촌면','화양면','남면','화정면','삼산면','학용동','묘도동'])assert.equal(area(district),district);
 assert.equal(area('여서/ 문수'),'여서·문수권');
 assert.equal(food('후라이드 치킨'),'치킨');
 assert.equal(food('치킨무'),'');
@@ -88,6 +89,16 @@ if(process.argv.includes('--published')){
     const data=ld(s);
     assert.equal(data.url,url);
     if(url===home.url)continue;
+    if(url.includes('/compare/area-')){
+      assert(data.numberOfItems>0&&data.numberOfItems===data.itemListElement.length);
+      for(const entry of data.itemListElement){
+        if(source.has(entry.url)||/^https:\/\/daedongmap\.com\/menus\/[a-f0-9]{16}\/$/.test(entry.url)&&sitemap.has(entry.url)===!preview&&indexHasStore(entry.url))continue;
+        assert.match(entry.url,/^https:\/\/daedongmap\.com\/compare\/local-[a-f0-9]{12}\/$/);
+        assert(s.includes('href="'+new URL(entry.url).pathname+'"'));
+        urls.add(entry.url);
+      }
+      continue;
+    }
     if(url.includes('/compare/list-')){
       assert(data.numberOfItems>0&&data.itemListElement.every(x=>x.url.includes('/compare/dish-')));
       for(const entry of data.itemListElement)urls.add(entry.url);
@@ -106,6 +117,10 @@ if(process.argv.includes('--published')){
     }
   }
   assert.equal(urls.size,fs.readdirSync(new URL('compare/',import.meta.url),{withFileTypes:true}).filter(f=>f.isDirectory()).length+1);
+  const localIndex=JSON.parse(read('menus/compare-local.json'));
+  function indexHasStore(url){return read('menus/index.html').includes('href="'+new URL(url).pathname+'"')}
+  assert.deepEqual(new Set(localIndex.map(([,p])=>'https://daedongmap.com'+p)),new Set([...urls].filter(u=>u.includes('/compare/local-'))));
+  assert(localIndex.every(([name,,n])=>name.length>2&&n>=2));
   console.log('PASS published data',{count,priced,comparisonPages:urls.size});
 }
 const exactShops=shops.map(({store},i)=>({store:{...store,name:'상호 '+i+'점'},items:[
@@ -183,6 +198,25 @@ assert.equal(appMenuCount,1);
 assert.equal(locationLabel,'여서·문수권');
 assert.deepEqual(indexFiles.get('compare-area-'+areaKey+'.json')[store.id],[['왕족발',item.anchor]]);
 console.log('PASS local menu search index and links');
+{
+  const data=[mock(1,'왕족발 (국내산 앞다리)','족발소스','왕족발+보쌈','연근들깨찜','김치볶음밥'),
+    mock(2,'마늘족발','족발소스','족발 세트','연근들깨찜','김치볶음밥'),
+    mock(3,'족발','연근들깨찜'),mock(4,'족발','보쌈')];
+  data[0].store.district=data[1].store.district='여서동';
+  data[2].store.district='여서,문수';
+  data[3].store.district='여수시';
+  const index=[],pages=comparisons(data,false,new Map(),[],index);
+  const find=name=>index.find(r=>r[0]===name);
+  const [,url,n]=find('여서동 족발');
+  assert.equal(n,2);
+  assert(find('여서동 연근들깨찜')&&find('여서동 김치볶음밥'));
+  const local=pages.get(url.split('/')[2]);
+  assert(local.includes('마늘족발')&&local.includes('왕족발'));
+  assert(!/가게[34]|족발소스|족발 세트|왕족발\+보쌈/.test(local));
+  assert(!find('여수시 족발')&&!find('여서·문수권 족발'));
+  assert([...pages.values()].some(s=>s.includes('여서동 음식별')&&s.includes('href="'+url+'"')));
+  console.log('PASS town food families, unseen dishes, regional and single-store boundaries');
+}
 
 // Exercise build() itself. Feed a synthetic catalog in memory, never touch the published tree.
 {
