@@ -1816,7 +1816,7 @@ function normalizedStore(raw, index) {
     ? addressNeighborhoods
     : [...new Set([...suppliedNeighborhoods,...branchNeighborhoods,...notionNeighborhoods,...(coordinateNeighborhood?[coordinateNeighborhood]:[])])];
   // Ignore stale assignments after a rename or a newer catalog district.
-  const review=activeCityName==='여수시' && window.DAEDONG_VERIFIED_AREAS?.[id];
+  const review=activeCityName==='여수시' && typeof window!=='undefined' && window.DAEDONG_VERIFIED_AREAS?.[id];
   const verifiedDistrict=review && review[0]===name && review[1]===rawArea ? review[2] : '';
   const inferredNeighborhoods=verifiedDistrict
     ? [verifiedDistrict.replace(/(돌산)읍$|(소라|율촌)면$/,(_,a,b)=>a||b),...review.slice(3)]
