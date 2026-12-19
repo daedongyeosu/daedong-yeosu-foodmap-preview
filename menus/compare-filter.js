@@ -51,7 +51,7 @@
       const terms = raw.replace(/^여수시?\s+/u,'').split(/\s+/u);
       const places = new Set(stores.flatMap(r=>locations(r[3])).filter(Boolean));
       const place = terms.find(t=>places.has(t));
-      const typed = terms.filter(t=>t!==place).join(' ').replace(/\s+배달$/u,'');
+      const typed = terms.filter(t=>t!==place).join(' ').replace(/(?:\s+(?:배달|가격|맛집|가격비교))+$/u,'');
       const query = normalize(typed.replace(size,'($1)'));
       const plain = query.replace(/[()]/gu,'');
       function matches(label) {
@@ -78,14 +78,17 @@
         hits.push([district ? name+' · '+district : name,link,count,score]);
       }
       hits.sort((a,b)=>b[3]-a[3]);
-      const results = place ? [] : (await load('list')).filter(([name,url])=>
+      const results = place ? (await load('local')).filter(([name,url])=>
+        /^\/compare\/local-[a-f0-9]{12}\/$/.test(url)&&locations(name.split(' ')[0]).includes(place)&&matches(name.split(' ')[1]))
+        .sort((a,b)=>Number(b[0]===place+' '+query)-Number(a[0]===place+' '+query)||b[2]-a[2]) : (await load('list')).filter(([name,url])=>
         /^\/compare\/dish-[a-f0-9]{12}\/$/.test(url) && matches(name))
         .sort((a,b)=>Number(normalize(b[0])===query)-Number(normalize(a[0])===query)||b[2]-a[2]);
       if (id!==serial) return;
       area.insertBefore(results.length && !hits.some(r=>r[3]===3) ? dishes : shops,area.querySelector('div'));
+      dishes.querySelector('h3').textContent=place?'동네별 음식 가격 보기':'여러 가게의 같은 메뉴 비교';
       show(shops,hits);
       show(dishes,results);
-      status.textContent = place ? place+' 및 해당 권역의 가게 '+hits.length+'곳 · 메뉴판에서 앱별 가격을 확인하세요.'
+      status.textContent = place ? place+' 및 해당 권역 · 음식별 페이지 '+results.length+'개 · 관련 가게 '+hits.length+'곳'
         : hits.length || results.length ? '가게 '+hits.length+'곳 · 비교 메뉴 '+results.length+'개' : '결과가 없습니다. 음식이나 가게 이름을 짧게 입력해 보세요.';
     } catch {
       if (id===serial) status.textContent = '아래 가게 메뉴판 또는 가나다순 목록에서 찾아주세요.';
