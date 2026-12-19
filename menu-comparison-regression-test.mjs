@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import {renderMenu} from './scripts/build-search-menus.mjs';
+import {renderMenu,saveStoreIndex} from './scripts/build-search-menus.mjs';
 import {area,comparisons,food,price} from './scripts/compare-search.mjs';
 
 const store={id:'0123456789abcdef',district:'학동',name:'한식 <가게>',category:'한식'};
@@ -167,3 +167,11 @@ for(const [slug,doc] of varied)if(slug.startsWith('dish-')){
   assert.equal(new Set([...doc.matchAll(/가게\d · ([^<]+)<\/a>/g)].map(m=>m[1])).size,1);
 }
 console.log('PASS full catalog matching, variant isolation, uncertain offers and store uniqueness');
+const indexFiles=new Map();
+saveStoreIndex([{store:{...store,district:'여서,문수'},items:[{...item,name:'왕족발',description:'DO-NOT-EXPORT'}]}],
+  (key,value)=>indexFiles.set(key,JSON.parse(value)));
+const [[,,appMenuCount,locationLabel,areaKey]]=indexFiles.get('compare-stores.json');
+assert.equal(appMenuCount,1);
+assert.equal(locationLabel,'여서·문수권');
+assert.deepEqual(indexFiles.get('compare-area-'+areaKey+'.json')[store.id],[['왕족발',item.anchor]]);
+console.log('PASS local menu search index and links');

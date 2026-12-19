@@ -144,6 +144,19 @@ function directory(stores,preview){
     body:'<nav id="top"><a href="/">여수맛지도</a> / <a href="/compare/">동네별 가격 비교</a></nav><header><p>여수시 · '+stores.length.toLocaleString('ko-KR')+'곳</p><h1>가게별 메뉴와 가격</h1></header><main><div class="chips">'+nav+'</div>'+sections+'</main><footer><a href="/privacy/">개인정보처리방침</a></footer>'});
 }
 
+// Keep the full menu-name lookup local to the requested district. Never export internal fields.
+export function saveStoreIndex(catalog,save){
+  const byArea=new Map(),stores=[];
+  for(const {store,items} of catalog){
+    const district=area(store.district),group=district?hash(district):'';
+    stores.push([store.name,'/menus/'+store.id+'/',items.filter(item=>item.offers.length>=2).length,district,group]);
+    if(!group)continue;
+    if(!byArea.has(group))byArea.set(group,{});
+    byArea.get(group)[store.id]=items.map(item=>[item.name,item.anchor]);
+  }
+  for(const [key,rows] of byArea)save('compare-area-'+key+'.json',JSON.stringify(rows));
+  save('compare-stores.json',JSON.stringify(stores.sort((a,b)=>a[0].localeCompare(b[0],'ko'))));
+}
 export function build(folder){
   assert(!path.resolve(folder).startsWith(root+path.sep),'Keep input outside the web root');
   const input=f=>fs.readFileSync(path.join(folder,f),'utf8');
@@ -223,9 +236,7 @@ export function build(folder){
     }
   }
   save('compare-list.json',JSON.stringify(directory));
-  save('compare-stores.json',JSON.stringify(catalog.map(({store,items})=>[
-    store.name,'/menus/'+store.id+'/',items.filter(item=>item.offers.length>=2).length,store.district
-  ]).sort((a,b)=>a[0].localeCompare(b[0],'ko'))));
+  saveStoreIndex(catalog,save);
   save('search-landing.js',landingScript(read('app.js')));
   for(const [file,html] of pages)save(file,html);
   if(!preview){

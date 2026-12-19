@@ -181,16 +181,12 @@ export function comparisons(catalog,preview,related=new Map(),directory=[]){
     browse.push({name:label,url:href(slug),count:batch.length});
   }
   const sections=[['topic','음식별'],['budget','가격별'],['region','동네별'],['local','동네와 음식별']];
-  const form='<section class="shop-finder"><h2>한 가게의 주문앱별 가격</h2>'+
-    '<div id="shop-search" hidden><label for="find-shop">가게 이름으로 찾기</label>'+
-    '<input id="find-shop" type="search" placeholder="예) 족팔계왕족발" autocomplete="off">'+
-    '<p aria-live="polite"></p><ul class="directory" hidden></ul><button type="button" hidden>더 보기</button></div>'+
-    '<a href="/menus/">전체 가게 메뉴판 보기 →</a></section>'+
-    '<section id="menu-finder" hidden><h2><label for="find-menu">여러 가게의 같은 메뉴 비교</label></h2>'+
-    '<input id="find-menu" type="search" placeholder="메뉴명 또는 인분·크기 검색" autocomplete="off">'+
-    '<p id="matches" aria-live="polite"></p><ul class="directory" id="match-list" hidden></ul><button type="button" hidden>더 보기</button></section>'+
-    '<script defer src="/menus/compare-filter.js?v=1"></script>';
-  const body=form+'<p class="note">가게 두 곳 이상에서 확인한 메뉴 '+rows.length.toLocaleString('ko-KR')+'종입니다. 인분·크기·세트 등 표시 조건별로 나눴습니다.</p>'+
+  const form='<section class="shop-finder" id="menu-finder" hidden><h2><label for="find-menu">동네와 음식으로 찾기</label></h2>'+
+    '<input id="find-menu" type="search" placeholder="여서동 족발, 탕수육 소, 가게 이름" autocomplete="off">'+
+    '<p id="matches" aria-live="polite"></p><div id="shop-search" hidden><h3>가게별 주문앱 가격</h3><ul class="directory"></ul><button type="button" hidden>가게 더 보기</button></div>'+
+    '<div id="dish-search" hidden><h3>여러 가게의 같은 메뉴 비교</h3><ul class="directory" id="match-list"></ul><button type="button" hidden>메뉴 더 보기</button></div></section>'+
+    '<script defer src="/menus/compare-filter.js?v=2"></script>';
+  const body=form+'<p class="note"><a href="/menus/">전체 가게 메뉴판 보기 →</a><br>가게 두 곳 이상에서 확인한 메뉴 '+rows.length.toLocaleString('ko-KR')+'종입니다. 인분·크기·세트 등 표시 조건별로 나눴습니다.</p>'+
     '<div class="chips"><a href="#catalog">가나다순 전체 목록</a>'+sections.filter(([k])=>links[k].length).map(([k,label])=>'<a href="#'+k+'">'+label+'</a>').join('')+'</div>'+
     sections.filter(([k])=>links[k].length).map(([k,label])=>'<h2 id="'+k+'">'+label+'</h2>'+list(links[k])).join('')+
     '<h2 id="catalog">가나다순 전체 목록</h2>'+list(browse);

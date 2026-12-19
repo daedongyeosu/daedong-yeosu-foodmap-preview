@@ -1,66 +1,97 @@
 (() => {
-  function setup(area, shop) {
-    if (!area) return;
-    const input = area.querySelector('input'), status = area.querySelector('p');
-    const list = area.querySelector('ul'), more = area.querySelector('button');
-    const normalize = text => text.normalize('NFC').toLowerCase()
-      .replace(/[（\[]/gu,'(').replace(/[）\]]/gu,')').replace(/\s+/gu,'');
-    const size = /(?:^|\s|\()(특대|소|중|대|미니|보통|곱빼기|xs|s|m|l|xl|xxl|r|라지|미디엄|스몰)\)?$/iu;
-    let source, matches = [], offset = 0, serial = 0;
-    function showMore() {
-      for (const [name, path, stores] of matches.slice(offset, offset + 30)) {
+  const area = document.getElementById('menu-finder');
+  if (!area) return;
+  const input = area.querySelector('input'), status = area.querySelector('#matches');
+  const shops = document.getElementById('shop-search'), dishes = document.getElementById('dish-search');
+  const normalize = text => text.normalize('NFC').toLowerCase()
+    .replace(/[（\[]/gu,'(').replace(/[）\]]/gu,')').replace(/\s+/gu,'');
+  const size = /(?:^|\s|\()(특대|소|중|대|미니|보통|곱빼기|xs|s|m|l|xl|xxl|r|라지|미디엄|스몰)\)?$/iu;
+  const cache = new Map();
+  let serial = 0;
+  function load(key) {
+    if (!cache.has(key)) cache.set(key, fetch('/menus/compare-'+key+'.json').then(r => {
+      if (!r.ok) throw Error();
+      return r.json();
+    }).catch(err => { cache.delete(key); throw err; }));
+    return cache.get(key);
+  }
+  function show(box, rows) {
+    const list = box.querySelector('ul'), more = box.querySelector('button');
+    list.replaceChildren();
+    box.hidden = !rows.length;
+    let offset = 0;
+    function append() {
+      for (const [name, path, count] of rows.slice(offset,offset+10)) {
         const li = document.createElement('li'), a = document.createElement('a'), n = document.createElement('small');
         a.href = path;
         a.textContent = name;
-        n.textContent = shop ? (stores ? '앱 비교 '+stores+'개' : '메뉴 보기') : stores + '곳';
-        li.append(a, n);
+        n.textContent = box===shops ? (count ? '비교 메뉴 '+count+'개' : '메뉴 보기') : count+'곳';
+        li.append(a,n);
         list.append(li);
         offset++;
       }
-      more.hidden = offset >= matches.length;
-      list.hidden = offset === 0;
+      more.hidden = offset>=rows.length;
     }
-    async function search() {
-      const typed = input.value.trim().replace(/（/gu,'(').replace(/）/gu,')');
-      const query = normalize(shop ? typed : typed.replace(size,'($1)')), id = ++serial;
-      offset = 0;
-      list.replaceChildren();
-      list.hidden = more.hidden = true;
-      status.textContent = '';
-      if (!query) return;
-      status.textContent = shop ? '가게를 찾고 있습니다.' : '메뉴를 찾고 있습니다.';
-      try {
-        source ??= fetch(shop ? '/menus/compare-stores.json' : '/menus/compare-list.json').then(async response => {
-          if (!response.ok) throw Error();
-          const rows = await response.json();
-          const valid = shop ? /^\/menus\/[a-f0-9]{16}\/$/ : /^\/compare\/dish-[a-f0-9]{12}\/$/;
-          return rows.filter(([,url]) => valid.test(url))
-            .map(([name,url,count,district]) => [shop && district ? name+' · '+district : name,url,count,normalize(name)]);
-        });
-        const rows = await source;
-        if (serial !== id) return;
-        const plain = query.replace(/[()]/gu,'');
-        const digits = /^\d/u.test(plain);
-        matches = rows.filter(r => {
-          if (!shop && size.test(typed)) return r[3].startsWith(query) || (query.startsWith('(') && r[3].includes(query));
-          const name = r[3].replace(/[()]/gu,'');
-          const at = name.indexOf(plain);
-          return at >= 0 && !(digits && at && /\d/u.test(name[at-1]));
-        }).sort((a,b) =>
-          Number(b[3]===query)-Number(a[3]===query) || b[2]-a[2]);
-        status.textContent = shop ? (matches.length ? '가게 '+matches.length+'곳 · 앱 비교는 가격이 두 개 이상인 메뉴 수입니다.' : '가게 이름을 짧게 입력해 보세요.')
-          : matches.length ? '비교 메뉴 '+matches.length.toLocaleString('ko-KR')+'개' : '일치하는 메뉴가 없습니다. 메뉴명을 짧게 입력해 보세요.';
-        showMore();
-      } catch {
-        source = null;
-        if (serial === id) status.textContent = shop ? '전체 가게 메뉴판에서 찾아주세요.' : '아래 가나다순 전체 목록에서 찾아주세요.';
-      }
-    }
-    area.hidden = false;
-    input.addEventListener('input', search);
-    more.addEventListener('click', showMore);
-    search();
+    more.onclick = append;
+    append();
   }
-  setup(document.getElementById('shop-search'), true);
-  setup(document.getElementById('menu-finder'), false);
+  function locations(label) {
+    return label.endsWith('권') ? label.slice(0,-1).split('·').map(s=>s+'동') : [label];
+  }
+  async function search() {
+    const raw = input.value.trim().replace(/（/gu,'(').replace(/）/gu,')');
+    const id = ++serial;
+    shops.hidden = dishes.hidden = true;
+    status.textContent = '';
+    if (!raw) return;
+    status.textContent = '찾고 있습니다.';
+    try {
+      const stores = (await load('stores')).filter(r=>/^\/menus\/[a-f0-9]{16}\/$/.test(r[1]));
+      if (id!==serial) return;
+      const terms = raw.replace(/^여수시?\s+/u,'').split(/\s+/u);
+      const places = new Set(stores.flatMap(r=>locations(r[3])).filter(Boolean));
+      const place = terms.find(t=>places.has(t));
+      const typed = terms.filter(t=>t!==place).join(' ').replace(/\s+배달$/u,'');
+      const query = normalize(typed.replace(size,'($1)'));
+      const plain = query.replace(/[()]/gu,'');
+      function matches(label) {
+        const name = normalize(label);
+        if (size.test(typed)) return name.startsWith(query) || (query.startsWith('(') && name.includes(query));
+        const s = name.replace(/[()]/gu,''), at = s.indexOf(plain);
+        return at>=0 && !(/^\d/u.test(plain) && at && /\d/u.test(s[at-1]));
+      }
+      const local = place ? stores.filter(r=>locations(r[3]).includes(place)) : stores;
+      const names = new Map();
+      if (place && query) {
+        const keys = new Set(local.map(r=>r[4]).filter(k=>/^[a-f0-9]{14}$/.test(k)));
+        await Promise.all([...keys].map(async k=>names.set(k,await load('area-'+k))));
+      }
+      if (id!==serial) return;
+      const hits = [];
+      for (const [name,url,count,district,k] of local) {
+        const items = names.get(k)?.[url.split('/')[2]] || [];
+        const exact = items.find(r=>normalize(r[0])===query);
+        const item = exact || items.find(r=>matches(r[0]));
+        if (!item && !matches(name)) continue;
+        const link = item && /^[a-f0-9]{14}$/.test(item[1]) ? url+'#m-'+item[1] : url;
+        const score = (district===place?4:0)+(normalize(name)===query?3:exact?2:item?1:0);
+        hits.push([district ? name+' · '+district : name,link,count,score]);
+      }
+      hits.sort((a,b)=>b[3]-a[3]);
+      const results = place ? [] : (await load('list')).filter(([name,url])=>
+        /^\/compare\/dish-[a-f0-9]{12}\/$/.test(url) && matches(name))
+        .sort((a,b)=>Number(normalize(b[0])===query)-Number(normalize(a[0])===query)||b[2]-a[2]);
+      if (id!==serial) return;
+      area.insertBefore(results.length && !hits.some(r=>r[3]===3) ? dishes : shops,area.querySelector('div'));
+      show(shops,hits);
+      show(dishes,results);
+      status.textContent = place ? place+' 및 해당 권역의 가게 '+hits.length+'곳 · 메뉴판에서 앱별 가격을 확인하세요.'
+        : hits.length || results.length ? '가게 '+hits.length+'곳 · 비교 메뉴 '+results.length+'개' : '결과가 없습니다. 음식이나 가게 이름을 짧게 입력해 보세요.';
+    } catch {
+      if (id===serial) status.textContent = '아래 가게 메뉴판 또는 가나다순 목록에서 찾아주세요.';
+    }
+  }
+  area.hidden = false;
+  input.addEventListener('input',search);
+  search();
 })();
