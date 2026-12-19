@@ -22,12 +22,17 @@ export function changedPaths(previous,current){
 }
 export async function send(paths,key,request){
   if(!paths.length)return 0;
-  assert(paths.length<=10000&&paths.every(p=>validPath.test(p))&&/^[a-f0-9]{32}$/.test(key));
-  const urlList=paths.map(p=>origin+p);
-  const r=await request(endpoint,{method:'POST',headers:{'content-type':'application/json; charset=utf-8'},
-    body:JSON.stringify({host,key,urlList}),redirect:'error',signal:AbortSignal.timeout(30000)});
-  assert(r.status===200||r.status===202,'IndexNow HTTP '+r.status);
-  return r.status;
+  assert(paths.every(p=>validPath.test(p))&&/^[a-f0-9]{32}$/.test(key));
+  let status=200;
+  // Validate the entire delta first. Save the checkpoint only after every batch succeeds.
+  for(let i=0;i<paths.length;i+=10000){
+    const urlList=paths.slice(i,i+10000).map(p=>origin+p);
+    const r=await request(endpoint,{method:'POST',headers:{'content-type':'application/json; charset=utf-8'},
+      body:JSON.stringify({host,key,urlList}),redirect:'error',signal:AbortSignal.timeout(30000)});
+    assert(r.status===200||r.status===202,'IndexNow HTTP '+r.status);
+    if(r.status===202)status=202;
+  }
+  return status;
 }
 async function notify(dir,key,env){
   const get=async p=>{

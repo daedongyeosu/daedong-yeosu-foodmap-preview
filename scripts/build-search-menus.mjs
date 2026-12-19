@@ -70,7 +70,7 @@ function project(ctx,store,items,links,prices,extras){
       assert(amountPattern.test(amount));
       offers.push({label,amount,checked});
     }
-    return {anchor:hash(store.id+'|'+item.id),name:item.name,offers};
+    return {anchor:hash(store.id+'|'+item.id),name:item.name,category:item.category,description:item.description,offers};
   });
 }
 
@@ -98,8 +98,8 @@ export function renderMenu(store,rows,date,preview=false,legacy=false,related=[]
     return '<li id="m-'+anchor+'"><b>'+escape(name)+'</b>'+(legacy?'':' ')+'<span>'+(text||'가격은 주문앱에서 확인')+'</span></li>';
   }).join('\n');
   const back='<a class="open" href="/?store='+id+'">맛지도에서 가게 보기 →</a>';
-  const relatedLinks=related.length?'<h2>이 가게가 포함된 가격 비교</h2><div class="chips">'+
-    related.map(link=>'<a href="'+escape(link.url)+'">'+escape(link.title)+'</a>').join('')+'</div>':'';
+  const relatedLinks=related.length?'<details><summary>다른 가게와 메뉴 가격 비교</summary><div class="chips">'+
+    related.map(link=>'<a href="'+escape(link.url)+'">'+escape(link.title)+'</a>').join('')+'</div></details>':'';
   const amounts=featured?featured.offers.map(o=>o.label+' '+o.amount+(when(o.checked)?' ('+when(o.checked)+' 확인)':'')).join(' · '):'';
   const lead=featured?name+' '+featured.name+' — '+amounts:'';
   const body='<nav><a href="/">여수맛지도</a> / <a href="/menus/">가게 목록</a>'+(legacy?'':' / <a href="/compare/">가격 비교</a>')+'</nav>'+
@@ -144,6 +144,19 @@ function directory(stores,preview){
     body:'<nav id="top"><a href="/">여수맛지도</a> / <a href="/compare/">동네별 가격 비교</a></nav><header><p>여수시 · '+stores.length.toLocaleString('ko-KR')+'곳</p><h1>가게별 메뉴와 가격</h1></header><main><div class="chips">'+nav+'</div>'+sections+'</main><footer><a href="/privacy/">개인정보처리방침</a></footer>'});
 }
 
+// Keep the full menu-name lookup local to the requested district. Never export internal fields.
+export function saveStoreIndex(catalog,save){
+  const byArea=new Map(),stores=[];
+  for(const {store,items} of catalog){
+    const district=area(store.district),group=district?hash(district):'';
+    stores.push([store.name,'/menus/'+store.id+'/',items.filter(item=>item.offers.length>=2).length,district,group]);
+    if(!group)continue;
+    if(!byArea.has(group))byArea.set(group,{});
+    byArea.get(group)[store.id]=items.map(item=>[item.name,item.anchor]);
+  }
+  for(const [key,rows] of byArea)save('compare-area-'+key+'.json',JSON.stringify(rows));
+  save('compare-stores.json',JSON.stringify(stores.sort((a,b)=>a[0].localeCompare(b[0],'ko'))));
+}
 export function build(folder){
   assert(!path.resolve(folder).startsWith(root+path.sep),'Keep input outside the web root');
   const input=f=>fs.readFileSync(path.join(folder,f),'utf8');
@@ -201,8 +214,8 @@ export function build(folder){
     sources[id]=fingerprint(renderMenu(store,items,date,preview,true),null,date).hash;
     catalog.push({store,items});
   }
-  const related=new Map();
-  const comparison=comparisons(catalog,preview,related);
+  const related=new Map(), directory=[];
+  const comparison=comparisons(catalog,preview,related,directory);
   for(const {store,items} of catalog){
     pages.set(store.id+'/index.html',renderMenu(store,items,date,preview,false,related.get(store.id)));
   }
@@ -222,6 +235,8 @@ export function build(folder){
       if(fs.readdirSync(empty).length===0)fs.rmdirSync(empty);
     }
   }
+  save('compare-list.json',JSON.stringify(directory));
+  saveStoreIndex(catalog,save);
   save('search-landing.js',landingScript(read('app.js')));
   for(const [file,html] of pages)save(file,html);
   if(!preview){

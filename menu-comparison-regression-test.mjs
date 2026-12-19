@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import {renderMenu} from './scripts/build-search-menus.mjs';
+import {renderMenu,saveStoreIndex} from './scripts/build-search-menus.mjs';
 import {area,comparisons,food,price} from './scripts/compare-search.mjs';
 
 const store={id:'0123456789abcdef',district:'학동',name:'한식 <가게>',category:'한식'};
@@ -76,13 +76,20 @@ if(process.argv.includes('--published')){
   }
   const home=ld(read('compare/index.html'));
   assert(home.numberOfItems>=10);
-  for(const url of [home.url,...home.itemListElement.map(x=>x.url)]){
-    assert.equal(xml.includes('<loc>'+url+'</loc>'),!preview);
+  const urls=new Set([home.url,...home.itemListElement.map(x=>x.url)]);
+  const sitemap=new Set([...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map(x=>x[1]));
+  for(const url of urls){
+    assert.equal(sitemap.has(url),!preview);
     const s=read(new URL(url).pathname.slice(1)+'index.html');
     assert(s.includes('name="robots" content="'+(preview?'noindex,follow':'index,follow,max-snippet:-1')+'"'));
     const data=ld(s);
     assert.equal(data.url,url);
     if(url===home.url)continue;
+    if(url.includes('/compare/list-')){
+      assert(data.numberOfItems>0&&data.itemListElement.every(x=>x.url.includes('/compare/dish-')));
+      for(const entry of data.itemListElement)urls.add(entry.url);
+      continue;
+    }
     const rows=[...s.matchAll(/<b><a href="([^"]+)">[^<]+<\/a><\/b> ?<strong>([\d,]+)원부터/g)];
     assert(rows.length>1&&rows.length===data.numberOfItems);
     for(const [i,[,link,amount]] of rows.entries()){
@@ -95,7 +102,8 @@ if(process.argv.includes('--published')){
       if(url.endsWith('/over-20000/'))assert(value>20000);
     }
   }
-  console.log('PASS published data',{count,priced,comparisonPages:home.numberOfItems+1});
+  assert.equal(urls.size,fs.readdirSync(new URL('compare/',import.meta.url),{withFileTypes:true}).filter(f=>f.isDirectory()).length+1);
+  console.log('PASS published data',{count,priced,comparisonPages:urls.size});
 }
 const exactShops=shops.map(({store},i)=>({store:{...store,name:'상호 '+i+'점'},items:[
   {...item,name:i===2?'황금올리브 치킨':'황금올리브치킨™',anchor:'aa112233445566',offers:[{label:'먹깨비',amount:'25,000원'},{label:'땡겨요',amount:'23,000원',checked:'2026. 12. 1.'}]},
@@ -131,3 +139,39 @@ const birds=exactShops.map(({store,items},i)=>({store,items:[...items,
 const town=[...comparisons(birds,true)].find(([slug])=>slug.startsWith('local-'))[1];
 assert(town.indexOf('한마리통닭')<town.indexOf('바싹옛날통닭')&&town.includes('쿠팡이츠 11,500원'));
 assert(town.includes('배민 12,000~23,000원')&&!town.includes('18,000원'));
+
+// All catalog entries, not only legacy food topics. Two independent shops suffice.
+const mock=(n,...names)=>({store:{...store,id:n.toString(16).padStart(16,'0'),name:'가게'+n},
+  items:names.map((x,i)=>({...item,anchor:(n*100+i).toString(16).padStart(14,'0'),...(typeof x==='string'?{name:x}:x)}))});
+const pair=(a,b)=>[...comparisons([mock(1,a),mock(2,b)],false)].filter(([s])=>s.startsWith('dish-'));
+for(const [a,b] of [['김치볶음밥','김치 볶음밥'],['떡볶이(1인분)','떡볶이 1 인분'],['탕수육（소）','탕수육 소'],
+  ['고기 250g','고기(250 g)'],['치즈버거+콜라','치즈버거 + 콜라'],['콜라 500ml','콜라 500mL'],
+  ['육개장','육개장'],['치즈피자(L)','치즈피자 L'],['돼지국밥 2인분','돼지국밥 2인분']]){
+  assert.equal(pair(a,b).length,1,a+' ↔ '+b);
+}
+for(const [a,b] of [['떡볶이 1인분','떡볶이 2인분'],['떡볶이','떡볶이 1인분'],['탕수육(소)','탕수육(대)'],
+ ['고기 250g','고기 250kg'],['콜라 1.25L','콜라 125L'],['피자 L','피자 M'],['피자 1 L','피자 1 XL'],
+ ['햄버거 단품','햄버거 세트'],['햄버거','햄버거 세트'],['탕수육+짜장','탕수육+짬뽕'],['모둠 2~3인','모둠 3인'],
+ ['2인 세트','2인세트'],['A세트','A세트'],['추가','추가'],['김치찌개 1 2인','김치찌개 12인'],
+ [{name:'족발',category:'세트'},'족발'],[{name:'족발',description:'2인분'},{name:'족발',description:'3인분'}],
+ [{name:'떡볶이',description:'300g'},'떡볶이'],[{name:'돈까스',offers:[]},'돈까스'],
+ [{name:'보쌈',offers:[{label:'배민',amount:'10,000~20,000원'}]},'보쌈']]){
+  assert.equal(pair(a,b).length,0,JSON.stringify([a,b]));
+}
+const twoShops=[...comparisons([mock(1,'떡볶이','떡볶이'),mock(2,'떡볶이')],true)];
+assert(!twoShops.some(([slug])=>slug.startsWith('dish-')));
+const sizes=['떡볶이','떡볶이 1인분','떡볶이 2인분','떡볶이 단품','떡볶이+주먹밥','떡볶이 대'];
+const varied=comparisons([mock(1,...sizes),mock(2,...sizes)],false);
+assert.equal([...varied.keys()].filter(s=>s.startsWith('dish-')).length,sizes.length);
+for(const [slug,doc] of varied)if(slug.startsWith('dish-')){
+  assert.equal(new Set([...doc.matchAll(/가게\d · ([^<]+)<\/a>/g)].map(m=>m[1])).size,1);
+}
+console.log('PASS full catalog matching, variant isolation, uncertain offers and store uniqueness');
+const indexFiles=new Map();
+saveStoreIndex([{store:{...store,district:'여서,문수'},items:[{...item,name:'왕족발',description:'DO-NOT-EXPORT'}]}],
+  (key,value)=>indexFiles.set(key,JSON.parse(value)));
+const [[,,appMenuCount,locationLabel,areaKey]]=indexFiles.get('compare-stores.json');
+assert.equal(appMenuCount,1);
+assert.equal(locationLabel,'여서·문수권');
+assert.deepEqual(indexFiles.get('compare-area-'+areaKey+'.json')[store.id],[['왕족발',item.anchor]]);
+console.log('PASS local menu search index and links');

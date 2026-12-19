@@ -26,3 +26,14 @@ for(const code of [200,202,403,429]){
   else assert.equal(await attempt,code);
 }
 console.log('PASS public URL boundary, preview exclusion, additions, changes, removals and acceptance');
+
+const large=Array.from({length:10001},(_,i)=>"/compare/dish-"+i+"/");
+const batches=[];
+assert.equal(await send(large,key,async (_,options)=>{
+  const urls=JSON.parse(options.body).urlList;
+  assert(urls.length<=10000);
+  batches.push(...urls);
+  return {status:urls.length===1?200:202};
+}),202);
+assert.deepEqual(batches,large.map(p=>"https://daedongmap.com"+p));
+await assert.rejects(send([...large,"/admin/"],key,()=>{throw Error("sent unsafe request")}), /assertion|falsy/i);

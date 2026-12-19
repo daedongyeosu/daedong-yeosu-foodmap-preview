@@ -26,3 +26,15 @@ footer p { margin-top:16px }
 .chips a { border-radius:20px; padding:8px 14px; border:1px solid #c1dddc; background:white; text-decoration:none }
 a:hover { text-decoration:underline }
 a:focus-visible { outline:3px solid #f49832; outline-offset:3px }
+#menu-finder input, #menu-finder button { width:100%; min-height:48px; padding:12px 16px; border:1px solid #33867f; border-radius:14px; font:inherit; background:white; color:#073d43 }
+#menu-finder button { background:#073d43; color:white; cursor:pointer; margin-bottom:16px }
+#matches { color:#00655e; font-weight:bold }
+header + main > .note:first-child { margin-top:18px }
+li strong { display:block; margin-top:4px; font-size:1.12rem; color:#00655e }
+.shop-finder { background:#e1f4ee; padding:16px; margin:18px 0; border-radius:18px }
+.shop-finder h2 { margin:0 0 8px }
+.shop-finder label { display:block; margin-bottom:6px; font-size:.96rem }
+.shop-finder input,.shop-finder button { width:100%; min-height:48px; padding:12px 16px; border:1px solid #33867f; border-radius:14px; font:inherit; background:white; color:#073d43 }
+.shop-finder button { margin-bottom:12px }
+.shop-finder a { display:block }
+details summary { cursor:pointer; padding:14px; color:#00655e; font-weight:700 }
