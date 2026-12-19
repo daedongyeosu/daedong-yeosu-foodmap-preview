@@ -868,6 +868,33 @@ function analyticsStoreIdentity(value, fallbackName = '') {
     storeName: String(store?.name || fallbackName || '').slice(0, 120)
   };
 }
+let analyticsVisitEntry = null;
+function analyticsVisitContext() {
+  if (analyticsVisitEntry) return analyticsVisitEntry;
+  const entry = analyticsEntryContext();
+  const {entrySource, storeId} = entry;
+  // A single internal navigation from a menu/comparison page is part of its visit.
+  // Discard stale handoffs on every entry; never infer a source from past sessions.
+  try {
+    const key = 'daedongMenuNextV1';
+    const pending = sessionStorage.getItem(key);
+    sessionStorage.removeItem(key);
+    if (pending && entrySource === 'site_info') {
+      const next = JSON.parse(pending);
+      const age = Date.now() - next.time;
+      const from = new URL(document.referrer);
+      if (age >= 0 && age < 30000 && from.origin === location.origin &&
+          /^\/(menus|compare)\//.test(from.pathname) && next.from === from.pathname &&
+          next.to === location.pathname && next.store === storeId &&
+          /^(?:ai_(?:chatgpt|gemini|perplexity|claude|copilot|grok)|search_(?:google|naver|daum|bing|other)|direct|site_info|external_web|map_sms|map_qr|store_qr(?:_legacy)?|legacy-bitly|shared_link|store_link)$/.test(next.source)) {
+        analyticsVisitEntry = Object.freeze({entrySource: next.source, storeId, continuation: true});
+        return analyticsVisitEntry;
+      }
+    }
+  } catch {}
+  analyticsVisitEntry = entry;
+  return entry;
+}
 function analyticsQueueRead() {
   try {
     const value = JSON.parse(localStorage.getItem(ANALYTICS_QUEUE_KEY) || '[]');
@@ -915,7 +942,8 @@ function beaconPendingAnalyticsEvents() {
 function sendAnalyticsEvent(eventType, details = {}) {
   if (ACTIVE_REGION.code !== 'yeosu') return;
   if (analyticsOwnerExcluded()) return;
-  const entry = analyticsEntryContext();
+  const entry = analyticsVisitContext();
+  if (eventType === 'visit' && entry.continuation) return;
   const region = analyticsRegionContext();
   const store = analyticsStoreIdentity(details.storeId || entry.storeId, details.storeName);
   const payload = {

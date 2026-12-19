@@ -4,6 +4,7 @@ import vm from 'node:vm';
 import {createHash} from 'node:crypto';
 import {fileURLToPath} from 'node:url';
 import assert from 'node:assert/strict';
+import {landingTag,landingScript} from './search-landing.mjs';
 import {area,structuredItem,comparisons,when} from './compare-search.mjs';
 import {fingerprint} from './menu-revision.mjs';
 
@@ -123,6 +124,7 @@ function layout({url,title,description,info,body,preview,legacy}){
     '<title>'+escape(title)+'</title><meta name="description" content="'+escape(description)+'">'+
     '<meta name="robots" content="'+(preview?'noindex,follow':'index,follow,max-snippet:-1')+'">'+
     '<link rel="canonical" href="'+url+'"><link rel="stylesheet" href="/menus/menu.css">'+
+    (legacy?'':landingTag)+
     (legacy?graph:'<meta property="og:title" content="'+escape(title)+'"><meta property="og:description" content="'+escape(description)+'"><meta property="og:url" content="'+url+'">')+
     '</head><body>'+body+(legacy?'':graph)+'</body></html>\n';
 }
@@ -220,6 +222,7 @@ export function build(folder){
       if(fs.readdirSync(empty).length===0)fs.rmdirSync(empty);
     }
   }
+  save('search-landing.js',landingScript(read('app.js')));
   for(const [file,html] of pages)save(file,html);
   if(!preview){
     const xml=read('sitemap.xml').replace(/\r\n?/g,'\n').replace(/^[ \t]*<url><loc>https:\/\/daedongmap\.com\/menus\/(?:[a-f0-9]{16}\/)?<\/loc>.*<\/url>\n/gm,'');
