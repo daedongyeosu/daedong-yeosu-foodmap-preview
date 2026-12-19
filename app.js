@@ -510,13 +510,13 @@ const YEOSU_LIFE_CATEGORIES = ['전체', '혜택', '행사', '모집', '교통',
 // expiresAt is the exclusive end of display in Korea, not a promise of remaining stock.
 const YEOSU_LIFE_NEWS = [
   {
-    id: 'island-refund-dec26', category: '혜택', icon: '⛴️', period: '12월 18일까지', expiresAt: '2026-12-19T00:00:00+09:00',
-    title: '섬 반값여행 참여자, 정산 신청하세요',
-    summary: '12월 15일까지 여행을 마친 사전 신청자 대상입니다.',
-    detail: '여수 지정 섬을 다녀온 타지역 참여자는 JG TOUR에서 영수증을 첨부해 정산하세요. 인정된 지출의 50%를 1인 최대 10만 원까지 모바일 여수사랑상품권으로 돌려받습니다.',
-    warning: '신규 여행 신청은 끝났습니다. 섬 방문 인증사진과 결제 내역을 준비하세요.',
-    source: '여수시 관광과', verified: '2026.12.17 확인',
-    url: 'https://news.yeosu.go.kr/news/articleView.html?idxno=42065', featured: true
+    id: 'city-office-dec26', category: '뉴스', icon: '🏢', period: '12월 19일부터 순차 이전', expiresAt: '2027-01-15T00:00:00+09:00',
+    title: '시청 방문 전 부서 위치를 확인하세요',
+    summary: '12월 19~20일에는 사회복지과 등 9개 부서가 옮깁니다.',
+    detail: '사회복지과는 본청 1층 안에서, 에너지과는 옛 보건소 2층으로, 통합돌봄과는 국동임시별관 2층으로 옮길 예정입니다. 26~27일에는 AI혁신과와 시민자치과가 허재영정형외과 건물로 이전할 예정입니다.',
+    warning: '부서마다 이전하는 날과 건물이 다릅니다. 방문 전에 해당 부서에 확인하세요.',
+    source: '여수시 회계과', verified: '2026.12.19 확인',
+    url: 'https://news.yeosu.go.kr/news/articleView.html?idxno=42248', featured: true
   },
   {
     id: 'chak-dec26', category: '혜택', icon: '💳', period: '12월 · 한도 확인', expiresAt: '2027-01-01T00:00:00+09:00',
@@ -546,15 +546,6 @@ const YEOSU_LIFE_NEWS = [
     url: 'https://news.yeosu.go.kr/news/articleView.html?idxno=42078', featured: true
   },
   {
-    id: 'city-office-dec26', category: '뉴스', icon: '🏢', period: '12월 19일부터 순차 이전', expiresAt: '2027-01-15T00:00:00+09:00',
-    title: '시청 방문 전 부서 위치를 확인하세요',
-    summary: '12월 19~20일과 26~27일에 여수시청 일부 부서가 이전합니다.',
-    detail: '첫 주말에는 사회복지과가 본청 1층 안에서 옮기고, 에너지과는 옛 보건소 2층, 통합돌봄과는 국동임시별관 2층으로 이전할 예정입니다.',
-    warning: '부서마다 이전하는 날과 건물이 다릅니다. 방문 전에 해당 부서에 확인하세요.',
-    source: '여수시 회계과', verified: '2026.12.17 확인',
-    url: 'https://news.yeosu.go.kr/news/articleView.html?idxno=42248', featured: true
-  },
-  {
     id: 'parent-class-dec26', category: '행사', icon: '🎤', period: '12월 22일 15~17시', expiresAt: '2026-12-22T15:00:00+09:00',
     title: '여수문화홀에서 표창원과 함께하는 부모교육',
     summary: '아이들을 위한 디지털 범죄 예방 교육이 열립니다.',
@@ -571,6 +562,15 @@ const YEOSU_LIFE_NEWS = [
     warning: '마감 시각까지 도착해야 합니다. 공고 첨부파일에서 서류와 제출 방법을 확인하세요.',
     source: '여수시 여성가족과', verified: '2026.12.17 확인',
     url: 'https://www.yeosu.go.kr/www/govt/news/notice?idx=586039&mode=view'
+  },
+  {
+    id: 'water-panel-202701', category: '모집', icon: '💧', period: '2027년 1월 6일 18시까지', expiresAt: '2027-01-06T18:00:00+09:00',
+    title: '여수시 수돗물평가위원 후보자 모집',
+    summary: '수질 검사와 수도시설 운영에 의견을 낼 위원을 4명 이내로 모집합니다.',
+    detail: '2026년 12월 18일 기준 주민등록상 주소가 여수시인 시민은 신청서와 이력서를 여수시 상수도과에 방문·우편·팩스·이메일로 제출할 수 있습니다.',
+    warning: '우편은 마감 시각까지 소인이 찍혀야 합니다. 신청 양식과 중복 위촉 제한은 공고에서 확인하세요. 문의 061-659-4926.',
+    source: '여수시 상수도과', verified: '2026.12.19 확인',
+    url: 'https://www.yeosu.go.kr/www/govt/news/notify?idx=81811&mode=view'
   },
   {
     id: 'sunrise-2027', category: '행사', icon: '🌅', period: '12월 31일 밤~1월 1일 아침', expiresAt: '2027-01-01T08:00:00+09:00',
