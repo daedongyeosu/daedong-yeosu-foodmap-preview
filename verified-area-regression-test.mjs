@@ -1,0 +1,30 @@
+import fs from 'node:fs';
+import assert from 'node:assert/strict';
+import vm from 'node:vm';
+import {area} from './scripts/compare-search.mjs';
+const read=f=>fs.readFileSync(new URL(f,import.meta.url),'utf8');
+const html=read('index.html'),app=read('app.js'),window={};
+assert(html.indexOf('src="data/verified-store-areas.js?')>0&&html.indexOf('src="data/verified-store-areas.js?')<html.indexOf('src="app.js?'));
+vm.runInNewContext(read('data/verified-store-areas.js'),{window});
+const map=window.DAEDONG_VERIFIED_AREAS;
+assert.equal(Object.keys(map).length,721);
+const body=app.slice(app.indexOf('  const review=activeCityName'),app.indexOf('  const inferredNeighborhoods=verifiedDistrict'));
+const resolve=vm.runInNewContext('(id,name,rawArea,activeCityName="여수시")=>{'+body+'return verifiedDistrict}',{window});
+for(const [id,[name,original,district]] of Object.entries(map)){
+ assert.match(id,/^[0-9a-f]{16}$/);
+ assert.equal(area(district),district);
+ assert.equal(resolve(id,name,original),district);
+ assert.equal(resolve(id,name+'이전',original),'');
+ assert.equal(resolve(id,name,original+'수정'),'');
+ assert.equal(resolve(id,name,original,'고흥군'),'');
+}
+assert(!map['620f4da6bc5fc66c']);
+assert.equal(Object.values(map).find(r=>r[0]==='공차 여수학동점')[2],'선원동');
+assert.equal(map['3334a528ce5f5682'][2],'웅천동');
+assert.equal(map['08e5e26653436fef'][2],'문수동');
+assert(read('rc6-fixes.js').includes('!store.verifiedDistrict&&rc6Verified(store)'));
+assert(app.includes('const area=verifiedDistrict||catalogArea;'));
+console.log('PASS reviewed districts only, city, name, original label and coordinate conflict guards');
+const mergeKey=vm.runInNewContext(app.slice(app.indexOf('function duplicateStoreLocationKey('),app.indexOf('function duplicateStoreRichness('))+';duplicateStoreLocationKey',{normalize:s=>s.trim()});
+assert.equal(mergeKey({verifiedDistrict:'선원동',area:'선원동',primaryNeighborhood:'선원동',catalogArea:'여수시',catalogNeighborhood:'학동'}),'학동');
+assert.equal(mergeKey({area:'문수동'}),'문수동');

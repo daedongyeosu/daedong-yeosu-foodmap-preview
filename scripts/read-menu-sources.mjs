@@ -86,7 +86,7 @@ export async function browser(c,source,verify){
  await page.goto(c.origin+'/',{waitUntil:'domcontentloaded'});
  await page.waitForFunction(()=>window.__daedongCatalogProgress?.complete,null,{timeout:45000});
  assert.equal(seen.size,source.responses.size,'Client did not use the complete public catalog');
- const stores=await page.evaluate(()=>canonicalStores.map(s=>({id:s.id,name:s.name,district:s.area||'',category:s.cat,aliases:s.mergedStoreIds||[],hasMenu:!!s.hasMenu,visible:s.customerVisible!==false})));
+ const stores=await page.evaluate(()=>canonicalStores.map(s=>({id:s.id,name:s.name,district:s.area||'',...(s.verifiedDistrict?{catalogDistrict:s.catalogArea}:{}),category:s.cat,aliases:s.mergedStoreIds||[],hasMenu:!!s.hasMenu,visible:s.customerVisible!==false})));
  assert(stores.length>2000&&new Set(stores.map(s=>s.id)).size===stores.length);
  if(verify)await verify(page,stores);
  return stores;

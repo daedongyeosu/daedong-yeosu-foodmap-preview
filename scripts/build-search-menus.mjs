@@ -211,7 +211,10 @@ export function build(folder){
       stats.prices+=item.offers.length;
     }
     // Preserve the original content fingerprint across the initial schema migration.
-    sources[id]=fingerprint(renderMenu(store,items,date,preview,true),null,date).hash;
+    // The catalog fingerprint measures source changes. The published page hash
+    // separately covers the reviewed display district and all comparison links.
+    const sourceStore=store.catalogDistrict===undefined?store:{...store,district:store.catalogDistrict};
+    sources[id]=fingerprint(renderMenu(sourceStore,items,date,preview,true),null,date).hash;
     catalog.push({store,items});
   }
   const related=new Map(), dishIndex=[],localIndex=[];
