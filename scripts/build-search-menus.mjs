@@ -214,8 +214,8 @@ export function build(folder){
     sources[id]=fingerprint(renderMenu(store,items,date,preview,true),null,date).hash;
     catalog.push({store,items});
   }
-  const related=new Map(), directory=[];
-  const comparison=comparisons(catalog,preview,related,directory);
+  const related=new Map(), dishIndex=[];
+  const comparison=comparisons(catalog,preview,related,dishIndex);
   for(const {store,items} of catalog){
     pages.set(store.id+'/index.html',renderMenu(store,items,date,preview,false,related.get(store.id)));
   }
@@ -235,7 +235,7 @@ export function build(folder){
       if(fs.readdirSync(empty).length===0)fs.rmdirSync(empty);
     }
   }
-  save('compare-list.json',JSON.stringify(directory));
+  save('compare-list.json',JSON.stringify(dishIndex));
   saveStoreIndex(catalog,save);
   save('search-landing.js',landingScript(read('app.js')));
   for(const [file,html] of pages)save(file,html);
