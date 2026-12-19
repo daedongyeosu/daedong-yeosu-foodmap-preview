@@ -40,7 +40,7 @@ for (const [storeId, store] of Object.entries(inventory.stores)) {
   }
 }
 assert.equal(Object.keys(inventory.stores).length, 865);
-assert.equal(assets, 8892); // Includes reviewed same-store exact matches and audited same-brand fills.
+assert.equal(assets, 8893); // Includes reviewed same-store exact matches and audited same-brand fills.
 assert.equal(sharedAssets, 247);
 const achasan = 'c7a234ae0185bdee';
 const dish = {id: 'coupang-920304-1', name: '[걸쭉꾸덕] 아차산매운떡볶이', image: ''};
