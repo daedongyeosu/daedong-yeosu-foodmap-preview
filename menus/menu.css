@@ -38,3 +38,16 @@ li strong { display:block; margin-top:4px; font-size:1.12rem; color:#00655e }
 .shop-finder button { margin-bottom:12px }
 .shop-finder a { display:block }
 details summary { cursor:pointer; padding:14px; color:#00655e; font-weight:700 }
+
+.price-qa, .solo { background:white; border:1px solid #cee1e2; border-radius:17px; margin:16px 0; padding:14px 18px; overflow-wrap:anywhere }
+.price-qa h2 { font-size:1.16rem; letter-spacing:-.035em; margin:0; line-height:1.46; color:#073d43 }
+.price-qa p,.solo p { font-size:.94rem; margin:5px 0; line-height:1.53; color:#395767 }
+.price-qa .quote,.solo .quote { border-top:1px solid #e2ebed; padding:11px 0; margin:0 }
+.quote span { display:block; margin:2px 0 }
+.price-qa strong,.solo strong { color:#075f57; font-size:1rem }
+.price-qa small,.solo small { display:inline-block; font-size:.83rem }
+.price-qa details { border-top:1px solid #deeaeb }
+.price-qa summary,.solo summary { padding:11px 0; font-size:.94rem; line-height:1.5 }
+.price-qa details:last-child:not([open]) { margin-bottom:-9px }
+.price-qa details[open] { padding-bottom:8px }
+.solo { padding:4px 16px; margin:7px 0 }

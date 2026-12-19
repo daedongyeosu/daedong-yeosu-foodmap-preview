@@ -89,6 +89,7 @@ if(process.argv.includes('--published')){
     const data=ld(s);
     assert.equal(data.url,url);
     if(url===home.url)continue;
+    if(!url.includes('/compare/list-'))assert(s.includes('<section class="price-qa"><h2>')&&s.includes('?</h2>'),url);
     if(url.includes('/compare/area-')){
       assert(data.numberOfItems>0&&data.numberOfItems===data.itemListElement.length);
       for(const entry of data.itemListElement){
@@ -267,4 +268,39 @@ console.log('PASS local menu search index and links');
   assert.equal(JSON.parse(output.get('menus/compare-stores.json')).length,shops.length);
   assert.deepEqual(JSON.parse(output.get('menus/compare-list.json')),[]);
   console.log('PASS full build creates store directory and comparison indexes together');
+}
+
+// A new source snapshot must replace every previous amount, even in the
+// answer, metadata and the per-app comparison. Never persist a guessed total.
+{
+  const dated=(amount,label='먹깨비')=>({label,amount,checked:'2026. 12. 17.'});
+  const catalog=[0,1,2].map(i=>({
+    store:{id:String(i+1).padStart(16,'0'),name:'예시점'+i,district:i===2?'미평동':'학동'},
+    items:[{name:'물냉면',anchor:'0123456789abcd',offers:i?[dated('11,000원')]:[
+      dated('9,800원'),dated('12,000원','배민'),dated('9,000~13,000원','땡겨요')]}]
+  }));
+  catalog[1].items.push({name:'연근들깨찜',anchor:'0123456789abce',offers:[dated('13,500원')]});
+  const before=comparisons(catalog,false), row=catalog[0].items[0];
+  row.offers[0]=dated('10,200원');
+  const after=comparisons(catalog,false);
+  for(const prefix of ['noodles','local-','dish-']){
+    const key=[...before.keys()].find(k=>k.startsWith(prefix));
+
+    assert(key);
+    const a=before.get(key),b=after.get(key);
+    assert(a.includes('9,800원')&&!b.includes('9,800원'));
+    assert(b.includes('먹깨비 10,200원')&&b.includes('배민 12,000원')&&b.includes('땡겨요 9,000~13,000원'));
+    assert(b.includes('2026-12-17 확인')&&b.includes('주문앱별 가격은 어떻게 되나요?'));
+    assert(!b.includes('9,000원부터'));
+    assert.equal(b,comparisons(catalog,false).get(key));
+  }
+  assert(!before.get('10000-20000').includes('예시점0')&&after.get('10000-20000').includes('예시점0'));
+  const region=[...after].find(([k,v])=>k.startsWith('area-')&&v.includes('연근들깨찜'))[1];
+  assert(region.includes('13,500원')&&region.includes('가격은 얼마인가요?'));
+  const shop=renderMenu(catalog[0].store,[row],'2026-12-17',false);
+  assert(shop.includes('메뉴별 배달 가격은 얼마인가요?')&&shop.includes('10,200원')&&!shop.includes('9,800원'));
+  row.offers=[];
+  assert(!comparisons(catalog,true).get('noodles').includes('10,200원'));
+  assert(!renderMenu(catalog[0].store,[row],'2026-12-17',false).includes('10,200원'));
+  console.log('PASS generated answers, snapshot changes, range and missing price, budget moves and single-store links');
 }
