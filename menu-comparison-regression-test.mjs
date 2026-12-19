@@ -221,6 +221,28 @@ console.log('PASS local menu search index and links');
   assert([...pages.values()].some(s=>s.includes('여서동 음식별')&&s.includes('href="'+url+'"')));
   console.log('PASS town food families, unseen dishes, regional and single-store boundaries');
 }
+{
+  const data=['여서동','여서동','문수동','학동','국동'].map((district,i)=>{
+    const row=mock(i+1,i===0?'간단족발':i===1?'왕족발 (중)':i===2?'마늘족발':i===3?'족발소스':'족발+보쌈');
+    row.store.district=district;
+    return row;
+  });
+  data[0].items[0].offers=[{label:'먹깨비',amount:'13,000원',checked:'2026. 12. 10.'}];
+  const pages=comparisons(data,false);
+  const city=pages.get('jokbal'),town=[...pages.values()].find(s=>s.includes('<h1>여수 여서동 족발 가격 비교'));
+  assert(city?.includes('<h1>여수 족발 가격 비교')&&city.includes('여서동 족발 가격 비교'));
+  assert(town.includes('href="/compare/jokbal/"')&&pages.get('').includes('href="/compare/jokbal/"'));
+  assert(!/족발소스|족발\+보쌈/.test(city));
+  for(const [s,n] of [[city,3],[town,2]]){
+    const graph=JSON.parse(s.match(/<script type="application\/ld\+json">(.+?)<\/script>/)[1]);
+    assert.equal(graph.numberOfItems,n);
+    const item=graph.itemListElement.find(e=>e.item.name==='간단족발').item;
+    assert.equal(item.offers[0].price,13000);assert.equal(item.offers[0].seller.name,'가게1');
+    assert(s.includes('13,000원')&&s.includes('2026-12-10')&&s.includes('배달비'));
+  }
+  assert(!comparisons(data.slice(0,2),false).has('jokbal'));
+  console.log('PASS city food guides, source prices, regional navigation and bundle exclusion');
+}
 
 // Exercise build() itself. Feed a synthetic catalog in memory, never touch the published tree.
 {
