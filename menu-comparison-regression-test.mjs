@@ -304,3 +304,47 @@ console.log('PASS local menu search index and links');
   assert(!renderMenu(catalog[0].store,[row],'2026-12-17',false).includes('10,200원'));
   console.log('PASS generated answers, snapshot changes, range and missing price, budget moves and single-store links');
 }
+
+// Region pages must reach real, matching portions, including menus outside the family list.
+{
+  const catalog=['여서동','여서동','학동','문수동'].map((district,i)=>{
+    const s=mock(i+1,'탕수육 소','탕수육 대','비빔밥+만두',i<2?'연근들깨찜':'연근들깨찜 3인분',
+      i<2?'혼밥족발(소)':'순살선택반+선택반');
+    s.store.district=district;
+    return s;
+  });
+  const local=[],pages=comparisons(catalog,false,new Map(),[],local);
+  for(const name of ['탕수육(소)','탕수육(대)','비빔밥+만두']){
+    const [,url,n]=local.find(([label])=>label==='여서동 '+name);
+    const section=pages.get(url.split('/')[2]);
+    assert.equal(n,2);
+    assert(section.includes('여수 전체 같은 메뉴 비교')&&section.includes('배민')&&section.includes('땡겨요'));
+    assert(!section.includes('가게3')&&!section.includes('가게4'));
+    const city=pages.get(section.match(/href="\/compare\/(dish-[a-f0-9]+)\/">여수 전체/)[1]);
+    assert(city.includes('여서동 '+name+' 가격 비교')&&city.includes('문수동 '+name+' 가격 비교'));
+    assert(!city.includes('세부 지역 미확인'));
+  }
+  assert(!local.some(([s])=>s.includes('선택반')));
+  const regional=[...pages.values()].find(s=>s.includes('<h1>여수 여서동 음식별'));
+  const linked=regional.match(/href="\/compare\/(dish-[a-f0-9]+)\/#(g-[a-f0-9]+)">혼밥족발\(소\)/);
+  assert(linked&&pages.get(linked[1]).includes('id="'+linked[2]+'"'));
+  const other=mock(8,'족발');other.store.district='학동';
+  const two=comparisons([catalog[0],other],false);
+  assert(two.get('jokbal')?.includes('학동')&&two.get('jokbal').includes('여서동'));
+  console.log('PASS precise district offerings, sizes, bundles, two-shop city coverage and shared anchors');
+}
+
+{
+  const {runInNewContext}=await import('node:vm');
+  const js=fs.readFileSync(new URL('./menus/compare-filter.js',import.meta.url),'utf8');
+  const parser=js.slice(js.indexOf('const terms = raw.'),js.indexOf('const query = normalize(typed'));
+  assert(parser.includes('const typed ='));
+  for(const [raw,expected] of [
+    ['여수 족발 배민 쿠팡이츠 먹깨비 땡겨요 가격 비교해줘','|족발'],
+    ['여수맛지도초밥','|초밥'],['여수시 여서동 탕수육 소 가격 비교','여서동|탕수육 소'],
+    ['여서동 족발가격 비교','여서동|족발'],['여수 치킨 배달앱별 가격 비교','|치킨']
+  ]){
+    assert.equal(runInNewContext(parser+"[place,typed].join('|')",{raw,stores:[[0,0,0,'여서동']],locations:x=>[x]}),expected);
+  }
+  console.log('PASS multi-word district, brand, app and price search terms');
+}
