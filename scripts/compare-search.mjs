@@ -274,9 +274,16 @@ export function comparisons(catalog,preview,related=new Map(),directory=[],local
     for(const [district,group] of Map.groupBy(unique,r=>r.district)){
       if(!district||group.length<2)continue;
       const label=district+' '+title;
-      if(nearby.has(label)||!group.every(r=>r.localDish))continue;
+      const family=nearby.get(label);
+        // A newly located single shop must not hide an existing exact-dish page.
+        const singleNew=family?.length===1&&family[0].store.catalogDistrict!==undefined;
+        if((family&&!singleNew)||!group.every(r=>r.localDish))continue;
       // Different bundle compositions can share a title. Never combine them.
-      add(exactNames,label,{district,group,title,slug,only:group.length===unique.length});
+      // Preserve the local URL if adding previously unclassified stores
+        // turns a local comparison into the entire citywide result.
+        const previousCount=group.filter(r=>r.store.catalogDistrict===undefined).length;
+        const hadLocal=previousCount>=2&&previousCount<group.length;
+        add(exactNames,label,{district,group,title,slug,only:group.length===unique.length&&!hadLocal});
     }
   }
   for(const [label,options] of exactNames){
