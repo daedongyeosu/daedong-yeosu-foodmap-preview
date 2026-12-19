@@ -1217,6 +1217,8 @@ function isYogiyoOnlyCollectorStore(store) {
   return keys.length === 1 && keys[0] === 'yogiyo';
 }
 function duplicateStoreLocationKey(store) {
+  // Display corrections must never change prior store identities or merge targets.
+  if(store?.verifiedDistrict)return normalize(store.catalogNeighborhood || store.catalogArea || "");
   return normalize(store?.primaryNeighborhood || store?.neighborhoods?.[0] || store?.area || '');
 }
 function duplicateStoreRichness(store) {
@@ -1810,16 +1812,23 @@ function normalizedStore(raw, index) {
   const notionNeighborhoods=isPlaceholderAreaLabel(rawArea)?[]:neighborhoodsFor(rawArea);
   const suppliedNeighborhoods=normalizedNeighborhoodNames(raw.neighborhoods||[]);
   const coordinateNeighborhood=lat!==null&&lng!==null?closestNeighborhoodForCoordinates({lat,lng}):'';
-  const inferredNeighborhoods=addressNeighborhoods.length
+  const baseNeighborhoods=addressNeighborhoods.length
     ? addressNeighborhoods
     : [...new Set([...suppliedNeighborhoods,...branchNeighborhoods,...notionNeighborhoods,...(coordinateNeighborhood?[coordinateNeighborhood]:[])])];
-  const locationSource=addressNeighborhoods.length?'verified-address':suppliedNeighborhoods.length?'catalog-neighborhood':branchNeighborhoods.length?'store-name-branch':notionNeighborhoods.length?'notion-or-canonical-neighborhood':coordinateNeighborhood?'catalog-coordinate-neighborhood':'unresolved';
-  const area=!rawArea||isPlaceholderAreaLabel(rawArea)?inferredNeighborhoods[0]||activeShortName:rawArea;
+  // Ignore stale assignments after a rename or a newer catalog district.
+  const review=activeCityName==='여수시' && typeof window!=='undefined' && window.DAEDONG_VERIFIED_AREAS?.[id];
+  const verifiedDistrict=review && review[0]===name && review[1]===rawArea ? review[2] : '';
+  const inferredNeighborhoods=verifiedDistrict
+    ? [verifiedDistrict.replace(/(돌산)읍$|(소라|율촌)면$/,(_,a,b)=>a||b),...review.slice(3)]
+    : baseNeighborhoods;
+  const locationSource=verifiedDistrict||addressNeighborhoods.length?'verified-address':suppliedNeighborhoods.length?'catalog-neighborhood':branchNeighborhoods.length?'store-name-branch':notionNeighborhoods.length?'notion-or-canonical-neighborhood':coordinateNeighborhood?'catalog-coordinate-neighborhood':'unresolved';
+  const catalogArea=!rawArea||isPlaceholderAreaLabel(rawArea)?baseNeighborhoods[0]||activeShortName:rawArea;
+  const area=verifiedDistrict||catalogArea;
   const searchIndex = normalize([name, raw.realBusinessName, brandName, branchName, area, primaryCategory, ...categoryValues, ...searchAliases, ...(raw.shopInShopNames || [])].filter(Boolean).join(' '));
   return {
     id, store_id: id, name, realBusinessName: raw.realBusinessName || '',
     notionPageId: raw.notionPageId || '', notionUrl: raw.notionUrl || '', brandName, branchName, searchAliases, searchIndex,
-    shopInShopNames: raw.shopInShopNames || [], area, cat: primaryCategory, categories: categoryValues,
+    shopInShopNames: raw.shopInShopNames || [], area, ...(verifiedDistrict?{verifiedDistrict,catalogArea,catalogNeighborhood:baseNeighborhoods[0]}:{}), cat: primaryCategory, categories: categoryValues,
     address: raw.address || '', phone: raw.phone || '', naverMap: safeHref(raw.naverMap || ''),
     inquiryPhone: typeof raw.inquiryPhone === 'string' ? raw.inquiryPhone : '',
     nativeHours: String(raw.nativeHours || ''), nativeDescription: String(raw.nativeDescription || ''),
@@ -2615,6 +2624,7 @@ function relevance(store, query) {
   return text.includes(q) ? 50 : 0;
 }
 function storeNeighborhoods(store) {
+  if(store?.verifiedDistrict && store.neighborhoods?.length)return store.neighborhoods;
   return normalizedNeighborhoodNames(
     Array.isArray(store?.neighborhoods)?store.neighborhoods:[],
     [store?.primaryNeighborhood,store?.area,store?.district,store?.address,store?.name].filter(Boolean).join(' ')
