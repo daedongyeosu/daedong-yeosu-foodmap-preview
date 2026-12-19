@@ -52,11 +52,11 @@
     try {
       const stores = (await load('stores')).filter(r=>/^\/menus\/[a-f0-9]{16}\/$/.test(r[1]));
       if (id!==serial) return;
-      const terms = raw.replace(/^여수시?s+/u,'').split(/s+/u);
+      const terms = raw.replace(/^여수맛지도\s*(?=\S)/u,'').replace(/^여수시?\s+/u,'').split(/\s+/u);
       const places = new Set(stores.flatMap(r=>locations(r[3])).filter(Boolean));
       const place = terms.find(t=>places.has(t));
       const text = terms.filter(t=>t!==place).join(' ');
-      const typed = text.replace(/(?:s+(?:배달|주문앱별|배달앱별|가격|맛집|가격비교|비교|배달가격|메뉴|최저가|최소비용|비교해줘|얼마야|배민|쿠팡이츠|먹깨비|땡겨요|요기요))+[?？]?$/u,'').replace(/(?<=[가-힣])가격(?:비교)?$/u,'');
+      const typed = text.replace(/(?:\s+(?:배달|주문앱별|배달앱별|가격|맛집|가격비교|비교|배달가격|메뉴|최저가|최소비용|비교해줘|얼마야|배민|쿠팡이츠|먹깨비|땡겨요|요기요))+[?？]?$/u,'').replace(/(?<=[가-힣])가격(?:비교)?$/u,'');
       const query = normalize(typed.replace(size,'($1)'));
       const plain = query.replace(/[()]/gu,'');
       function matches(label) {

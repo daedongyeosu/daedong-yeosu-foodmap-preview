@@ -333,3 +333,18 @@ console.log('PASS local menu search index and links');
   assert(two.get('jokbal')?.includes('학동')&&two.get('jokbal').includes('여서동'));
   console.log('PASS precise district offerings, sizes, bundles, two-shop city coverage and shared anchors');
 }
+
+{
+  const {runInNewContext}=await import('node:vm');
+  const js=fs.readFileSync(new URL('./menus/compare-filter.js',import.meta.url),'utf8');
+  const parser=js.slice(js.indexOf('const terms = raw.'),js.indexOf('const query = normalize(typed'));
+  assert(parser.includes('const typed ='));
+  for(const [raw,expected] of [
+    ['여수 족발 배민 쿠팡이츠 먹깨비 땡겨요 가격 비교해줘','|족발'],
+    ['여수맛지도초밥','|초밥'],['여수시 여서동 탕수육 소 가격 비교','여서동|탕수육 소'],
+    ['여서동 족발가격 비교','여서동|족발'],['여수 치킨 배달앱별 가격 비교','|치킨']
+  ]){
+    assert.equal(runInNewContext(parser+"[place,typed].join('|')",{raw,stores:[[0,0,0,'여서동']],locations:x=>[x]}),expected);
+  }
+  console.log('PASS multi-word district, brand, app and price search terms');
+}
