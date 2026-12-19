@@ -104,8 +104,8 @@ export function renderMenu(store,rows,date,preview=false,legacy=false,related=[]
   const lead=featured?name+' '+featured.name+' — '+amounts:'';
   const body='<nav><a href="/">여수맛지도</a> / <a href="/menus/">가게 목록</a>'+(legacy?'':' / <a href="/compare/">가격 비교</a>')+'</nav>'+
     '<header><p>'+escape(where)+'</p><h1>'+escape(name)+'</h1>'+back+'</header>'+
-    '<main id="menu"><h2>메뉴'+(rows.length?' <small>'+rows.length+'개</small>':'')+'</h2>'+
-    (lead?'<p class="note">'+escape(lead)+'</p>':'')+
+    '<main id="menu"><h2'+(featured?' class="menu-question"':'')+'>'+(featured?escape(place+' '+name)+' 메뉴별 배달 가격은 얼마인가요?':'메뉴')+(rows.length&&!featured?' <small>'+rows.length+'개</small>':'')+'</h2>'+
+    (lead?'<p class="note">전체 '+rows.length+'개 중 '+rows.filter(r=>r.offers.length).length+'개 메뉴의 가격을 확인했습니다.<br>'+escape(lead)+'</p>':'')+
     (rows.length?'<p class="note">'+escape(range||'주문앱별 확인 가격')+'<br>옵션과 배달비는 별도입니다. 현재 가격과 주문 가능 여부는 주문앱에서 확인해 주세요.</p><ul>'+menu+'</ul>':'<p>아직 등록된 메뉴가 없습니다.</p>')+
     relatedLinks+'</main><footer>'+back+(legacy?'':'<p><a href="/privacy/">개인정보처리방침</a></p>')+'<p>여수맛지도 · 목록 작성 '+escape(date)+'</p></footer>';
   if(!legacy){
