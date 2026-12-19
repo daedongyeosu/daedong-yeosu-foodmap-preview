@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import {landingTag} from './search-landing.mjs';
 import {createHash} from 'node:crypto';
 
 const origin='https://daedongmap.com';
@@ -100,6 +101,7 @@ export function comparisons(catalog,preview,related=new Map()){
       '<title>'+esc(title)+' | 여수맛지도</title><meta name="description" content="'+esc(description)+'">'+
       '<meta name="robots" content="'+(preview?'noindex,follow':'index,follow,max-snippet:-1')+'">'+
       '<link rel="canonical" href="'+url+'"><link rel="stylesheet" href="/menus/menu.css">'+
+      landingTag+
       '<meta property="og:title" content="'+esc(title)+' | 여수맛지도"><meta property="og:description" content="'+esc(description)+'"></head><body>'+
       '<nav id="top"><a href="/">여수맛지도</a> / <a href="/menus/">가게 목록</a>'+(slug?' / <a href="/compare/">가격 비교</a>':'')+'</nav>'+
       '<header><p>여수맛지도 · 주문앱별 메뉴 가격</p><h1>'+esc(title)+'</h1></header><main>'+body+
