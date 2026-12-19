@@ -7,6 +7,7 @@ import assert from 'node:assert/strict';
 import {landingTag,landingScript} from './search-landing.mjs';
 import {area,structuredItem,comparisons,when} from './compare-search.mjs';
 import {fingerprint} from './menu-revision.mjs';
+import {orderFacts,orderNotes} from './order-evidence.mjs';
 
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
 const read=f=>fs.readFileSync(path.join(root,f),'utf8');
@@ -35,6 +36,11 @@ function client(){
         externalOrder:{baemin:route('baemin'),coupangEats:route('coupang'),yogiyo:route('yogiyo')}};
     }});
   ctx.window=ctx;
+  const api=read('data-api.js');
+  const next=api.includes('function withPublicOrderRoutes(')?'function withPublicOrderRoutes(':'async function withReviewDeliveryConditions(';
+  vm.runInContext(part(api,'function publicMukkebiStoreId(',next),ctx);
+  vm.runInContext(part(read('rc3-fixes.js'),'const RC3_BONJUK_DELIVERY_DETAILS =','const RC3_DELIVERY_DETAIL_APPS')+
+    '\nthis.pilots=RC3_BONJUK_DELIVERY_DETAILS;',ctx);
   const safeHref=read('app.js').match(/^function safeHref\(value\).*$/mu)?.[0];
   assert(safeHref);
   const app=read('app.js');
@@ -102,13 +108,18 @@ export function renderMenu(store,rows,date,preview=false,legacy=false,related=[]
     related.map(link=>'<a href="'+escape(link.url)+'">'+escape(link.title)+'</a>').join('')+'</div></details>':'';
   const amounts=featured?featured.offers.map(o=>o.label+' '+o.amount+(when(o.checked)?' ('+when(o.checked)+' 확인)':'')).join(' · '):'';
   const lead=featured?name+' '+featured.name+' — '+amounts:'';
+  const notes=legacy?'':orderNotes(store);
   const body='<nav><a href="/">여수맛지도</a> / <a href="/menus/">가게 목록</a>'+(legacy?'':' / <a href="/compare/">가격 비교</a>')+'</nav>'+
     '<header><p>'+escape(where)+'</p><h1>'+escape(name)+'</h1>'+back+'</header>'+
     '<main id="menu"><h2'+(featured?' class="menu-question"':'')+'>'+(featured?escape(place+' '+name)+' 메뉴별 배달 가격은 얼마인가요?':'메뉴')+(rows.length&&!featured?' <small>'+rows.length+'개</small>':'')+'</h2>'+
     (lead?'<p class="note">전체 '+rows.length+'개 중 '+rows.filter(r=>r.offers.length).length+'개 메뉴의 가격을 확인했습니다.<br>'+escape(lead)+'</p>':'')+
+    notes+
     (rows.length?'<p class="note">'+escape(range||'주문앱별 확인 가격')+'<br>옵션과 배달비는 별도입니다. 현재 가격과 주문 가능 여부는 주문앱에서 확인해 주세요.</p><ul>'+menu+'</ul>':'<p>아직 등록된 메뉴가 없습니다.</p>')+
     relatedLinks+'</main><footer>'+back+(legacy?'':'<p><a href="/privacy/">개인정보처리방침</a></p>')+'<p>여수맛지도 · 목록 작성 '+escape(date)+'</p></footer>';
   if(!legacy){
+    const minimums=Object.entries(store.orderFacts||{}).filter(([,f])=>f.minimum)
+      .map(([app,f])=>app+' '+f.minimum.toLocaleString('ko-KR')+'원 ('+f.checked+' 확인)');
+    if(minimums.length)info.description=name+' 배달 최소주문금액 · '+minimums.join(' · ')+'. 주문 전 앱에서 확인하세요.';
     const districtName=area(district);
     if(districtName)info.containedInPlace={'@type':'Place',name:'전라남도 여수시 '+districtName};
     if(rows.length)info.hasMenu.hasMenuItem=rows.map(structuredItem);
@@ -181,6 +192,8 @@ export function build(folder){
   const preview=read('CNAME').trim()==='preview.daedongmap.com';
   const stats={date,preview,stores:stores.length,menus:0,items:0,priced:0,prices:0,pricedStores:0};
   const pages=new Map(),catalog=[],sources={};
+  const conditions=Object.fromEntries([...'0123456789abcdef'].map(k=>
+    [k,load('data/delivery-store-order-conditions/'+k+'.json').stores]));
   pages.set('index.html',directory(stores,preview));
   for(const store of stores){
     const {id}=store;
@@ -215,7 +228,9 @@ export function build(folder){
     // separately covers the reviewed display district and all comparison links.
     const sourceStore=store.catalogDistrict===undefined?store:{...store,district:store.catalogDistrict};
     sources[id]=fingerprint(renderMenu(sourceStore,items,date,preview,true),null,date).hash;
-    catalog.push({store,items});
+    const facts=orderFacts(conditions[id[0]][id],routes,apps,ctx.samePublicDeliveryStore,date,
+      id==='ba870ddfedb99508'?ctx.pilots:undefined);
+    catalog.push({store:{...store,orderFacts:facts},items});
   }
   const related=new Map(), dishIndex=[],localIndex=[];
   const comparison=comparisons(catalog,preview,related,dishIndex,localIndex);
