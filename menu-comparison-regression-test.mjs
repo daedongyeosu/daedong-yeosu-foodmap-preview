@@ -147,6 +147,11 @@ assert(town.includes('배민 12,000~23,000원')&&!town.includes('18,000원'));
 const mock=(n,...names)=>({store:{...store,id:n.toString(16).padStart(16,'0'),name:'가게'+n},
   items:names.map((x,i)=>({...item,anchor:(n*100+i).toString(16).padStart(14,'0'),...(typeof x==='string'?{name:x}:x)}))});
 const pair=(a,b)=>[...comparisons([mock(1,a),mock(2,b)],false)].filter(([s])=>s.startsWith('dish-'));
+const cake='우유퐁당생크림케이크(시즌과일)2호(18cm)';
+const [[cakePage]]=pair(cake,cake);
+assert.match(cakePage,/^dish-[a-f0-9]{12}$/);
+assert.doesNotMatch(cakePage,/\d{10}/);
+assert.equal(pair(cake,cake)[0][0],cakePage);
 for(const [a,b] of [['김치볶음밥','김치 볶음밥'],['떡볶이(1인분)','떡볶이 1 인분'],['탕수육（소）','탕수육 소'],
   ['고기 250g','고기(250 g)'],['치즈버거+콜라','치즈버거 + 콜라'],['콜라 500ml','콜라 500mL'],
   ['육개장','육개장'],['치즈피자(L)','치즈피자 L'],['돼지국밥 2인분','돼지국밥 2인분']]){
