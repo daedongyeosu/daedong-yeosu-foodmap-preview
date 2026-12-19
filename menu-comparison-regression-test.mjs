@@ -1,6 +1,9 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import {renderMenu,saveStoreIndex} from './scripts/build-search-menus.mjs';
+import {renderMenu,saveStoreIndex,build} from './scripts/build-search-menus.mjs';
+import {mock as fsMock} from 'node:test';
+import path from 'node:path';
+import os from 'node:os';
 import {area,comparisons,food,price} from './scripts/compare-search.mjs';
 
 const store={id:'0123456789abcdef',district:'학동',name:'한식 <가게>',category:'한식'};
@@ -175,3 +178,28 @@ assert.equal(appMenuCount,1);
 assert.equal(locationLabel,'여서·문수권');
 assert.deepEqual(indexFiles.get('compare-area-'+areaKey+'.json')[store.id],[['왕족발',item.anchor]]);
 console.log('PASS local menu search index and links');
+
+// Exercise build() itself. Feed a synthetic catalog in memory, never touch the published tree.
+{
+  const dir=path.join(os.tmpdir(),'comparison-catalog-fixture');
+  const shops=Array.from({length:2001},(_,i)=>({...store,id:i.toString(16).padStart(16,'0'),visible:true,aliases:[],hasMenu:false}));
+  const input=new Map([
+    ['initial-stores.json',JSON.stringify(shops)],
+    ['public-scope.json',JSON.stringify({ids:shops.map(x=>x.id),aliasIds:[],checkedAt:'2026-12-19T00:00:00Z'})],
+    ['public-store-menu-snapshot.jsonl',shops.map(({id})=>JSON.stringify({id,routes:{}})).join('\n')]
+  ]);
+  const read=fs.readFileSync,output=new Map();
+  try{
+    fsMock.method(fs,'readFileSync',(file,...args)=>typeof file==='string'&&path.dirname(file)===dir?input.get(path.basename(file)):read(file,...args));
+    fsMock.method(fs,'mkdirSync',()=>{});
+    fsMock.method(fs,'readdirSync',()=>[]);
+    fsMock.method(fs,'writeFileSync',(file,s)=>output.set(file.split(path.sep).slice(-2).join('/'),s));
+    fsMock.method(fs,'unlinkSync',()=>assert.fail('unexpected deletion in catalog test'));
+    fsMock.method(fs,'rmdirSync',()=>assert.fail('unexpected removal in catalog test'));
+    build(dir);
+  }finally{fsMock.restoreAll()}
+  assert(output.get('menus/index.html').includes('/menus/'+shops[0].id+'/'));
+  assert.equal(JSON.parse(output.get('menus/compare-stores.json')).length,shops.length);
+  assert.deepEqual(JSON.parse(output.get('menus/compare-list.json')),[]);
+  console.log('PASS full build creates store directory and comparison indexes together');
+}
