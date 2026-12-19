@@ -162,6 +162,10 @@ assert(town.includes('배민 12,000~23,000원')&&!town.includes('18,000원'));
 const mock=(n,...names)=>({store:{...store,id:n.toString(16).padStart(16,'0'),name:'가게'+n},
   items:names.map((x,i)=>({...item,anchor:(n*100+i).toString(16).padStart(14,'0'),...(typeof x==='string'?{name:x}:x)}))});
 const pair=(a,b)=>[...comparisons([mock(1,a),mock(2,b)],false)].filter(([s])=>s.startsWith('dish-'));
+for(const [district,name,slug] of [['둔덕동','아메리카노','local-231417715788'],['안산동','비빔밥','local-a35211185140']]){
+  const shops=[1,2].map(i=>{const s=mock(i,name);s.store.district=district;return s});
+  assert(comparisons(shops,false).has(slug),'existing local URL for '+district+' '+name);
+}
 const cake='우유퐁당생크림케이크(시즌과일)2호(18cm)';
 const [[cakePage]]=pair(cake,cake);
 assert.match(cakePage,/^dish-[a-f0-9]{12}$/);

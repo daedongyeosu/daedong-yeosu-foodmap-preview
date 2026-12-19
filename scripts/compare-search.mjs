@@ -169,7 +169,9 @@ export function comparisons(catalog,preview,related=new Map(),directory=[],local
   listing('budget','over-20000','여수 2만 원 초과 식사 메뉴',upper,r=>r.district);
   const byName=([a],[b])=>a.localeCompare(b,'ko');
   for(const [name,rows] of [...nearby].sort(byName)){
-    const district=rows[0].district,kind=name.slice(district.length+1),slug='local-'+dishKey(name);
+    const district=rows[0].district,kind=name.slice(district.length+1);
+    // Keep URLs already published for the original topics, including numeric hash prefixes.
+    const slug='local-'+(groups.some(([,label])=>label===kind)?key(name):dishKey(name));
     if(rows.length<2){
       const {store,item}=rows[0];
       add(regions,district,{name:kind,url:'/menus/'+store.id+'/#m-'+item.anchor,shop:store.name});
