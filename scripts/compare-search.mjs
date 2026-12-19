@@ -1,5 +1,5 @@
 import {identity} from './menu-identity.mjs';
-import {localFoods,eligibleLocal} from './local-food.mjs';
+import {localFoods,eligibleLocal,isFoodFamily} from './local-food.mjs';
 import assert from 'node:assert/strict';
 import {landingTag} from './search-landing.mjs';
 import {createHash} from 'node:crypto';
@@ -74,7 +74,7 @@ export function structuredItem({name,anchor,offers}){
 
 export function comparisons(catalog,preview,related=new Map(),directory=[],localIndex=[]){
   // Exact menu names can be useful even when they aren't the cheapest dish in a shop.
-  const sameName=new Map(),nearby=new Map();
+  const sameName=new Map(),nearby=new Map(),city=new Map();
   const pages=new Map(),regions=new Map(),topics=new Map(),budget=[],mid=[],upper=[];
   const add=(map,k,row)=>{if(!map.has(k))map.set(k,[]);map.get(k).push(row)};
   const order=(a,b)=>a.low-b.low||a.store.name.localeCompare(b.store.name,'ko')||a.item.anchor.localeCompare(b.item.anchor);
@@ -99,7 +99,10 @@ export function comparisons(catalog,preview,related=new Map(),directory=[],local
       if(!dish||low<1000||(dish==='치킨'&&low<8000)||(dish==='피자'&&low<5000))continue;
       if(!best.has(dish)||order(row,best.get(dish))<0)best.set(dish,row);
     }
-    for(const [type,row] of placeBest)add(nearby,district+' '+type,row);
+    for(const [type,row] of placeBest){
+      add(nearby,district+' '+type,row);
+      if(isFoodFamily(type))add(city,type,row);
+    }
     for(const row of best.values()){
       add(topics,row.dish,row);
       if(row.dish!=='아메리카노'){
@@ -109,12 +112,25 @@ export function comparisons(catalog,preview,related=new Map(),directory=[],local
       }
     }
   }
+  // One stable destination per food across the city. Preserve the original topic URLs.
+  const familiar=new Map(groups.map(([slug,label])=>[label,slug]));
+  const readable=new Map([['족발','jokbal'],['보쌈','bossam'],['중국집','chinese'],['탕수육','tangsuyuk'],['떡볶이','tteokbokki']]);
+  const guides=new Map(),localSlug=(kind,name)=>'local-'+(familiar.has(kind)?key(name):dishKey(name));
+  for(const [kind,slug] of familiar){
+    const distinct=new Map((topics.get(kind)||[]).map(r=>[r.store.id,r]));
+    for(const row of city.get(kind)||[])distinct.set(row.store.id,row);
+    if(distinct.size>=2)guides.set(kind,{slug,rows:[...distinct.values()]});
+  }
+  for(const [kind,rows] of city){
+    if(familiar.has(kind)||new Set(rows.map(r=>r.district)).size<2||rows.length<3)continue;
+    guides.set(kind,{slug:readable.get(kind)||'food-'+dishKey(kind),rows});
+  }
   const links={region:[],topic:[],budget:[],local:[],dish:[]};
   const href=slug=>'/compare/'+(slug?slug+'/':'');
   function render(slug,title,description,body,rows=[]){
     const url=origin+href(slug),exact=slug.startsWith('dish-');
     const list={'@context':'https://schema.org','@type':'ItemList',name:title,url,numberOfItems:rows.length,
-      itemListElement:rows.map((r,i)=>({'@type':'ListItem',position:i+1,name:exact?undefined:r.name,url:origin+r.url}))};
+      itemListElement:rows.map((r,i)=>({'@type':'ListItem',position:i+1,name:exact?undefined:r.name,url:origin+r.url,item:r.item}))};
     const html='<!doctype html>\n<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'+
       '<title>'+esc(title)+' | 여수맛지도</title><meta name="description" content="'+esc(description)+'">'+
       '<meta name="robots" content="'+(preview?'noindex,follow':'index,follow,max-snippet:-1')+'">'+
@@ -128,7 +144,7 @@ export function comparisons(catalog,preview,related=new Map(),directory=[],local
     assert(!pages.has(slug)&&/^[a-z0-9-]*$/.test(slug));
     pages.set(slug,html);
   }
-  function listing(type,slug,title,rows,groupBy){
+  function listing(type,slug,title,rows,groupBy,kind=''){
     const shops=new Set(rows.map(r=>r.store.id));
     const focused=type==='local'||type==='dish';
     if(shops.size<2)return;
@@ -137,33 +153,57 @@ export function comparisons(catalog,preview,related=new Map(),directory=[],local
     }
     const sorted=rows.slice().sort(order);
     const buckets=Map.groupBy(sorted,r=>{const area=groupBy(r)||'여수시 · 세부 지역 미확인';
+      if(type==='topic')return area;
       return type==='dish'?(shops.size<=12?'가격 낮은 순':area):area+' · '+r.variant.title;
     });
     const entries=[...buckets].sort(([a],[b])=>a.localeCompare(b,'ko'));
-    const examples=sorted.slice(0,2).map(({store,item,low,prices})=>{
+    // Prefer the named dish to small portions and specials in the answer snippet.
+    // Every example still names the actual item, app and price shown in the list.
+    const relevance=({item})=>{
+      const name=item.name.replace(/\s/g,'');
+      if(name===kind)return 0;
+      if(/미니|반마리|사이드|안주|슬라이스|한조각|1인|혼술|간단|꼬리/.test(name))return 3;
+      return name.endsWith(kind)||name.startsWith(kind+'(')?1:2;
+    };
+    const featured=kind?sorted.slice().sort((a,b)=>relevance(a)-relevance(b)||a.item.name.length-b.item.name.length||order(a,b)):sorted;
+    const second=type==='topic'?featured.find(r=>r.district&&r.district!==featured[0].district&&relevance(r)<3):null;
+    const examples=[featured[0],second||featured[1]].map(({store,item,low,prices,district})=>{
       const offer=prices.find(o=>o.price===low);
-      return store.name+' '+item.name+' '+offer.label+' '+offer.amount;
+      return (type==='topic'&&district?district+' · ':'')+store.name+' '+item.name+' '+offer.label+' '+offer.amount+(kind&&when(offer.checked)?' ('+when(offer.checked)+' 확인)':'');
     });
-    const desc=type==='dish'?shops.size+'곳 · '+examples.join(', ')+'. 배달비 별도.':focused?title+' · '+shops.size+'곳. '+examples.join(', ')+'. 배달비 별도.':title+' · 가게별 대표 메뉴와 주문앱 가격을 비교하고 메뉴판에서 확인하세요.';
+    const desc=type==='dish'?shops.size+'곳 · '+examples.join(', ')+'. 배달비 별도.':kind?title+' · '+shops.size+'곳. '+examples.join(', ')+'. 배달비 별도.':title+' · 가게별 대표 메뉴와 주문앱 가격을 비교하고 메뉴판에서 확인하세요.';
     const note=type==='dish'?'<p class="note">메뉴명과 표시 조건이 일치하는 '+shops.size+'곳입니다. 미표기된 양·구성은 다를 수 있습니다. 단일 가격 기준이며 범위는 참고용입니다.</p>':'<p class="note">가게마다 음식 종류별로 비교 가능한 메뉴 중 표시 가격이 가장 낮은 한 가지를 골랐습니다. 서로 다른 상품을 포함한 목록입니다. 같은 메뉴 비교는 가게 메뉴판에서 확인하세요.</p>';
     const chips=type==='local'||entries.length<2?'':'<div class="chips">'+entries.map(([label])=>'<a href="#g-'+key(label)+'">'+esc(label)+'</a>').join('')+'</div>';
+    const lead=kind?'<p class="note"><strong>'+esc(title.replace(/ 비교$/u,''))+' · '+shops.size+'곳의 배달 메뉴 중 두 가지 예시</strong></p>'+
+      examples.map(s=>'<p class="note">'+esc(s)+'</p>').join(''):'';
     const items=[];
     const sections=entries.map(([label,values])=>{
       const lis=values.map(({store,item,low,prices,district})=>{
         const url='/menus/'+store.id+'/#m-'+item.anchor;
         const name=store.name+' · '+item.name;
-        items.push({name,url});
+        const entry={name,url};
+        if(kind){
+          const meal=structuredItem(item);
+          meal.url=origin+url;
+          for(const o of meal.offers)o.seller={'@type':'Restaurant',name:store.name,url:meal.url.split('#')[0]};
+          entry.item=meal;
+        }
+        items.push(entry);
         const apps=prices.slice().sort((a,b)=>(a.price??a.minPrice)-(b.price??b.minPrice)).map(o=>esc(o.label+' '+o.amount)+(when(o.checked)?' <small>('+when(o.checked)+' 확인)</small>':'')).join('<br>');
         return '<li><small>'+esc(district||'여수시')+'</small> <b><a href="'+url+'">'+esc(name)+'</a></b> <strong>'+low.toLocaleString('ko-KR')+'원부터</strong> <span>'+apps+'</span></li>';
       }).join('\n');
       if(type==='dish'&&entries.length===1)return '<ul>'+lis+'</ul>';
-      return '<section id="g-'+key(label)+'"><h2>'+esc(label)+' <small>'+values.length+'개</small></h2><ul>'+lis+'</ul><a href="#top">위로 ↑</a></section>';
+      const regionLink=type==='topic'&&nearby.get(label+' '+kind)?.length>=2?
+        '<a href="'+href(localSlug(kind,label+' '+kind))+'">'+esc(label+' '+kind)+' 가격 비교</a>':'';
+      return '<section id="g-'+key(label)+'"><h2>'+(regionLink||esc(label))+' <small>'+values.length+(type==='topic'?'곳':'개')+'</small></h2><ul>'+lis+'</ul><a href="#top">위로 ↑</a></section>';
     }).join('');
-    const back=type==='local'?'<p><a href="'+href('area-'+key(rows[0].district))+'">'+esc(rows[0].district)+' 다른 음식 보기</a></p>':'';
-    render(slug,title,desc,back+chips+note+sections,items);
-    links[type].push({name:type==='dish'?rows[0].variant.title:title,url:href(slug),count:items.length});
+    const cityLink=guides.has(kind)?'<a href="'+href(guides.get(kind).slug)+'">여수 '+esc(kind)+' 가격 비교</a>':'';
+    const back=type==='local'?'<div class="chips">'+cityLink+'<a href="'+href('area-'+key(rows[0].district))+'">'+esc(rows[0].district)+' 다른 음식 보기</a></div>':'';
+    render(slug,title,desc,back+lead+chips+(kind?'<p class="note">가게마다 가격이 한 가지로 표시된 메뉴 중 가장 저렴한 메뉴를 골랐습니다. 양과 구성이 다를 수 있고 배달비는 별도입니다. 메뉴명을 누르면 해당 가게의 메뉴판이 열립니다.</p>':note)+sections,items);
+    links[type].push({name:type==='dish'?rows[0].variant.title:title,url:href(slug),count:items.length,kind});
   }
-  for(const [slug,dish] of groups)listing('topic',slug,'여수 '+dish+' 가격 비교',topics.get(dish)||[],r=>r.district);
+  for(const [kind,{slug,rows}] of guides)listing('topic',slug,'여수 '+kind+' 가격 비교',rows,r=>r.district,kind);
+  links.topic.sort((a,b)=>a.kind.localeCompare(b.kind,'ko'));
   listing('budget','under-10000','여수 1만 원 이하 식사 메뉴',budget,r=>r.district);
   listing('budget','10000-20000','여수 1만 원 초과 2만 원 이하 식사 메뉴',mid,r=>r.district);
   listing('budget','over-20000','여수 2만 원 초과 식사 메뉴',upper,r=>r.district);
@@ -171,13 +211,13 @@ export function comparisons(catalog,preview,related=new Map(),directory=[],local
   for(const [name,rows] of [...nearby].sort(byName)){
     const district=rows[0].district,kind=name.slice(district.length+1);
     // Keep URLs already published for the original topics, including numeric hash prefixes.
-    const slug='local-'+(groups.some(([,label])=>label===kind)?key(name):dishKey(name));
+    const slug=localSlug(kind,name);
     if(rows.length<2){
       const {store,item}=rows[0];
       add(regions,district,{name:kind,url:'/menus/'+store.id+'/#m-'+item.anchor,shop:store.name});
       continue;
     }
-    listing('local',slug,'여수 '+name+' 가격 비교',rows,()=>name);
+    listing('local',slug,'여수 '+name+' 가격 비교',rows,()=>name,kind);
     add(regions,district,{name:kind,url:href(slug),count:rows.length});
     localIndex.push([name,href(slug),rows.length]);
   }
@@ -216,12 +256,12 @@ export function comparisons(catalog,preview,related=new Map(),directory=[],local
     render(slug,'여수 메뉴 가격 비교 · '+label,'메뉴와 표시 조건별로 가게 가격을 확인하세요.',nav+list(batch)+nav,batch);
     browse.push({name:label,url:href(slug),count:batch.length});
   }
-  const sections=[['region','동네별 음식 찾기'],['topic','인기 음식별'],['budget','가격별']];
+  const sections=[['region','동네별 음식 찾기'],['topic','여수 전체 음식별 가격 비교'],['budget','가격별']];
   const form='<section class="shop-finder" id="menu-finder" hidden><h2><label for="find-menu">동네와 음식으로 찾기</label></h2>'+
     '<input id="find-menu" type="search" placeholder="여서동 족발, 탕수육 소, 가게 이름" autocomplete="off">'+
     '<p id="matches" aria-live="polite"></p><div id="shop-search" hidden><h3>가게별 주문앱 가격</h3><ul class="directory"></ul><button type="button" hidden>가게 더 보기</button></div>'+
     '<div id="dish-search" hidden><h3>여러 가게의 같은 메뉴 비교</h3><ul class="directory" id="match-list"></ul><button type="button" hidden>메뉴 더 보기</button></div></section>'+
-    '<script defer src="/menus/compare-filter.js?v=3"></script>';
+    '<script defer src="/menus/compare-filter.js?v=4"></script>';
   const body=form+'<p class="note"><a href="/menus/">전체 가게 메뉴판 보기 →</a><br>가게 두 곳 이상에서 확인한 메뉴 '+rows.length.toLocaleString('ko-KR')+'종입니다. 인분·크기·세트 등 표시 조건별로 나눴습니다.</p>'+
     '<div class="chips"><a href="#catalog">가나다순 전체 목록</a>'+sections.filter(([k])=>links[k].length).map(([k,label])=>'<a href="#'+k+'">'+label+'</a>').join('')+'</div>'+
     sections.filter(([k])=>links[k].length).map(([k,label])=>'<h2 id="'+k+'">'+label+'</h2>'+list(links[k])).join('')+

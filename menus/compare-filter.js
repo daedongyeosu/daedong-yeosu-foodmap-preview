@@ -7,6 +7,10 @@
     .replace(/[（\[]/gu,'(').replace(/[）\]]/gu,')').replace(/\s+/gu,'');
   const size = /(?:^|\s|\()(특대|소|중|대|미니|보통|곱빼기|xs|s|m|l|xl|xxl|r|라지|미디엄|스몰)\)?$/iu;
   const cache = new Map();
+  const cityGuides = [...area.parentElement.querySelectorAll('#topic + ul.directory li')].map(li=>{
+    const link=li.querySelector('a');
+    return [link.textContent,link.getAttribute('href'),Number.parseInt(li.querySelector('small').textContent,10)];
+  });
   let serial = 0;
   function load(key) {
     if (!cache.has(key)) cache.set(key, fetch('/menus/compare-'+key+'.json').then(r => {
@@ -51,7 +55,7 @@
       const terms = raw.replace(/^여수시?\s+/u,'').split(/\s+/u);
       const places = new Set(stores.flatMap(r=>locations(r[3])).filter(Boolean));
       const place = terms.find(t=>places.has(t));
-      const typed = terms.filter(t=>t!==place).join(' ').replace(/(?:\s+(?:배달|가격|맛집|가격비교))+$/u,'');
+      const typed = terms.filter(t=>t!==place).join(' ').replace(/(?:\s+(?:배달|가격|맛집|가격비교|비교|배달가격))+$/u,'');
       const query = normalize(typed.replace(size,'($1)'));
       const plain = query.replace(/[()]/gu,'');
       function matches(label) {
@@ -84,8 +88,10 @@
         /^\/compare\/dish-[a-f0-9]{12}\/$/.test(url) && matches(name))
         .sort((a,b)=>Number(normalize(b[0])===query)-Number(normalize(a[0])===query)||b[2]-a[2]);
       if (id!==serial) return;
+      const guide=!place&&cityGuides.find(([label])=>normalize(label)===normalize('여수 '+query+' 가격 비교'));
+      if(guide)results.unshift(guide);
       area.insertBefore(results.length && !hits.some(r=>r[3]===3) ? dishes : shops,area.querySelector('div'));
-      dishes.querySelector('h3').textContent=place?'동네별 음식 가격 보기':'여러 가게의 같은 메뉴 비교';
+      dishes.querySelector('h3').textContent=place?'동네별 음식 가격 보기':guide?'여수 전체와 세부 메뉴 가격 보기':'여러 가게의 같은 메뉴 비교';
       show(shops,hits);
       show(dishes,results);
       status.textContent = place ? place+' 및 해당 권역 · 음식별 페이지 '+results.length+'개 · 관련 가게 '+hits.length+'곳'
