@@ -6,6 +6,12 @@ import {createHash} from 'node:crypto';
 const origin='https://daedongmap.com';
 const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
 const key=s=>createHash('sha256').update(s).digest('hex').slice(0,12);
+// Keep generated dish URLs free of long digit sequences resembling contact numbers.
+function dishKey(name){
+  let id=key(name);
+  for(let i=1;/\d{10}/.test(id);i++)id=key(JSON.stringify(['dish',i,name]));
+  return id;
+}
 const local=new Map();
 for(const name of '문수 고소 봉강 여서 충무 교 국 미평 봉계 소호 덕충 학 선원 신기 신월 봉산 웅천 안산 관문 화장 서교 공화 중앙 여천 연등 광무 수정 오림 종화 둔덕 우두 시전 주삼 월하 남산 상암'.split(' ')){
   local.set(name+'동',name+'동');
@@ -164,7 +170,7 @@ export function comparisons(catalog,preview,related=new Map(),directory=[]){
     const unique=[...Map.groupBy(rows,r=>r.store.id).values()].filter(items=>items.length===1).flat();
     if(unique.length<2)continue;
     const title=unique[0].variant.title;
-    listing('dish','dish-'+key(name),'여수 '+title+' 가게별 배달앱 가격 비교',unique,r=>r.district);
+    listing('dish','dish-'+dishKey(name),'여수 '+title+' 가게별 배달앱 가격 비교',unique,r=>r.district);
   }
   // Keep the landing page small. Every exact comparison remains reachable without JS.
   const rows=links.dish.sort((a,b)=>a.name.localeCompare(b.name,'ko')||a.url.localeCompare(b.url));
