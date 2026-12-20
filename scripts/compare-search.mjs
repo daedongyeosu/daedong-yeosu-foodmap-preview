@@ -1,3 +1,4 @@
+import {demandIndex} from './food-demand.mjs';
 import {identity} from './menu-identity.mjs';
 import {orderGuide} from './order-guide.mjs';
 import {budgetAnswer,mealLabel} from './order-evidence.mjs';
@@ -84,7 +85,7 @@ function answerLine(row,showArea){
   return '<p class="quote"><a href="/menus/'+store.id+'/#m-'+item.anchor+'">'+esc(place+store.name)+'</a>'+
     '<span>'+esc(mealLabel(row))+'</span><strong>'+esc(o.label+' '+o.amount)+'</strong> <small>'+esc(asOf(o))+'</small></p>';
 }
-function answers(type,title,kind,sorted,count){
+function answers(type,title,kind,sorted,count,demand){
   const local=type==='local',dish=type==='dish',budget=type==='budget';
   const subject=budget?title:dish?'여수 '+sorted[0].variant.title:title.replace(/ 가격 비교$/u,'');
   const q=subject+(budget?' 중 어떤 메뉴가 있나요?':' 배달 가격은 얼마인가요?');
@@ -134,12 +135,26 @@ function answers(type,title,kind,sorted,count){
   const solo=small?detail('1인·혼밥·혼술 표시가 있는 메뉴는요?',answerLine(small,!local)):'';
   const order=dish?'':detail('여수에서 주문앱 가격을 비교하고 어디서 주문하나요?',
     '<p>여수맛지도에서 가게 이름을 누르면 해당 메뉴판으로 이동합니다. 같은 지점의 앱별 가격과 확인일을 비교하고 ‘맛지도에서 가게 보기’를 눌러 주문앱을 선택하세요. 배달비와 할인은 주소에 따라 달라집니다.</p>');
-  const lead='<section class="price-qa"><h2>'+esc(q)+'</h2><p>'+summary+'</p>'+scope+lines+apps+solo+order+'</section>';
+  const intent=demand.priorities(local?sorted[0].district:'',kind||(dish?sorted[0].variant.title:''));
+  const details=[[apps,intent.apps],[solo,intent.solo],[order,intent.delivery]]
+    .sort((a,b)=>b[1]-a[1]).map(([html])=>html).join('');
+  const appInfo=intent.apps>0&&labels.length&&!budget?
+    '<p><strong>배달앱별 가격 확인</strong> · '+labels.map(label=>{
+      const n=new Set(sorted.filter(r=>r.prices.some(o=>o.price&&o.label===label)).map(r=>r.store.id)).size;
+      return esc(label)+' '+n+'곳';
+    }).join(' · ')+'</p>'+(labels.length>1?'<p>같은 가게가 여러 앱에 포함될 수 있습니다.</p>':''):scope;
+  const lead='<section class="price-qa"><h2>'+esc(q)+'</h2><p>'+summary+'</p>'+appInfo+lines+details+'</section>';
   return {lead,desc:multi?desc+' '+byApp.filter(o=>o.price).map(o=>o.label).join('·')+' 가격 비교.':desc};
 }
 
 
-export function comparisons(catalog,preview,related=new Map(),directory=[],localIndex=[],guide){
+export function comparisons(catalog,preview,related=new Map(),directory=[],localIndex=[],guide,demand=demandIndex()){
+  function shortcuts(place,entries){
+    const picks=demand.picks(place,entries);
+    if(!picks.length)return '';
+    return '<div class="chips" role="navigation" aria-label="음식 가격 바로가기">'+picks.map(x=>
+      '<a href="'+x.url+'">'+esc(x.kind||x.name)+' 가격</a>').join('')+'</div>';
+  }
   // Exact menu names can be useful even when they aren't the cheapest dish in a shop.
   const sameName=new Map(),nearby=new Map(),city=new Map();
   const pages=new Map(),regions=new Map(),topics=new Map(),budget=[],mid=[],upper=[];
@@ -230,7 +245,7 @@ export function comparisons(catalog,preview,related=new Map(),directory=[],local
       return type==='dish'?area:area+' · '+r.variant.title;
     });
     const entries=[...buckets].sort(([a],[b])=>a.localeCompare(b,'ko'));
-    const answer=answers(type,title,kind,sorted,shops.size);
+    const answer=answers(type,title,kind,sorted,shops.size,demand);
     const extra=(type==='local'||type==='topic')?
       budgetAnswer(sorted,title.replace(/ 가격 비교$/u,''),when):'';
     const lead=answer.lead+extra,desc=answer.desc;
@@ -330,7 +345,7 @@ export function comparisons(catalog,preview,related=new Map(),directory=[],local
         [...new Map(r.items.map(x=>[x.url,x])).values()].map(x=>answerLine(x.row,false)).join('')+'</details>').join('')+'</details>':'';
     const budgetGuide=budgetAnswer(areaMeals.get(district)||[],'여수 '+district,when);
     render(slug,title,district+' 가게별 메뉴와 주문앱 가격을 살펴보세요.',
-      '<section class="price-qa"><h2>'+esc(district)+'에서 어떤 음식의 가격을 확인할 수 있나요?</h2><p>'+esc(all.slice(0,3).map(x=>x.name).join(', '))+' 등 '+all.length+'종의 메뉴가 있습니다. '+(multi.length?'이 중 '+multi.length+'종은 두 곳 이상에서 가격을 확인했습니다.':'가게 이름을 누르면 메뉴와 가격이 보입니다.')+'</p></section>'+budgetGuide+guides+exact+stores,multi.length?multi:single.map(r=>({name:r.shop,url:r.url})));
+      '<section class="price-qa"><h2>'+esc(district)+'에서 어떤 음식의 가격을 확인할 수 있나요?</h2><p>'+esc(all.slice(0,3).map(x=>x.name).join(', '))+' 등 '+all.length+'종의 메뉴가 있습니다. '+(multi.length?'이 중 '+multi.length+'종은 두 곳 이상에서 가격을 확인했습니다.':'가게 이름을 누르면 메뉴와 가격이 보입니다.')+'</p></section>'+shortcuts(district,[...multi,...more])+budgetGuide+guides+exact+stores,multi.length?multi:single.map(r=>({name:r.shop,url:r.url})));
     links.region.push({name:district,url:href(slug),count:all.length});
   }
   // Keep the landing page small. Every exact comparison remains reachable without JS.
@@ -353,7 +368,11 @@ export function comparisons(catalog,preview,related=new Map(),directory=[],local
     '<p id="matches" aria-live="polite"></p><div id="shop-search" hidden><h3>가게별 주문앱 가격</h3><ul class="directory"></ul><button type="button" hidden>가게 더 보기</button></div>'+
     '<div id="dish-search" hidden><h3>여러 가게의 같은 메뉴 비교</h3><ul class="directory" id="match-list"></ul><button type="button" hidden>메뉴 더 보기</button></div></section>'+
     '<script defer src="/menus/compare-filter.js?v=5"></script>';
-  const body=form+'<p class="note"><a href="/menus/">전체 가게 메뉴판 보기 →</a><br>가게 두 곳 이상에서 확인한 메뉴 '+rows.length.toLocaleString('ko-KR')+'종입니다. 인분·크기·세트 등 표시 조건별로 나눴습니다.</p>'+
+  const cityIntent=demand.priorities('','');
+  const intro=cityIntent.delivery&&cityIntent.apps?
+    '<p>여수 배달음식은 동네와 메뉴를 고르면 배달앱별 가격과 확인일을 볼 수 있습니다. 배달비와 할인은 주문할 때 확인하세요.</p>':'';
+  const families=new Set(links.topic.map(x=>x.kind));
+  const body=form+intro+shortcuts('',[...links.topic,...rows.filter(r=>!families.has(r.name))])+'<p class="note"><a href="/menus/">전체 가게 메뉴판 보기 →</a><br>가게 두 곳 이상에서 확인한 메뉴 '+rows.length.toLocaleString('ko-KR')+'종입니다. 인분·크기·세트 등 표시 조건별로 나눴습니다.</p>'+
     '<div class="chips"><a href="#catalog">가나다순 전체 목록</a>'+sections.filter(([k])=>links[k].length).map(([k,label])=>'<a href="#'+k+'">'+label+'</a>').join('')+'</div>'+
     sections.filter(([k])=>links[k].length).map(([k,label])=>'<h2 id="'+k+'">'+label+'</h2>'+list(links[k])).join('')+
     '<h2 id="catalog">가나다순 전체 목록</h2>'+list(browse);
