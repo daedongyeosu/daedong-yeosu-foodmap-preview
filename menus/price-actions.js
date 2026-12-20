@@ -9,7 +9,7 @@ const exact=offers=>offers.filter(o=>Number.isSafeInteger(o.price)&&o.price>0&&/
   .map(({price,checked,app})=>({price,checked,app})).sort((a,b)=>a.price-b.price);
 function styles(){
   if(!document.getElementById('price-actions-style'))
-    document.head.append(Object.assign(node('link'),{id:'price-actions-style',rel:'stylesheet',href:'/menus/price-actions.css?v=1'}));
+    document.head.append(Object.assign(node('link'),{id:'price-actions-style',rel:'stylesheet',href:'/menus/price-actions.css?v=2'}));
 }
 function read(){
   const list=JSON.parse(localStorage.getItem(key)||'[]');
@@ -42,25 +42,6 @@ export function caption(c){
   const full=headline+rows.join('\n')+end;
   return full.length<=200?full:headline.slice(0,78)+'…\n'+[rows[0],rows.at(-1)].join('\n')+end;
 }
-let sdk;
-function script(src,integrity){
-  return new Promise((resolve,reject)=>{
-    const s=Object.assign(node('script'),{src,onload:resolve,onerror:reject});
-    if(integrity)Object.assign(s,{integrity,crossOrigin:'anonymous'});
-    document.head.append(s);
-  });
-}
-function kakao(){
-  return sdk??=(async()=>{
-    if(!window.Kakao?.Share)await script('https://t1.kakaocdn.net/kakao_js_sdk/2.8.5/kakao.min.js',
-      'sha384-v6JKY3z4FUkWq21oZDHZe74YvuPk/WUrVLrDHTBojHXClOSa3iXy7sCXPY1jkFbj');
-    if(!window.Kakao.isInitialized()){
-      if(!window.DAEDONG_KAKAO_JAVASCRIPT_KEY)await script('/kakao-web-config.js?v=1');
-      if(!window.DAEDONG_KAKAO_JAVASCRIPT_KEY)throw Error();
-      window.Kakao.init(window.DAEDONG_KAKAO_JAVASCRIPT_KEY);
-    }
-  })().catch(e=>{sdk=null;throw e});
-}
 function download(c,date){
   const canvas=node('canvas');canvas.width=1080;canvas.height=1350;
   const ctx=canvas.getContext('2d');
@@ -89,8 +70,8 @@ function download(c,date){
 }
 function actions(target,c,date){
   styles();
-  const bar=node('div'),hint=node('div'),panel=node('div');
-  bar.className='pb-buttons';panel.className='pb-buttons';panel.hidden=true;
+  const bar=node('div'),hint=node('div');
+  bar.className='pb-buttons';
   hint.className='pb-status';hint.setAttribute('role','status');
   const notify=text=>{hint.textContent=text};
   const pin=button('♡ 찜하기',()=>{try{notify(toggle(c));sync()}catch{notify(unavailable)}});
@@ -104,31 +85,45 @@ function actions(target,c,date){
   if(date)window.addEventListener('yeosu-pins',sync);
   if(c.offers.length>=2){
     const text=caption(c),href=url(c);
-    const talk=button('카카오톡',async()=>{
-      try{
-        await window.Kakao.Share.sendDefault({objectType:'text',text,link:{mobileWebUrl:href,webUrl:href},buttonTitle:'가격 비교 보기'});
-      }catch{notify('카카오톡을 열 수 없어요. 가격과 링크를 복사해 보내세요.')}
+    const data={title:'여수맛지도',text,url:href};
+    let native=typeof navigator.share==='function';
+    try { if(native && navigator.canShare)native=navigator.canShare(data); }
+    catch { native=false; }
+    const send=button(native?'가격공유':'가격·링크 복사',async()=>{
+      if(send.disabled)return;
+      notify('');
+      send.disabled=true;
+      try {
+        if(native){
+          try { await navigator.share(data); }
+          catch(error) {
+            if(error.name==='AbortError')return;
+            native=false;
+            send.textContent='가격·링크 복사';
+            notify('공유창을 열 수 없어요. 가격·링크 복사를 눌러 주세요.');
+          }
+          return;
+        }
+        const content=text+'\n'+href;
+        try {
+          await navigator.clipboard.writeText(content);
+          notify('가격과 링크를 복사했어요. 카카오톡이나 문자에 붙여넣으세요.');
+        } catch {
+          const copy=node('textarea');
+          copy.readOnly=true;
+          copy.value=content;
+          copy.setAttribute('aria-label','복사할 가격과 링크');
+          hint.replaceChildren('아래 내용을 길게 눌러 복사해 주세요.',copy);
+          copy.focus();
+          copy.select();
+        }
+      } finally { send.disabled=false; }
     });
-    const share=button('가격 공유',async()=>{
-      panel.hidden=!panel.hidden;share.setAttribute('aria-expanded',String(!panel.hidden));notify('');
-      if(panel.hidden)return;
-      talk.disabled=true;talk.textContent='카카오톡 준비 중';
-      try{await kakao();talk.disabled=false;talk.textContent='카카오톡'}
-      catch{talk.textContent='카카오톡 연결 불가';notify('가격과 링크를 복사하거나 기기 공유를 이용하세요.')}
-    });
-    bar.append(share);panel.append(talk);
-    if(navigator.share)panel.append(button('기기 공유',async()=>{
-      try{await navigator.share({title:'여수맛지도',text,url:href})}catch(e){if(e.name!=='AbortError')notify('가격과 링크 복사를 이용하세요.')}
-    }));
-    panel.append(button('가격과 링크 복사',async()=>{
-      const content=text+'\n'+href;
-      try{await navigator.clipboard.writeText(content);notify('가격과 링크를 복사했습니다.')}
-      catch{const t=node('textarea');t.readOnly=true;t.value=content;hint.replaceChildren(t);t.select()}
-    }));
+    bar.append(send);
     if(date)bar.append(button('카드 저장',()=>download(c,date)));
   }
   const more=node('a','찜 목록');more.href='/compare/#saved';bar.append(more);
-  target.replaceChildren(bar,panel,hint);
+  target.replaceChildren(bar,hint);
 }
 export function mountActions(target,shop,item){
   if(!target)return;

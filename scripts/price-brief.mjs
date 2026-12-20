@@ -96,7 +96,7 @@ export function priceBrief(today,history=[]){
       '<p>최근 30일 동안 확인한 단일 메뉴값으로 계산한 여수맛지도 자체 지수입니다. 공공 물가지수와 다르며 표본 변화에도 영향을 받습니다.</p>'+
       '<p>여수 3곳 이상에서 메뉴명·표시 규격과 앱이 일치한 가격을 여수 평균과 비교해 가게별로 먼저 평균을 냈습니다. 105면 비교한 메뉴가 평균보다 5% 높다는 뜻입니다. 실제 양과 구성은 다를 수 있습니다.</p>'+
       '<p>각 항목은 3곳 이상일 때만 표시합니다. 앱 간 차이는 확인일이 7일 이내인 같은 가게의 같은 메뉴 기준이며 차이가 없는 메뉴도 포함합니다. 배달비와 할인은 제외합니다.</p>'+
-      (areas.join('')||'<p>비교할 가게가 부족합니다.</p>')+'</details></section><script type="module" src="/menus/price-actions.js?v=1"></script>';
+      (areas.join('')||'<p>비교할 가게가 부족합니다.</p>')+'</details></section><script type="module" src="/menus/price-actions.js?v=2"></script>';
   }
   return {add,finish};
 }
