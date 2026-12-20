@@ -1,0 +1,13 @@
+#estimate {margin:24px 0 32px;scroll-margin-top:20px;overflow-wrap:anywhere}
+#estimate label {display:block;font-weight:650;margin:10px 0;color:#214353;font-size:.94rem}
+#estimate input,#estimate select {display:block;width:100%;min-width:0;font:inherit;font-weight:400;color:#152f3d;background:white;border:1px solid #a8c6cd;border-radius:10px;min-height:46px;padding:9px 10px;margin:4px 0}
+#estimate input:focus,#estimate select:focus {outline:3px solid #0a7365;outline-offset:1px}
+#estimate article {background:white;padding:16px;border:1px solid #dae6e9;border-radius:16px;margin:12px 0}
+#estimate article h3 {margin:0;color:#075a52}
+#estimate article p {margin:6px 0}
+#estimate .fees {display:grid;grid-template-columns:repeat(auto-fit,minmax(90px,1fr));gap:8px}
+#estimate .fees label {font-size:.86rem}
+#estimate article a,#jump a {display:inline-block;padding:9px 0;text-underline-offset:4px}
+#estimate #total:not(:empty) {background:#dcf7ed;color:#084c47;padding:12px;border-radius:12px;font-weight:700}
+#estimate #summary {font-weight:700}
+#estimate #jump {line-height:1.7}

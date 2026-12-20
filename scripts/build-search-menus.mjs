@@ -5,7 +5,8 @@ import {createHash} from 'node:crypto';
 import {fileURLToPath} from 'node:url';
 import assert from 'node:assert/strict';
 import {landingTag,landingScript} from './search-landing.mjs';
-import {area,structuredItem,comparisons,when} from './compare-search.mjs';
+import {area,structuredItem,comparisons,when,price} from './compare-search.mjs';
+import {offerRef,publishOffers,storeGuide} from './order-guide.mjs';
 import {fingerprint} from './menu-revision.mjs';
 import {orderFacts,orderNotes} from './order-evidence.mjs';
 
@@ -74,7 +75,8 @@ function project(ctx,store,items,links,prices,extras){
       const {amount,checked}=ctx.menuAppPrice(prices,key,routes[key],item,channels[key]);
       if(!amount)continue;
       assert(amountPattern.test(amount));
-      offers.push({label,amount,checked});
+      const ref=offerRef(label,routes[key],links&&ctx.formattedMenuAppPrice(prices,key,routes[key])===amount);
+      offers.push({label,amount,checked,ref});
     }
     return {anchor:hash(store.id+'|'+item.id),name:item.name,category:item.category,description:item.description,offers};
   });
@@ -113,7 +115,7 @@ export function renderMenu(store,rows,date,preview=false,legacy=false,related=[]
     '<header><p>'+escape(where)+'</p><h1>'+escape(name)+'</h1>'+back+'</header>'+
     '<main id="menu"><h2'+(featured?' class="menu-question"':'')+'>'+(featured?escape(place+' '+name)+' 메뉴별 배달 가격은 얼마인가요?':'메뉴')+(rows.length&&!featured?' <small>'+rows.length+'개</small>':'')+'</h2>'+
     (lead?'<p class="note">전체 '+rows.length+'개 중 '+rows.filter(r=>r.offers.length).length+'개 메뉴의 가격을 확인했습니다.<br>'+escape(lead)+'</p>':'')+
-    notes+
+    notes+(legacy?'':storeGuide(id,rows))+
     (rows.length?'<p class="note">'+escape(range||'주문앱별 확인 가격')+'<br>옵션과 배달비는 별도입니다. 현재 가격과 주문 가능 여부는 주문앱에서 확인해 주세요.</p><ul>'+menu+'</ul>':'<p>아직 등록된 메뉴가 없습니다.</p>')+
     relatedLinks+'</main><footer>'+back+(legacy?'':'<p><a href="/privacy/">개인정보처리방침</a></p>')+'<p>여수맛지도 · 목록 작성 '+escape(date)+'</p></footer>';
   if(!legacy){
@@ -233,10 +235,6 @@ export function build(folder){
     catalog.push({store:{...store,orderFacts:facts},items});
   }
   const related=new Map(), dishIndex=[],localIndex=[];
-  const comparison=comparisons(catalog,preview,related,dishIndex,localIndex);
-  for(const {store,items} of catalog){
-    pages.set(store.id+'/index.html',renderMenu(store,items,date,preview,false,related.get(store.id)));
-  }
   const dest=path.join(root,'menus');
   const save=(file,content)=>{
     const full=path.join(dest,file);
@@ -244,11 +242,19 @@ export function build(folder){
     fs.writeFileSync(full,content);
   };
   const keep=new Set(stores.map(x=>x.id));
+  const guide=publishOffers(catalog,date,save,{when,price,area});
+  if(stats.prices>10000)assert(guide.chosen.length>=2&&guide.linked>0&&guide.comparable>0,'Missing verified examples');
+  const comparison=comparisons(catalog,preview,related,dishIndex,localIndex,guide);
+  for(const {store,items} of catalog){
+    pages.set(store.id+'/index.html',renderMenu(store,items,date,preview,false,related.get(store.id)));
+  }
   if(fs.existsSync(dest))for(const dir of fs.readdirSync(dest,{withFileTypes:true})){
     if(dir.isDirectory()&&idPattern.test(dir.name)&&!keep.has(dir.name)){
       const file=path.join(dest,dir.name,'index.html');
       assert(fs.readFileSync(file,'utf8').includes('href="'+origin+'/menus/'+dir.name+'/"'));
       fs.unlinkSync(file);
+      const offers=path.join(dest,dir.name,'offers.json');
+      if(fs.existsSync(offers))fs.unlinkSync(offers);
       const empty=path.dirname(file);
       if(fs.readdirSync(empty).length===0)fs.rmdirSync(empty);
     }
