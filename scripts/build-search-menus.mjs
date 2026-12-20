@@ -85,7 +85,8 @@ function project(ctx,store,items,links,prices,extras){
 }
 
 export function renderMenu(store,rows,date,preview=false,legacy=false,related=[],topics=[]){
-  const {id,name,district,category}=store;
+  const {id,name,district}=store;
+  const category=legacy?store.category:menuCategory(store);
   assert(idPattern.test(id));
   const url=origin+'/menus/'+id+'/';
   const featured=!legacy&&rows.find(r=>r.offers.length>0);
@@ -154,8 +155,15 @@ function layout({url,title,description,info,body,preview,legacy}){
 }
 
 
+// Reviewed against the shop's own menu (돌게장정식, 생선구이, 꽃게탕).
+// Only correct the mismatched listing while the branch and original tag match.
+function menuCategory(store){
+  if(store.id==='ba3197310ce45892'&&store.name==='여수명동게장'&&store.district==='봉산동'&&
+    store.category==='카페/디저트/베이커리/아이스크림/빙수')return '한식';
+  return store.category;
+}
 function directory(stores,preview){
-  const byCategory=Map.groupBy(stores,s=>s.category||'기타');
+  const byCategory=Map.groupBy(stores,s=>menuCategory(s)||'기타');
   const groups=[...byCategory.keys()].sort((a,b)=>a.localeCompare(b,'ko'));
   const nav=groups.map(g=>'<a href="#c-'+hash(g)+'">'+escape(g)+'</a>').join(' ');
   const sections=groups.map(g=>{
