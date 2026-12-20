@@ -1,3 +1,4 @@
+import {travelFood} from './travel-food.mjs';
 import {demandIndex} from './food-demand.mjs';
 import {identity} from './menu-identity.mjs';
 import {orderGuide} from './order-guide.mjs';
@@ -159,6 +160,7 @@ export function comparisons(catalog,preview,related=new Map(),directory=[],local
   const sameName=new Map(),nearby=new Map(),city=new Map();
   const pages=new Map(),regions=new Map(),topics=new Map(),budget=[],mid=[],upper=[];
   const areaMeals=new Map();
+  const trip=travelFood({esc,key,when,render,regions});
   const add=(map,k,row)=>{if(!map.has(k))map.set(k,[]);map.get(k).push(row)};
   const order=(a,b)=>a.low-b.low||a.store.name.localeCompare(b.store.name,'ko')||a.item.anchor.localeCompare(b.item.anchor);
   for(const {store,items} of catalog){
@@ -171,8 +173,12 @@ export function comparisons(catalog,preview,related=new Map(),directory=[],local
       const prices=item.offers.map(o=>({...o,...price(o.amount)}));
       const low=Math.min(...prices.filter(p=>p.price).map(p=>p.price));
       // Compare a single, unambiguous amount only. Retain all ranges on the original menu.
-      if(!Number.isFinite(low))continue;
+      if(!Number.isFinite(low)){
+        trip.visitRange({store,item,district,prices,variant});
+        continue;
+      }
       const row={store,item,district,dish,low,prices,variant};
+      trip.visit(row);
       add(sameName,variant.match,row);
       const kinds=localFoods(item,store,dish);
       if(district&&dish&&dish!=='아메리카노'&&eligibleLocal(dish,low))add(areaMeals,district,row);
@@ -330,6 +336,7 @@ export function comparisons(catalog,preview,related=new Map(),directory=[],local
     add(regions,district,{name:kind,url:href(slug),count:rows.length});
     localIndex.push([name,href(slug),rows.length]);
   }
+  const travel=trip.finish();
   for(const [district,all] of [...regions].sort(byName)){
     const slug='area-'+key(district),title='여수 '+district+' 음식별 메뉴와 가격';
     const multi=all.filter(x=>x.count);
@@ -346,7 +353,7 @@ export function comparisons(catalog,preview,related=new Map(),directory=[],local
         [...new Map(r.items.map(x=>[x.url,x])).values()].map(x=>answerLine(x.row,false)).join('')+'</details>').join('')+'</details>':'';
     const budgetGuide=budgetAnswer(areaMeals.get(district)||[],'여수 '+district,when);
     render(slug,title,district+' 가게별 메뉴와 주문앱 가격을 살펴보세요.',
-      '<section class="price-qa"><h2>'+esc(district)+'에서 어떤 음식의 가격을 확인할 수 있나요?</h2><p>'+esc(all.slice(0,3).map(x=>x.name).join(', '))+' 등 '+all.length+'종의 메뉴가 있습니다. '+(multi.length?'이 중 '+multi.length+'종은 두 곳 이상에서 가격을 확인했습니다.':'가게 이름을 누르면 메뉴와 가격이 보입니다.')+'</p></section>'+shortcuts(district,[...multi,...more])+budgetGuide+guides+exact+stores,multi.length?multi:single.map(r=>({name:r.shop,url:r.url})));
+      '<section class="price-qa"><h2>'+esc(district)+'에서 어떤 음식의 가격을 확인할 수 있나요?</h2><p>'+esc(all.slice(0,3).map(x=>x.name).join(', '))+' 등 '+all.length+'종의 메뉴가 있습니다. '+(multi.length?'이 중 '+multi.length+'종은 두 곳 이상에서 가격을 확인했습니다.':'가게 이름을 누르면 메뉴와 가격이 보입니다.')+'</p></section>'+shortcuts(district,[...multi,...more])+(travel.sections.get(district)||'')+budgetGuide+guides+exact+stores,multi.length?multi:single.map(r=>({name:r.shop,url:r.url})));
     links.region.push({name:district,url:href(slug),count:all.length});
   }
   // Keep the landing page small. Every exact comparison remains reachable without JS.
@@ -384,6 +391,7 @@ export function comparisons(catalog,preview,related=new Map(),directory=[],local
     tools='<p class="note"><a href="/compare/order/">여수맛지도 배달앱 가격 차이와 예상 결제금액 계산 →</a></p>';
     browse.push({name:page.title,url:'/compare/order/'});
   }
-  render('','여수 메뉴 가격 비교','가게별 주문앱 가격을 확인하거나 여러 가게의 같은 메뉴를 비교하세요.',tools+(guide?.brief||'')+body,[...sections.flatMap(([k])=>links[k]),...browse]);
+  if(travel.link)browse.push(travel.link);
+  render('','여수 메뉴 가격 비교','가게별 주문앱 가격을 확인하거나 여러 가게의 같은 메뉴를 비교하세요.',tools+(guide?.brief||'')+travel.cta+body,[...sections.flatMap(([k])=>links[k]),...browse]);
   return pages;
 }

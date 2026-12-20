@@ -89,6 +89,18 @@ if(process.argv.includes('--published')){
     const data=ld(s);
     assert.equal(data.url,url);
     if(url===home.url)continue;
+    if(/\/compare\/travel(?:-[a-z]+)?\/$/.test(url)){
+      assert(data.numberOfItems>0&&data.numberOfItems===data.itemListElement.length);
+      for(const entry of data.itemListElement){
+        const target=new URL(entry.url);
+        assert(s.includes('href="'+target.pathname+target.hash+'"'));
+        if(source.has(entry.url))continue;
+        assert.match(target.pathname,/^\/compare\/(?:area-[0-9a-f]{12}|travel-[a-z]+)\/$/);
+        if(target.hash)assert(read(target.pathname.slice(1)+'index.html').includes('id="'+target.hash.slice(1)+'"'));
+        urls.add(entry.url.split('#')[0]);
+      }
+      continue;
+    }
     if(!url.includes('/compare/list-'))assert(s.includes('<section class="price-qa"><h2>')&&s.includes('?</h2>'),url);
     if(url.includes('/compare/area-')){
       assert(data.numberOfItems>0&&data.numberOfItems===data.itemListElement.length);
