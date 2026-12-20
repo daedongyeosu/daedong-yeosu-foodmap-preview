@@ -41,6 +41,18 @@ for (const id of index.storesWithReviewedMenus) {
     assert.equal(ctx.menuAppPrice(prices, app, '', item, {url: 'wrong'}, true).amount, undefined);
     assert.equal(ctx.menuAppPrice(prices, app, '', {...item, name: 'changed'}, channels[app], true).amount, undefined);
     if (app === 'yogiyo') assert.equal(ctx.menuAppPrice(prices, app, '', item, channels[app]).amount, undefined);
+    if (!count) {
+      const extra = {name: item.name, id: 'coupang-verified-123-456'};
+      const merged = append({items: [extra]}, store, prices);
+      const card = merged.items[0];
+      assert.equal(card.id, extra.id);
+      assert.deepEqual([...card.__sourceIds], [extra.id, item.id]);
+      assert.equal(ctx.menuAppPrice(prices, app, '', card, channels[app], true).amount, quote.amount);
+      assert.equal(append(merged, store, prices), merged);
+      const family = {...extra, id: 'group', __variants: [{id: 'large', name: item.name + ' L'}]};
+      const separate = append({items: [family]}, store, prices);
+      assert.ok(separate.items.some(row => row.id === item.id));
+    }
     count++;
   }
 }

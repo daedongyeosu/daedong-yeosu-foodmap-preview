@@ -369,7 +369,11 @@
     const existing = items.flatMap(item => [item, ...(item.__variants || [])]);
     const ids = new Set(existing.flatMap(item => [item.id, ...(item.__sourceIds || [])]));
     const distinct = name => String(name || '').normalize('NFC').toLowerCase().replace(/\s+/gu, '');
-    const names = new Set(existing.map(item => distinct(item.name)));
+    // A family heading can hide different sizes. Only compare orderable items.
+    const names = new Set(items.flatMap(item => item.__variants?.length ? item.__variants : [item])
+      .filter(item => !String(item.id).startsWith('coupang-verified-')).map(item => distinct(item.name)));
+    const extras = items.filter(item => String(item.id).startsWith('coupang-verified-'));
+    const combined = new Map();
     const additions = [];
     for (const pair of prices.verifiedMenuAdditions) {
       if (!Array.isArray(pair)) continue;
@@ -387,10 +391,17 @@
       if (!offer.amount || !offer.checked) continue;
       ids.add(id);
       names.add(distinct(name));
-      additions.push(item);
+      // Android includes additional Coupang dishes. Keep the verified link on its original card.
+      const same = extras.filter(extra => extra.name === name);
+      if (same.length === 1 && key !== 'yogiyo') {
+        const extra = same[0];
+        combined.set(extra, {...extra, __sourceIds: [...(extra.__sourceIds || [extra.id]), id]});
+      } else {
+        additions.push(item);
+      }
     }
-    if (!additions.length) return menu;
-    return {...menu, items: [...items, ...additions],
+    if (!additions.length && !combined.size) return menu;
+    return {...menu, items: [...items.map(item => combined.get(item) || item), ...additions],
       categories: [...new Set([...(menu.categories || []), ...additions.map(item => item.category)])]};
   }
 
