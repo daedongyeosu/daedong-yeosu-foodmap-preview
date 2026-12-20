@@ -1,3 +1,4 @@
+import {mealExamples} from './meal-examples.mjs';
 import {foodPage} from './food-source.mjs';
 import {travelFood} from './travel-food.mjs';
 import {demandIndex} from './food-demand.mjs';
@@ -161,6 +162,7 @@ export function comparisons(catalog,preview,related=new Map(),directory=[],local
   const sameName=new Map(),nearby=new Map(),city=new Map();
   const pages=new Map(),regions=new Map(),topics=new Map(),budget=[],mid=[],upper=[];
   const areaMeals=new Map();
+  const meals=guide?.date&&guide.chosen.length>=2?mealExamples(when,guide.date):null;
   const trip=travelFood({esc,key,when,render,regions,travelLinks});
   const add=(map,k,row)=>{if(!map.has(k))map.set(k,[]);map.get(k).push(row)};
   const order=(a,b)=>a.low-b.low||a.store.name.localeCompare(b.store.name,'ko')||a.item.anchor.localeCompare(b.item.anchor);
@@ -180,6 +182,7 @@ export function comparisons(catalog,preview,related=new Map(),directory=[],local
       }
       const row={store,item,district,dish,low,prices,variant};
       trip.visit(row);
+      meals?.visit(row);
       add(sameName,variant.match,row);
       const kinds=localFoods(item,store,dish);
       if(district&&dish&&dish!=='아메리카노'&&eligibleLocal(dish,low))add(areaMeals,district,row);
@@ -226,7 +229,7 @@ export function comparisons(catalog,preview,related=new Map(),directory=[],local
     const url=origin+href(slug),exact=slug.startsWith('dish-');
     const list={'@context':'https://schema.org','@type':'ItemList',name:title,url,numberOfItems:rows.length,
       itemListElement:rows.map((r,i)=>({'@type':'ListItem',position:i+1,name:exact?undefined:r.name,url:origin+r.url,item:r.item}))};
-    if(!slug||slug.startsWith('travel')){
+    if(!slug||slug.startsWith('travel')||slug==='order'||body.includes('id="meal-examples"')){
       const trail=slug?[['가격 비교','/compare/']]:[];
       if(slug.startsWith('travel-'))trail.push(['여수 여행 음식','/compare/travel/']);
       list.mainEntityOfPage=foodPage(url,title,description,trail);
@@ -261,7 +264,8 @@ export function comparisons(catalog,preview,related=new Map(),directory=[],local
     const answer=answers(type,title,kind,sorted,shops.size,demand);
     const extra=(type==='local'||type==='topic')?
       budgetAnswer(sorted,title.replace(/ 가격 비교$/u,''),when):'';
-    const lead=answer.lead+extra,desc=answer.desc;
+    const example=type==='local'||type==='topic'?meals?.section(kind,type==='local'?sorted[0].district:''):null;
+    const lead=(example?.html||'')+answer.lead+extra,desc=example?.desc||answer.desc;
     const note=type==='dish'?'<p class="note">메뉴명과 표시 조건이 일치하는 '+shops.size+'곳입니다. 미표기된 양·구성은 다를 수 있습니다. 단일 가격 기준이며 범위는 참고용입니다.</p>':'<p class="note">가게마다 음식 종류별로 비교 가능한 메뉴 중 표시 가격이 가장 낮은 한 가지를 골랐습니다. 서로 다른 상품을 포함한 목록입니다. 같은 메뉴 비교는 가게 메뉴판에서 확인하세요.</p>';
     const chips=type==='local'||entries.length<2?'':'<div class="chips">'+entries.map(([label])=>'<a href="#g-'+key(label)+'">'+esc(label)+'</a>').join('')+'</div>';
     const items=[];
@@ -394,7 +398,7 @@ export function comparisons(catalog,preview,related=new Map(),directory=[],local
   if(guide?.chosen.length>=2){
     const page=orderGuide(guide);
     render('order',page.title,page.description,page.body,page.rows);
-    tools='<p class="note"><a href="/compare/order/">여수맛지도 배달앱 가격 차이와 예상 결제금액 계산 →</a></p>';
+    tools='<p>여수맛지도에서 같은 가게의 같은 메뉴를 선택하면 배달앱별 메뉴값과 확인일을 비교하고 주문앱으로 이동할 수 있습니다. 배달비·할인 적용 전 가격입니다.</p><p class="note"><a href="/compare/order/">여수맛지도 배달앱 가격 차이와 예상 결제금액 계산 →</a></p>';
     browse.push({name:page.title,url:'/compare/order/'});
   }
   if(travel.link)browse.push(travel.link);

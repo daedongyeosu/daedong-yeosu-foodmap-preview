@@ -51,7 +51,7 @@ export function publishOffers(catalog,date,save,{when,price,area},brief){
     chosen.push(c);used.add(c.id);
     if(chosen.length===6)break;
   }
-  return {hash:digest(index),chosen,comparable,different,linked,stores:stores.length};
+  return {date,hash:digest(index),chosen,comparable,different,linked,stores:stores.length};
 }
 
 export function storeGuide(id,rows){
@@ -64,10 +64,13 @@ export function storeGuide(id,rows){
 
 export function orderGuide(data){
   const title='여수 배달앱 가격 비교와 주문 방법';
-  const description='여수맛지도에서 같은 가게의 메뉴 가격과 배달 최소금액을 앱별로 비교하세요. 배달비와 할인을 입력해 예상 금액을 계산하고 주문앱에서 최종 확인할 수 있습니다.';
+  const description='여수맛지도는 여수 지역 배달앱 가격 비교 서비스입니다. 같은 지점의 같은 메뉴를 골라 앱별 가격과 확인일, 최소주문금액을 한눈에 비교하고 주문앱으로 이동할 수 있습니다. 배달비와 할인을 입력해 예상 금액을 계산하고 주문앱에서 최종 확인할 수 있습니다.';
   const rows=data.chosen.map(r=>({name:r.name+' '+r.menu,url:'/menus/'+r.id+'/#m-'+r.anchor}));
+  const sample=data.chosen[0];
+  const proof=sample?'<p>예를 들어 <a href="/menus/'+sample.id+'/#m-'+sample.anchor+'">'+esc(sample.district+' '+sample.name+' · '+sample.menu)+'</a>의 배달 메뉴값은 '+
+    sample.offers.map(o=>esc(o.app+' '+won(o.price)+' ('+o.checked+' 확인)')).join(', ')+'입니다. 배달비와 할인 전 차이는 '+won(sample.difference)+'입니다.</p>':'';
   const heading='<section class="price-qa"><h2>여수에서 같은 가게의 배달앱 가격은 어디서 비교하나요?</h2>'+
-    '<p>'+description+'</p><p>공개 가게 '+data.stores.toLocaleString('ko-KR')+'곳 중 확인일이 있는 단일 가격을 앱 두 곳 이상에서 비교할 수 있는 메뉴는 '+data.comparable.toLocaleString('ko-KR')+'개입니다. 그중 '+data.different.toLocaleString('ko-KR')+'개는 확인한 메뉴값이 다릅니다.</p></section>';
+    '<p>'+description+'</p>'+proof+'<p>공개 가게 '+data.stores.toLocaleString('ko-KR')+'곳 중 확인일이 있는 단일 가격을 앱 두 곳 이상에서 비교할 수 있는 메뉴는 '+data.comparable.toLocaleString('ko-KR')+'개입니다. 그중 '+data.different.toLocaleString('ko-KR')+'개는 확인한 메뉴값이 다릅니다.</p></section>';
   const examples=data.chosen.map((r,i)=>'<li><small>'+esc(r.district)+'</small> <b><a href="'+rows[i].url+'">'+esc(rows[i].name)+'</a></b> <strong>'+won(r.low)+'부터</strong>'+
     '<span>'+r.offers.map(o=>esc(o.app)+' '+won(o.price)+' ('+o.checked+' 확인)').join('<br>')+'</span>'+
     '<p>기록된 메뉴값 차이 '+won(r.difference)+' · <a href="?store='+r.id+'&amp;menu='+menuParam(r.anchor)+'#estimate">이 메뉴로 계산</a></p></li>').join('');
@@ -78,7 +81,7 @@ export function orderGuide(data){
     '<label>수량<input id="quantity" type="number" inputmode="numeric" min="1" max="99" value="1"></label>'+
     '<p id="summary" role="status"></p><div id="price-actions"></div><div id="costs"></div><p id="total" aria-live="polite"></p><p id="jump"></p></section>'+
     '<noscript>아래 사례와 메뉴판은 바로 볼 수 있습니다. 계산기를 쓰려면 자바스크립트를 켜 주세요.</noscript>'+
-    '<script type="module" src="/menus/order-tools.js?v=2"></script>'+
+    '<script type="module" src="/menus/order-tools.js?v=3"></script>'+
     '<h2>앱마다 메뉴값이 다른 실제 사례</h2><p>표시 가격은 확인일 기준입니다. 규격과 필수 옵션을 주문앱에서 대조하세요. 날짜가 다를 수 있으며 차액이 실제 절약액을 보장하지 않습니다.</p><ul>'+examples+'</ul>'+
     '<h2>여수맛지도는 어떻게 비교하나요?</h2><p>지점별 같은 메뉴에 연결된 공개 가격을 사용합니다. 확인일이 없거나 가격이 범위인 항목은 차액 계산에서 뺍니다. 메뉴값 차이는 최고가에서 최저가를 뺀 값입니다. 배달비와 혜택은 고객이 입력한 경우에만 계산하며 입력값을 서버에 저장하지 않습니다.</p>'+
     '<p>정규 시간표는 한국시간 기준입니다. 임시 휴무와 주문 마감, 배달 가능 구역은 주문앱에서 확인해 주세요. 여수맛지도는 주문 경로를 안내하며 최종 주문과 결제는 해당 서비스에서 진행합니다.</p>'+

@@ -60,7 +60,10 @@ async function choose(anchor=''){
     menu.replaceChildren(new Option(data.menus.length?'메뉴를 선택하세요':'등록된 메뉴가 없습니다',''),
       ...data.menus.map(item=>new Option(item.name+(item.difference>0?' · '+won(item.difference)+' 차이':''),item.anchor)));
     menu.disabled=!data.menus.length;
-    if(anchor&&data.menus.some(m=>m.anchor===anchor))menu.value=anchor;
+    if(anchor&&data.menus.some(m=>m.anchor===anchor)){
+      menu.value=anchor;
+      if(param.get('qty')==='2')quantity.value='2';
+    }
     show();
     if(anchor&&!menu.value)summary.textContent='이 메뉴는 현재 목록에 없습니다. 다른 메뉴를 선택하세요.';
   }catch{if(v===version)failure()}
@@ -103,7 +106,8 @@ function show(){
   if(!item){summary.textContent=menus.length?'메뉴를 선택하면 앱별 조건을 비교합니다.':'가격과 주문 방법은 가게에서 확인하세요.';return}
   mountActions(el('price-actions'),current,item);
   const url=new URL('/compare/order/',location.origin);url.searchParams.set('store',id);url.searchParams.set('menu',item.anchor);
-  jump.append(' · ',link('이 메뉴 비교 주소',url.href));
+  const share=link('이 메뉴 비교 주소',url.href);
+  jump.append(' · ',share);
   summary.textContent=item.difference===null?'확인일이 있는 단일 가격이 두 개 미만이라 차액을 계산하지 않습니다.':
     '한 개 기준 메뉴값 차이 '+won(item.difference)+' · 배달비와 혜택 적용 전';
   if(!item.offers.length){total.textContent='가격 미확인 · 주문앱에서 확인하세요.';return}
@@ -129,6 +133,9 @@ function show(){
   };
   updateTime();
   const calc=()=>{
+    if(quantity.value==='2')url.searchParams.set('qty','2');
+    else url.searchParams.delete('qty');
+    share.href=url.href;
     const totals=[];
     for(const {offer,f,inputs,amount} of rows){
       if(!inputs.length){amount.textContent='가격 범위 또는 확인 정보 부족으로 합산 제외';continue}
