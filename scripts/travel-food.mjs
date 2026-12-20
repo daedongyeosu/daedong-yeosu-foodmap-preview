@@ -87,6 +87,7 @@ export function travelFood({esc,key,when,render,regions,travelLinks=new Map()}){
                 '@id':'/menus/'+r.store.id+'/#restaurant'}}}});
         }
         return '<section class="price-qa" id="'+tag+'"><h2>'+esc(district)+'</h2>'+
+          (id==='crab'?'<p>'+esc(district)+' 게장 메뉴는 주문앱 표시 가격입니다. 1인분 표시가 없는 정식의 인당 가격과 매장 식사 가격은 가게에 확인하세요.</p>':'')+
           selected.map(r=>quote(r,true)).join('')+'<a href="#top">다른 동네 보기 ↑</a></section>';
       }).join('');
       const relevant=id==='crab'?rows.filter(r=>/게장.*정식|정식.*게장/.test(r.menu)):rows;
