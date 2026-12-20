@@ -20,14 +20,14 @@ const share = (navigator) => {
 };
 let calls=0,copied='';
 const [send]=share({share(data){calls++;assert.match(data.text,/냉쫄면/);assert.match(data.url,/compare\/order/)}});
-assert.equal(send.textContent,'가격 공유하기');
+assert.equal(send.textContent,'가격공유');
 await send.onclick();
 assert.equal(calls,1);
 assert.equal(send.disabled,false);
 const [cancel,note]=share({share(){throw {name:'AbortError'}}});
 await cancel.onclick();
 assert.equal(note.textContent,'');
-assert.equal(cancel.textContent,'가격 공유하기');
+assert.equal(cancel.textContent,'가격공유');
 const clipboard={writeText(v){copied=v}};
 for(const navigator of [{clipboard},{share(){throw Error()},canShare:()=>false,clipboard}]){
   const [copy,result]=share(navigator);
