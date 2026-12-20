@@ -89,7 +89,7 @@ function actions(target,c,date){
     let native=typeof navigator.share==='function';
     try { if(native && navigator.canShare)native=navigator.canShare(data); }
     catch { native=false; }
-    const send=button(native?'가격 보내기':'가격·링크 복사',async()=>{
+    const send=button(native?'가격 공유하기':'가격·링크 복사',async()=>{
       if(send.disabled)return;
       notify('');
       send.disabled=true;
