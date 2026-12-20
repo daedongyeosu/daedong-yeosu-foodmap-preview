@@ -25,7 +25,7 @@
   const menuPriceRequests = new Map();
   let activeMenuCardPrices = null;
   const MENU_ORDER_LINK_ROOT = 'data/menu-order-links/';
-  const MENU_ORDER_LINK_VERSION = 'menu-delta-20261221-26198-catalog11';
+  const MENU_ORDER_LINK_VERSION = 'menu-delta-20261221-26198-catalog12';
   const MENU_ORDER_LINK_HOSTS = {
     baemin: ['www.baemin.com', 's.baemin.com'],
     coupang: ['web.coupangeats.com'],
