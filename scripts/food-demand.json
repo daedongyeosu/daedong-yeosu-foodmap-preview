@@ -1,0 +1,104 @@
+[
+  {
+    "source": "naver",
+    "metric": "volume",
+    "date": "2026-12-14",
+    "top": [
+      [
+        "",
+        "게장",
+        "food"
+      ]
+    ],
+    "ranks": [
+      1
+    ]
+  },
+  {
+    "source": "naver",
+    "metric": "volume",
+    "date": "2026-12-15",
+    "top": [
+      [
+        "",
+        "갓김치",
+        "food"
+      ]
+    ],
+    "ranks": [
+      2
+    ]
+  },
+  {
+    "source": "naver",
+    "metric": "volume",
+    "date": "2026-10-25",
+    "top": [
+      [
+        "",
+        "간장게장",
+        "food"
+      ]
+    ],
+    "ranks": [
+      3
+    ]
+  },
+  {
+    "source": "naver",
+    "metric": "volume",
+    "date": "2026-10-26",
+    "top": [
+      [
+        "",
+        "돌산갓김치",
+        "food"
+      ]
+    ],
+    "ranks": [
+      4
+    ]
+  },
+  {
+    "source": "naver",
+    "metric": "exposure",
+    "date": "2026-12-19",
+    "top": [
+      [
+        "",
+        "",
+        "apps"
+      ],
+      [
+        "",
+        "",
+        "delivery"
+      ]
+    ]
+  },
+  {
+    "source": "google",
+    "metric": "exposure",
+    "date": "2026-12-18",
+    "top": [
+      [
+        "",
+        "",
+        "delivery"
+      ]
+    ]
+  },
+  {
+    "source": "daum",
+    "metric": "exposure",
+    "basis": "page",
+    "date": "2026-12-19",
+    "top": [
+      [
+        "",
+        "돈까스",
+        "food"
+      ]
+    ]
+  }
+]
