@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import {mountActions} from './menus/price-actions.js';
+import {mountActions,mountSheet} from './menus/price-actions.js';
 
 const node = () => ({
   children:[],setAttribute(){},append(...kids){this.children.push(...kids)},
@@ -42,3 +42,19 @@ assert.equal(blocked.textContent,'가격·링크 복사');
 await blocked.onclick();
 assert.match(msg.children[1].value,/냉쫄면/);
 console.log('One tap, cancel, fallback and manual copy OK');
+
+globalThis.fetch=async()=>({ok:false});
+for (const n of [1,5]){
+  const target={...node(),isConnected:true};
+  let data;
+  Object.defineProperty(globalThis,'navigator',{value:{share(v){data=v}},configurable:true});
+  const item={id:'original',name:'뼈한마리'};
+  const shown=Array.from({length:n},(_,i)=>({label:'앱'+i,amount:'23,900원',checked:'2026. 12. 16. 확인'}));
+  await mountSheet(target,'1234567890abcdef',item,[...shown,{label:'미확인',reference:true,amount:'1원'}],'우리 가게');
+  const shareNow=target.children[0].children[0];
+  assert.equal(shareNow.textContent,'가격공유');
+  await shareNow.onclick();
+  assert.equal(data.url,'https://daedongmap.com/?store=1234567890abcdef');
+  assert.ok(data.text.includes('뼈한마리') && !data.text.includes('미확인'));
+  assert.equal(data.text.match(/23,900원/g).length,n);
+}

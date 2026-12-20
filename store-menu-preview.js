@@ -657,10 +657,17 @@
     return Number.isFinite(timestamp) ? `${menuPriceDateFormatter.format(timestamp)} 확인` : '';
   }
 
-  function menuAppPrice(prices, key, link, item, channel) {
+  function menuAppPrice(prices, key, link, item, channel, display = false) {
     const amount = formattedMenuAppPrice(prices, key, link);
     if (amount) return {amount, checked: priceCheckedLabel(prices?.priceCheckedAt?.[key]?.[link] || prices?.checkedAt?.[key])};
     const catalog = prices?.catalogPrices?.[key];
+    const listing = display && key === 'yogiyo' && prices?.listingStart?.[key];
+    const start = listing && item && listing.items?.[item.id];
+    if (start && listing.storeUrl && listing.storeUrl === channelUrl(channel) && start.name === item.name &&
+        !(item.__sourceIds || [item.id]).some(id => catalog?.items?.[id]) &&
+        Number.isSafeInteger(start.amount) && start.amount > 0 && priceCheckedLabel(start.checkedAt)) {
+      return {amount: formatMenuAppAmount(start.amount) + '부터', checked: priceCheckedLabel(start.checkedAt)};
+    }
     if (!item || !catalog || catalog.storeUrl !== channelUrl(channel)) return {};
     const entries = (item.__sourceIds || [item.id]).map(id => catalog.items?.[id]).filter(entry => entry?.name === item.name)
       .map(entry => ({amount: formatMenuAppAmount(entry.amount),
@@ -867,12 +874,67 @@
   };
 
   function menuFeeArea(saved) {
-    if (!saved?.address || !/(?:^|\s)여수시(?:\s|$)/u.test(saved.address)) return '';
-    const area = String(saved.area || '').trim();
-    const district = saved.address.match(/(?:^|[\s(])([가-힣]+동)(?=[\s),]|$)/u)?.[1];
+    const text = String(saved?.address || '').trim();
+    if (!/(?:^|\s)여수시(?:\s|$)/u.test(text)) return '';
+    const area = String(saved.addressArea || saved.area || '').trim();
+    const local = text.split(/여수시\s+/u).at(-1);
+    const rural = local.match(/^([가-힣]+[읍면])\s+([가-힣]+리)(?=[\s,)]|$)/u);
+    if (rural) return area && area !== '여수시 전체' && ![rural[0],rural[1],rural[2]].includes(area)
+      ? '' : rural[1] + ' ' + rural[2];
+    if (/^[가-힣]+[읍면]\s/u.test(local)) return '';
+    const district = local.match(/(?:^|[\s(])([가-힣]+동)(?=[\s),]|$)/u)?.[1];
     if (district && area && area !== '여수시 전체' && area !== district) return '';
-    return district || (/^[가-힣]{1,12}(동|읍|면)$/u.test(area) ? area : '');
+    return district || (/^[가-힣]{1,12}동$/u.test(area) ? area : '');
   }
+
+  // The browser requests a public shop shard only. No address leaves the device.
+  const addressFeeCache = new Map();
+  async function readAddressFees(id) {
+    if (!/^[0-9a-f]{16}$/.test(id)) return {};
+    const bucket = id[0];
+    let item = addressFeeCache.get(bucket);
+    if (!item || Date.now() - item.at > 300000) {
+      const request = fetch('data/address-fees-v1/' + bucket + '.json', {cache:'no-cache',credentials:'same-origin'})
+        .then(r => {
+          if (!r.ok) throw Error('delivery fees');
+          return r.json();
+        }).catch(() => {
+          addressFeeCache.delete(bucket);
+          return {};
+        });
+      item = {at:Date.now(),request};
+      addressFeeCache.set(bucket,item);
+    }
+    return (await item.request)?.[id] || {};
+  }
+
+  function areaRate(record, area, offer, method, count, now) {
+    if (!record || !area || !offer.storeUrl || record.url !== offer.storeUrl ||
+        !Number.isSafeInteger(offer.unit) || offer.unit <= 0 || !Number.isInteger(count) || count < 1 || count > 99 ||
+        !Number.isSafeInteger(record.min) || record.min <= 0 ||
+        (offer.minimum != null && offer.minimum !== record.min)) return null;
+    const age = now - Date.parse(record.day + 'T00:00:00+09:00');
+    if (!(age >= 0 && age < 7 * 86400000)) return null;
+    const money = v => Number.isSafeInteger(v) && v >= 0 && v <= 1000000;
+    const subtotal = offer.unit * count;
+    const base = {minimum:record.min,date:record.day};
+    if (offer.key === 'mukkebi' && method === '배달') {
+      const extra = record.extra?.[area];
+      if (!money(extra) || !Array.isArray(record.steps) || record.steps[0]?.[0] !== record.min) return null;
+      let last = 0, fee;
+      for (const tier of record.steps) {
+        if (!Array.isArray(tier) || !money(tier[0]) || tier[0] <= last || !money(tier[1])) return null;
+        last = tier[0];
+        if (last <= subtotal) fee = tier[1] + extra;
+      }
+      return {...base,fee,extra,rule:record.steps};
+    }
+    const point = record.services?.[method] ?? (['ddangyo','yogiyo'].includes(offer.key) && method === '가게배달' ? record : null);
+    if (!point || point.point !== area || !money(point.low) || !money(point.high) ||
+        point.high < point.low || (offer.key === 'coupang' && method !== '일반배달')) return null;
+    return {...base,fee:point.low,ceiling:point.high,point:true};
+  }
+
 
   function feeReference(storeId, area, key, mode, menu, unit, count, now = Date.now(), offer = {}) {
     const dd = area === '여서동' && key === 'ddangyo' && mode === '가게배달'
@@ -1103,6 +1165,7 @@
   }
 
 
+  let refreshAddressFees;
   function mountMenuTotals(container, offers, storeId, menu) {
     if (!offers.some(o => o.unit)) return;
     if (offers.some(o => o.reference)) menu = '[해장 추천] 콩나물국밥 얼큰';
@@ -1114,38 +1177,23 @@
     let address = JSON.stringify(saved());
     let area = menuFeeArea(saved());
     let count = 1;
+    let records = null;
+    let selected = '가게배달';
     panel.innerHTML = `<div class="mt-count"><span>수량</span>
           <button type="button" aria-label="수량 줄이기">−</button><b>1</b>
           <button type="button" aria-label="수량 늘리기">+</button>
         </div>
-        <details class="mt-edit"><summary>배달비·쿠폰</summary>
-        <div class="mt-body">
-        <label class="mt-mode">배민 배달 방식<select aria-label="배민 배달 방식">
-          <option>가게배달</option><option>알뜰배달</option><option>한집배달</option>
-        </select></label>
-        <p>사용 가능한 쿠폰과 배달비만 입력하세요. 무료배달은 0원을 입력하세요. 빈칸은 확인된 참고 요금만 적용해요.</p>
-        <div class="mt-line"><span>주문앱</span><span>배달비</span><span>쿠폰 할인</span></div>
-        ${offers.map(o => `<div class="mt-line"><span>${o.label}</span>
-          <input inputmode="numeric" maxlength="10" autocomplete="off" aria-label="${o.label} ${o.key === 'coupang' ? '일반 배달비' : '배달비'}">
-          <input inputmode="numeric" maxlength="10" autocomplete="off" aria-label="${o.label} 쿠폰 할인" placeholder="0"></div>`).join('')}
-        <p>수량이나 주소를 바꾸면 입력값이 지워져요.</p>
-        <details class="mt-info"><summary>배달비 기준 보기</summary>
-          <p class="mt-date"></p>
-          ${offers.some(o=>o.reference) ? '<p>12월 14일 메뉴 가격과 18일 최소주문금액을 참고했어요.</p>' : ''}
-          <div class="mt-rules"></div>
-          <p>옵션은 제외했어요. 거리와 시간에 따라 달라지니 최종 금액은 주문앱에서 확인하세요.</p>
+        <details class="mt-edit"><summary>배달비 기준</summary>
+          <div class="mt-body"><div class="mt-rules"></div>
+            <p>쿠폰·회원 혜택과 옵션은 제외해요. 거리와 시간에 따라 달라질 수 있어요.</p>
+          </div>
         </details>
-        </div></details>
-        <div class="mt-area"></div>`;
+        <div class="mt-area" aria-live="polite"></div>`;
     const [minus, plus] = panel.querySelectorAll('button');
-    const rows = [...panel.querySelectorAll('.mt-line')].slice(1);
-    const mode = panel.querySelector('select');
     const bm = offers.findIndex(o => o.key === 'baemin');
-    if (bm < 0 || !cards[bm] || !offers[bm].unit) mode.parentElement.remove();
     const methods = [];
-    const offer = offers[bm];
     const row = cards[bm]?.closest('.menu-price-row');
-    if (row && offer.unit) {
+    if (row && offers[bm].unit) {
       const head = document.createElement('button');
       head.type = 'button';
       head.className = 'menu-price-row mt-bm-head';
@@ -1155,7 +1203,7 @@
       const choices = document.createElement('div');
       choices.className = 'mt-baemin';
       choices.hidden = true;
-      choices.innerHTML = `<div class="mt-bm-grid"><span>배달 방식</span><span>배달비(원)</span><span>예상 총액</span></div>`;
+      choices.innerHTML = '<div class="mt-bm-grid"><span>배달 방식</span><span>배달비</span><span>예상 총액</span></div>';
       row.replaceWith(head,choices);
       if (row.matches('a[href]')) {
         row.className = 'mt-bm-link';
@@ -1166,130 +1214,119 @@
       function toggle(open) {
         choices.hidden = !open;
         head.setAttribute('aria-expanded', String(open));
-        head.dataset.method = mode.value;
-        display.textContent = mode.value + (open ? ' · 접기 ▴' : ' · 비교 ▾');
+        head.dataset.method = selected;
+        display.textContent = selected + (open ? ' · 접기 ▴' : ' · 비교 ▾');
       }
-      head.onclick = () => toggle(choices.hidden);
+      head.onclick = () => { toggle(choices.hidden); render(); };
       toggle(false);
-      const [selectedFee,selectedCoupon] = rows[bm].querySelectorAll('input');
-      for (const {value:name} of mode.options) {
+      for (const name of ['가게배달','알뜰배달','한집배달']) {
         const line = document.createElement('div');
         line.className = 'mt-bm-grid';
-        line.innerHTML = `<button type="button">${name}</button>
-          <input type="text" inputmode="numeric" autocomplete="off" maxlength="10" aria-label="${name} 배달비">
-          <span aria-live="polite"></span>`;
+        line.innerHTML = `<button type="button">${name}</button><span></span><span aria-live="polite"></span>`;
         choices.append(line);
         const button = line.querySelector('button');
-        const input = line.querySelector('input');
-        const output = line.lastElementChild;
-        const entry = {name,input,button,output,coupon:''};
-        methods.push(entry);
-        input.oninput = () => {
-          if (mode.value === name) selectedFee.value = input.value;
-          render();
-        };
+        const [cost,output] = line.querySelectorAll('span');
+        methods.push({name,button,cost,output});
         button.onclick = () => {
-          mode.value = name;
-          selectMethod();
+          selected = name;
           toggle(false);
+          render();
           head.focus({preventScroll:true});
         };
       }
-      const hint = document.createElement('p');
-      hint.textContent = '배달비를 입력하면 바로 계산돼요. 무료는 0원이에요.';
-      choices.append(hint);
-      function selectMethod() {
-        const active = methods.find(m => m.name === mode.value);
-        selectedFee.value = active.input.value;
-        selectedCoupon.value = active.coupon;
-        toggle(!choices.hidden);
-        render();
-      }
-      mode.onchange = selectMethod;
     }
-    function resetAmounts() {
-      panel.querySelectorAll('input').forEach(input => { input.value = ''; });
-      methods.forEach(m => { m.input.value = ''; m.coupon = ''; });
+    function quote(o,method) {
+      const now = Date.now();
+      const ref = areaRate(records?.[o.key],area,o,method,count,now) ||
+        feeReference(storeId,area,o.key,method,menu,o.unit,count,now,o);
+      const fee = ref?.fee;
+      const terms = {...o, minimum:ref?.minimum ?? o.minimum};
+      const q = estimateMenuTotal(terms,count,String(fee ?? ''),'');
+      if (q.reason === '배달비 입력 필요') q.reason = !area ? '주소 설정 필요' :
+        !records ? '배달비 확인 중' : '배달비 미확인';
+      if (q.total != null && ref.ceiling > fee) q.max = q.total + ref.ceiling - fee;
+      return {...q,ref,method,fee};
     }
     function render() {
       const current = saved();
       if (JSON.stringify(current) !== address) {
         address = JSON.stringify(current);
         area = menuFeeArea(current);
-        resetAmounts();
       }
       minus.disabled = count === 1;
       plus.disabled = count === 99;
       panel.querySelector('.mt-count b').textContent = count;
-      let date = '';
       const rules = [];
       const quotes = offers.map((o,i) => {
-        const [fee,discount] = rows[i].querySelectorAll('input');
-        const method = i === bm ? mode.value : o.key === 'coupang' ? '일반배달' : o.key === 'mukkebi' ? '배달' : '가게배달';
-        const ref = feeReference(storeId,area,o.key,method,menu,o.unit,count,Date.now(),o);
+        const method = i === bm ? selected : o.key === 'coupang' ? '일반배달' : o.key === 'mukkebi' ? '배달' : '가게배달';
+        const q = quote(o,method);
+        const ref = q.ref;
         if (ref) {
-          date = ref.date;
-          rules.push('<p><b>' + o.label + ' · ' + method + '</b><br>' +
-            (Array.isArray(ref.rule) ? ref.rule.map(([min,cost]) => won(min) + ' 이상 → ' + won(cost)).join('<br>')
-              : '얼큰 콩나물국밥 장바구니 확인분만 적용 · 2개 2,900원 / 4개 1,900원 / 5개 1,000원') + '</p>');
+          const rule = document.createElement('p');
+          const extra = ref.extra ? ' · 지역 추가 ' + won(ref.extra) + ' 포함' : '';
+          const desc = Array.isArray(ref.rule) ? ref.rule.map(([min,cost]) =>
+            won(min) + ' 이상 ' + won(cost + (ref.extra || 0))).join(' / ') :
+            q.fee == null ? '해당 수량 요금 미확인' : won(q.fee) + (q.max ? ' ~ ' + won(ref.ceiling) : '');
+          rule.textContent = o.label + ' · ' + method + ' · ' + ref.date + ' 확인\n' +
+            area + (ref.extra != null ? ' 요금표' : ' 한 지점 조회') + extra + '\n' + desc;
+          rules.push(rule);
         }
-        const fallback = String(ref?.fee ?? '');
-        fee.placeholder = fallback || (o.key === 'coupang' ? '일반 요금' : '미확인');
-        fee.disabled = discount.disabled = !hasMenuTerms(o) || o.unit * count < o.minimum;
-        const result = estimateMenuTotal(o,count,fee.value || fallback,discount.value);
-        if (result.reason === '배달비 입력 필요') result.reason = '배달비 미확인';
-        return {...result,method,manual:Boolean(fee.value),delivery:fee.value || fallback};
+        return q;
       });
       for (const m of methods) {
-        const [fee,discount] = rows[bm].querySelectorAll('input');
-        const active = mode.value === m.name;
-        m.button.setAttribute('aria-pressed', String(active));
-        if (active) {
-          if (m.input.value !== fee.value) m.input.value = fee.value;
-          m.coupon = discount.value;
-        }
-        const ref = feeReference(storeId,area,'baemin',m.name,menu,offer.unit,count,Date.now(),offer);
-        const fallback = String(ref?.fee ?? '');
-        m.input.disabled = fee.disabled;
-        if (active) m.input.closest('.mt-baemin').querySelector('p').hidden = fee.disabled;
-        m.input.placeholder = fee.disabled ? '—' : fallback ? Number(fallback).toLocaleString('ko-KR') : '입력';
-        const q = estimateMenuTotal(offer,count,m.input.value || fallback,m.coupon);
-        m.output.textContent = q.total == null ? (fee.disabled ? '—' : q.reason === '배달비 입력 필요' ? '확인 필요' : '입력 확인')
-          : won(q.total) + (q.saving ? ' (쿠폰)' : '');
+        const q = quote(offers[bm],m.name);
+        m.button.setAttribute('aria-pressed', String(selected === m.name));
+        m.cost.textContent = q.total == null ? '—' : won(q.fee);
+        m.output.textContent = q.total == null ? '—' : won(q.total);
       }
-      const basis = !area ? '홈에서 배달 주소를 설정해 주세요' :
-        area + (date ? ' 참고 배달비' : ' · 배달비 미확인');
-      panel.querySelector('.mt-area').textContent = (quotes.some(q => q.manual && q.total != null)
-        ? '직접 입력한 배달비 우선' : basis) + ' · 옵션 제외';
-      panel.querySelector('.mt-date').textContent = date ? date + ' ' + area + ' 한 지점에서 확인한 요금이에요.' : '';
-      panel.querySelector('.mt-rules').innerHTML = rules.join('') || '<p>이 조건의 배달비는 주문앱에서 확인해 주세요.</p>';
+      const hasQuote = quotes.some(q => q.total != null);
+      const basis = !area ? '홈에서 배달 주소를 선택해 주세요' : !records ? area + ' 배달비 확인 중' :
+        !hasQuote ? area + ' · 확인된 요금만 합산해요' :
+        area + (quotes.some(q => q.total != null && q.ref.extra == null) ? ' · 동네 조회 기준' : ' · 배달비 포함');
+      panel.querySelector('.mt-area').textContent = basis;
+      const info = panel.querySelector('.mt-rules');
+      info.replaceChildren(...rules);
+      if (!rules.length) info.textContent = !area ? '배달 주소가 필요해요.' :
+        '이 주소의 배달비는 주문앱에서 확인해 주세요.';
       quotes.forEach((q,i) => {
         const line = cards[i];
         if (!line) return;
         const o = offers[i];
         const row = line.closest('.menu-price-row');
         const price = row.querySelector('.menu-price-row-amount strong');
-        const summary = menuCostSummary(o, count, q);
-        // Keep size-dependent price ranges intact until the unit price is known.
+        const summary = menuCostSummary(o,count,q);
+        if (o.closed && q.ref?.extra != null && q.fee != null && o.unit && o.unit * count >= q.ref.minimum) {
+          summary.note = '오늘 정기휴무 · 영업일 예상 ' + won(o.unit * count + q.fee);
+        }
+        if (q.max) {
+          summary.heading = '예상 ' + won(q.total) + ' ~ ' + won(q.max);
+          summary.note = '음식 ' + won(o.unit * count) + ' + 배달 ' + won(q.fee) + ' ~ ' + won(q.ref.ceiling);
+        }
         if (Number.isSafeInteger(o.unit) && o.unit > 0) price.textContent = summary.heading;
         row.classList.toggle('mt-quoted', q.total != null);
-        line.textContent = summary.note;
-        if (q.total != null && q.manual) line.textContent += ' · 직접 입력';
+        row.classList.toggle('mt-range', Boolean(q.max));
+        line.textContent = o.amount?.endsWith('부터') ? '옵션에 따라 달라져요' : summary.note;
       });
     }
     function change(delta) {
       count = Math.min(99, Math.max(1, count + delta));
-      resetAmounts();
       render();
     }
     minus.onclick = () => change(-1);
     plus.onclick = () => change(1);
-    panel.addEventListener('input', e => { if (e.target !== mode) render(); });
     panel.querySelector('.mt-edit').ontoggle = render;
-    render();
     container.prepend(panel);
     foldMenuConditions(container);
+    render();
+    refreshAddressFees = () => { if (panel.isConnected) render(); };
+    readAddressFees(storeId).then(data => { records = data; render(); });
   }
+
+  if (typeof window !== 'undefined' && window.addEventListener) {
+    window.addEventListener('storage', () => refreshAddressFees?.());
+    window.addEventListener('pageshow', () => refreshAddressFees?.());
+  }
+
 
   function menuPriceComparisonMarkup(store, menuLinks, prices, loading = false, priceLinks = menuLinks, item = null, offers = null) {
     const channels = menuPriceChannels(store);
@@ -1298,7 +1335,7 @@
       const channel = channels[key];
       const detail = menuLinks?.[key];
       const href = loading ? '' : detail || channelUrl(channel);
-      const {amount, checked} = menuAppPrice(prices, key, priceLinks?.[key], item, channel);
+      const {amount, checked} = menuAppPrice(prices, key, priceLinks?.[key], item, channel, true);
       const hasRoute = href || priceLinks?.[key];
       const reference = offers && referenceSoupPrice(store.id,item,key);
       let facts = typeof rc3StoreOrderDetails === 'function' ? rc3StoreOrderDetails(store, key) : null;
@@ -1307,7 +1344,7 @@
       }
       if (offers && (href || reference) && item) {
         const unit = /^[\d,]+원$/.test(amount) ? Number(amount.replace(/[,원]/g, '')) : null;
-        offers.push({key, label, unit: unit ?? reference, minimum: facts?.minimum,
+        offers.push({key, label, amount, checked, storeUrl:channelUrl(channel), unit: unit ?? reference, minimum: facts?.minimum,
           verifiedUrl: channel?.deliveryConditions?.storeUrl === channelUrl(channel) ? channelUrl(channel) : '',
           reference: Boolean(reference), closed: facts?.hours === '정기휴무'});
       }
@@ -1476,7 +1513,7 @@
             ...(links ? menuLinksForStore(store, item, links, true) : {})};
           items.set(String(item.id), Object.fromEntries(Object.entries(channels)
             .filter(([key, channel]) => menuLinks[key] || channelUrl(channel))
-            .map(([key, channel]) => [key, menuAppPrice(prices, key, menuLinks[key], item, channel)])));
+            .map(([key, channel]) => [key, menuAppPrice(prices, key, menuLinks[key], item, channel, true)])));
         }
       }
       activeMenuCardPrices = {items, channels};
@@ -2238,13 +2275,13 @@
           {...knownLinks, ...priceLinks}, comparisonItem, offers);
         mountMenuTotals(comparison, offers, store.id, comparisonItem?.name);
         mountCostReports(comparison, store, comparisonItem);
-        if (comparisonItem?.id && offers.some(o => o.unit && !o.reference)) {
+        if (comparisonItem?.id && offers.some(o => o.amount && !o.reference)) {
           const slot = document.createElement('div');
           slot.className = 'pb-sheet';
-          comparison.append(slot);
-          void import('/menus/price-actions.js?v=2').then(({mountSheet}) => {
+          comparison.insertBefore(slot,comparison.querySelector(':scope > .mt-card, :scope > .menu-price-row'));
+          void import('/menus/price-actions.js?v=3').then(({mountSheet}) => {
             if (selection === menuOrderSelection && !sheet.hidden && slot.isConnected) {
-              return mountSheet(slot, store.id, comparisonItem, offers);
+              return mountSheet(slot, store.id, comparisonItem, offers, store.name);
             }
           }).catch(() => {});
         }

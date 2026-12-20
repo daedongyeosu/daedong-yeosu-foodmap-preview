@@ -68,28 +68,13 @@ function download(c,date){
   label('daedongmap.com',1300,46,'#007265');
   const a=node('a');a.href=canvas.toDataURL('image/png');a.download='여수맛지도-'+date+'.png';a.click();
 }
-function actions(target,c,date){
-  styles();
-  const bar=node('div'),hint=node('div');
-  bar.className='pb-buttons';
-  hint.className='pb-status';hint.setAttribute('role','status');
-  const notify=text=>{hint.textContent=text};
-  const pin=button('♡ 찜하기',()=>{try{notify(toggle(c));sync()}catch{notify(unavailable)}});
-  function sync(){
-    try{
-      const on=read().some(x=>same(c,x));
-      pin.textContent=on?'♥ 찜 해제':'♡ 찜하기';pin.setAttribute('aria-pressed',String(on));
-    }catch{pin.disabled=true;notify(unavailable)}
-  }
-  sync();bar.append(pin);
-  if(date)window.addEventListener('yeosu-pins',sync);
-  if(c.offers.length>=2){
-    const text=caption(c),href=url(c);
+function shareButton(text,href,hint,sheet=false){
+    const notify=value=>{hint.textContent=value};
     const data={title:'여수맛지도',text,url:href};
     let native=typeof navigator.share==='function';
     try { if(native && navigator.canShare)native=navigator.canShare(data); }
     catch { native=false; }
-    const send=button(native?'가격공유':'가격·링크 복사',async()=>{
+    const send=button(sheet||native?'가격공유':'가격·링크 복사',async()=>{
       if(send.disabled)return;
       notify('');
       send.disabled=true;
@@ -119,7 +104,26 @@ function actions(target,c,date){
         }
       } finally { send.disabled=false; }
     });
-    bar.append(send);
+    return send;
+}
+function actions(target,c,date,sheet=false){
+  styles();
+  const bar=node('div'),hint=node('div');
+  bar.className='pb-buttons';
+  hint.className='pb-status';hint.setAttribute('role','status');
+  const notify=text=>{hint.textContent=text};
+  const pin=button('♡ 찜하기',()=>{try{notify(toggle(c));sync()}catch{notify(unavailable)}});
+  function sync(){
+    try{
+      const on=read().some(x=>same(c,x));
+      pin.textContent=on?'♥ 찜 해제':'♡ 찜하기';pin.setAttribute('aria-pressed',String(on));
+    }catch{pin.disabled=true;notify(unavailable)}
+  }
+  sync();bar.append(pin);
+  if(date)window.addEventListener('yeosu-pins',sync);
+  if(!sheet&&c.offers.length>=2){
+    const text=caption(c),href=url(c);
+    bar.append(shareButton(text,href,hint));
     if(date)bar.append(button('카드 저장',()=>download(c,date)));
   }
   const more=node('a','찜 목록');more.href='/compare/#saved';bar.append(more);
@@ -130,16 +134,32 @@ export function mountActions(target,shop,item){
   const c=card(shop,item);
   if(valid(c)&&c.offers.length)actions(target,c);
 }
-export async function mountSheet(target,id,item,shown){
-  if(!/^[0-9a-f]{16}$/.test(id)||!item?.id||!shown.some(o=>o.unit&&!o.reference))return;
+export async function mountSheet(target,id,item,shown,shopName){
+  if(!/^[0-9a-f]{16}$/.test(id)||!item?.id||!item.name||!shopName||!target.isConnected)return;
+  const visible=shown.filter(o=>!o.reference&&o.label&&/^[\d,]+(?:[~][\d,]+)?원(?:부터)?$/.test(o.amount));
+  if(!visible.length)return;
+  styles();
+  const bar=node('div'),hint=node('div'),pins=node('div');
+  bar.className='pb-buttons';hint.className='pb-status';hint.setAttribute('role','status');
+  const rows=visible.map(o=>o.label+' '+o.amount+(o.checked?' ('+o.checked+')':''));
+  const text=['여수맛지도 · '+shopName,item.name,...rows,'메뉴 1개 기준 · 배달비·옵션·할인 제외'].join('\n');
+  const send=shareButton(text,location.origin+'/?store='+id,hint,true);
+  bar.append(send);
+  target.replaceChildren(bar,hint,pins);
+  // Favorites need a stable matching entry. Sharing remains available while the index loads.
   try{
     const hash=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(id+'|'+item.id));
     const anchor=[...new Uint8Array(hash).slice(0,7)].map(b=>b.toString(16).padStart(2,'0')).join('');
-    const shop=await lookup(id),menu=shop.menus.find(m=>m.anchor===anchor);
-    if(!target.isConnected||!menu)return;
+    const shop=await lookup(id),menu=shop.menus.find(m=>m.anchor===anchor&&m.name===item.name);
+    if(!target.isConnected||!menu||shop.name!==shopName)return;
     const prices=exact(menu.offers);
-    if(prices.length&&prices.every(p=>shown.some(o=>(o.key==='baemin'?'배민':o.label)===p.app&&!o.reference&&p.price===o.unit)))mountActions(target,shop,menu);
-  }catch{/* A missing price snapshot must not prevent ordering. */}
+    if(prices.length&&prices.every(p=>visible.some(o=>(o.key==='baemin'?'배민':o.label)===p.app&&p.price===o.unit))){
+      actions(pins,card(shop,menu),null,true);
+      const [buttons,status]=pins.children;
+      bar.append(...buttons.children);
+      pins.replaceChildren(status);
+    }
+  }catch{/* The displayed prices and shop link are sufficient for sharing. */}
 }
 function favorites(){
   const box=document.getElementById('favorites'),saved=document.getElementById('saved');
