@@ -38,7 +38,7 @@ const files=new Map();
 const guide=publishOffers(catalog,'2026-12-20',(p,s)=>files.set(p,s),{when,price,area});
 assert.equal(guide.comparable,2);assert.equal(guide.different,2);assert.equal(guide.linked,2);
 assert.equal(files.size,3);
-for(const data of files.values())assert(!data.includes(raw)&&!data.includes('private'));
+for(const data of files.values())assert.doesNotMatch(data,/(?:https?:\/\/|private)/i);
 const example=JSON.parse(files.get('0000000000000000/offers.json'));
 assert.equal(example.menus[0].difference,3000);
 assert.equal(example.menus[0].offers[0].checked,'2026-12-01');
