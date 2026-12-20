@@ -5,6 +5,7 @@ import {spread,menuRoute} from '../menus/order-logic.js';
 const digest=value=>createHash('sha256').update(value).digest('hex').slice(0,24);
 const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
 const won=n=>n.toLocaleString('ko-KR')+'원';
+const menuParam=anchor=>anchor.slice(0,7)+'_'+anchor.slice(7);
 export function offerRef(label,route,matched){
   return matched&&menuRoute(label,route,true)?digest(route):undefined;
 }
@@ -55,7 +56,7 @@ export function publishOffers(catalog,date,save,{when,price,area}){
 export function storeGuide(id,rows){
   if(!rows.length)return '';
   const go='/compare/order/?store='+id;
-  const links=rows.filter(r=>r.difference>0).map(r=>'<p><a href="'+go+'&amp;menu='+r.anchor+'#estimate">'+esc(r.name)+'</a> · 메뉴값 '+won(r.difference)+' 차이</p>');
+  const links=rows.filter(r=>r.difference>0).map(r=>'<p><a href="'+go+'&amp;menu='+menuParam(r.anchor)+'#estimate">'+esc(r.name)+'</a> · 메뉴값 '+won(r.difference)+' 차이</p>');
   return '<p class="note"><a href="'+go+'">이 가게 메뉴별 가격 차이 · 배달비 계산 · 주문앱 연결 →</a></p>'+
     (links.length?'<details><summary>앱에 따라 가격이 다른 메뉴 '+links.length+'개</summary><p>각 메뉴를 누르면 확인일과 가격을 비교할 수 있습니다. 배달비·옵션·할인은 별도입니다.</p>'+links.join('')+'</details>':'');
 }
@@ -68,7 +69,7 @@ export function orderGuide(data){
     '<p>'+description+'</p><p>공개 가게 '+data.stores.toLocaleString('ko-KR')+'곳 중 확인일이 있는 단일 가격을 앱 두 곳 이상에서 비교할 수 있는 메뉴는 '+data.comparable.toLocaleString('ko-KR')+'개입니다. 그중 '+data.different.toLocaleString('ko-KR')+'개는 확인한 메뉴값이 다릅니다.</p></section>';
   const examples=data.chosen.map((r,i)=>'<li><small>'+esc(r.district)+'</small> <b><a href="'+rows[i].url+'">'+esc(rows[i].name)+'</a></b> <strong>'+won(r.low)+'부터</strong>'+
     '<span>'+r.offers.map(o=>esc(o.app)+' '+won(o.price)+' ('+o.checked+' 확인)').join('<br>')+'</span>'+
-    '<p>기록된 메뉴값 차이 '+won(r.difference)+' · <a href="?store='+r.id+'&amp;menu='+r.anchor+'#estimate">이 메뉴로 계산</a></p></li>').join('');
+    '<p>기록된 메뉴값 차이 '+won(r.difference)+' · <a href="?store='+r.id+'&amp;menu='+menuParam(r.anchor)+'#estimate">이 메뉴로 계산</a></p></li>').join('');
   const body='<link rel="stylesheet" href="/menus/order-guide.css?v=1">'+heading+
     '<section id="estimate" data-catalog="'+data.hash+'" hidden><h2>배달비까지 합치면 얼마인가요?</h2>'+
     '<label>가게 찾기<input id="find-store" type="search" placeholder="동네 또는 가게 이름" maxlength="80"></label>'+

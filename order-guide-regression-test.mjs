@@ -43,6 +43,7 @@ const example=JSON.parse(files.get('0000000000000000/offers.json'));
 assert.equal(example.menus[0].difference,3000);
 assert.equal(example.menus[0].offers[0].checked,'2026-12-01');
 assert(storeGuide(example.id,example.menus).includes('3,000원 차이'));
+assert(storeGuide(example.id,example.menus).includes('menu=1234567_890abc1#estimate'));
 for(const preview of [true,false]){
   const pages=comparisons(catalog,preview,new Map(),[],[],guide);
   assert(pages.get('').includes('/compare/order/'));

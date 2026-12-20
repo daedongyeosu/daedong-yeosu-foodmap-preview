@@ -152,7 +152,7 @@ async function init(){
     if(id){
       if(!index.some(row=>row.id===id)){summary.textContent='현재 공개 목록에 없는 가게입니다.';return}
       store.value=id;
-      await choose(param.get('menu'));
+      await choose((param.get('menu')||'').replace(/^([a-f0-9]{7})_([a-f0-9]{7})$/,'$1$2'));
     }
     setInterval(()=>updateTime(),60000);
     document.addEventListener('visibilitychange',()=>updateTime());
