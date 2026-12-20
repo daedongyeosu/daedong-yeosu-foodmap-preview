@@ -6,6 +6,7 @@ import {fileURLToPath} from 'node:url';
 import assert from 'node:assert/strict';
 import {landingTag,landingScript} from './search-landing.mjs';
 import {area,structuredItem,comparisons,when,price} from './compare-search.mjs';
+import {priceBrief} from './price-brief.mjs';
 import {offerRef,publishOffers,storeGuide} from './order-guide.mjs';
 import {fingerprint} from './menu-revision.mjs';
 import {orderFacts,orderNotes} from './order-evidence.mjs';
@@ -170,7 +171,7 @@ export function saveStoreIndex(catalog,save){
   for(const [key,rows] of byArea)save('compare-area-'+key+'.json',JSON.stringify(rows));
   save('compare-stores.json',JSON.stringify(stores.sort((a,b)=>a[0].localeCompare(b[0],'ko'))));
 }
-export function build(folder){
+export function build(folder,history=[]){
   assert(!path.resolve(folder).startsWith(root+path.sep),'Keep input outside the web root');
   const input=f=>fs.readFileSync(path.join(folder,f),'utf8');
   const stores=JSON.parse(input('initial-stores.json'));
@@ -242,7 +243,10 @@ export function build(folder){
     fs.writeFileSync(full,content);
   };
   const keep=new Set(stores.map(x=>x.id));
-  const guide=publishOffers(catalog,date,save,{when,price,area});
+  const today=new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Seoul'}).format(new Date());
+  const brief=stats.prices>10000?priceBrief(today,history):null;
+  const guide=publishOffers(catalog,date,save,{when,price,area},brief);
+  if(brief)guide.brief=brief.finish(save);
   if(stats.prices>10000)assert(guide.chosen.length>=2&&guide.linked>0&&guide.comparable>0,'Missing verified examples');
   const comparison=comparisons(catalog,preview,related,dishIndex,localIndex,guide);
   for(const {store,items} of catalog){

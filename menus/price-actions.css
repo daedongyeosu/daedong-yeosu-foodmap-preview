@@ -1,0 +1,32 @@
+.pb {margin:18px 0 26px;scroll-margin-top:12px}
+.pb h2 {font-size:1.25rem;line-height:1.4;margin:18px 0 12px;color:#123f46}
+.pb small {display:inline-block;font-weight:500;font-size:.84rem;color:#526971;margin-left:6px}
+.pb-top,.pb-buttons,.pb-row,.pb-fav {display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+.pb-top a,.pb-buttons a,.pb-buttons button,.pb-fav button {
+  display:inline-flex;align-items:center;justify-content:center;color:#075c54;background:#fff;
+  border:1px solid #afcfca;min-height:42px;padding:8px 13px;border-radius:12px;text-decoration:none;
+  font:700 .94rem/1.35 "Apple SD Gothic Neo","Malgun Gothic",sans-serif;cursor:pointer;white-space:normal
+}
+.pb-buttons button:nth-child(2),.pb-buttons [aria-pressed=true] {color:white;background:#06675c;border-color:#06675c}
+.pb-buttons[hidden] {display:none}
+.pb-buttons:not([hidden]) {margin:10px 0 4px}
+.pb-buttons button:disabled {opacity:.65}
+.pb-buttons+.pb-buttons button:first-child {background:#ffe500;color:#322120;border-color:#f1d200}
+.pb-buttons a {border:0;background:transparent;text-decoration:underline;padding:7px 4px}
+.pb-status {font-size:14px;color:#22505c;line-height:1.6}
+.pb-status textarea {width:100%;height:9em}
+.pb-card {background:linear-gradient(150deg,#e1f6ef,#fff 65%);border:1px solid #bdded6;border-radius:20px;padding:clamp(14px,4vw,26px);margin-bottom:14px}
+.pb-kicker {color:#096858;font-weight:700}
+.pb-card h3 {font-size:1.42rem;line-height:1.38;margin:6px 0}
+.pb-gap {font-size:1.25rem;color:#a53d19;font-weight:800;margin-bottom:12px}
+.pb-row {justify-content:space-between;border-top:1px solid #d5e6e4;padding:8px 0;font-size:.95rem}
+.pb-row strong {color:#102f36;font-size:1.02rem}
+.pb p,.pb-fav div {font-size:.92rem;color:#405764;margin:10px 0;line-height:1.6}
+.pb details {background:white;border:1px solid #d4e5e5;border-radius:14px;padding:0 14px;margin:8px 0;scroll-margin-top:10px}
+.pb details details {padding:0;border:0;border-top:1px solid #d4e5e5;border-radius:0}
+.pb details summary {padding:14px 0}
+.pb-fav {justify-content:space-between;border-top:1px solid #dae9e7;padding:12px 0}
+.pb-fav a {flex:1}
+.pb-fav div {width:100%;white-space:pre-line}
+#favorites {margin-bottom:16px}
+[data-menu-price-comparison] .pb-sheet {grid-column:1/-1;width:100%;text-align:left}

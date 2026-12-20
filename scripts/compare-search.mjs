@@ -223,6 +223,7 @@ export function comparisons(catalog,preview,related=new Map(),directory=[],local
       '<title>'+esc(title)+' | 여수맛지도</title><meta name="description" content="'+esc(description)+'">'+
       '<meta name="robots" content="'+(preview?'noindex,follow':'index,follow,max-snippet:-1')+'">'+
       '<link rel="canonical" href="'+url+'"><link rel="stylesheet" href="/menus/menu.css?v=answers1">'+
+      (!slug&&guide?.brief?'<link rel="stylesheet" id="price-actions-style" href="/menus/price-actions.css?v=1">':'')+
       landingTag+
       (exact?'':'<meta property="og:title" content="'+esc(title)+' | 여수맛지도"><meta property="og:description" content="'+esc(description)+'">')+'</head><body>'+
       '<nav id="top"><a href="/">여수맛지도</a> / <a href="/menus/">가게 목록</a>'+(slug?' / <a href="/compare/">가격 비교</a>':'')+'</nav>'+
@@ -383,6 +384,6 @@ export function comparisons(catalog,preview,related=new Map(),directory=[],local
     tools='<p class="note"><a href="/compare/order/">여수맛지도 배달앱 가격 차이와 예상 결제금액 계산 →</a></p>';
     browse.push({name:page.title,url:'/compare/order/'});
   }
-  render('','여수 메뉴 가격 비교','가게별 주문앱 가격을 확인하거나 여러 가게의 같은 메뉴를 비교하세요.',tools+body,[...sections.flatMap(([k])=>links[k]),...browse]);
+  render('','여수 메뉴 가격 비교','가게별 주문앱 가격을 확인하거나 여러 가게의 같은 메뉴를 비교하세요.',tools+(guide?.brief||'')+body,[...sections.flatMap(([k])=>links[k]),...browse]);
   return pages;
 }
