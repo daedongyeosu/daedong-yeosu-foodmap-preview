@@ -1615,3 +1615,60 @@ body.store-menu-open {
 .mt-history > div {padding:12px;background:#f3f8fa;border-radius:12px}
 .mt-history strong {display:block;margin-top:10px;color:#18354a}
 .mt-history p {margin:3px 0}
+
+.mt-notice {
+  margin:6px 0 10px;
+  padding:9px 10px;
+  border-radius:10px;
+  background:#eff5fb;
+  color:#29425d;
+  font-size:14px;
+  line-height:1.5;
+  text-align:left;
+  word-break:keep-all;
+}
+.mt-notice span {display:block}
+.mt-card {border:1px solid #dce5ef;border-radius:12px;min-width:0}
+.mt-card:has(.menu-price-row-public) {border-color:#b7d9cd;background:#f2faf6}
+.mt-card .menu-price-row {border:none;padding-bottom:3px}
+.mt-action {display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:0 10px;gap:2px 6px}
+.mt-stamp {font-size:14px;color:#475e72;line-height:1.45;word-break:keep-all}
+.mt-action button,.mt-report button {
+  min-height:44px;
+  padding:0 4px;
+  background:none;
+  color:#215477;
+  border:0;
+  font-size:14px;
+  font-weight:700;
+  cursor:pointer;
+}
+.mt-action button {text-decoration:underline;text-underline-offset:3px}
+.mt-report {text-align:left;padding:12px;background:#f4f7fc;color:#142f4c;overflow-wrap:anywhere;border-radius:0 0 12px 12px;font-size:16px}
+.mt-report[hidden] {display:none}
+.mt-report strong {display:block;margin:0 0 10px;line-height:1.5}
+.mt-report fieldset {padding:0;margin:0 0 6px;min-width:0;border:none}
+.mt-report fieldset label {display:inline-flex;align-items:center;gap:5px;min-height:44px;margin-right:10px}
+.mt-report input[type=radio] {width:18px;height:18px;accent-color:#006352;margin:0}
+.mt-report input[type=text] {
+  display:block;
+  width:100%;
+  box-sizing:border-box;
+  min-height:44px;
+  padding:8px;
+  margin:6px 0 10px;
+  border:1px solid #94acc3;
+  border-radius:8px;
+  background:white;
+  color:#142f4c;
+  font-size:16px;
+}
+.mt-card [role=status] {font-size:14px;line-height:1.55;color:#12574e;margin:5px 0 9px}
+.mt-card [role=status]:empty {display:none}
+.mt-report > div {display:grid;grid-template-columns:1fr 2fr;gap:8px}
+.mt-report button {border-radius:10px;background:#e4ecf5;font-size:16px}
+.mt-report button[type=submit] {background:#006352;color:white}
+@media(max-width:340px) {
+  .mt-notice {padding:7px 8px}
+  .mt-action {padding:0 8px}
+}

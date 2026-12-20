@@ -25,7 +25,7 @@
   const menuPriceRequests = new Map();
   let activeMenuCardPrices = null;
   const MENU_ORDER_LINK_ROOT = 'data/menu-order-links/';
-  const MENU_ORDER_LINK_VERSION = 'menu-delta-20261216-add8a91ed4';
+  const MENU_ORDER_LINK_VERSION = 'menu-delta-20261221-26198';
   const MENU_ORDER_LINK_HOSTS = {
     baemin: ['www.baemin.com', 's.baemin.com'],
     coupang: ['web.coupangeats.com'],
@@ -979,16 +979,14 @@
   function foldMenuConditions(container) {
     const details = document.createElement('details');
     details.className = 'mt-terms';
-    details.innerHTML = '<summary>최소주문 · 영업시간 · 가격 확인일</summary>';
+    details.innerHTML = '<summary>최소주문 · 영업시간</summary>';
     for (const row of container.querySelectorAll('.menu-price-row')) {
-      const checked = row.querySelector('.mt-checked');
       const conditions = row.querySelector('.menu-price-row-conditions');
-      if (!checked && !conditions) continue;
+      if (!conditions) continue;
       const group = document.createElement('div');
       const name = document.createElement('b');
       name.textContent = row.querySelector('.menu-price-row-label b').textContent;
       group.append(name);
-      if (checked) group.append(checked);
       if (conditions) {
         const notes = conditions.parentElement;
         group.append(conditions);
@@ -998,6 +996,105 @@
     }
     if (details.childElementCount > 1) container.append(details);
   }
+
+  function costReport(store, item, app, row, issue, amount) {
+    const plain = value => String(value || '').replace(/\s+/g, ' ').trim().slice(0, 180);
+    const menu = plain(item.name);
+    const quantity = row.closest('.menu-price-rows')?.querySelector('.mt-count b')?.textContent || '1';
+    const shown = plain(row.querySelector('.menu-price-row-amount strong')?.textContent);
+    const breakdown = plain(row.querySelector('.mt-cost')?.textContent);
+    const checked = plain(row.querySelector('.mt-stamp')?.textContent);
+    const lines = [
+      '메뉴 · ' + menu,
+      '수량 ' + quantity + '개 · 표시 금액 ' + shown,
+      breakdown, checked, amount === '' ? '' : '고객이 확인한 금액 ' + menuPriceFormatter.format(Number(amount)) + '원',
+      '메뉴 ID ' + plain(item.id)
+    ];
+    return {
+      reportId: globalThis.crypto?.randomUUID?.() || 'cost-' + Date.now() + '-' + Math.random().toString(36).slice(2),
+      storeId:String(store.id), storeName:store.name, issueType:issue, app:MENU_PRICE_APP_LABELS[app],
+      details:lines.filter(Boolean).join('\n'), pageUrl:location.origin + location.pathname,
+      createdAt:new Date().toISOString()
+    };
+  }
+
+  function mountCostReports(container, store, item) {
+    if (!item?.id || !item.name) return;
+    const rows = [...container.querySelectorAll('.menu-price-row')];
+    for (const row of rows) {
+      const app = row.dataset.priceKey;
+      const label = MENU_PRICE_APP_LABELS[app];
+      if (!label || !row.querySelector('[data-app-cost]')) continue;
+      const card = document.createElement('div');
+      card.className = 'mt-card';
+      const action = document.createElement('div');
+      action.className = 'mt-action';
+      const stamp = document.createElement('span');
+      stamp.className = 'mt-stamp';
+      const date = row.dataset.checked;
+      stamp.textContent = date ? '가격 확인 ' + date.replace(/ 확인$/, '') : '가격 확인일 미상';
+      const toggle = document.createElement('button');
+      toggle.type = 'button';
+      toggle.textContent = '오류 신고';
+      toggle.setAttribute('aria-label', label + ' 가격·배달비 오류 신고');
+      toggle.setAttribute('aria-expanded', 'false');
+      action.append(stamp,toggle);
+      row.replaceWith(card);
+      card.append(row, action);
+      const form = document.createElement('form');
+      form.className = 'mt-report';
+      form.hidden = true;
+      form.innerHTML = `
+        <strong></strong>
+        <fieldset><legend>무엇이 다른가요?</legend>
+          <label><input type="radio" name="issue" value="메뉴 가격 오류" required>메뉴 가격</label>
+          <label><input type="radio" name="issue" value="배달비 오류">배달비</label>
+        </fieldset>
+        <label>앱에서 본 금액 (선택)
+          <input type="text" name="amount" inputmode="numeric" maxlength="10" placeholder="숫자만 입력 (원)">
+        </label>
+        <p role="status"></p>
+        <div><button type="button">닫기</button><button type="submit">신고 보내기</button></div>`;
+      form.querySelector('strong').textContent = [store.name,item.name,label].join(' · ');
+      const status = form.querySelector('[role="status"]');
+      const submit = form.querySelector('[type="submit"]');
+      const close = form.querySelector('button[type="button"]');
+      card.append(form);
+      function expand(open) {
+        form.hidden = !open;
+        toggle.setAttribute('aria-expanded', String(open));
+        if (open) form.scrollIntoView({block:'nearest'});
+      }
+      toggle.onclick = () => expand(form.hidden);
+      close.onclick = () => { expand(false); toggle.focus(); };
+      let last;
+      form.onsubmit = async event => {
+        event.preventDefault();
+        if (submit.disabled) return;
+        const amount = form.elements.amount.value.trim();
+        if (amount && !/^\d{1,8}$/.test(amount)) {
+          status.textContent = '금액은 숫자로만 입력해 주세요.';
+          return;
+        }
+        const report = costReport(store, item, app, card, form.elements.issue.value, amount);
+        if (last?.details === report.details && last.issueType === report.issueType) report.reportId = last.reportId;
+        last = report;
+        const fields = [...form.querySelectorAll('input, button'),toggle];
+        fields.forEach(el => { el.disabled = true; });
+        status.textContent = '보내는 중…';
+        try {
+          await deliverFeedbackReport(report);
+          status.textContent = '접수됐어요. 알려주셔서 감사합니다.';
+          action.replaceChildren(stamp,status);
+          form.remove();
+        } catch {
+          fields.forEach(el => { el.disabled = false; });
+          status.textContent = '접수되지 않았어요. 다시 시도해 주세요.';
+        }
+      };
+    }
+  }
+
 
   function mountMenuTotals(container, offers, storeId, menu) {
     if (!offers.some(o => o.unit)) return;
@@ -1140,18 +1237,21 @@
       const benefitText = benefitVisible ? `<small>${escapeMenuHtml(benefit.label)}</small>` : '';
       const notes = conditions || benefitText
         ? `<span class="menu-price-row-notes">${conditions}${benefitText}</span>` : '';
+      const reportable = Boolean(offers && item?.id && (amount || reference));
+      const verifiedDate = checked || (reference && !amount ? '2026. 12. 14. 확인' : '');
+      const meta = `data-price-key="${key}" data-checked="${escapeMenuHtml(verifiedDate)}"`;
       const content = `
         ${appIcon ? `<span class="menu-price-row-icon">${appIcon}</span>` : ''}
         <span class="menu-price-row-label"><b>${label}</b></span>
-        <span class="menu-price-row-amount"><strong>${price}</strong>${checked ? `<small class="mt-checked">${checked}</small>` : reference && !amount ? '<small class="mt-checked">2026. 12. 14. 확인</small>' : ''}</span>
+        <span class="menu-price-row-amount"><strong>${price}</strong>${!reportable && verifiedDate ? `<small class="mt-checked">${verifiedDate}</small>` : ''}</span>
         <span class="mt-sub">
           ${offers && item && (amount || reference) ? `<span class="mt-cost" data-app-cost="${key}" aria-live="polite"></span>` : ''}
           <small class="mt-target">${target}</small>
         </span>
         ${notes}`;
-      if (!href) return `<div class="${className}">${content}</div>`;
+      if (!href) return `<div class="${className}" ${meta}>${content}</div>`;
       const orderAttribute = publicApp ? 'data-menu-order' : 'data-menu-external-key';
-      return `<a class="${className}" data-menu-price-app="${key}" ${orderAttribute}="${key}" href="${escapeMenuHtml(href)}" target="_blank" rel="noopener">${content}</a>`;
+      return `<a class="${className}" ${meta} data-menu-price-app="${key}" ${orderAttribute}="${key}" href="${escapeMenuHtml(href)}" target="_blank" rel="noopener">${content}</a>`;
     }).join('');
   }
 
@@ -1772,7 +1872,8 @@
               <p>주문앱을 선택하면 메뉴 상세 또는 가게 화면이 열립니다.</p>
             </div>
             ${SHOW_MENU_PRICE_COMPARISON ? `<div class="menu-price-comparison">
-              <div class="menu-price-heading"><h3>주문앱별 메뉴 가격</h3><p>${escapeMenuHtml(store.name || "가게")} · 가격·배달 조건 업데이트 중</p></div>
+              <div class="menu-price-heading"><h3>주문앱별 메뉴 가격</h3><p>${escapeMenuHtml(store.name || "가게")}</p></div>
+              <div class="mt-notice" title="가격·배달 조건 업데이트 중"><span>표시된 금액은 예상 금액입니다.</span><span>실제 결제금액은 주문앱에서 확인해 주세요.</span></div>
               <div class="menu-price-rows" data-menu-price-comparison></div>
             </div>` : ''}
             <div class="menu-order-grid" data-menu-primary-orders>${primaryOrderMarkup(store)}</div>
@@ -2045,6 +2146,7 @@
         comparison.innerHTML = menuPriceComparisonMarkup(store, {...links, ...knownLinks}, prices, false,
           {...knownLinks, ...priceLinks}, comparisonItem, offers);
         mountMenuTotals(comparison, offers, store.id, comparisonItem?.name);
+        mountCostReports(comparison, store, comparisonItem);
         if (comparisonItem?.id && offers.some(o => o.unit && !o.reference)) {
           const slot = document.createElement('div');
           slot.className = 'pb-sheet';
