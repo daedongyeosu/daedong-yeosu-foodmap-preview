@@ -1,4 +1,5 @@
 import {identity} from './menu-identity.mjs';
+import {orderGuide} from './order-guide.mjs';
 import {budgetAnswer,mealLabel} from './order-evidence.mjs';
 import {localFoods,eligibleLocal,isFoodFamily} from './local-food.mjs';
 import assert from 'node:assert/strict';
@@ -138,7 +139,7 @@ function answers(type,title,kind,sorted,count){
 }
 
 
-export function comparisons(catalog,preview,related=new Map(),directory=[],localIndex=[]){
+export function comparisons(catalog,preview,related=new Map(),directory=[],localIndex=[],guide){
   // Exact menu names can be useful even when they aren't the cheapest dish in a shop.
   const sameName=new Map(),nearby=new Map(),city=new Map();
   const pages=new Map(),regions=new Map(),topics=new Map(),budget=[],mid=[],upper=[];
@@ -356,6 +357,13 @@ export function comparisons(catalog,preview,related=new Map(),directory=[],local
     '<div class="chips"><a href="#catalog">가나다순 전체 목록</a>'+sections.filter(([k])=>links[k].length).map(([k,label])=>'<a href="#'+k+'">'+label+'</a>').join('')+'</div>'+
     sections.filter(([k])=>links[k].length).map(([k,label])=>'<h2 id="'+k+'">'+label+'</h2>'+list(links[k])).join('')+
     '<h2 id="catalog">가나다순 전체 목록</h2>'+list(browse);
-  render('','여수 메뉴 가격 비교','가게별 주문앱 가격을 확인하거나 여러 가게의 같은 메뉴를 비교하세요.',body,[...sections.flatMap(([k])=>links[k]),...browse]);
+  let tools='';
+  if(guide?.chosen.length>=2){
+    const page=orderGuide(guide);
+    render('order',page.title,page.description,page.body,page.rows);
+    tools='<p class="note"><a href="/compare/order/">여수맛지도 배달앱 가격 차이와 예상 결제금액 계산 →</a></p>';
+    browse.push({name:page.title,url:'/compare/order/'});
+  }
+  render('','여수 메뉴 가격 비교','가게별 주문앱 가격을 확인하거나 여러 가게의 같은 메뉴를 비교하세요.',tools+body,[...sections.flatMap(([k])=>links[k]),...browse]);
   return pages;
 }
