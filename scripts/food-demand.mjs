@@ -14,7 +14,8 @@ export function demandIndex(records=snapshot,now=Date.now()){
       if(!food&&!place&&!['apps','delivery'].includes(intent))continue;
       const id=JSON.stringify(tuple);
       // Reciprocal ranks avoid adding impressions to search volume.
-      weights.set(id,(weights.get(id)||0)+1/(Number.isInteger(r.ranks?.[i])&&r.ranks[i]>0?r.ranks[i]:i+1));
+      const rank=Number.isInteger(r.ranks?.[i])&&r.ranks[i]>0?r.ranks[i]:i+1;
+      weights.set(id,(weights.get(id)||0)+(r.basis==='page'?0.15:1)/rank);
     }
   }
   const weight=(place,food,key)=>weights.get(JSON.stringify([place,food,key]))||0;

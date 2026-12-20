@@ -17,6 +17,21 @@
   {
     "source": "naver",
     "metric": "volume",
+    "date": "2026-12-15",
+    "top": [
+      [
+        "",
+        "갓김치",
+        "food"
+      ]
+    ],
+    "ranks": [
+      2
+    ]
+  },
+  {
+    "source": "naver",
+    "metric": "volume",
     "date": "2026-10-25",
     "top": [
       [
@@ -26,7 +41,7 @@
       ]
     ],
     "ranks": [
-      2
+      3
     ]
   },
   {
@@ -41,7 +56,7 @@
       ]
     ],
     "ranks": [
-      3
+      4
     ]
   },
   {
@@ -70,6 +85,19 @@
         "",
         "",
         "delivery"
+      ]
+    ]
+  },
+  {
+    "source": "daum",
+    "metric": "exposure",
+    "basis": "page",
+    "date": "2026-12-19",
+    "top": [
+      [
+        "",
+        "돈까스",
+        "food"
       ]
     ]
   }
