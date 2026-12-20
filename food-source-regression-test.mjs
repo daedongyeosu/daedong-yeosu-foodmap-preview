@@ -35,4 +35,11 @@ assert(!renderMenu({...store,orderFacts:{}},items,'2026-12-04').includes('id="de
 const home=fs.readFileSync(new URL('index.html',import.meta.url),'utf8');
 for(const slug of ['local','crab','group','gift','snack','solo','stay'])
   assert(home.includes('href="/compare/travel-'+slug+'/"'));
+const branch={id:'ba3197310ce45892',name:'여수명동게장',district:'봉산동',category:'카페/디저트/베이커리/아이스크림/빙수'};
+const label=(s,legacy=false)=>renderMenu(s,[dish],'2026-12-04',false,legacy).split('<header><p>')[1].split('</p>')[0];
+assert.equal(label(branch),'여수시 · 봉산동 · 한식');
+assert(label(branch,true).includes('카페'));
+assert(label({...branch,name:'새 가게'}).includes('카페'));
+const many=Array.from({length:7},(_,i)=>({store:{...store,id:String(i).padStart(16,'0')},items:[dish]}));
+assert.equal(ld(comparisons(many,false).get('travel-crab')).numberOfItems,7);
 console.log('PASS publisher, dated minimum, trip links and shop menu anchors');

@@ -76,7 +76,7 @@ export function travelFood({esc,key,when,render,regions,travelLinks=new Map()}){
       const slug='travel-'+id,url='/compare/'+slug+'/',rows=[],nav=[];
       links.push({name:title,url});
       const body=groupsByArea.map(([district,values])=>{
-        const selected=examples(values,5),tag='place-'+key(district);
+        const selected=examples(values,id==='crab'?Infinity:5),tag='place-'+key(district);
         nav.push({name:district,url:'#'+tag});
         add(topics,district,{name:title,url:url+'#'+tag,example:selected[0]});
         for(const r of selected){
@@ -96,7 +96,7 @@ export function travelFood({esc,key,when,render,regions,travelLinks=new Map()}){
         lead.menu+' '+money(lead.p.price)+' ('+lead.date+' 가격 확인).';
       const other=themes.filter(([k])=>k!==id&&groups.get(k).size).map(([k,name])=>({name,url:'/compare/travel-'+k+'/'}));
       render(slug,title,'여수맛지도 · '+answer+' '+intro,back+'<section class="price-qa"><h2>주문앱에서 확인한 가격 예시</h2><p><a href="'+lead.url+'">'+esc(answer)+'</a></p><p>'+intro+'</p></section>'+
-        '<h2>동네별 메뉴 예시</h2><p>'+note+' 동네별 최대 다섯 가게를 보여드립니다.</p>'+chips(nav)+body+(other.length?'<h2>다른 여행 질문</h2>'+chips(other):'')+back,rows);
+        '<h2>동네별 메뉴 예시</h2><p>'+note+(id==='crab'?' 조건에 맞는 가게마다 한 가지씩 보여드립니다.':' 동네별 최대 다섯 가게를 보여드립니다.')+'</p>'+chips(nav)+body+(other.length?'<h2>다른 여행 질문</h2>'+chips(other):'')+back,rows);
     }
     const neighborhoods=[...new Set([...regions.keys(),...areas.keys(),...topics.keys(),...ranges.keys()])].sort((a,b)=>a.localeCompare(b,'ko'));
     for(const district of neighborhoods){
