@@ -25,7 +25,7 @@
   const menuPriceRequests = new Map();
   let activeMenuCardPrices = null;
   const MENU_ORDER_LINK_ROOT = 'data/menu-order-links/';
-  const MENU_ORDER_LINK_VERSION = 'menu-delta-20261221-26198';
+  const MENU_ORDER_LINK_VERSION = 'menu-delta-20261221-26198-catalog11';
   const MENU_ORDER_LINK_HOSTS = {
     baemin: ['www.baemin.com', 's.baemin.com'],
     coupang: ['web.coupangeats.com'],
@@ -257,6 +257,7 @@
   }
 
   function menuDisplayPriority(item) {
+    if (item?.__reviewedAddition) return 50;
     if (item?.__kind === 'alcohol') return 40;
     if (item?.__kind === 'drink') return 30;
     if (item?.__kind === 'option') return 20;
@@ -319,6 +320,13 @@
     return menuPriceRequests.get(storeId);
   }
 
+  async function loadReviewedMenuPrices(storeId) {
+    if (!SHOW_MENU_PRICE_COMPARISON) return null;
+    const index = await loadMenuOrderLinkIndex();
+    const ids = index?.storesWithReviewedMenus;
+    return Array.isArray(ids) && ids.includes(String(storeId)) ? loadMenuPriceComparison(storeId) : null;
+  }
+
   async function loadCoupangMenuAdditions(storeId) {
     if (!/Android/i.test(window.navigator?.userAgent || '')) return null;
     const index = await loadMenuOrderLinkIndex();
@@ -351,6 +359,50 @@
     }
     if (!additions.length) return menu;
     return {...menu, items: [...items, ...additions], categories: [...new Set([...(menu.categories || []), category])]};
+  }
+
+  function appendReviewedMenuAdditions(menu, store, prices, includeStarting = true) {
+    if (!menu || prices?.storeId !== String(store?.id) || !Array.isArray(prices?.verifiedMenuAdditions)) return menu;
+    const channels = menuPriceChannels(store);
+    const categories = {mukkebi: '먹깨비 메뉴', ddangyo: '땡겨요 메뉴', yogiyo: '요기요 메뉴'};
+    const items = Array.isArray(menu.items) ? menu.items : [];
+    const existing = items.flatMap(item => [item, ...(item.__variants || [])]);
+    const ids = new Set(existing.flatMap(item => [item.id, ...(item.__sourceIds || [])]));
+    const distinct = name => String(name || '').normalize('NFC').toLowerCase().replace(/\s+/gu, '');
+    // A family heading can hide different sizes. Only compare orderable items.
+    const names = new Set(items.flatMap(item => item.__variants?.length ? item.__variants : [item])
+      .filter(item => !String(item.id).startsWith('coupang-verified-')).map(item => distinct(item.name)));
+    const extras = items.filter(item => String(item.id).startsWith('coupang-verified-'));
+    const combined = new Map();
+    const additions = [];
+    for (const pair of prices.verifiedMenuAdditions) {
+      if (!Array.isArray(pair)) continue;
+      const [key, id] = pair;
+      const match = /^pc-(mukkebi|ddangyo|yogiyo)-\d{1,18}-\d{1,18}$/u.exec(id);
+      if (!match || key !== match[1] || ids.has(id) || ids.has(id.slice(3))) continue;
+      const url = channelUrl(channels[key]);
+      const sources = key === 'yogiyo' ? [prices.listingStart] : [prices.catalogPrices];
+      const source = sources.map(group => group?.[key]).find(data => url && data?.storeUrl === url && data.items?.[id]);
+      const name = source?.items[id].name;
+      if (typeof name !== 'string' || !distinct(name) || name.length > 95 || names.has(distinct(name)) ||
+          /[\u0000-\u001f<>]|https?:\/\/|회원전용|주류|미성년/iu.test(name)) continue;
+      const item = {id, name, category: categories[key], description: '', image: '', __sourceIds: [id], __reviewedAddition: true};
+      const offer = menuAppPrice(prices, key, '', item, channels[key], includeStarting);
+      if (!offer.amount || !offer.checked) continue;
+      ids.add(id);
+      names.add(distinct(name));
+      // Android includes additional Coupang dishes. Keep the verified link on its original card.
+      const same = extras.filter(extra => extra.name === name);
+      if (same.length === 1 && key !== 'yogiyo') {
+        const extra = same[0];
+        combined.set(extra, {...extra, __sourceIds: [...(extra.__sourceIds || [extra.id]), id]});
+      } else {
+        additions.push(item);
+      }
+    }
+    if (!additions.length && !combined.size) return menu;
+    return {...menu, items: [...items.map(item => combined.get(item) || item), ...additions],
+      categories: [...new Set([...(menu.categories || []), ...additions.map(item => item.category)])]};
   }
 
   function menuOrderLinkName(name) {
@@ -1502,8 +1554,8 @@
     </dl>`;
   }
 
-  function loadMenuCardPrices(preview, store, menu) {
-    void Promise.all([loadMenuOrderLinks(store.id), loadMenuPriceComparison(store.id)]).then(([links, prices]) => {
+  function loadMenuCardPrices(preview, store, menu, reviewed = null) {
+    void Promise.all([loadMenuOrderLinks(store.id), reviewed || loadMenuPriceComparison(store.id)]).then(([links, prices]) => {
       if (!preview.isConnected || preview.closest('[hidden]') || activeMenu !== menu) return;
       const items = new Map();
       const channels = menuPriceChannels(store);
@@ -2151,8 +2203,11 @@
       }
       const menuPromise = loadMenu(storeId);
       const additionsPromise = loadCoupangMenuAdditions(storeId);
+      const reviewedPromise = loadReviewedMenuPrices(storeId);
       const [, originalMenu] = await Promise.all([detailPromise, menuPromise]);
-      const menu = appendCoupangMenuAdditions(originalMenu, store, await additionsPromise);
+      const originalWithExtras = appendCoupangMenuAdditions(originalMenu, store, await additionsPromise);
+      const reviewed = await reviewedPromise;
+      const menu = appendReviewedMenuAdditions(originalWithExtras, store, reviewed);
       activeStore = store;
       activeMenu = orderedMenu(menu);
       activeMenuCardPrices = null;
@@ -2161,7 +2216,7 @@
       )));
       overlay.innerHTML = previewMarkup(activeMenu, store);
       const preview = overlay.querySelector('.store-menu-preview');
-      if (SHOW_MENU_PRICE_COMPARISON) loadMenuCardPrices(preview, store, activeMenu);
+      if (SHOW_MENU_PRICE_COMPARISON) loadMenuCardPrices(preview, store, activeMenu, reviewed);
       const scrollRoot = overlay.querySelector('.store-menu-scroll');
       observeMenuImages(preview, {reset: true});
       scheduleProgressiveMenuCards(preview, initialMenuItems(activeMenu));
