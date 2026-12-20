@@ -35,10 +35,19 @@ function examples(rows,limit){
 }
 
 export function travelFood({esc,key,when,render,regions}){
-  const areas=new Map(),groups=new Map(themes.map(([id])=>[id,new Map()]));
+  const ranges=new Map(),areas=new Map(),groups=new Map(themes.map(([id])=>[id,new Map()]));
   function add(map,label,value){
     if(!map.has(label))map.set(label,[]);
     map.get(label).push(value);
+  }
+  // A district with only size-dependent prices can still be browsed.
+  // Never use the low end of a range for a budget, minimum or theme.
+  function visitRange({store,item,district,prices,variant}){
+    if(!district||/추가|토핑|소스|옵션|사리|배달비|주류|쿠폰/.test(item.name))return;
+    const p=prices.find(o=>o.minPrice&&o.maxPrice&&when(o.checked));
+    if(!p)return;
+    add(ranges,district,{store,p,date:when(p.checked),name:store.name+' · '+mealLabel({item,variant}),
+      url:'/menus/'+store.id+'/#m-'+item.anchor});
   }
   function visit(row){
     const {store,item,prices,district}=row;
@@ -57,7 +66,7 @@ export function travelFood({esc,key,when,render,regions}){
   function finish(){
     const sections=new Map(),links=[],topics=new Map(),places=[],answers=[];
     const chips=rows=>'<div class="chips">'+rows.map(r=>'<a href="'+r.url+'">'+esc(r.name)+'</a>').join('')+'</div>';
-    const quote=(r,stay=false)=>'<p class="quote"><a href="'+r.url+'">'+esc(r.name)+'</a><span>'+esc(r.p.label)+' · <strong>'+money(r.p.price)+'</strong> <small>('+r.date+' 확인)</small></span>'+
+    const quote=(r,stay=false)=>'<p class="quote"><a href="'+r.url+'">'+esc(r.name)+'</a><span>'+esc(r.p.label)+' · <strong>'+(r.p.price?money(r.p.price):esc(r.p.amount)+' (범위)')+'</strong> <small>('+r.date+' 확인)</small></span>'+
       (stay?'<small>배달 최소주문금액 '+money(r.f.minimum)+' ('+esc(r.f.checked)+' 확인)</small>':'')+'</p>';
     const back='<p class="note"><a href="'+hub+'">← 여수 여행 질문 전체 보기</a></p>';
     const note='가게 소재지 기준이며 거리순이 아닙니다. 주문앱 표시 가격은 매장 가격과 다를 수 있어요.';
@@ -80,10 +89,11 @@ export function travelFood({esc,key,when,render,regions}){
       render(slug,title,answer+' '+intro,back+'<section class="price-qa"><h2>가격은 어느 정도인가요?</h2><p>'+esc(answer)+' <small>'+lead.date+' 가격 확인</small></p><p>'+intro+'</p></section>'+
         '<h2>동네별 메뉴 예시</h2><p>'+note+' 동네별 최대 다섯 가게를 보여드립니다.</p>'+chips(nav)+body+back,rows);
     }
-    const neighborhoods=[...new Set([...regions.keys(),...areas.keys(),...topics.keys()])].sort((a,b)=>a.localeCompare(b,'ko'));
+    const neighborhoods=[...new Set([...regions.keys(),...areas.keys(),...topics.keys(),...ranges.keys()])].sort((a,b)=>a.localeCompare(b,'ko'));
     for(const district of neighborhoods){
       const entries=topics.get(district)||[],local=areas.get(district)||[];
       const picks=[...new Map([...entries.map(x=>x.example),...examples(local,3)].map(r=>[r.url,r])).values()].slice(0,3);
+      if(!picks.length)picks.push(...(ranges.get(district)||[]).slice(0,3));
       const tag='place-'+key(district);
       const question=landmarks.has(district)?landmarks.get(district)+' 여행 중 '+district+'에서 뭘 먹을까요?':district+' 여행 중 뭘 먹을까요?';
       const block='<section class="price-qa" id="'+(regions.has(district)?'travel':tag)+'"><h2>'+esc(question)+'</h2>'+
@@ -103,5 +113,5 @@ export function travelFood({esc,key,when,render,regions}){
       landmarksNav+'<h2 id="places">여수 동네별로 찾기</h2><p>'+note+'</p>'+chips(places)+answers.join(''),[...links,...places.filter(r=>r.url.startsWith('/'))]);
     return {sections,link:{name:title,url:hub},cta:chips([{name:'여수 여행, 뭐 먹지? 동네별로 찾기 →',url:hub}])};
   }
-  return {visit,finish};
+  return {visit,visitRange,finish};
 }

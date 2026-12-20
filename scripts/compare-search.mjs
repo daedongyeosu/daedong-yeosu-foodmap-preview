@@ -173,7 +173,10 @@ export function comparisons(catalog,preview,related=new Map(),directory=[],local
       const prices=item.offers.map(o=>({...o,...price(o.amount)}));
       const low=Math.min(...prices.filter(p=>p.price).map(p=>p.price));
       // Compare a single, unambiguous amount only. Retain all ranges on the original menu.
-      if(!Number.isFinite(low))continue;
+      if(!Number.isFinite(low)){
+        trip.visitRange({store,item,district,prices,variant});
+        continue;
+      }
       const row={store,item,district,dish,low,prices,variant};
       trip.visit(row);
       add(sameName,variant.match,row);

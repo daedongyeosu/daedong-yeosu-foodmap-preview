@@ -36,3 +36,8 @@ assert(!changed.get('travel-stay').includes('간장게장'));
 assert(changed.get('travel').includes('index,follow,max-snippet'));
 assert(!comparisons([],false).has('travel'));
 console.log('PASS travel menu evidence, serving sizes, districts, channel minimums and refresh');
+
+const island=comparisons([shop(4,'화정면',item('활어 모듬회',12,offer('60,000~100,000원')))],true);
+assert(island.get('travel').includes('화정면 여행 중'));
+assert(island.get('travel').includes('60,000~100,000원 (범위)'));
+assert(!island.has('travel-stay'));
