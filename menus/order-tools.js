@@ -1,4 +1,4 @@
-import {mountActions} from './price-actions.js?v=1';
+import {mountActions} from './price-actions.js?v=2';
 import {estimate,scheduled,providers,menuRoute} from './order-logic.js?v=1';
 
 const el=id=>document.getElementById(id);

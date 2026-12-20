@@ -81,7 +81,7 @@ export function orderGuide(data){
     '<label>수량<input id="quantity" type="number" inputmode="numeric" min="1" max="99" value="1"></label>'+
     '<p id="summary" role="status"></p><div id="price-actions"></div><div id="costs"></div><p id="total" aria-live="polite"></p><p id="jump"></p></section>'+
     '<noscript>아래 사례와 메뉴판은 바로 볼 수 있습니다. 계산기를 쓰려면 자바스크립트를 켜 주세요.</noscript>'+
-    '<script type="module" src="/menus/order-tools.js?v=3"></script>'+
+    '<script type="module" src="/menus/order-tools.js?v=4"></script>'+
     '<h2>앱마다 메뉴값이 다른 실제 사례</h2><p>표시 가격은 확인일 기준입니다. 규격과 필수 옵션을 주문앱에서 대조하세요. 날짜가 다를 수 있으며 차액이 실제 절약액을 보장하지 않습니다.</p><ul>'+examples+'</ul>'+
     '<h2>여수맛지도는 어떻게 비교하나요?</h2><p>지점별 같은 메뉴에 연결된 공개 가격을 사용합니다. 확인일이 없거나 가격이 범위인 항목은 차액 계산에서 뺍니다. 메뉴값 차이는 최고가에서 최저가를 뺀 값입니다. 배달비와 혜택은 고객이 입력한 경우에만 계산하며 입력값을 서버에 저장하지 않습니다.</p>'+
     '<p>정규 시간표는 한국시간 기준입니다. 임시 휴무와 주문 마감, 배달 가능 구역은 주문앱에서 확인해 주세요. 여수맛지도는 주문 경로를 안내하며 최종 주문과 결제는 해당 서비스에서 진행합니다.</p>'+

@@ -2151,7 +2151,7 @@
           const slot = document.createElement('div');
           slot.className = 'pb-sheet';
           comparison.append(slot);
-          void import('/menus/price-actions.js?v=1').then(({mountSheet}) => {
+          void import('/menus/price-actions.js?v=2').then(({mountSheet}) => {
             if (selection === menuOrderSelection && !sheet.hidden && slot.isConnected) {
               return mountSheet(slot, store.id, comparisonItem, offers);
             }
