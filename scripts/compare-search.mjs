@@ -1,3 +1,4 @@
+import {foodPage} from './food-source.mjs';
 import {travelFood} from './travel-food.mjs';
 import {demandIndex} from './food-demand.mjs';
 import {identity} from './menu-identity.mjs';
@@ -149,7 +150,7 @@ function answers(type,title,kind,sorted,count,demand){
 }
 
 
-export function comparisons(catalog,preview,related=new Map(),directory=[],localIndex=[],guide,demand=demandIndex()){
+export function comparisons(catalog,preview,related=new Map(),directory=[],localIndex=[],guide,demand=demandIndex(),travelLinks=new Map()){
   function shortcuts(place,entries){
     const picks=demand.picks(place,entries);
     if(!picks.length)return '';
@@ -160,7 +161,7 @@ export function comparisons(catalog,preview,related=new Map(),directory=[],local
   const sameName=new Map(),nearby=new Map(),city=new Map();
   const pages=new Map(),regions=new Map(),topics=new Map(),budget=[],mid=[],upper=[];
   const areaMeals=new Map();
-  const trip=travelFood({esc,key,when,render,regions});
+  const trip=travelFood({esc,key,when,render,regions,travelLinks});
   const add=(map,k,row)=>{if(!map.has(k))map.set(k,[]);map.get(k).push(row)};
   const order=(a,b)=>a.low-b.low||a.store.name.localeCompare(b.store.name,'ko')||a.item.anchor.localeCompare(b.item.anchor);
   for(const {store,items} of catalog){
@@ -225,6 +226,11 @@ export function comparisons(catalog,preview,related=new Map(),directory=[],local
     const url=origin+href(slug),exact=slug.startsWith('dish-');
     const list={'@context':'https://schema.org','@type':'ItemList',name:title,url,numberOfItems:rows.length,
       itemListElement:rows.map((r,i)=>({'@type':'ListItem',position:i+1,name:exact?undefined:r.name,url:origin+r.url,item:r.item}))};
+    if(!slug||slug.startsWith('travel')){
+      const trail=slug?[['가격 비교','/compare/']]:[];
+      if(slug.startsWith('travel-'))trail.push(['여수 여행 음식','/compare/travel/']);
+      list.mainEntityOfPage=foodPage(url,title,description,trail);
+    }
     const html='<!doctype html>\n<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'+
       '<title>'+esc(title)+' | 여수맛지도</title><meta name="description" content="'+esc(description)+'">'+
       '<meta name="robots" content="'+(preview?'noindex,follow':'index,follow,max-snippet:-1')+'">'+
