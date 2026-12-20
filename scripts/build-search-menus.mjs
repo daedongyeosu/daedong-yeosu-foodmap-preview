@@ -67,7 +67,8 @@ function client(){
 function project(ctx,store,items,links,prices,extras){
   ctx.store=store;
   const menu=ctx.menuWithoutQuarantinedImages({storeId:store.id,storeName:store.name,items});
-  const ordered=ctx.orderedMenu(extras?ctx.appendCoupangMenuAdditions(menu,store,links):menu);
+  const existing=extras?ctx.appendCoupangMenuAdditions(menu,store,links):menu;
+  const ordered=ctx.orderedMenu(ctx.appendReviewedMenuAdditions(existing,store,prices,false));
   const channels=ctx.menuPriceChannels(store);
   return ordered.items.flatMap(card=>card.__variants?.length?card.__variants:[card]).map(item=>{
     const routes={...ctx.knownProductionMenuLinks(store,item),...(links?ctx.menuLinksForStore(store,item,links,true):{})};
