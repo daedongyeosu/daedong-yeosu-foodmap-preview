@@ -12,7 +12,7 @@ const ctx = vm.createContext({
 vm.runInContext(slice('appendReviewedMenuAdditions', 'menuOrderLinkName') + slice('formattedMenuAppPrice', 'knownProductionMenuLinks'), ctx);
 const index = JSON.parse(read('data/menu-order-links/index.json'));
 assert.ok(index.storesWithReviewedMenus.length);
-let count = 0;
+let count = 0, crossAppOffers = 0;
 for (const id of index.storesWithReviewedMenus) {
   assert.ok(index.storesWithPrices.includes(id));
   const prices = JSON.parse(read('data/menu-order-prices/' + id + '.json'));
@@ -25,6 +25,9 @@ for (const id of index.storesWithReviewedMenus) {
     assert.ok(source?.storeUrl);
     channels[app] = {url: source.storeUrl};
     entries.set(key, app);
+  }
+  for (const [app, group] of Object.entries(prices.catalogPrices ?? {})) {
+    channels[app] = {url: group.storeUrl};
   }
   const store = {id, channels}, original = {items: []};
   const append = ctx.appendReviewedMenuAdditions;
@@ -53,7 +56,17 @@ for (const id of index.storesWithReviewedMenus) {
       const separate = append({items: [family]}, store, prices);
       assert.ok(separate.items.some(row => row.id === item.id));
     }
+    // A newly discovered dish may carry independently verified prices from other apps.
+    for (const [other, data] of Object.entries(prices.catalogPrices ?? {})) {
+      if (app === other || !data.items[item.id]) continue;
+      const offer = ctx.menuAppPrice(prices, other, '', item, channels[other], true);
+      assert.ok(offer.checked);
+      assert.equal(offer.amount, ctx.formatMenuAppAmount(data.items[item.id].amount));
+      assert.equal(ctx.menuAppPrice(prices, other, '', item, channels[app], true).amount, undefined);
+      crossAppOffers++;
+    }
     count++;
   }
 }
-console.log('Verified menu additions', count);
+assert.ok(crossAppOffers > 0);
+console.log('Verified menu additions', count, 'secondary offers', crossAppOffers);
