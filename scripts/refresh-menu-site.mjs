@@ -69,7 +69,13 @@ fs.unlinkSync(archive);
 // Every input and test report stays outside the published tree.
 const initial=prior||summarize(site,null,today,commit,mode==='preview');
 const {build}=await import(pathToFileURL(path.join(site,'scripts/build-search-menus.mjs')));
-const generated=build(raw);
+// Prior aggregates only. No private or customer data enters the daily feed.
+let days=[];
+try{
+  const response=await fresh('menus/price-days.json');
+  if(response.ok)days=await response.json();
+}catch{console.warn('Previous district averages unavailable')}
+const generated=build(raw,days);
 const next=summarize(site,initial,today,commit,mode==='preview',generated);
 const {ids,changed,removed}=verifyMenuBatch(mode,initial,next);
 execFileSync(process.execPath,['search-menus-regression-test.mjs'],{cwd:site,stdio:'inherit'});

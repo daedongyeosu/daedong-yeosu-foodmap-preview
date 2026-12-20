@@ -2005,6 +2005,16 @@
         comparison.innerHTML = menuPriceComparisonMarkup(store, {...links, ...knownLinks}, prices, false,
           {...knownLinks, ...priceLinks}, comparisonItem, offers);
         mountMenuTotals(comparison, offers, store.id, comparisonItem?.name);
+        if (comparisonItem?.id && offers.some(o => o.unit && !o.reference)) {
+          const slot = document.createElement('div');
+          slot.className = 'pb-sheet';
+          comparison.append(slot);
+          void import('/menus/price-actions.js?v=1').then(({mountSheet}) => {
+            if (selection === menuOrderSelection && !sheet.hidden && slot.isConnected) {
+              return mountSheet(slot, store.id, comparisonItem, offers);
+            }
+          }).catch(() => {});
+        }
         mountFeeHistory(comparison, store);
       });
     } else {

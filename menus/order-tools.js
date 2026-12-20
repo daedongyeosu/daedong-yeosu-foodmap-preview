@@ -1,3 +1,4 @@
+import {mountActions} from './price-actions.js?v=1';
 import {estimate,scheduled,providers,menuRoute} from './order-logic.js?v=1';
 
 const el=id=>document.getElementById(id);
@@ -26,6 +27,7 @@ function options(list,hint){
   store.replaceChildren(new Option(hint,''),...entries);
 }
 function clear(){
+  el('price-actions')?.replaceChildren();
   current=null;version++;updateTime=()=>{};
   quantity.oninput=cards.oninput=null;
   menu.replaceChildren(new Option('가게를 먼저 선택하세요',''));
@@ -90,6 +92,7 @@ function field(parent,label,initial){
   input.value=initial;input.placeholder='미입력';wrap.append(input);parent.append(wrap);return input;
 }
 function show(){
+  el('price-actions')?.replaceChildren();
   const v=++version;updateTime=()=>{};
   quantity.oninput=cards.oninput=null;
   for(const n of [summary,cards,total,jump])n.replaceChildren();
@@ -98,6 +101,7 @@ function show(){
   jump.append(link('가게에서 주문 방법 보기',home),' · ',link('원본 메뉴판',api+id+'/'+(item?'#m-'+item.anchor:'')));
   quantity.disabled=!item;
   if(!item){summary.textContent=menus.length?'메뉴를 선택하면 앱별 조건을 비교합니다.':'가격과 주문 방법은 가게에서 확인하세요.';return}
+  mountActions(el('price-actions'),current,item);
   const url=new URL('/compare/order/',location.origin);url.searchParams.set('store',id);url.searchParams.set('menu',item.anchor);
   jump.append(' · ',link('이 메뉴 비교 주소',url.href));
   summary.textContent=item.difference===null?'확인일이 있는 단일 가격이 두 개 미만이라 차액을 계산하지 않습니다.':
