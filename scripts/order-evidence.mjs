@@ -1,3 +1,4 @@
+import {datedMinima} from './food-source.mjs';
 // Only customer-visible fields, attached to the exact branch and ordering channel.
 // No address-specific fees, discounts, temporary availability or live ETAs.
 const days=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
@@ -46,16 +47,19 @@ export function orderFacts(facts,routes,apps,matches,cutoff,pilots={}){
 }
 
 export function orderNotes(store){
-  const lines=Object.entries(store.orderFacts||{}).map(([app,f])=>{
-    const conditions=[];
-    if(f.minimum)conditions.push('배달 최소주문금액 '+won(f.minimum)+' ('+f.checked+' 확인)');
-    if(f.schedule)conditions.push('정규 주문시간 '+f.schedule+' ('+f.scheduleDate+' 확인)');
-    if(f.recorded)conditions.push('확인 당시 주문시간 '+f.recorded+' ('+f.scheduleDate+' 기준, 요일 미확인)');
-    return '<p><strong>'+esc(app)+'</strong> '+esc(conditions.join(' · '))+'</p>';
+  const minimums=datedMinima(store);
+  const lines=Object.entries(store.orderFacts||{}).flatMap(([app,f])=>{
+    const hours=f.schedule?'정규 주문시간 '+f.schedule+' ('+f.scheduleDate+' 확인)':
+      f.recorded?'확인 당시 주문시간 '+f.recorded+' ('+f.scheduleDate+' 기준, 요일 미확인)':'';
+    return hours?['<p><strong>'+esc(app)+'</strong> '+esc(hours)+'</p>']:[];
   });
-  if(!lines.length)return '';
-  return '<details><summary>'+esc(store.name)+' 배달 최소주문금액과 영업시간은 어떻게 되나요?</summary>'+
-    lines.join('')+'<p>표시되지 않은 조건은 미확인입니다. 임시 휴무, 오늘의 접수 여부와 주소별 배달비는 주문앱에서 확인하세요.</p></details>';
+  if(!lines.length&&!minimums.length)return '';
+  const amounts=minimums.length?'<section id="delivery" class="price-qa"><h2>'+esc(store.name)+
+    ' 배달 최소주문금액은 얼마인가요?</h2><p>'+minimums.map(esc).join('<br>')+
+    '</p><small>음식 주문금액 기준입니다. 배달비는 주소에 따라 달라질 수 있어요.</small></section>':'';
+  const times=lines.length?'<details><summary>'+esc(store.name)+' 주문앱별 영업시간 보기</summary>'+
+    lines.join('')+'<p>방문 영업시간과 다를 수 있습니다. 오늘 접수 여부는 주문앱에서 확인하세요.</p></details>':'';
+  return amounts+times;
 }
 
 export function mealLabel({item,variant}){

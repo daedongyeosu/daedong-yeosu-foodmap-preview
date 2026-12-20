@@ -1,3 +1,4 @@
+import {foodPage,datedMinima} from './food-source.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import vm from 'node:vm';
@@ -83,7 +84,7 @@ function project(ctx,store,items,links,prices,extras){
   });
 }
 
-export function renderMenu(store,rows,date,preview=false,legacy=false,related=[]){
+export function renderMenu(store,rows,date,preview=false,legacy=false,related=[],topics=[]){
   const {id,name,district,category}=store;
   assert(idPattern.test(id));
   const url=origin+'/menus/'+id+'/';
@@ -111,23 +112,32 @@ export function renderMenu(store,rows,date,preview=false,legacy=false,related=[]
     related.map(link=>'<a href="'+escape(link.url)+'">'+escape(link.title)+'</a>').join('')+'</div></details>':'';
   const amounts=featured?featured.offers.map(o=>o.label+' '+o.amount+(when(o.checked)?' ('+when(o.checked)+' 확인)':'')).join(' · '):'';
   const lead=featured?name+' '+featured.name+' — '+amounts:'';
+  const minimums=legacy?[]:datedMinima(store);
   const notes=legacy?'':orderNotes(store);
+  const travel=legacy?'':'<section><h2>여수 여행 중 먹거리 찾기</h2><div class="chips">'+
+    topics.map(t=>'<a href="'+escape(t.url)+'">'+escape(t.name)+'</a>').join('')+
+    '<a href="/compare/travel/">여행 질문 전체 보기</a></div></section>';
   const body='<nav><a href="/">여수맛지도</a> / <a href="/menus/">가게 목록</a>'+(legacy?'':' / <a href="/compare/">가격 비교</a>')+'</nav>'+
     '<header><p>'+escape(where)+'</p><h1>'+escape(name)+'</h1>'+back+'</header>'+
     '<main id="menu"><h2'+(featured?' class="menu-question"':'')+'>'+(featured?escape(place+' '+name)+' 메뉴별 배달 가격은 얼마인가요?':'메뉴')+(rows.length&&!featured?' <small>'+rows.length+'개</small>':'')+'</h2>'+
     (lead?'<p class="note">전체 '+rows.length+'개 중 '+rows.filter(r=>r.offers.length).length+'개 메뉴의 가격을 확인했습니다.<br>'+escape(lead)+'</p>':'')+
     notes+(legacy?'':storeGuide(id,rows))+
     (rows.length?'<p class="note">'+escape(range||'주문앱별 확인 가격')+'<br>옵션과 배달비는 별도입니다. 현재 가격과 주문 가능 여부는 주문앱에서 확인해 주세요.</p><ul>'+menu+'</ul>':'<p>아직 등록된 메뉴가 없습니다.</p>')+
-    relatedLinks+'</main><footer>'+back+(legacy?'':'<p><a href="/privacy/">개인정보처리방침</a></p>')+'<p>여수맛지도 · 목록 작성 '+escape(date)+'</p></footer>';
+    relatedLinks+travel+'</main><footer>'+back+(legacy?'':'<p><a href="/">daedongmap.com</a> · <a href="/privacy/">개인정보처리방침</a></p>')+'<p>여수맛지도 · 목록 작성 '+escape(date)+'</p></footer>';
   if(!legacy){
-    const minimums=Object.entries(store.orderFacts||{}).filter(([,f])=>f.minimum)
-      .map(([app,f])=>app+' '+f.minimum.toLocaleString('ko-KR')+'원 ('+f.checked+' 확인)');
+    info['@id']=url+'#restaurant';
+    info.address={'@type':'PostalAddress',addressCountry:'KR',addressLocality:'여수시'};
     if(minimums.length)info.description=name+' 배달 최소주문금액 · '+minimums.join(' · ')+'. 주문 전 앱에서 확인하세요.';
     const districtName=area(district);
     if(districtName)info.containedInPlace={'@type':'Place',name:'전라남도 여수시 '+districtName};
     if(rows.length)info.hasMenu.hasMenuItem=rows.map(structuredItem);
   }
-  const summary=lead?place+' '+lead+'. 옵션·배달비 별도.':description;
+  const sample=featured&&featured.offers.find(o=>when(o.checked));
+  const snippet=sample?featured.name+' '+sample.label+' '+sample.amount+' ('+when(sample.checked)+' 확인). ':'';
+  const summary=legacy?description:'여수맛지도 · '+place+' '+name+' · '+
+    (minimums.length?'배달 최소주문금액 '+minimums.join(' · ')+'. ':'')+
+    (snippet||(!minimums.length?description:''))+'배달비와 추가 옵션은 별도입니다.';
+  if(!legacy)info.mainEntityOfPage=foodPage(url,title,summary,[['가게 목록','/menus/']]);
   return layout({url,title,description:summary,info,body,preview,legacy});
 }
 
@@ -155,7 +165,7 @@ function directory(stores,preview){
   }).join('\n');
   return layout({url:origin+'/menus/',title:'여수 음식점 메뉴와 주문앱 가격 | 여수맛지도',
     description:'여수시 음식점 메뉴판을 업종별로 살펴보고 주문앱별 가격을 비교하세요.',preview,
-    body:'<nav id="top"><a href="/">여수맛지도</a> / <a href="/compare/">동네별 가격 비교</a></nav><header><p>여수시 · '+stores.length.toLocaleString('ko-KR')+'곳</p><h1>가게별 메뉴와 가격</h1></header><main><div class="chips">'+nav+'</div>'+sections+'</main><footer><a href="/privacy/">개인정보처리방침</a></footer>'});
+    body:'<nav id="top"><a href="/">여수맛지도</a> / <a href="/compare/">동네별 가격 비교</a> / <a href="/compare/travel/">여수 여행 음식</a></nav><header><p>여수시 · '+stores.length.toLocaleString('ko-KR')+'곳</p><h1>가게별 메뉴와 가격</h1></header><main><div class="chips">'+nav+'</div>'+sections+'</main><footer><a href="/privacy/">개인정보처리방침</a></footer>'});
 }
 
 // Keep the full menu-name lookup local to the requested district. Never export internal fields.
@@ -248,9 +258,10 @@ export function build(folder,history=[]){
   const guide=publishOffers(catalog,date,save,{when,price,area},brief);
   if(brief)guide.brief=brief.finish(save);
   if(stats.prices>10000)assert(guide.chosen.length>=2&&guide.linked>0&&guide.comparable>0,'Missing verified examples');
-  const comparison=comparisons(catalog,preview,related,dishIndex,localIndex,guide);
+  const topics=new Map();
+  const comparison=comparisons(catalog,preview,related,dishIndex,localIndex,guide,undefined,topics);
   for(const {store,items} of catalog){
-    pages.set(store.id+'/index.html',renderMenu(store,items,date,preview,false,related.get(store.id)));
+    pages.set(store.id+'/index.html',renderMenu(store,items,date,preview,false,related.get(store.id),topics.get(store.id)));
   }
   if(fs.existsSync(dest))for(const dir of fs.readdirSync(dest,{withFileTypes:true})){
     if(dir.isDirectory()&&idPattern.test(dir.name)&&!keep.has(dir.name)){
