@@ -9,7 +9,7 @@ import {landingTag,landingScript} from './search-landing.mjs';
 import {area,structuredItem,comparisons,when,price} from './compare-search.mjs';
 import {priceBrief} from './price-brief.mjs';
 import {offerRef,publishOffers,storeGuide} from './order-guide.mjs';
-import {fingerprint} from './menu-revision.mjs';
+import {fingerprint,offerDigest} from './menu-revision.mjs';
 import {orderFacts,orderNotes} from './order-evidence.mjs';
 
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
@@ -213,7 +213,7 @@ export function build(folder,history=[]){
   const ctx=client();
   const preview=read('CNAME').trim()==='preview.daedongmap.com';
   const stats={date,preview,stores:stores.length,menus:0,items:0,priced:0,prices:0,pricedStores:0};
-  const pages=new Map(),catalog=[],sources={};
+  const pages=new Map(),catalog=[],sources={},expectedOffers={};
   const conditions=Object.fromEntries([...'0123456789abcdef'].map(k=>
     [k,load('data/delivery-store-order-conditions/'+k+'.json').stores]));
   pages.set('index.html',directory(stores,preview));
@@ -238,6 +238,8 @@ export function build(folder,history=[]){
       items=project(ctx,{...store,routes},rec.items,links,prices,indexed.storesWithCoupangAdditions.has(id));
       assert.equal(new Set(items.map(x=>x.anchor)).size,items.length,id);
     }
+    expectedOffers[id]=offerDigest(items.map(item=>[item.anchor,escape(item.name),
+      item.offers.map(o=>o.label+' '+o.amount)]));
     if(items.length)stats.menus++;
     if(items.some(x=>x.offers.length))stats.pricedStores++;
     for(const item of items){
@@ -295,6 +297,6 @@ export function build(folder,history=[]){
     fs.writeFileSync(path.join(root,'sitemap.xml'),xml.replace('</urlset>',loc+'\n</urlset>'));
   }
   console.log(JSON.stringify(stats));
-  return {sources,comparison};
+  return {sources,comparison,expectedOffers,stats};
 }
 if(process.argv[1]&&path.resolve(process.argv[1])===fileURLToPath(import.meta.url))build(process.argv[2]);

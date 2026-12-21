@@ -76,8 +76,10 @@ try{
   if(response.ok)days=await response.json();
 }catch{console.warn('Previous district averages unavailable')}
 const generated=build(raw,days);
-const next=summarize(site,initial,today,commit,mode==='preview',generated);
-const {ids,changed,removed}=verifyMenuBatch(mode,initial,next);
+const additions=new Set();
+const next=summarize(site,initial,today,commit,mode==='preview',generated,additions);
+const {ids,changed,removed,priceAdditions}=verifyMenuBatch(mode,initial,next,additions);
+console.log('Verified menu changes',{changed:changed.length,priceAdditions,other:changed.length-priceAdditions});
 execFileSync(process.execPath,['search-menus-regression-test.mjs'],{cwd:site,stdio:'inherit'});
 execFileSync(process.execPath,['menu-comparison-regression-test.mjs','--published'],{cwd:site,stdio:'inherit'});
 execFileSync(process.execPath,['menu-discovery-regression-test.mjs','--published'],{cwd:site,stdio:'inherit'});
@@ -85,7 +87,7 @@ await checkMobile(ids);
 fs.writeFileSync(path.join(site,stampFile),JSON.stringify(next)+'\n');
 const publish=prior?.revision!==next.revision;
 const sample=changed[0]||ids[0];
-const summary={mode,commit,publish,changed:changed.length,removed:removed.length,comparisons:generated.comparison.size,...next.counts,revision:next.revision};
+const summary={mode,commit,publish,changed:changed.length,priceAdditions,removed:removed.length,comparisons:generated.comparison.size,...next.counts,revision:next.revision};
 console.log(summary);
 for(const [key,val] of Object.entries({publish,origin:c.origin,revision:next.revision,sample,expected:sha(read('menus/'+sample+'/index.html')),map:next.sitemap}))out(key,val);
 if(process.env.GITHUB_STEP_SUMMARY)fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY,'### Search menus\n\n'+Object.entries(summary).map(([k,v])=>'- '+k+' = '+v).join('\n')+'\n');

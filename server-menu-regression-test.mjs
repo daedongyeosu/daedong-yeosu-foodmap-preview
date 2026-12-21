@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import {fingerprint,sitemap,verifyRange,countOffers,verifyMenuBatch} from './scripts/menu-revision.mjs';
+import {checkOffers,offerDigest,fingerprint,sitemap,verifyRange,countOffers,verifyMenuBatch} from './scripts/menu-revision.mjs';
 assert.deepEqual(countOffers('<b>1,000원 · 추가</b><span>땡겨요 7,000원 · 배민 7,000~8,000원</span><span>가격은 주문앱에서 확인</span>'),{priced:1,prices:2});
 const input='가게 7,000원 <p>여수맛지도 · 목록 작성 2026-12-18</p></footer>';
 const old=fingerprint(input,null,'2026-12-18');
@@ -76,3 +76,45 @@ console.log('PASS isolated renewal, daily window, manual stop and API failure');
   assert.throws(()=>verifyMenuBatch('live',prior,deleted),/Unexpected/);
   console.log('PASS ordinary 300-store limit and strict approved price backfill');
 }
+
+// Replay the blocked batches. The growth exemption needs matching source totals.
+for(const [stores,items,priced,old,prices] of [[2606,174793,161015,261925,290501],[2626,175862,163120,264214,292824]]){
+  const before={stores,items,priced,prices:old}, after={...before,prices};
+  assert.throws(()=>verifyRange(before,after),/Unexpected change in prices/);
+  verifyRange(before,after,after);
+  const full={stores,items,priced:items,prices:items*5};
+  verifyRange({...before,priced:100000},full,full);
+  assert.throws(()=>verifyRange(before,after,before),/differs from source/);
+  for(const bad of [{prices:priced-1},{prices:priced*5+1},{priced:items+1},{prices:old-20000},{items:items*2}]){
+    const badCounts={...after,...bad};
+    assert.throws(()=>verifyRange(before,badCounts,badCounts));
+  }
+}
+{
+  const anchor='0123456789abcd', name='후라이드';
+  const header='<header><p>여수시 · 돌산</p><h1>치킨</h1></header>';
+  const row=offers=>'<li id="m-'+anchor+'"><b>'+name+'</b><span>'+offers.join(' · ')+'</span></li>';
+  const old=['땡겨요 7,000원'], more=['먹깨비 6,000원',...old,'배민 7,000~8,000원'];
+  const previous=JSON.parse(JSON.stringify(checkOffers(header+row(old)).proof));
+  const expected=offerDigest([[anchor,name,more]]);
+  const check=html=>checkOffers(html,undefined,previous).additive;
+  assert(checkOffers(header+row(more),expected,previous).additive);
+  assert(!check(header+row(old)));
+  assert(!check(header+row(more).replace('7,000원','9,000원')));
+  assert(!check(header+row([more[0],more[2]])));
+  assert(!check(header+row(more).replace(name,'양념')));
+  assert(!check(header.replace('돌산','미평')+row(more)));
+  assert(!check(header+row(more).replace(anchor,'abcdef01234567')));
+  assert.throws(()=>checkOffers(header+row(old),expected),/differ from source/);
+  assert.throws(()=>check(header+row([...more,...old])),/Duplicate provider/);
+  assert.throws(()=>check(header+row(more)+row(old)),/Duplicate or empty/);
+  for(const bad of ['배민 0원','배민 9,000원부터','기타 1,000원'])assert.throws(()=>check(header+row([bad])),/Invalid menu price/);
+  const ids=Array.from({length:927},(_,i)=>i.toString(16).padStart(16,'0'));
+  const pages=Object.fromEntries(ids.map(id=>[id,{hash:'a'}]));
+  const next={pages,sources:Object.fromEntries(ids.map(id=>[id,'b']))};
+  const batch=n=>verifyMenuBatch('live',{pages},next,new Set(ids.slice(0,n)));
+  assert.equal(batch(667).changed.length,927);
+  assert.equal(batch(627).priceAdditions,627);
+  assert.throws(()=>batch(626),/Unexpected batch size/);
+}
+console.log('PASS verified large price additions, edits, duplicate providers and loss guards');
