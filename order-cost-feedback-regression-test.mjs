@@ -24,7 +24,15 @@ for (const [key,label] of Object.entries({baemin:'배달의민족',ddangyo:'땡�
     assert.doesNotMatch(JSON.stringify(r),/private|hidden/);
   }
 }
-assert.match(js,/표시된 금액은 예상 금액입니다\.<\/span><span>실제 결제금액은 주문앱에서 확인해 주세요\./);
+assert.ok(js.includes('<span>가격 비교하고 주문하기</span>'));
+assert.ok(js.includes('<span>비교 수량</span>'));
+assert.ok(js.includes('aria-describedby="menuQuantityGuide"'));
+assert.ok(js.includes('<span>선택한 수량을 기준으로 예상 금액을 비교합니다.</span>'));
+assert.ok(js.includes('<strong id="menuQuantityGuide">주문앱에서 수량을 다시 선택해 주세요.</strong>'));
+assert.ok(js.includes('<span>실제 결제금액은 주문앱에서 확인해 주세요.</span>'));
+const css = fs.readFileSync('store-menu-preview.css', 'utf8');
+assert.match(css,/\.mt-notice strong\s*\{[^}]*font-weight:\s*[789]00/);
+assert.match(css,/\.mt-count button\s*\{[^}]*height:\s*44px/);
 assert.match(js,/await deliverFeedbackReport\(report\)/);
 assert.match(js,/mountCostReports\(comparison, store, comparisonItem\)/);
 console.log('Five order channels, receipt details and privacy checks passed');
