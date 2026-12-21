@@ -25,7 +25,7 @@
   const menuPriceRequests = new Map();
   let activeMenuCardPrices = null;
   const MENU_ORDER_LINK_ROOT = 'data/menu-order-links/';
-  const MENU_ORDER_LINK_VERSION = 'menu-delta-20261221-26198-catalog12';
+  const MENU_ORDER_LINK_VERSION = 'menu-delta-20261221-26198-catalog12-names1221b';
   const MENU_ORDER_LINK_HOSTS = {
     baemin: ['www.baemin.com', 's.baemin.com'],
     coupang: ['web.coupangeats.com'],
@@ -125,6 +125,7 @@
     if ([item?.name, item?.description, item?.category]
       .some(value => MENU_HIDDEN_MEMBERSHIP_PATTERN.test(String(value || '').normalize('NFKC')))) return null;
     const next = {...item, description: publicMenuDescription(item?.description)};
+    delete next.__catalogName;
     for (const key of MENU_PRIVATE_PRICE_FIELDS) delete next[key];
     if (isQuarantinedMenuImage(next.image)) next.image = '';
     next.__sourceIds = [...new Set([...(Array.isArray(item?.__sourceIds) ? item.__sourceIds : []), String(item?.id || '')].filter(Boolean))];
@@ -268,6 +269,39 @@
     return 0;
   }
 
+  // Preserve the original join key for existing app links and price records.
+  const REVIEWED_MENU_NAMES = {
+    "1022e8b309074e19": {"baemin-13937313-1006393940":["얼큰 소고기육계장","얼큰 소고기육개장"]},
+    "20c4d1a484e47732": {"ddangyo-1175137-10000002":["마늘대패삼결살","마늘대패삼겹살"]},
+    "237786570786cdce": {"baemin-14926838-1047128666":["치즈떡복이","치즈떡볶이"]},
+    "2857b7140087f6ab": {"ddangyo-1202198-10000391":["어니언소스닭겁질튀김","어니언소스닭껍질튀김"]},
+    "295dc97b6abaf2e2": {"ddangyo-1199090-10000010":["4. 탕수육+볶음밤1","4. 탕수육+볶음밥1"]},
+    "3ca0807ea15bebda": {"yogiyo-3ca0807ea15bebda-88":["허니머드타드소스","허니머스타드소스"]},
+    "404f1649d53b97eb": {"ddangyo-1134869-10000165":["된장찌게","된장찌개"],"ddangyo-1134869-10000166":["순두부찌게","순두부찌개"],"ddangyo-1134869-10000172":["부대찌게","부대찌개"],"ddangyo-1134869-10000174":["양푼비빔밥+ 된장찌게 (2인)","양푼비빔밥+ 된장찌개 (2인)"]},
+    "420af240943ff849": {"ddangyo-1317034-10000019":["[치즈가득] 완전쫀듯 찹쌀치즈볼(3가지 시즈닝맛 선택)","[치즈가득] 완전쫀득 찹쌀치즈볼(3가지 시즈닝맛 선택)"]},
+    "57ae8848b4ccc2a1": {"ddangyo-1216976-10000062":["낚지볶음(국산)","낙지볶음(국산)"],"ddangyo-1216976-10000057":["육계장","육개장"]},
+    "793ce4c7d0f32994": {"ddangyo-1133251-10000024":["붉닭고구마피자","불닭고구마피자"]},
+    "7b80f8d10b67089e": {"ddangyo-1235670-30000548":["허니머드타드 소스","허니머스타드 소스"]},
+    "90e006413bc79cbc": {"ddangyo-1237244-10000007":["옛날양배추셀러드","옛날양배추샐러드"]},
+    "a41099f14d13ccbd": {"baemin-14310365-1033621958":["[중화풍]매꼼오징어볶음면","[중화풍]매콤오징어볶음면"]},
+    "a8c1d5512cb8e4f4": {"baemin-14797889-1040964277":["분포후에 쌀국수(매콤한쌀국수)","분보후에 쌀국수(매콤한쌀국수)"]},
+    "abb76aa470e26f7a": {"ddangyo-1218446-10000036":["고구마불닭피자스폐셜","고구마불닭피자스페셜"]},
+    "b16e0ede6fecba9f": {"ddangyo-1277865-10000454":["얼사박 각성제 lced (한잔 때리고 일 시작)","얼사박 각성제 Iced (한잔 때리고 일 시작)"],"ddangyo-1277865-10000274":["시원한 하우스 수박 (가득욕량)","시원한 하우스 수박 (가득용량)"]},
+    "db28774d00c0d9ba": {"ddangyo-1181454-10000002":["짜짱+짬뽕+탕수육[미니]","짜장+짬뽕+탕수육[미니]"],"ddangyo-1181454-10000004":["짜짱+볶음밥+탕수육[미니]","짜장+볶음밥+탕수육[미니]"]},
+    "dddc8ea5032e3c62": {"ddangyo-1226541-10000126":["그린티라뗴","그린티라떼"]},
+    "e1dce2b840e4cd65": {"baemin-14509425-1021076812":["사리곱배기","사리곱빼기"]},
+    "e66f136d0e468b6e": {"baemin-13326416-1037069949":["팹시 제로콜라1.25L","펩시 제로콜라1.25L"]},
+    "fa5bca3967c25462": {"baemin-10469944-1034294138":["펲시제로355ml","펩시제로355ml"]},
+  };
+
+  function reviewedMenuTitle(item, names) {
+    if (!names || !item) return item;
+    const pair = Object.hasOwn(names, item.id) && names[item.id];
+    const next = pair && item.name === pair[0] ? {...item, __catalogName: item.name, name: pair[1]} : item;
+    if (!item.__variants?.length) return next;
+    return {...next, __variants: item.__variants.map(variant => reviewedMenuTitle(variant, names))};
+  }
+
   function orderedMenu(menu) {
     const items = Array.isArray(menu?.items) ? menu.items : [];
     return {
@@ -275,7 +309,7 @@
       items: items
         .map((item, index) => ({item, index, priority: menuDisplayPriority(item)}))
         .sort((a, b) => a.priority - b.priority || a.index - b.index)
-        .map(entry => entry.item)
+        .map(entry => reviewedMenuTitle(entry.item, REVIEWED_MENU_NAMES[menu.storeId]))
     };
   }
 
@@ -410,7 +444,7 @@
   }
 
   function selectedMenuOrderLinks(item, menuLinks) {
-    const name = menuOrderLinkName(item.name);
+    const name = menuOrderLinkName(item.__catalogName || item.name);
     const ids = new Set([item.id, ...(item.__sourceIds || [])].filter(Boolean));
     const found = new Map();
     for (const id of ids) {
@@ -715,13 +749,13 @@
     const catalog = prices?.catalogPrices?.[key];
     const listing = display && key === 'yogiyo' && prices?.listingStart?.[key];
     const start = listing && item && listing.items?.[item.id];
-    if (start && listing.storeUrl && listing.storeUrl === channelUrl(channel) && start.name === item.name &&
+    if (start && listing.storeUrl && listing.storeUrl === channelUrl(channel) && start.name === (item.__catalogName || item.name) &&
         !(item.__sourceIds || [item.id]).some(id => catalog?.items?.[id]) &&
         Number.isSafeInteger(start.amount) && start.amount > 0 && priceCheckedLabel(start.checkedAt)) {
       return {amount: formatMenuAppAmount(start.amount) + '부터', checked: priceCheckedLabel(start.checkedAt)};
     }
     if (!item || !catalog || catalog.storeUrl !== channelUrl(channel)) return {};
-    const entries = (item.__sourceIds || [item.id]).map(id => catalog.items?.[id]).filter(entry => entry?.name === item.name)
+    const entries = (item.__sourceIds || [item.id]).map(id => catalog.items?.[id]).filter(entry => entry?.name === (item.__catalogName || item.name))
       .map(entry => ({amount: formatMenuAppAmount(entry.amount),
         checkedAt: entry.checkedAt})).filter(entry => entry.amount);
     const amounts = new Set(entries.map(entry => entry.amount));
@@ -732,6 +766,7 @@
 
   function knownProductionMenuLinks(store, linkItem) {
     if (!linkItem) return {};
+    if (linkItem.__catalogName) linkItem = {...linkItem, name: linkItem.__catalogName};
     const channels = orderChannels(store);
     const knownLinks = {};
     const baeminUrl = window.daedongBaeminSelectedMenus?.href(store.id, linkItem, channelUrl(channels.externalOrder?.baemin));
