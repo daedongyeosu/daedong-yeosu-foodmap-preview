@@ -494,6 +494,15 @@
   <link rel="stylesheet" href="collector-review-entry.css?v=1">
 <link rel="stylesheet" href="local-service-ads.css?v=insurance-direct-four-20260913-ad-share-20260914-compact-20260915-height-2">
 <script src="local-service-ads.js?v=insurance-direct-four-20260913-hide-owner-contact-20260914-ad-share-20260914-compact-20260915" defer></script>
+      <style>
+        #yeosuPriceGuide{margin:12px 16px 4px;padding:14px;background:#fff;color:#073d3a;border-radius:16px;text-align:left;line-height:1.5}
+        #yeosuPriceGuide h1{font-size:18px;line-height:1.5;color:inherit;margin:0 0 8px;word-break:keep-all}
+        #yeosuPriceGuide nav{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,108px),1fr));gap:6px}
+        #yeosuPriceGuide a{display:flex;align-items:center;justify-content:center;min-height:44px;border-radius:10px;background:#edf6f5;color:#07554e;font-size:15px;font-weight:650;text-decoration:none;word-break:keep-all}
+        #yeosuPriceGuide a:focus-visible{outline:2px solid currentColor}
+        #yeosuPriceGuide summary{padding:11px 0;cursor:pointer;font-size:16px;font-weight:700}
+        #yeosuPriceGuide details{border-top:1px solid #d5e8e5;margin-top:7px}
+      </style>
 </head>
 <body>
   <div id="app">
@@ -666,6 +675,17 @@
     </div>
     </div>
 
+    <section id="yeosuPriceGuide" aria-labelledby="yeosuPriceTitle">
+
+      <h1 id="yeosuPriceTitle">여수맛지도 · 메뉴 가격 비교</h1>
+      <nav aria-label="메뉴와 주문앱">
+        <a href="/menus/">가게별 메뉴</a>
+        <a href="/compare/order/">배달앱 비교</a>
+      </nav>
+      <!-- price-directory:start -->
+      <nav aria-label="가격 비교 목록"><a href="/compare/#topic">음식별 가격</a><a href="/compare/#region">동네별 가격</a></nav>
+      <!-- price-directory:end -->
+    </section>
     <div class="section" style="display:flex;flex-wrap:wrap;gap:8px;justify-content:center;padding:12px 8px">
       <a href="/compare/#today" style="padding:11px 14px;border-radius:14px;color:#fff;background:#075d55;font-weight:750">오늘의 가격 차이</a>
       <a href="/compare/#prices" style="padding:11px 14px;border-radius:14px;color:#064e49;background:#e4f6f0;font-weight:750">동네 물가지수</a>

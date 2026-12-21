@@ -11,7 +11,7 @@ const unit=s=>compact(s).replace(/(\d)(kg|g|ml|l|oz|pcs?)\b/gi,(_,n,u)=>n+u.toLo
 const generic=/^(?:[a-z\d.()~\-가나다라]*?(?:인분?|인용|가족|커플|혼밥|실속|추천|특선|모둠|모듬|스페셜)?(?:세트|셋트|콤보|set)(?:메뉴)?[a-z\d.]*|[a-z]|[\d.()~\-]+|\d+(?:인분?|인용|개|개입|g|kg|ml|l|조각)|단품메뉴|메뉴|단품|추가|기타|옵션|추천|선택|기본|변경|사이즈|대표메뉴|안내|주문|맛선택|특대|대|중|소|보통|미니|일반|특|무료|서비스|포장|배달|증정|매장|리뷰|이벤트|음료|주류|맛|곱빼기|반반|순살|간장|양념|후라이드|오리지널|매운맛|순한맛|보통맛|HOT|ICE|XL)$/iu;
 export function identity(item){
   let name=clean(item.name);
-  if(!name||/https?:|www\.|전화문의|리뷰|수저포크|공지|주문금지|주문불가|배달불가|포장전용|방문포장|주문하지|공지사항|추가금|최소주문|별점|영업시간|원산지/i.test(compact(name)))return null;
+  if(!name||/https?:|www\.|배달(?:료|비|팁)|할증|거리추가|^\W*\d+(?:\.\d+)?(?:km|킬로미터)(?:이내|이상|초과)?$|전화문의|리뷰|수저포크|공지|주문금지|주문불가|배달불가|포장전용|방문포장|주문하지|공지사항|추가금|최소주문|별점|영업시간|원산지/i.test(compact(name)))return null;
   const specs=[];
   for(let m;(m=name.match(suffix));){
     specs.unshift(unit(m[1]||m[2]));

@@ -6,7 +6,7 @@ import {createHash} from 'node:crypto';
 import {fileURLToPath} from 'node:url';
 import assert from 'node:assert/strict';
 import {landingTag,landingScript} from './search-landing.mjs';
-import {area,structuredItem,comparisons,when,price} from './compare-search.mjs';
+import {chooseEvidence,evidence,area,structuredItem,comparisons,when,price} from './compare-search.mjs';
 import {priceBrief} from './price-brief.mjs';
 import {offerRef,publishOffers,storeGuide} from './order-guide.mjs';
 import {fingerprint,offerDigest,storeIdentity} from './menu-revision.mjs';
@@ -90,7 +90,8 @@ export function renderMenu(store,rows,date,preview=false,legacy=false,related=[]
   const category=legacy?store.category:menuCategory(store);
   assert(idPattern.test(id));
   const url=origin+'/menus/'+id+'/';
-  const featured=!legacy&&rows.find(r=>r.offers.length>0);
+  const cited=!legacy&&chooseEvidence(rows.map(item=>evidence(store,item,date)));
+  const featured=cited?.item||(!legacy&&rows.find(r=>r.offers.length>0));
   const place=['여수',area(district)].filter(Boolean).join(' ');
   const title=legacy?name+' 메뉴·가격 | 여수맛지도':
     place+' '+name+(featured&&featured.name.length<=40?' '+featured.name:'')+' 메뉴·가격 | 여수맛지도';
@@ -113,7 +114,7 @@ export function renderMenu(store,rows,date,preview=false,legacy=false,related=[]
   const relatedLinks=related.length?'<details><summary>다른 가게와 메뉴 가격 비교</summary><div class="chips">'+
     related.map(link=>'<a href="'+escape(link.url)+'">'+escape(link.title)+'</a>').join('')+'</div></details>':'';
   const amounts=featured?featured.offers.map(o=>o.label+' '+o.amount+(when(o.checked)?' ('+when(o.checked)+' 확인)':'')).join(' · '):'';
-  const lead=featured?name+' '+featured.name+' — '+amounts:'';
+  const lead=cited?cited.text:featured?name+' '+featured.name+' — '+amounts:'';
   const minimums=legacy?[]:datedMinima(store);
   const notes=legacy?'':orderNotes(store);
   const travel=legacy?'':'<section><h2>여수 여행 중 먹거리 찾기</h2><div class="chips">'+
@@ -122,7 +123,7 @@ export function renderMenu(store,rows,date,preview=false,legacy=false,related=[]
   const body='<nav><a href="/">여수맛지도</a> / <a href="/menus/">가게 목록</a>'+(legacy?'':' / <a href="/compare/">가격 비교</a>')+'</nav>'+
     '<header><p>'+escape(where)+'</p><h1>'+escape(name)+'</h1>'+back+'</header>'+
     '<main id="menu"><h2'+(featured?' class="menu-question"':'')+'>'+(featured?escape(place+' '+name)+' 메뉴별 배달 가격은 얼마인가요?':'메뉴')+(rows.length&&!featured?' <small>'+rows.length+'개</small>':'')+'</h2>'+
-    (lead?'<p class="note">전체 '+rows.length+'개 중 '+rows.filter(r=>r.offers.length).length+'개 메뉴의 가격을 확인했습니다.<br>'+escape(lead)+'</p>':'')+
+    (lead?'<p class="note">전체 '+rows.length+'개 중 '+rows.filter(r=>r.offers.length).length+'개 메뉴의 가격을 확인했습니다.<br>'+escape(lead)+(cited?' <a href="#m-'+cited.item.anchor+'">메뉴 가격 보기</a>':'')+'</p>':'')+
     notes+(legacy?'':storeGuide(id,rows))+
     (rows.length?'<p class="note">'+escape(range||'주문앱별 확인 가격')+'<br>옵션과 배달비는 별도입니다. 현재 가격과 주문 가능 여부는 주문앱에서 확인해 주세요.</p><ul>'+menu+'</ul>':'<p>아직 등록된 메뉴가 없습니다.</p>')+
     relatedLinks+travel+'</main><footer>'+back+(legacy?'':'<p><a href="/">daedongmap.com</a> · <a href="/privacy/">개인정보처리방침</a></p>')+'<p>여수맛지도 · 목록 작성 '+escape(date)+'</p></footer>';
@@ -136,10 +137,11 @@ export function renderMenu(store,rows,date,preview=false,legacy=false,related=[]
   }
   const sample=featured&&featured.offers.find(o=>when(o.checked));
   const snippet=sample?featured.name+' '+sample.label+' '+sample.amount+' ('+when(sample.checked)+' 확인). ':'';
-  const summary=legacy?description:'여수맛지도 · '+place+' '+name+' · '+
+  const summary=legacy?description:cited?place+' '+cited.text:'여수맛지도 · '+place+' '+name+' · '+
     (minimums.length?'배달 최소주문금액 '+minimums.join(' · ')+'. ':'')+
     (snippet||(!minimums.length?description:''))+'배달비와 추가 옵션은 별도입니다.';
   if(!legacy)info.mainEntityOfPage=foodPage(url,title,summary,[['가게 목록','/menus/']]);
+  if(cited)info.mainEntityOfPage.about={'@type':'MenuItem',name:cited.item.name,url:origin+cited.url};
   return layout({url,title,description:summary,info,body,preview,legacy});
 }
 
@@ -190,6 +192,24 @@ export function saveStoreIndex(catalog,save){
   for(const [key,rows] of byArea)save('compare-area-'+key+'.json',JSON.stringify(rows));
   save('compare-stores.json',JSON.stringify(stores.sort((a,b)=>a[0].localeCompare(b[0],'ko'))));
 }
+// Only link to public HTML pages produced in this build. Never copy menu data to the home page.
+export function priceDirectory(html,pages,{districts,foods}){
+  const start='<!-- price-directory:start -->',end='<!-- price-directory:end -->';
+  if(!pages.has('order'))html=html.replace('href="/compare/order/">배달앱 비교','href="/compare/">가격 비교');
+  const left=html.indexOf(start),right=html.indexOf(end);
+  assert(left>=0&&right>left&&left===html.lastIndexOf(start)&&right===html.lastIndexOf(end),'Price navigation markers');
+  const group=(label,entries)=>{
+    const links=entries.map(({name,kind,url})=>{
+      const slug=url.match(/^\/compare\/([a-z0-9-]+)\/$/)?.[1];
+      assert(slug&&pages.has(slug),'Unknown comparison page');
+      return '<a href="'+url+'">'+escape(kind||name)+'</a>';
+    }).join('');
+    return links?'<details><summary>'+label+'</summary><nav aria-label="'+label+'">'+links+'</nav></details>':'';
+  };
+  const nav=group('음식별 가격 보기',foods)+group('동네별 가격 보기',districts);
+  return html.slice(0,left+start.length)+'\n      '+nav+'\n      '+html.slice(right);
+}
+
 export function build(folder,history=[]){
   assert(!path.resolve(folder).startsWith(root+path.sep),'Keep input outside the web root');
   const input=f=>fs.readFileSync(path.join(folder,f),'utf8');
@@ -273,7 +293,13 @@ export function build(folder,history=[]){
   if(brief)guide.brief=brief.finish(save);
   if(stats.prices>10000)assert(guide.chosen.length>=2&&guide.linked>0&&guide.comparable>0,'Missing verified examples');
   const topics=new Map();
-  const comparison=comparisons(catalog,preview,related,dishIndex,localIndex,guide,undefined,topics);
+  const homeLinks={};
+  const comparison=comparisons(catalog,preview,related,dishIndex,localIndex,guide,undefined,topics,homeLinks);
+  const home=read('index.html');
+  if(home.includes('<!-- price-directory:start -->')){
+    if(stats.prices>10000)assert(comparison.has('order')&&homeLinks.foods.length&&homeLinks.districts.length,'Missing price navigation');
+    fs.writeFileSync(path.join(root,'index.html'),priceDirectory(home,comparison,homeLinks));
+  }
   for(const {store,items} of catalog){
     pages.set(store.id+'/index.html',renderMenu(store,items,date,preview,false,related.get(store.id),topics.get(store.id)));
   }

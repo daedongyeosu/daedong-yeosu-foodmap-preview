@@ -51,3 +51,4 @@ details summary { cursor:pointer; padding:14px; color:#00655e; font-weight:700 }
 .price-qa details:last-child:not([open]) { margin-bottom:-9px }
 .price-qa details[open] { padding-bottom:8px }
 .solo { padding:4px 16px; margin:7px 0 }
+main > p.note > a[href^="/menus/"][href*="#m-"] { display:inline-flex; align-items:center; min-height:44px; white-space:nowrap; padding-inline:4px }
