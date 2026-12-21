@@ -1,0 +1,25 @@
+import assert from 'node:assert/strict';
+import {identity} from './scripts/menu-identity.mjs';
+import {evidence,chooseEvidence} from './scripts/compare-search.mjs';
+import {renderMenu} from './scripts/build-search-menus.mjs';
+const store={id:'a4aaeb8049d4e9f9',name:'시험식당',category:'한식',district:'여서동'};
+const a={label:'먹깨비',checked:'2026. 12. 11.',amount:'12,000원'};
+const b={...a,label:'땡겨요',amount:'13,000원'};
+const item={name:'돼지국밥',anchor:'ababababababab',offers:[b,a]};
+const date='2026-12-21';
+const get=(offers,name=item.name)=>evidence(store,{...item,name,offers},date);
+const pair=get([b,a]);
+assert.equal(pair.gap,1000);
+assert.equal(chooseEvidence([get([a]),pair]),pair);
+for(const o of [{checked:'2026. 12. 10.'},{checked:''},{checked:'2026. 12. 25.'},{amount:'13,000~15,000원'},{label:a.label},{amount:'18,000원'}])
+  assert.equal(get([a,{...b,...o}]).gap,0);
+assert.equal(get([{...a,checked:'2026. 10. 11.'}]),null);
+for(const name of ['·0.5km','신기동 추가배달비','학동할증','추가배달팁'])assert.equal(identity({name}),null);
+assert.equal(get([a,b],'국밥 세트'),null);
+const html=renderMenu(store,[item],date);
+assert.match(html,/<meta name="description" content="[^"]*먹깨비 12,000원 · 땡겨요 13,000원 · 음식값 1,000원 절약 가능 \(2026-12-11 확인\)/);
+assert(html.includes('href="#m-'+item.anchor+'"'));
+assert(html.includes('https://daedongmap.com'+pair.url));
+assert(!renderMenu(store,[item],date,false,true).includes('절약 가능'));
+assert(renderMenu(store,[item],date,true).includes('noindex,follow'));
+console.log('price discovery OK');

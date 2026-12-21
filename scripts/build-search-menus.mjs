@@ -6,7 +6,7 @@ import {createHash} from 'node:crypto';
 import {fileURLToPath} from 'node:url';
 import assert from 'node:assert/strict';
 import {landingTag,landingScript} from './search-landing.mjs';
-import {area,structuredItem,comparisons,when,price} from './compare-search.mjs';
+import {chooseEvidence,evidence,area,structuredItem,comparisons,when,price} from './compare-search.mjs';
 import {priceBrief} from './price-brief.mjs';
 import {offerRef,publishOffers,storeGuide} from './order-guide.mjs';
 import {fingerprint,offerDigest,storeIdentity} from './menu-revision.mjs';
@@ -90,7 +90,8 @@ export function renderMenu(store,rows,date,preview=false,legacy=false,related=[]
   const category=legacy?store.category:menuCategory(store);
   assert(idPattern.test(id));
   const url=origin+'/menus/'+id+'/';
-  const featured=!legacy&&rows.find(r=>r.offers.length>0);
+  const cited=!legacy&&chooseEvidence(rows.map(item=>evidence(store,item,date)));
+  const featured=cited?.item||(!legacy&&rows.find(r=>r.offers.length>0));
   const place=['여수',area(district)].filter(Boolean).join(' ');
   const title=legacy?name+' 메뉴·가격 | 여수맛지도':
     place+' '+name+(featured&&featured.name.length<=40?' '+featured.name:'')+' 메뉴·가격 | 여수맛지도';
@@ -113,7 +114,7 @@ export function renderMenu(store,rows,date,preview=false,legacy=false,related=[]
   const relatedLinks=related.length?'<details><summary>다른 가게와 메뉴 가격 비교</summary><div class="chips">'+
     related.map(link=>'<a href="'+escape(link.url)+'">'+escape(link.title)+'</a>').join('')+'</div></details>':'';
   const amounts=featured?featured.offers.map(o=>o.label+' '+o.amount+(when(o.checked)?' ('+when(o.checked)+' 확인)':'')).join(' · '):'';
-  const lead=featured?name+' '+featured.name+' — '+amounts:'';
+  const lead=cited?cited.text:featured?name+' '+featured.name+' — '+amounts:'';
   const minimums=legacy?[]:datedMinima(store);
   const notes=legacy?'':orderNotes(store);
   const travel=legacy?'':'<section><h2>여수 여행 중 먹거리 찾기</h2><div class="chips">'+
@@ -122,7 +123,7 @@ export function renderMenu(store,rows,date,preview=false,legacy=false,related=[]
   const body='<nav><a href="/">여수맛지도</a> / <a href="/menus/">가게 목록</a>'+(legacy?'':' / <a href="/compare/">가격 비교</a>')+'</nav>'+
     '<header><p>'+escape(where)+'</p><h1>'+escape(name)+'</h1>'+back+'</header>'+
     '<main id="menu"><h2'+(featured?' class="menu-question"':'')+'>'+(featured?escape(place+' '+name)+' 메뉴별 배달 가격은 얼마인가요?':'메뉴')+(rows.length&&!featured?' <small>'+rows.length+'개</small>':'')+'</h2>'+
-    (lead?'<p class="note">전체 '+rows.length+'개 중 '+rows.filter(r=>r.offers.length).length+'개 메뉴의 가격을 확인했습니다.<br>'+escape(lead)+'</p>':'')+
+    (lead?'<p class="note">전체 '+rows.length+'개 중 '+rows.filter(r=>r.offers.length).length+'개 메뉴의 가격을 확인했습니다.<br>'+escape(lead)+(cited?' <a href="#m-'+cited.item.anchor+'">메뉴 가격 보기</a>':'')+'</p>':'')+
     notes+(legacy?'':storeGuide(id,rows))+
     (rows.length?'<p class="note">'+escape(range||'주문앱별 확인 가격')+'<br>옵션과 배달비는 별도입니다. 현재 가격과 주문 가능 여부는 주문앱에서 확인해 주세요.</p><ul>'+menu+'</ul>':'<p>아직 등록된 메뉴가 없습니다.</p>')+
     relatedLinks+travel+'</main><footer>'+back+(legacy?'':'<p><a href="/">daedongmap.com</a> · <a href="/privacy/">개인정보처리방침</a></p>')+'<p>여수맛지도 · 목록 작성 '+escape(date)+'</p></footer>';
@@ -136,10 +137,11 @@ export function renderMenu(store,rows,date,preview=false,legacy=false,related=[]
   }
   const sample=featured&&featured.offers.find(o=>when(o.checked));
   const snippet=sample?featured.name+' '+sample.label+' '+sample.amount+' ('+when(sample.checked)+' 확인). ':'';
-  const summary=legacy?description:'여수맛지도 · '+place+' '+name+' · '+
+  const summary=legacy?description:cited?place+' '+cited.text:'여수맛지도 · '+place+' '+name+' · '+
     (minimums.length?'배달 최소주문금액 '+minimums.join(' · ')+'. ':'')+
     (snippet||(!minimums.length?description:''))+'배달비와 추가 옵션은 별도입니다.';
   if(!legacy)info.mainEntityOfPage=foodPage(url,title,summary,[['가게 목록','/menus/']]);
+  if(cited)info.mainEntityOfPage.about={'@type':'MenuItem',name:cited.item.name,url:origin+cited.url};
   return layout({url,title,description:summary,info,body,preview,legacy});
 }
 
