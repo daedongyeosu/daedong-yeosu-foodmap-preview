@@ -510,12 +510,21 @@ const YEOSU_LIFE_CATEGORIES = ['전체', '혜택', '행사', '모집', '교통',
 // expiresAt is the exclusive end of display in Korea, not a promise of remaining stock.
 const YEOSU_LIFE_NEWS = [
   {
-    id: 'city-office-dec26', category: '뉴스', icon: '🏢', period: '12월 19일부터 순차 이전', expiresAt: '2027-01-15T00:00:00+09:00',
-    title: '시청 방문 전 부서 위치를 확인하세요',
-    summary: '12월 19~20일에는 사회복지과 등 9개 부서가 옮깁니다.',
-    detail: '사회복지과는 본청 1층 안에서, 에너지과는 옛 보건소 2층으로, 통합돌봄과는 국동임시별관 2층으로 옮길 예정입니다. 26~27일에는 AI혁신과와 시민자치과가 허재영정형외과 건물로 이전할 예정입니다.',
-    warning: '부서마다 이전하는 날과 건물이 다릅니다. 방문 전에 해당 부서에 확인하세요.',
-    source: '여수시 회계과', verified: '2026.12.19 확인',
+    id: 'parent-class-dec26', category: '행사', icon: '🎤', period: '12월 22일 15~17시', expiresAt: '2026-12-22T15:00:00+09:00',
+    title: '여수문화홀에서 표창원과 함께하는 부모교육',
+    summary: '디지털 성범죄와 아동학대의 위험 신호를 살피고 대처하는 방법을 배웁니다.',
+    detail: '12월 22일 화요일 오후 3시부터 5시까지 여수문화홀에서 진행합니다. 아동·청소년과 보호자, 돌봄·보육 관계자 등이 대상입니다.',
+    warning: '참석 방법은 여수시 여성가족과(061-659-5399)에 확인하세요.',
+    source: '여수시 여성가족과', verified: '2026.12.21 확인',
+    url: 'https://www.yeosu.go.kr/www/govt/news/notice?idx=586053&mode=view', featured: true
+  },
+  {
+    id: 'city-office-dec26', category: '뉴스', icon: '🏢', period: '12월 26~27일 이전 예정', expiresAt: '2026-12-28T00:00:00+09:00',
+    title: '시청 AI혁신과·시민자치과 이전 안내',
+    summary: '두 부서가 허재영정형외과 건물로 옮길 예정입니다.',
+    detail: 'AI혁신과에는 AI정책팀·데이터전략팀·스마트시티팀이, 시민자치과에는 행정팀·대외협력팀·고향사랑팀·자원봉사팀이 들어섭니다.',
+    warning: '방문 전 해당 부서에 업무 시작일과 사무실 위치를 확인하세요.',
+    source: '여수시 회계과', verified: '2026.12.21 확인',
     url: 'https://news.yeosu.go.kr/news/articleView.html?idxno=42248', featured: true
   },
   {
@@ -544,15 +553,6 @@ const YEOSU_LIFE_NEWS = [
     warning: '앱에서 사용 가능한 가맹점과 쿠폰별 한도, 남은 수량을 확인하세요.',
     source: '여수시 관광과', verified: '2026.12.17 확인',
     url: 'https://news.yeosu.go.kr/news/articleView.html?idxno=42078', featured: true
-  },
-  {
-    id: 'parent-class-dec26', category: '행사', icon: '🎤', period: '12월 22일 15~17시', expiresAt: '2026-12-22T15:00:00+09:00',
-    title: '여수문화홀에서 표창원과 함께하는 부모교육',
-    summary: '아이들을 위한 디지털 범죄 예방 교육이 열립니다.',
-    detail: '12월 22일 화요일 오후 3시부터 5시까지 여수문화홀에서 진행합니다. 아동·청소년과 보호자, 돌봄·보육 관계자 등이 대상입니다.',
-    warning: '참석 방법은 여수시 여성가족과(061-659-5399)에 확인하세요.',
-    source: '여수시 여성가족과', verified: '2026.12.17 확인',
-    url: 'https://www.yeosu.go.kr/www/govt/news/notice?idx=586053&mode=view', featured: true
   },
   {
     id: 'counselor-dec26', category: '모집', icon: '📋', period: '12월 23일 18시까지', expiresAt: '2026-12-23T18:00:00+09:00',
