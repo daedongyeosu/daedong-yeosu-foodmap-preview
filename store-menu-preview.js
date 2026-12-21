@@ -25,7 +25,7 @@
   const menuPriceRequests = new Map();
   let activeMenuCardPrices = null;
   const MENU_ORDER_LINK_ROOT = 'data/menu-order-links/';
-  const MENU_ORDER_LINK_VERSION = 'menu-delta-20261221-26198-catalog12-names1221b';
+  const MENU_ORDER_LINK_VERSION = 'menu-delta-20261221-26198-catalog12-names1221b-batch1222a';
   const MENU_ORDER_LINK_HOSTS = {
     baemin: ['www.baemin.com', 's.baemin.com'],
     coupang: ['web.coupangeats.com'],
@@ -416,7 +416,7 @@
       if (!match || key !== match[1] || ids.has(id) || ids.has(id.slice(3))) continue;
       const url = channelUrl(channels[key]);
       const sources = key === 'yogiyo' ? [prices.listingStart] : [prices.catalogPrices];
-      const source = sources.map(group => group?.[key]).find(data => url && data?.storeUrl === url && data.items?.[id]);
+      const source = sources.map(group => group?.[key]).find(data => menuCatalogMatchesStore(key, data?.storeUrl, url) && data.items?.[id]);
       const name = source?.items[id].name;
       if (typeof name !== 'string' || !distinct(name) || name.length > 95 || names.has(distinct(name)) ||
           /[\u0000-\u001f<>]|https?:\/\/|회원전용|주류|미성년/iu.test(name)) continue;
@@ -491,8 +491,18 @@
     if (data.ddangyoStoreUrl && (!android || data.ddangyoStoreUrl !== channelUrl(channels.primaryOrder?.ddangyo))) {
       delete links.ddangyo;
     }
-    if (data.coupangStoreUrl && (!android || data.coupangStoreUrl !== channelUrl(channels.externalOrder?.coupangEats))) {
-      delete links.coupang;
+    if (data.coupangStoreUrl && links.coupang) {
+      const current = channelUrl(channels.externalOrder?.coupangEats);
+      if (!android) delete links.coupang;
+      else if (data.coupangStoreUrl !== current) {
+        // A new share key is valid only for the specific dish verified on that route.
+        const row = data.menus?.[item.id];
+        const shop = /^https:\/\/web\.coupangeats\.com\/share\?storeId=(\d+)&dishId&key=[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}$/u;
+        const dish = /^https:\/\/web\.coupangeats\.com\/share\?storeId=(\d+)&dishId=\d+&key=[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}$/u;
+        const id = shop.exec(current)?.[1];
+        if (!id || shop.exec(data.coupangStoreUrl)?.[1] !== id || dish.exec(links.coupang)?.[1] !== id ||
+            row?.coupangVerifiedRoute !== current || row?.links?.coupang !== links.coupang) delete links.coupang;
+      }
     }
     if (data.mukkebiStoreUrl && links.mukkebi &&
         data.mukkebiStoreUrl.replace(/^http:/i, 'https:') !== channelUrl(channels.primaryOrder?.mukkebi).replace(/^http:/i, 'https:')) {
@@ -743,6 +753,16 @@
     return Number.isFinite(timestamp) ? `${menuPriceDateFormatter.format(timestamp)} 확인` : '';
   }
 
+  function menuCatalogMatchesStore(key, stored, current) {
+    if (typeof stored !== 'string' || typeof current !== 'string' || !stored) return false;
+    if (stored === current) return true;
+    if (key !== 'mukkebi') return false;
+    // Historical store routes vary only in scheme. Keep the original link for navigation.
+    const route = /^https?:\/\/mukkebi\.com\/shop\.php\?data=([0-9]{1,18})$/u;
+    const id = route.exec(stored)?.[1];
+    return !!id && id === route.exec(current)?.[1];
+  }
+
   function menuAppPrice(prices, key, link, item, channel, display = false) {
     const amount = formattedMenuAppPrice(prices, key, link);
     if (amount) return {amount, checked: priceCheckedLabel(prices?.priceCheckedAt?.[key]?.[link] || prices?.checkedAt?.[key])};
@@ -754,7 +774,7 @@
         Number.isSafeInteger(start.amount) && start.amount > 0 && priceCheckedLabel(start.checkedAt)) {
       return {amount: formatMenuAppAmount(start.amount) + '부터', checked: priceCheckedLabel(start.checkedAt)};
     }
-    if (!item || !catalog || catalog.storeUrl !== channelUrl(channel)) return {};
+    if (!item || !catalog || !menuCatalogMatchesStore(key, catalog.storeUrl, channelUrl(channel))) return {};
     const entries = (item.__sourceIds || [item.id]).map(id => catalog.items?.[id]).filter(entry => entry?.name === (item.__catalogName || item.name))
       .map(entry => ({amount: formatMenuAppAmount(entry.amount),
         checkedAt: entry.checkedAt})).filter(entry => entry.amount);
@@ -1855,6 +1875,7 @@
         ${variant.image ? `<img data-menu-image-src="${escapeMenuHtml(variant.image)}" alt="${escapeMenuHtml(variant.name)}" width="720" height="546" loading="lazy" decoding="async">` : ''}
         <span><b>${escapeMenuHtml(variant.name)}</b>${variant.description ? `<small>${escapeMenuHtml(variant.description)}</small>` : ''}</span>
         ${SHOW_MENU_PRICE_COMPARISON ? menuCardPriceMarkup(variant) : ''}
+        ${SHOW_MENU_PRICE_COMPARISON && variant.id ? `<button type="button" data-menu-variant-order="${escapeMenuHtml(variant.id)}" aria-label="${escapeMenuHtml(variant.name)} 주문방법 보기">이 구성으로 주문방법 보기</button>` : ''}
       </li>`).join('')}</ul>
       <small>용량·구성은 선택한 주문앱에서 확인해 주세요.</small>
     </details>`;
@@ -2717,6 +2738,16 @@
   });
 
   document.addEventListener('click', event => {
+    const variantButton = event.target.closest('[data-menu-variant-order]');
+    if (variantButton) {
+      const card = variantButton.closest('[data-menu-card]');
+      const id = variantButton.dataset.menuVariantOrder;
+      const family = activeMenu?.items.find(item => String(item.id) === card?.dataset.menuId);
+      const matches = family?.__variants?.filter(item =>
+        (item.__sourceIds || [item.id]).some(source => String(source) === id));
+      if (id && matches?.length === 1 && String(matches[0].id) === id) openMenuOrderSheet(card, id);
+      return;
+    }
     if (event.target.closest('[data-menu-variants]')) return;
     const entry = event.target.closest('[data-store-menu-preview]');
     if (entry) {
