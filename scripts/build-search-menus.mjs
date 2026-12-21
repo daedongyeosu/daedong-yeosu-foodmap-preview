@@ -192,6 +192,24 @@ export function saveStoreIndex(catalog,save){
   for(const [key,rows] of byArea)save('compare-area-'+key+'.json',JSON.stringify(rows));
   save('compare-stores.json',JSON.stringify(stores.sort((a,b)=>a[0].localeCompare(b[0],'ko'))));
 }
+// Only link to public HTML pages produced in this build. Never copy menu data to the home page.
+export function priceDirectory(html,pages,{districts,foods}){
+  const start='<!-- price-directory:start -->',end='<!-- price-directory:end -->';
+  if(!pages.has('order'))html=html.replace('href="/compare/order/">배달앱 비교','href="/compare/">가격 비교');
+  const left=html.indexOf(start),right=html.indexOf(end);
+  assert(left>=0&&right>left&&left===html.lastIndexOf(start)&&right===html.lastIndexOf(end),'Price navigation markers');
+  const group=(label,entries)=>{
+    const links=entries.map(({name,kind,url})=>{
+      const slug=url.match(/^\/compare\/([a-z0-9-]+)\/$/)?.[1];
+      assert(slug&&pages.has(slug),'Unknown comparison page');
+      return '<a href="'+url+'">'+escape(kind||name)+'</a>';
+    }).join('');
+    return links?'<details><summary>'+label+'</summary><nav aria-label="'+label+'">'+links+'</nav></details>':'';
+  };
+  const nav=group('음식별 가격 보기',foods)+group('동네별 가격 보기',districts);
+  return html.slice(0,left+start.length)+'\n      '+nav+'\n      '+html.slice(right);
+}
+
 export function build(folder,history=[]){
   assert(!path.resolve(folder).startsWith(root+path.sep),'Keep input outside the web root');
   const input=f=>fs.readFileSync(path.join(folder,f),'utf8');
@@ -275,7 +293,13 @@ export function build(folder,history=[]){
   if(brief)guide.brief=brief.finish(save);
   if(stats.prices>10000)assert(guide.chosen.length>=2&&guide.linked>0&&guide.comparable>0,'Missing verified examples');
   const topics=new Map();
-  const comparison=comparisons(catalog,preview,related,dishIndex,localIndex,guide,undefined,topics);
+  const homeLinks={};
+  const comparison=comparisons(catalog,preview,related,dishIndex,localIndex,guide,undefined,topics,homeLinks);
+  const home=read('index.html');
+  if(home.includes('<!-- price-directory:start -->')){
+    if(stats.prices>10000)assert(comparison.has('order')&&homeLinks.foods.length&&homeLinks.districts.length,'Missing price navigation');
+    fs.writeFileSync(path.join(root,'index.html'),priceDirectory(home,comparison,homeLinks));
+  }
   for(const {store,items} of catalog){
     pages.set(store.id+'/index.html',renderMenu(store,items,date,preview,false,related.get(store.id),topics.get(store.id)));
   }

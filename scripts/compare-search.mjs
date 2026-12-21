@@ -169,7 +169,7 @@ function answers(type,title,kind,sorted,count,demand){
 }
 
 
-export function comparisons(catalog,preview,related=new Map(),directory=[],localIndex=[],guide,demand=demandIndex(),travelLinks=new Map()){
+export function comparisons(catalog,preview,related=new Map(),directory=[],localIndex=[],guide,demand=demandIndex(),travelLinks=new Map(),homeLinks=null){
   function shortcuts(place,entries){
     const picks=demand.picks(place,entries);
     if(!picks.length)return '';
@@ -386,6 +386,10 @@ export function comparisons(catalog,preview,related=new Map(),directory=[],local
     render(slug,title,district+' 가게별 메뉴와 주문앱 가격을 살펴보세요.',
       '<section class="price-qa"><h2>'+esc(district)+'에서 어떤 음식의 가격을 확인할 수 있나요?</h2><p>'+esc(all.slice(0,3).map(x=>x.name).join(', '))+' 등 '+all.length+'종의 메뉴가 있습니다. '+(multi.length?'이 중 '+multi.length+'종은 두 곳 이상에서 가격을 확인했습니다.':'가게 이름을 누르면 메뉴와 가격이 보입니다.')+'</p></section>'+shortcuts(district,[...multi,...more])+(travel.sections.get(district)||'')+budgetGuide+guides+exact+stores,multi.length?multi:single.map(r=>({name:r.shop,url:r.url})));
     links.region.push({name:district,url:href(slug),count:all.length});
+  }
+  if(homeLinks){
+    homeLinks.districts=links.region;
+    homeLinks.foods=links.topic.filter(row=>familiar.has(row.kind)||readable.has(row.kind));
   }
   // Keep the landing page small. Every exact comparison remains reachable without JS.
   const rows=links.dish.sort((a,b)=>a.name.localeCompare(b.name,'ko')||a.url.localeCompare(b.url));
