@@ -9,7 +9,7 @@ import {landingTag,landingScript} from './search-landing.mjs';
 import {area,structuredItem,comparisons,when,price} from './compare-search.mjs';
 import {priceBrief} from './price-brief.mjs';
 import {offerRef,publishOffers,storeGuide} from './order-guide.mjs';
-import {fingerprint,offerDigest} from './menu-revision.mjs';
+import {fingerprint,offerDigest,storeIdentity} from './menu-revision.mjs';
 import {orderFacts,orderNotes} from './order-evidence.mjs';
 
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
@@ -238,8 +238,6 @@ export function build(folder,history=[]){
       items=project(ctx,{...store,routes},rec.items,links,prices,indexed.storesWithCoupangAdditions.has(id));
       assert.equal(new Set(items.map(x=>x.anchor)).size,items.length,id);
     }
-    expectedOffers[id]=offerDigest(items.map(item=>[item.anchor,escape(item.name),
-      item.offers.map(o=>o.label+' '+o.amount)]));
     if(items.length)stats.menus++;
     if(items.some(x=>x.offers.length))stats.pricedStores++;
     for(const item of items){
@@ -251,7 +249,12 @@ export function build(folder,history=[]){
     // The catalog fingerprint measures source changes. The published page hash
     // separately covers the reviewed display district and all comparison links.
     const sourceStore=store.catalogDistrict===undefined?store:{...store,district:store.catalogDistrict};
-    sources[id]=fingerprint(renderMenu(sourceStore,items,date,preview,true),null,date).hash;
+    const sourceHtml=renderMenu(sourceStore,items,date,preview,true);
+    sources[id]=fingerprint(sourceHtml,null,date).hash;
+    expectedOffers[id]={
+      store:storeIdentity(sourceHtml),
+      digest:offerDigest(items.map(item=>[item.anchor,escape(item.name),item.offers.map(o=>o.label+' '+o.amount)]))
+    };
     const facts=orderFacts(conditions[id[0]][id],routes,apps,ctx.samePublicDeliveryStore,date,
       id==='ba870ddfedb99508'?ctx.pilots:undefined);
     catalog.push({store:{...store,orderFacts:facts},items});

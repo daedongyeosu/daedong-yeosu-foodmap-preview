@@ -50,9 +50,12 @@ export function countOffers(html){
 const providers=['먹깨비','땡겨요','배민','쿠팡이츠','요기요'];
 const maskOf=offer=>1<<providers.indexOf(offer.split(' ')[0]);
 export const offerDigest=rows=>sha(JSON.stringify(rows));
-export function checkOffers(html,expected,previous){
+export function storeIdentity(html){
   const header=html.match(/<header><p>[^<]*<\/p><h1>[^<]+<\/h1>/)?.[0];
   assert(header,'Missing store identity');
+  return sha(header);
+}
+export function checkOffers(html,expected,previous){
   const rows=[],anchors=new Map();
   let keys='',prices=0,priced=0;
   for(const [,anchor,name,text] of html.matchAll(/<li id="m-([a-f0-9]{14})"><b>([^<]+)<\/b> ?<span>([^<]+)<\/span><\/li>/g)){
@@ -75,8 +78,9 @@ export function checkOffers(html,expected,previous){
   }
   assert.equal(rows.length,(html.match(/<li id="m-/g)||[]).length,'Unparsed menu');
   const digest=offerDigest(rows);
-  if(expected!==undefined)assert.equal(digest,expected,'Menu offers differ from source');
-  const proof={store:sha(header),keys,digest,prices};
+  if(expected)assert.equal(digest,expected.digest,'Menu offers differ from source');
+  // Compare catalog identities, not reviewed display districts on the public page.
+  const proof={store:expected?.store??storeIdentity(html),keys,digest,prices};
   let additive=false;
   if(previous?.store===proof.store&&prices>previous.prices){
     const retained=[];
