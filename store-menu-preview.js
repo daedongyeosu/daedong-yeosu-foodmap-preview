@@ -1231,7 +1231,7 @@
     let count = 1;
     let records = null;
     let selected = '가게배달';
-    panel.innerHTML = `<div class="mt-count"><span>수량</span>
+    panel.innerHTML = `<div class="mt-count" role="group" aria-label="비교 수량" aria-describedby="menuQuantityGuide"><span>비교 수량</span>
           <button type="button" aria-label="수량 줄이기">−</button><b>1</b>
           <button type="button" aria-label="수량 늘리기">+</button>
         </div>
@@ -2032,7 +2032,7 @@
           <button class="menu-order-sheet-backdrop" type="button" data-menu-order-sheet-close aria-label="주문방법 선택 닫기"></button>
           <section class="menu-order-sheet-panel" role="dialog" aria-modal="true" aria-labelledby="selectedMenuOrderTitle">
             <header>
-              <span>선택한 메뉴 주문하기</span>
+              <span>가격 비교하고 주문하기</span>
               <button type="button" data-menu-order-sheet-close aria-label="주문방법 선택 닫기">×</button>
             </header>
             <div class="menu-order-selected">
@@ -2053,7 +2053,11 @@
             </div>
             ${SHOW_MENU_PRICE_COMPARISON ? `<div class="menu-price-comparison">
               <div class="menu-price-heading"><h3>주문앱별 메뉴 가격</h3><p>${escapeMenuHtml(store.name || "가게")}</p></div>
-              <div class="mt-notice" title="가격·배달 조건 업데이트 중"><span>표시된 금액은 예상 금액입니다.</span><span>실제 결제금액은 주문앱에서 확인해 주세요.</span></div>
+              <div class="mt-notice" title="가격·배달 조건 업데이트 중">
+                <span>선택한 수량을 기준으로 예상 금액을 비교합니다.</span>
+                <strong id="menuQuantityGuide">주문앱에서 수량을 다시 선택해 주세요.</strong>
+                <span>실제 결제금액은 주문앱에서 확인해 주세요.</span>
+              </div>
               <div class="menu-price-rows" data-menu-price-comparison></div>
             </div>` : ''}
             <div class="menu-order-grid" data-menu-primary-orders>${primaryOrderMarkup(store)}</div>
