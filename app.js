@@ -519,13 +519,13 @@ const YEOSU_LIFE_NEWS = [
     url: 'https://www.yeosu.go.kr/www/govt/news/notice?idx=586053&mode=view', featured: true
   },
   {
-    id: 'city-office-dec26', category: '뉴스', icon: '🏢', period: '12월 26~27일 이전 예정', expiresAt: '2026-12-28T00:00:00+09:00',
-    title: '시청 AI혁신과·시민자치과 이전 안내',
-    summary: '두 부서가 허재영정형외과 건물로 옮길 예정입니다.',
-    detail: 'AI혁신과에는 AI정책팀·데이터전략팀·스마트시티팀이, 시민자치과에는 행정팀·대외협력팀·고향사랑팀·자원봉사팀이 들어섭니다.',
-    warning: '방문 전 해당 부서에 업무 시작일과 사무실 위치를 확인하세요.',
-    source: '여수시 회계과', verified: '2026.12.21 확인',
-    url: 'https://news.yeosu.go.kr/news/articleView.html?idxno=42248', featured: true
+    id: 'wheelchair-202612', category: '혜택', icon: '♿', period: '연중 · 방문 전 전화', expiresAt: '2027-02-01T00:00:00+09:00',
+    title: '여수시 휠체어 무료 대여',
+    summary: '65세 이상 어르신과 장애인이 우선이며, 여유가 있으면 다른 여수시민도 빌릴 수 있습니다.',
+    detail: '대여 기간은 1개월이며 한 번 연장하면 최대 2개월까지 이용할 수 있습니다. 본인 신분증을 지참해 동부도시보건지소 재활센터(동문로 99)를 방문하세요.',
+    warning: '방문 전 061-659-4379로 대여 가능 여부를 꼭 확인하세요.',
+    source: '여수시 보건사업과', verified: '2026.12.22 확인',
+    url: 'https://news.yeosu.go.kr/news/articleView.html?idxno=42273', featured: true
   },
   {
     id: 'chak-dec26', category: '혜택', icon: '💳', period: '12월 · 한도 확인', expiresAt: '2027-01-01T00:00:00+09:00',
@@ -535,6 +535,15 @@ const YEOSU_LIFE_NEWS = [
     warning: '할인 예산은 소진될 수 있습니다. 현재 충전 할인율과 판매 여부는 CHAK 앱에서 반드시 확인하세요.',
     source: '여수시 경제일자리과', verified: '2026.12.17 확인',
     url: 'https://news.yeosu.go.kr/news/articleView.html?idxno=42066', featured: true, guide: 'chak'
+  },
+  {
+    id: 'city-office-dec26', category: '뉴스', icon: '🏢', period: '12월 26~27일 이전 예정', expiresAt: '2026-12-28T00:00:00+09:00',
+    title: '시청 AI혁신과·시민자치과 이전 안내',
+    summary: '두 부서가 허재영정형외과 건물로 옮길 예정입니다.',
+    detail: 'AI혁신과에는 AI정책팀·데이터전략팀·스마트시티팀이, 시민자치과에는 행정팀·대외협력팀·고향사랑팀·자원봉사팀이 들어섭니다.',
+    warning: '방문 전 해당 부서에 업무 시작일과 사무실 위치를 확인하세요.',
+    source: '여수시 회계과', verified: '2026.12.21 확인',
+    url: 'https://news.yeosu.go.kr/news/articleView.html?idxno=42248', featured: true
   },
   {
     id: 'child-morning-202701', category: '뉴스', icon: '🏥', period: '2027년 1월 4일부터', expiresAt: '2027-02-01T00:00:00+09:00',
@@ -562,6 +571,24 @@ const YEOSU_LIFE_NEWS = [
     warning: '마감 시각까지 도착해야 합니다. 공고 첨부파일에서 서류와 제출 방법을 확인하세요.',
     source: '여수시 여성가족과', verified: '2026.12.17 확인',
     url: 'https://www.yeosu.go.kr/www/govt/news/notice?idx=586039&mode=view'
+  },
+  {
+    id: 'export-meet-202701', category: '모집', icon: '🌏', period: '2027년 1월 7일 18시까지', expiresAt: '2027-01-07T18:00:00+09:00',
+    title: '여수 수출상담회 참가기업 모집',
+    summary: '여수에 본사나 공장이 있는 기업 30곳 안팎을 모집합니다. 단순 유통업체는 제외됩니다.',
+    detail: '2027년 4월 20~21일 여수 엑스포컨벤션센터에서 해외 바이어와 상담합니다. 기본 부스와 통역 등을 지원하며 전시품 운송비와 숙식비 등은 기업이 부담합니다.',
+    warning: '공고에서 품목과 필수 서류를 확인한 뒤 skak8908@korea.kr로 신청하세요. 문의 061-659-3471.',
+    source: '여수시 경제일자리과', verified: '2026.12.22 확인',
+    url: 'https://www.yeosu.go.kr/www/govt/news/notify/new_notify?idx=81835&mode=view'
+  },
+  {
+    id: 'village-202701', category: '모집', icon: '🏘️', period: '2027년 1월 13일 18시까지', expiresAt: '2027-01-13T18:00:00+09:00',
+    title: '마을 돌봄·공동체 활동 지원 공모',
+    summary: '주민 모임이나 단체는 5명 이상, 열매 단계는 10명 이상이어야 합니다.',
+    detail: '여수시사회적경제마을통합지원센터(학동2길 7)의 사전 검토를 거쳐 방문·우편·이메일로 제출하세요. 거주지와 단계별 요건은 공고를 확인하세요.',
+    warning: '평일 9~18시에 접수합니다. 우편과 이메일도 마감 시각까지 도착해야 합니다. 문의 061-651-9589.',
+    source: '여수시', verified: '2026.12.22 확인',
+    url: 'https://www.yeosu.go.kr/www/govt/news/notify/new_notify?idx=81845&mode=view'
   },
   {
     id: 'water-panel-202701', category: '모집', icon: '💧', period: '2027년 1월 6일 18시까지', expiresAt: '2027-01-06T18:00:00+09:00',
