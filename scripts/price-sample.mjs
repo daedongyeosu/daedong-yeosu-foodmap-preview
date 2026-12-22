@@ -6,7 +6,7 @@ function instant(s){
   const t=Date.parse(s);
   return /^\d{4}-\d\d-\d\d$/.test(s)&&Number.isFinite(t)&&new Date(t).toISOString().slice(0,10)===s?t:NaN;
 }
-const suitable=title=>title.length<=34&&!/추가|쿠폰|택일|변경|선택|옵션|사리|토핑|소스|세트|셋트|콤보|사이드|증정|이벤트|리뷰|포장전용|품절|할인|배달비|[+＋]|set\b/i.test(title);
+const suitable=title=>title.length<=34&&!/^(치즈|데리야끼|페퍼로니|콜라|사이다|물|얼음|공기밥|카스|테라|잎새주|참이슬.*)$/.test(title)&&!/추가|쿠폰|택일|변경|선택|옵션|사리|토핑|소스|세트|셋트|콤보|사이드|증정|이벤트|리뷰|포장전용|품절|할인|배달비|[+＋]|set\b/i.test(title);
 
 export function sample(rows,asOf,when){
   const end=instant(asOf);
@@ -14,6 +14,7 @@ export function sample(rows,asOf,when){
   const byApp=new Map();
   for(const r of rows){
     if(r.variant.match!==rows[0].variant.match)return;
+    if(/추가|변경|옵션|토핑|사리|소스|사이드|주류|맥주|소주|주문안내|할인|세트|콤보/.test(r.item.category||''))continue;
     if(new Set(r.prices.map(o=>o.label)).size!==r.prices.length)continue;
     for(const {label,price,checked} of r.prices){
       const date=when(checked),age=end-instant(date);
@@ -27,6 +28,9 @@ export function sample(rows,asOf,when){
   const [app,points]=best,n=points.length;
   if(new Set(points.map(p=>p.r.store.id)).size!==n)return;
   points.sort((a,b)=>a.price-b.price||a.r.store.id.localeCompare(b.r.store.id));
+  // An unlabelled topping, size or misplaced zero can look like a bargain.
+  // Withhold the whole summary instead of trimming prices to fit a claim.
+  if(points.at(-1).price>points[0].price*2)return;
   const dates=points.map(p=>p.date).sort();
   const median=(points[Math.floor((n-1)/2)].price+points[Math.floor(n/2)].price)/2;
   return {app,n,median,points,from:dates[0],to:dates.at(-1),title:rows[0].variant.title};
@@ -87,7 +91,7 @@ export function insightIndex(groups,guides,asOf,when,esc){
       '<p>'+esc(app)+' '+n+'곳 · <strong>중앙값 '+won(median)+'</strong></p>'+
       '<p>'+(low===high?'모두 '+won(low):'가격 범위 '+won(low)+' ~ '+won(high))+'</p>'+
       '<p><small>'+period+' 확인 · 배달비와 옵션 제외</small></p>'+
-      '<details><summary>가게별 가격과 계산 기준 보기</summary><p>메뉴명과 표시 규격이 같은 가게만 한 번씩 셌습니다. 실제 양과 구성은 다를 수 있습니다. 가격순으로 가운데 값이 중앙값이며, 짝수일 때는 가운데 두 값의 평균입니다.</p>'+
+      '<details><summary>가게별 가격과 계산 기준 보기</summary><p>최근 30일간 메뉴명과 표시 규격이 같은 가게를 앱별로 한 번씩 세고, 확인한 가게가 가장 많은 앱을 골랐습니다. 실제 양과 구성은 다를 수 있습니다. 가격순으로 가운데 값이 중앙값이며, 짝수일 때는 가운데 두 값의 평균입니다.</p>'+
       sources+'</details>'+(related?'<p>'+heading+'</p>'+related:'')+'</section>';
   };
 }
