@@ -65,6 +65,7 @@ jobs:
       sample: ${{ steps.refresh.outputs.sample }}
       expected: ${{ steps.refresh.outputs.expected }}
       map: ${{ steps.refresh.outputs.map }}
+      feed: ${{ steps.refresh.outputs.feed }}
     steps:
       - uses: actions/checkout@v6
         with:
@@ -79,6 +80,7 @@ jobs:
       - name: Check refresh rules
         run: |
           node server-menu-regression-test.mjs
+          node search-continuity-regression-test.mjs
           node menu-comparison-regression-test.mjs
           node menu-discovery-regression-test.mjs
           node menu-indexnow-regression-test.mjs
@@ -117,11 +119,18 @@ jobs:
       id-token: write
       checks: read
     steps:
-      - name: Check main and its Pages deployment
+      - name: Check current main and Pages source
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -eu
+          # Actions publishes one complete artifact. Branch mode is only for rollback.
+          source=$(gh api "repos/$GITHUB_REPOSITORY/pages" --jq .build_type)
+          case "$source" in
+            workflow) test "$(gh api "repos/$GITHUB_REPOSITORY/commits/main" --jq .sha)" = "$GITHUB_SHA"; exit 0 ;;
+            legacy) ;;
+            *) echo "Unknown Pages source"; exit 1 ;;
+          esac
           for attempt in {1..25}; do
             test "$(gh api "repos/$GITHUB_REPOSITORY/commits/main" --jq .sha)" = "$GITHUB_SHA" || exit 1
             if gh api "repos/$GITHUB_REPOSITORY/commits/$GITHUB_SHA/check-runs?per_page=100" --jq '.check_runs[]|select(.name=="deploy" and .conclusion=="success")|.id' | grep -q '[0-9]'; then exit 0; fi
@@ -138,11 +147,12 @@ jobs:
           SAMPLE: ${{ needs.build-menu-pages.outputs.sample }}
           EXPECTED: ${{ needs.build-menu-pages.outputs.expected }}
           MAP: ${{ needs.build-menu-pages.outputs.map }}
+          FEED: ${{ needs.build-menu-pages.outputs.feed }}
         run: |
           node --input-type=module <<'NODE'
           import {createHash} from 'node:crypto';
           import {setTimeout as wait} from 'node:timers/promises';
-          const {ORIGIN,REVISION,SAMPLE,EXPECTED,MAP}=process.env;
+          const {ORIGIN,REVISION,SAMPLE,EXPECTED,MAP,FEED}=process.env;
           if (!/^https:\/\/(preview\.)?daedongmap\.com$/.test(ORIGIN)||!/^[0-9a-f]{16}$/.test(SAMPLE)) throw Error('Invalid website');
           const hash=s=>createHash('sha256').update(s.replace(/\r\n/g,'\n')).digest('hex');
           async function get(p){
@@ -153,7 +163,10 @@ jobs:
           for(let n=0;n<18;n++){
             try{
               const report=JSON.parse(await get('/menus/revision.json'));
-              if(report.revision===REVISION &&
+              const local=Object.keys(report.comparison).find(k=>/^compare\/local-[a-f0-9]{12}\/$/.test(k));
+              if(report.revision===REVISION && report.commit===process.env.GITHUB_SHA && local &&
+                 hash(await get('/'+local))===report.comparison[local].hash &&
+                 (ORIGIN==='https://preview.daedongmap.com'||(FEED && hash(await get('/prices.xml'))===FEED)) &&
                  hash(await get('/compare/'))===report.comparison['compare/'].hash &&
                  hash(await get('/compare/chicken/'))===report.comparison['compare/chicken/'].hash &&
                  hash(await get('/menus/'+SAMPLE+'/'))===EXPECTED &&

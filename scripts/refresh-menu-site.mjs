@@ -4,6 +4,7 @@ import path from 'node:path';
 import {execFileSync} from 'node:child_process';
 import {fileURLToPath,pathToFileURL} from 'node:url';
 import {chromium} from 'playwright';
+import {writeFeed} from './price-feed.mjs';
 import {collect,config} from './read-menu-sources.mjs';
 import {sha,summarize,verifyMenuBatch} from './menu-revision.mjs';
 
@@ -24,7 +25,8 @@ const out=(k,v)=>fs.appendFileSync(process.env.GITHUB_OUTPUT,k+'='+v+'\n');
 const fresh=async p=>fetch(c.origin+'/'+p+'?refresh='+Date.now(),{redirect:'error',signal:AbortSignal.timeout(25000)});
 async function previous(){
   const r=await fresh(stampFile);
-  if(r.status===404)return null;
+  // A missing published manifest must not reset every lastmod or skip the delta checks.
+  if(r.status===404 && process.env.GITHUB_REF!=='refs/heads/main')return null;
   assert(r.ok,'Published revision HTTP '+r.status);
   const {revision,...body}=await r.json();
   assert(body.format===1&&body.pages?.index&&body.counts?.stores>2000&&sha(JSON.stringify(body))===revision);
@@ -83,11 +85,14 @@ console.log('Verified menu changes',{changed:changed.length,priceAdditions,other
 execFileSync(process.execPath,['search-menus-regression-test.mjs'],{cwd:site,stdio:'inherit'});
 execFileSync(process.execPath,['menu-comparison-regression-test.mjs','--published'],{cwd:site,stdio:'inherit'});
 execFileSync(process.execPath,['menu-discovery-regression-test.mjs','--published'],{cwd:site,stdio:'inherit'});
+const comparisonCount=Object.keys(next.comparison).length;
+if(prior?.comparison)assert(comparisonCount>=Object.keys(prior.comparison).length*0.9,'Comparison directory unexpectedly shrank');
+const feed=mode==='live'?writeFeed(site,next,generated.comparison,today):'';
 await checkMobile(ids);
 fs.writeFileSync(path.join(site,stampFile),JSON.stringify(next)+'\n');
 const publish=prior?.revision!==next.revision;
 const sample=changed[0]||ids[0];
 const summary={mode,commit,publish,changed:changed.length,priceAdditions,removed:removed.length,comparisons:generated.comparison.size,...next.counts,revision:next.revision};
 console.log(summary);
-for(const [key,val] of Object.entries({publish,origin:c.origin,revision:next.revision,sample,expected:sha(read('menus/'+sample+'/index.html')),map:next.sitemap}))out(key,val);
+for(const [key,val] of Object.entries({publish,origin:c.origin,revision:next.revision,feed,sample,expected:sha(read('menus/'+sample+'/index.html')),map:next.sitemap}))out(key,val);
 if(process.env.GITHUB_STEP_SUMMARY)fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY,'### Search menus\n\n'+Object.entries(summary).map(([k,v])=>'- '+k+' = '+v).join('\n')+'\n');
