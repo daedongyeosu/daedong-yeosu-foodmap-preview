@@ -510,13 +510,31 @@ const YEOSU_LIFE_CATEGORIES = ['전체', '혜택', '행사', '모집', '교통',
 // expiresAt is the exclusive end of display in Korea, not a promise of remaining stock.
 const YEOSU_LIFE_NEWS = [
   {
-    id: 'parent-class-dec26', category: '행사', icon: '🎤', period: '12월 22일 15~17시', expiresAt: '2026-12-22T15:00:00+09:00',
-    title: '여수문화홀에서 표창원과 함께하는 부모교육',
-    summary: '디지털 성범죄와 아동학대의 위험 신호를 살피고 대처하는 방법을 배웁니다.',
-    detail: '12월 22일 화요일 오후 3시부터 5시까지 여수문화홀에서 진행합니다. 아동·청소년과 보호자, 돌봄·보육 관계자 등이 대상입니다.',
-    warning: '참석 방법은 여수시 여성가족과(061-659-5399)에 확인하세요.',
-    source: '여수시 여성가족과', verified: '2026.12.21 확인',
-    url: 'https://www.yeosu.go.kr/www/govt/news/notice?idx=586053&mode=view', featured: true
+    id: 'hanryeo-art-202612', category: '행사', icon: '🎨', period: '12월 24일 18시까지', expiresAt: '2026-12-24T18:00:00+09:00',
+    title: '한려복합커뮤니티센터 무료 미술전',
+    summary: '여수여성자활지원센터 참여자들이 그린 작품 약 50점을 전시합니다.',
+    detail: '「여수(麗水), 여수(女粹)전」은 12월 18~24일 공화북6길 14에서 열립니다. 관람 시간은 오전 9시부터 오후 6시까지입니다.',
+    warning: '낮 12시~오후 1시는 점심시간이며 일요일은 쉽니다. 문의 061-659-3743',
+    source: '여수시 여성가족과', verified: '2026.12.23 확인',
+    url: 'https://www.yeosu.go.kr/www/govt/news/notice?idx=586251&mode=view', featured: true
+  },
+  {
+    id: 'winter-library-202701', category: '모집', icon: '📚', period: '12월 29~31일 선착순 접수', expiresAt: '2027-01-01T00:00:00+09:00',
+    title: '작은도서관 5곳 겨울방학 독서 강좌',
+    summary: '초등학생과 성인을 위한 12개 강좌가 1~2월에 열립니다. 강좌마다 10명씩 모집합니다.',
+    detail: '여문늘벗·꿈을키우는·화양열린·청솔글누리·국동 작은도서관에서 진행합니다. 여수시립도서관 누리집의 문화프로그램에서 신청하거나 해당 도서관에 전화 또는 방문하세요.',
+    warning: '일부 강좌는 교재비나 재료비가 1만 2천~4만 원입니다. 강좌별 대상과 접수 마감 시각, 남은 자리는 해당 도서관에 확인하세요.',
+    source: '여수시 도서관운영과', verified: '2026.12.23 확인',
+    url: 'https://www.yeosu.go.kr/www/govt/news/notice?idx=586248&mode=view'
+  },
+  {
+    id: 'water-meter-202612', category: '뉴스', icon: '🚰', period: '겨울철 동파 예방', expiresAt: '2027-03-01T00:00:00+09:00',
+    title: '수도계량기 동파·누수 신고 전화',
+    summary: '여수시 상수도과 주간 061-659-4915, 야간 061-659-4944로 신고하세요.',
+    detail: '계량기 보호통 안은 헌 옷 등으로 채우고 뚜껑 틈은 테이프로 막으세요. 오래 집을 비우거나 기온이 영하 5도 이하로 내려가면 수돗물을 조금씩 흘려보내세요.',
+    warning: '얼어붙은 수도관에 바로 뜨거운 물을 부으면 계량기 유리가 깨질 수 있습니다. 미지근한 물부터 사용하세요.',
+    source: '여수시 상수도과', verified: '2026.12.23 확인',
+    url: 'https://www.yeosu.go.kr/www/govt/news/notice?idx=586247&mode=view'
   },
   {
     id: 'wheelchair-202612', category: '혜택', icon: '♿', period: '연중 · 방문 전 전화', expiresAt: '2027-02-01T00:00:00+09:00',
