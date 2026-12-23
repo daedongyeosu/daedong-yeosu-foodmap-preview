@@ -768,7 +768,9 @@
     if (amount) {
       const info = key === 'mukkebi' && prices.mukkebiPriceNotes?.[link];
       const note = info && info.amount === prices.prices[key][link] ? (
-        info.kind === 'initial' ? '기본 선택 1개 기준' :
+        info.kind === 'initial' && Number.isSafeInteger(info.listed) && info.listed > 0 && info.amount > info.listed
+          ? (info.baseSize || '기본가') + ' ' + formatMenuAppAmount(info.listed) +
+            ' · ' + (info.selection || '선택 옵션') + ' +' + formatMenuAppAmount(info.amount - info.listed) :
         info.kind === 'small' ? '소 사이즈 기준' :
         info.kind === 'sale' && info.listed > info.amount ? '할인 전 ' + formatMenuAppAmount(info.listed) : ''
       ) : '';
