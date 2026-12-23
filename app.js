@@ -812,6 +812,14 @@ function analyticsEntryContext() {
   function knownSource(value, campaign) {
     const host = value.toLowerCase().replace(/\.$/, '');
     const match = (...roots) => roots.some(root => host === root || host.endsWith('.' + root));
+    if (campaign && ['blog_naver','blog_tistory','blog_wordpress','blog_blogger','ai_kakao','ai_kt','ai_skt'].includes(host)) return host;
+    if (match('blog.naver.com')) return 'blog_naver';
+    if (match('tistory.com')) return 'blog_tistory';
+    if (match('blogspot.com','blogger.com')) return 'blog_blogger';
+    if (match('wordpress.com')) return 'blog_wordpress';
+    if (match('ai4all.kakao.com')) return 'ai_kakao';
+    if (match('all.adot.ai')) return 'ai_skt';
+    if (match('eeumcube.daum.net')) return 'ai_kt';
     if (campaign && ['chatgpt','openai','gemini','perplexity','claude','copilot','grok'].includes(host))
       return 'ai_' + (host === 'openai' ? 'chatgpt' : host);
     if (campaign && ['google','naver','daum','bing'].includes(host)) return 'search_' + host;
@@ -931,7 +939,7 @@ function analyticsVisitContext() {
       if (age >= 0 && age < 30000 && from.origin === location.origin &&
           /^\/(menus|compare)\//.test(from.pathname) && next.from === from.pathname &&
           next.to === location.pathname && next.store === storeId &&
-          /^(?:ai_(?:chatgpt|gemini|perplexity|claude|copilot|grok)|search_(?:google|naver|daum|bing|other)|direct|site_info|external_web|map_sms|map_qr|store_qr(?:_legacy)?|legacy-bitly|shared_link|store_link)$/.test(next.source)) {
+          /^(?:ai_(?:chatgpt|gemini|perplexity|claude|copilot|grok|skt|kt|kakao)|blog_(?:naver|tistory|blogger|wordpress)|search_(?:google|naver|daum|bing|other)|direct|site_info|external_web|map_sms|map_qr|store_qr(?:_legacy)?|legacy-bitly|shared_link|store_link)$/.test(next.source)) {
         analyticsVisitEntry = Object.freeze({entrySource: next.source, storeId, continuation: true});
         return analyticsVisitEntry;
       }

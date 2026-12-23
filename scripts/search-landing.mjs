@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 
-export const landingTag='<script defer src="/menus/search-landing.js?v=1"></script>';
+export const landingTag='<script defer src="/menus/search-landing.js?v=2"></script>';
 
 // Project the same visitor IDs, exclusions, source classifier and retry queue used by
 // the home page. No catalog, geolocation, order logic or third-party scripts.
