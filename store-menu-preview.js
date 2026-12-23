@@ -25,7 +25,7 @@
   const menuPriceRequests = new Map();
   let activeMenuCardPrices = null;
   const MENU_ORDER_LINK_ROOT = 'data/menu-order-links/';
-  const MENU_ORDER_LINK_VERSION = 'menu-delta-20261221-26198-catalog12-names1221b-batch1222a-batch1223a';
+  const MENU_ORDER_LINK_VERSION = 'menu-delta-20261221-26198-catalog12-names1221b-batch1222a-batch1223a-mk1223';
   const MENU_ORDER_LINK_HOSTS = {
     baemin: ['www.baemin.com', 's.baemin.com'],
     coupang: ['web.coupangeats.com'],
@@ -765,7 +765,17 @@
 
   function menuAppPrice(prices, key, link, item, channel, display = false) {
     const amount = formattedMenuAppPrice(prices, key, link);
-    if (amount) return {amount, checked: priceCheckedLabel(prices?.priceCheckedAt?.[key]?.[link] || prices?.checkedAt?.[key])};
+    if (amount) {
+      const info = key === 'mukkebi' && prices.mukkebiPriceNotes?.[link];
+      const note = info && info.amount === prices.prices[key][link] ? (
+        info.kind === 'initial' && Number.isSafeInteger(info.listed) && info.listed > 0 && info.amount > info.listed
+          ? (info.baseSize || '기본가') + ' ' + formatMenuAppAmount(info.listed) +
+            ' · ' + (info.selection || '선택 옵션') + ' +' + formatMenuAppAmount(info.amount - info.listed) :
+        info.kind === 'small' ? '소 사이즈 기준' :
+        info.kind === 'sale' && info.listed > info.amount ? '할인 전 ' + formatMenuAppAmount(info.listed) : ''
+      ) : '';
+      return {amount, checked: priceCheckedLabel(prices?.priceCheckedAt?.[key]?.[link] || prices?.checkedAt?.[key]), note};
+    }
     const catalog = prices?.catalogPrices?.[key];
     const listing = display && key === 'yogiyo' && prices?.listingStart?.[key];
     const start = listing && item && listing.items?.[item.id];
@@ -777,11 +787,16 @@
     if (!item || !catalog || !menuCatalogMatchesStore(key, catalog.storeUrl, channelUrl(channel))) return {};
     const entries = (item.__sourceIds || [item.id]).map(id => catalog.items?.[id]).filter(entry => entry?.name === (item.__catalogName || item.name))
       .map(entry => ({amount: formatMenuAppAmount(entry.amount),
-        checkedAt: entry.checkedAt})).filter(entry => entry.amount);
+        checkedAt: entry.checkedAt, regular: entry.regularAmount > entry.amount && Number.isSafeInteger(entry.regularAmount)
+          ? formatMenuAppAmount(entry.regularAmount) : ''})).filter(entry => entry.amount);
     const amounts = new Set(entries.map(entry => entry.amount));
     if (amounts.size !== 1) return {};
     entries.sort((a, b) => Date.parse(b.checkedAt) - Date.parse(a.checkedAt));
-    return {amount: entries[0].amount, checked: priceCheckedLabel(entries[0].checkedAt)};
+    const quote = {amount: entries[0].amount, checked: priceCheckedLabel(entries[0].checkedAt)};
+    if (key === 'mukkebi' && entries[0].regular && entries.every(e => e.regular === entries[0].regular)) {
+      quote.note = '할인 전 ' + entries[0].regular;
+    }
+    return quote;
   }
 
   function knownProductionMenuLinks(store, linkItem) {
@@ -1607,7 +1622,7 @@
       const channel = channels[key];
       const detail = menuLinks?.[key];
       const href = loading ? '' : detail || channelUrl(channel);
-      const {amount, checked} = menuAppPrice(prices, key, priceLinks?.[key], item, channel, true);
+      const {amount, checked, note} = menuAppPrice(prices, key, priceLinks?.[key], item, channel, true);
       const hasRoute = href || priceLinks?.[key];
       const reference = offers && referenceSoupPrice(store.id,item,key);
       let facts = typeof rc3StoreOrderDetails === 'function' ? rc3StoreOrderDetails(store, key) : null;
@@ -1646,7 +1661,7 @@
         <span class="menu-price-row-amount"><strong>${price}</strong>${!reportable && verifiedDate ? `<small class="mt-checked">${verifiedDate}</small>` : ''}</span>
         <span class="mt-sub">
           ${offers && item && (amount || reference || href) ? `<span class="mt-cost" data-app-cost="${key}" aria-live="polite"></span>` : ''}
-          <small class="mt-target">${target}</small>
+          ${note ? `<small class="mt-price-basis">${escapeMenuHtml(note)}</small>` : ''} <small class="mt-target">${target}</small>
         </span>
         ${notes}`;
       if (!href) return `<div class="${className}" ${meta}>${content}</div>`;
