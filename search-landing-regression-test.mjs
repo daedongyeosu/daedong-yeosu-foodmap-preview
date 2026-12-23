@@ -36,6 +36,10 @@ for(const [ref,source,tag=''] of [
   ['https://chatgpt.com/c/private','ai_chatgpt'],['','ai_chatgpt','?utm_source=chatgpt.com'],
   ['https://gemini.google.com/','ai_gemini'],['https://claude.ai/','ai_claude'],
   ['https://www.perplexity.ai/','ai_perplexity'],['https://copilot.microsoft.com/','ai_copilot'],
+  ['https://m.blog.naver.com/private','blog_naver'],['https://daedongmap.tistory.com/','blog_tistory'],
+  ['https://daedongmap.blogspot.com/','blog_blogger'],['https://daedongmap.wordpress.com/','blog_wordpress'],
+  ['https://ai4all.kakao.com/','ai_kakao'],['https://all.adot.ai/','ai_skt'],['https://eeumcube.daum.net/','ai_kt'],
+  ['','blog_naver','?utm_source=blog_naver'],['https://blog.naver.com.invalid/','external_web'],
   ['https://grok.com/','ai_grok'],['https://m.search.naver.com/','search_naver'],
   ['https://www.google.com/search?q=private','search_google'],['https://search.daum.net/','search_daum'],
   ['','direct'],['https://www.google.com','map_sms','?m'],['','map_qr','?q']

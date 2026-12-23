@@ -27,7 +27,7 @@ for(const [path,ref,source] of [
  ['/','https://www.google.co.kr/search','search_google'],['/','https://m.search.daum.net/','search_daum'],
  ['/','https://www.perplexity.ai/','ai_perplexity'],['/','https://chatgpt.com.invalid/','external_web'],
  ['/','android-app://com.samsung.android.messaging/','map_sms'],['/','https://notgoogle.com/','external_web'],
- ['/','https://blog.naver.com/seller/','external_web'],['/','https://mail.google.com/','external_web'],
+ ['/','https://blog.naver.com/seller/','blog_naver'],['/','https://mail.google.com/','external_web'],
  ['/','https://daedongmap.com/','direct'],['/?q','https://www.google.com','map_qr']
 ])check(path,ref,source);
 assert.equal(vm.runInNewContext(js.slice(js.indexOf('function analyticsOwnerExcluded()'),js.indexOf('function applyAnalyticsOwnerMode()'))+'analyticsOwnerExcluded()', {navigator:{webdriver:true}}),true);

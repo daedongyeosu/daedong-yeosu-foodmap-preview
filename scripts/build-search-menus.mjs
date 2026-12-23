@@ -290,6 +290,7 @@ export function build(folder,history=[]){
   const today=new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Seoul'}).format(new Date());
   const brief=stats.prices>10000?priceBrief(today,history):null;
   const guide=publishOffers(catalog,date,save,{when,price,area},brief);
+  guide.asOf=today;
   if(brief)guide.brief=brief.finish(save);
   if(stats.prices>10000)assert(guide.chosen.length>=2&&guide.linked>0&&guide.comparable>0,'Missing verified examples');
   const topics=new Map();
