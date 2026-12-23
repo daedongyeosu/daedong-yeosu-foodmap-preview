@@ -41,3 +41,14 @@ assert.match(source, /head.onclick = .*toggle\(choices.hidden\)/);
 assert.match(source, /const q = quote\(offers\[bm\],m.name\)/);
 assert.match(source, /choices.after\(row\)/);
 assert.match(source, /count = Math.min\(99,[^\n]+\n\s+render\(\)/);
+
+const display = vm.runInNewContext(read('deliveryDisplay') + '\ndeliveryDisplay');
+const point = {total:17100,max:18900,fee:1200,ref:{point:true,ceiling:3000}};
+assert.equal(display(point).fee,'1,200원 ~ 3,000원');
+assert.equal(display(point).total,'17,100원 ~ 18,900원');
+assert.equal(display(point).label,'참고');
+assert.equal(display({total:15900,fee:0}).label,'예상');
+assert.equal(display({total:15900,fee:0}).fee,'0원');
+assert.equal(display({total:15900,fee:0,entered:true}).label,'직접 계산');
+assert.equal(display({reason:'배달비 미확인'}).total,'—');
+assert.equal(display({fee:1500,reason:'오늘 정기휴무'}).fee,'—');
