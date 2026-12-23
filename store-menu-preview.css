@@ -1712,6 +1712,9 @@ body.store-menu-open {
 .mt-bm-grid button {font-size:14px;font-weight:700;cursor:pointer}
 .mt-bm-grid button[aria-pressed=true] {background:#065c52;color:white;border-color:#065c52}
 .mt-bm-grid span:last-child {text-align:right}
+.mt-bm-grid span {word-break:keep-all; text-wrap:balance}
+.mt-cost,.mt-price-basis {word-break:keep-all; overflow-wrap:anywhere; min-width:0}
+.mt-price-basis {color:#495c77; font-size:13px}
 .mt-bm-grid:not(:first-child) span {font-variant-numeric:tabular-nums;font-weight:800;color:#065c52;font-size:16px}
 @media(max-width:340px) {
   .mt-baemin {margin:4px;padding:6px}

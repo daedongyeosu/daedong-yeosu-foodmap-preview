@@ -1149,7 +1149,7 @@
     if (!(age >= 0 && age < 7 * 86400000)) return null;
     const fee = Array.isArray(rule) ? rule.filter(([min]) => unit * count >= min).at(-1)?.[1]
       : menu === rule.menu && unit === rule.unit ? rule.carts[count] : null;
-    return {fee, rule, date:record.date};
+    return {fee, rule, date:record.date, point:true};
   }
 
   function referenceSoupPrice(storeId, item, key, now = Date.now()) {
@@ -1226,6 +1226,18 @@
       : fee === 0 ? '무료배달' : '배달 ' + won(fee);
     const discount = quote.saving > 0 ? ' − 쿠폰 ' + won(quote.saving) : '';
     return {heading:'예상 ' + won(quote.total), note:food + ' + ' + delivery + discount};
+  }
+
+  // A single nearby lookup is a reference, even if it has one precise amount.
+  function deliveryDisplay(q) {
+    if (q.total == null) return {fee:'—', total:'—', label:''};
+    const won = n => n.toLocaleString('ko-KR') + '원';
+    const range = (low,high) => high > low ? won(low) + ' ~ ' + won(high) : won(low);
+    return {
+      fee:range(q.fee, q.ref?.ceiling),
+      total:range(q.total, q.max),
+      label:q.entered ? '직접 계산' : q.ref?.point ? '참고' : '예상'
+    };
   }
 
   function foldMenuConditions(container) {
@@ -1451,7 +1463,7 @@
         </div>
         <details class="mt-edit"><summary>배달비 기준</summary>
           <div class="mt-body"><div class="mt-rules"></div>
-            <p>쿠폰·회원 혜택과 옵션은 제외해요. 거리와 시간에 따라 달라질 수 있어요.</p>
+            <p>참고 금액은 같은 동네 한 지점에서 조회한 값이에요. 추가 옵션·쿠폰·회원 혜택과 배달 거리에 따라 달라질 수 있어요.</p>
           </div>
         </details>
         <div class="mt-area" aria-live="polite"></div>`;
@@ -1469,7 +1481,7 @@
       const choices = document.createElement('div');
       choices.className = 'mt-baemin';
       choices.hidden = true;
-      choices.innerHTML = '<div class="mt-bm-grid"><span>배달 방식</span><span>배달비</span><span>예상 총액</span></div>';
+      choices.innerHTML = '<div class="mt-bm-grid"><span>배달 방식</span><span>배달비</span><span>합계</span></div>';
       row.replaceWith(head,choices);
       if (row.matches('a[href]')) {
         row.className = 'mt-bm-link';
@@ -1550,18 +1562,20 @@
       for (const m of methods) {
         const q = quote(offers[bm],m.name);
         m.button.setAttribute('aria-pressed', String(selected === m.name));
-        m.cost.textContent = q.total == null ? '—' : won(q.fee);
-        m.output.textContent = q.total == null ? '—' : won(q.total);
+        const display = deliveryDisplay(q);
+        m.cost.textContent = display.fee;
+        m.output.textContent = q.total == null ? '—' : display.label + ' ' + display.total;
       }
       const editable = quotes.flatMap((q,i) => q.editable ? [{key:q.key, offer:offers[i], quote:q,
         label:offers[i].key === 'manual' ? '직접 계산 · 배달 가능 여부 확인 필요' : offers[i].label + ' · ' + q.method}] : []);
       editor.update(editable);
       const hasQuote = quotes.some(q => q.total != null && !q.entered);
+      const nearby = quotes.some(q => q.total != null && q.ref?.point);
       const basis = !area ? '홈에서 배달 주소를 선택해 주세요' : !records ? area + ' 배달비 확인 중' :
         !hasQuote ? area + ' · 확인된 요금만 합산해요' :
-        area + (quotes.some(q => q.total != null && q.ref && q.ref.extra == null && !q.ref.basis) ? ' · 동네 조회 기준' : ' · 배달비 포함');
+        area + (nearby ? ' · 참고 금액은 동네 한 지점 기준' : ' · 배달비 포함');
       panel.querySelector('.mt-area').textContent = quotes.some(q => q.entered)
-        ? (area ? area + ' · ' : '') + '직접 입력한 예상액 포함' : basis;
+        ? (hasQuote ? basis : area || '배달비 비교') + ' · 직접 입력 포함' : basis;
       panel.querySelector('.mt-edit summary').textContent = editable.length ? '배달비 기준 · 입력' : '배달비 기준';
       const info = panel.querySelector('.mt-rules');
       info.replaceChildren(...rules);
@@ -1575,15 +1589,19 @@
         const price = row.querySelector('.menu-price-row-amount strong');
         const summary = menuCostSummary(o,count,q);
         if (q.entered) {
-          summary.note = '직접 입력 · 음식 ' + won(q.unit * count) + ' + 배달 ' + won(q.fee) +
+          summary.note = '음식 ' + won(q.unit * count) + ' + 배달 ' + won(q.fee) +
             (q.unknown ? ' · 최소주문 미확인' : '');
         }
         if (o.closed && q.ref?.extra != null && q.fee != null && o.unit && o.unit * count >= q.ref.minimum) {
           summary.note = '오늘 정기휴무 · 영업일 예상 ' + won(o.unit * count + q.fee);
         }
-        if (q.max) {
-          summary.heading = '예상 ' + won(q.total) + ' ~ ' + won(q.max);
-          summary.note = '음식 ' + won(o.unit * count) + ' + 배달 ' + won(q.fee) + ' ~ ' + won(q.ref.ceiling);
+        if (q.total != null) {
+          const display = deliveryDisplay(q);
+          summary.heading = display.label + ' ' + display.total;
+          if (q.max) {
+            const label = o.key === 'coupang' ? '일반 배달비 ' : '배달 ';
+            summary.note = '음식 ' + won(o.unit * count) + ' + ' + label + display.fee;
+          }
         }
         if (Number.isSafeInteger(o.unit) && o.unit > 0) price.textContent = summary.heading;
         else if (q.entered) price.textContent = summary.heading;
@@ -1591,7 +1609,7 @@
         row.classList.toggle('mt-quoted', q.total != null);
         row.classList.toggle('mt-range', Boolean(q.max));
         line.textContent = q.entered ? summary.note : o.amount?.endsWith('부터') ? '옵션에 따라 달라져요' :
-          !o.unit && !o.amount ? '' : summary.note;
+          (!o.unit && !o.amount) || q.reason === '주소 설정 필요' ? '' : summary.note;
       });
     }
     function change(delta) {
@@ -1612,6 +1630,7 @@
   if (typeof window !== 'undefined' && window.addEventListener) {
     window.addEventListener('storage', () => refreshAddressFees?.());
     window.addEventListener('pageshow', () => refreshAddressFees?.());
+    window.addEventListener('focus', () => refreshAddressFees?.());
   }
 
 
@@ -2288,7 +2307,7 @@
               <p>주문앱을 선택하면 메뉴 상세 또는 가게 화면이 열립니다.</p>
             </div>
             ${SHOW_MENU_PRICE_COMPARISON ? `<div class="menu-price-comparison">
-              <div class="menu-price-heading"><h3>주문앱별 메뉴 가격</h3><p>${escapeMenuHtml(store.name || "가게")}</p></div>
+              <div class="menu-price-heading"><h3>주문앱별 가격과 배달비</h3><p>${escapeMenuHtml(store.name || "가게")}</p></div>
               <div class="mt-notice" title="가격·배달 조건 업데이트 중">
                 <span>선택한 수량을 기준으로 예상 금액을 비교합니다.</span>
                 <strong id="menuQuantityGuide">주문앱에서 수량을 다시 선택해 주세요.</strong>
