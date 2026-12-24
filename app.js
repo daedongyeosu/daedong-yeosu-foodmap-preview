@@ -519,6 +519,51 @@ const YEOSU_LIFE_NEWS = [
     url: 'https://www.yeosu.go.kr/www/govt/news/notice?idx=586251&mode=view', featured: true
   },
   {
+    id: 'jangcheok-sunset-202612', category: '행사', icon: '🌇', period: '12월 31일 15~19시', expiresAt: '2026-12-31T19:00:00+09:00',
+    title: '소라면 장척마을 해넘이',
+    summary: '장척마을 해넘이길에서 올해 마지막 노을을 감상하세요.',
+    detail: '여수시가 안내한 일몰 시각은 오후 5시 28분입니다. 행사는 오후 3시부터 7시까지 해넘이길 일원에서 열립니다.',
+    warning: '날씨에 따라 관람 여건이 달라질 수 있습니다. 문화예술과 061-659-4744.',
+    source: '여수시 문화예술과', verified: '2026.12.24 확인',
+    url: 'https://www.yeosu.go.kr/www/govt/news/notice?idx=586430&mode=view', featured: true
+  },
+  {
+    id: 'yulchon-golf-202701', category: '혜택', icon: '⛳', period: '1월 1일 하루', expiresAt: '2027-01-02T00:00:00+09:00',
+    title: '율촌장도파크골프장 무료 개방',
+    summary: '율촌면 여동리 390에 있는 파크골프장을 새해 첫날 무료로 개방합니다.',
+    detail: '무료 개방일은 2027년 1월 1일 금요일입니다.',
+    warning: '운영 시간과 예약 여부는 방문 전 망마관리팀 061-659-4672로 확인하세요.',
+    source: '여수시 체육지원과', verified: '2026.12.24 확인',
+    url: 'https://www.yeosu.go.kr/www/govt/news/notice?idx=586435&mode=view', featured: true
+  },
+  {
+    id: 'neighborhood-sunrise-202701', category: '행사', icon: '🌄', period: '1월 1일 6~9시', expiresAt: '2027-01-01T09:00:00+09:00',
+    title: '무술목·오동도 등 20곳 새해 해돋이',
+    summary: '새해 첫 일출은 오전 7시 36분입니다. 가까운 행사장을 찾아보세요.',
+    detail: '돌산 무술목 해수욕장, 오동도 입구 광장, 만성리 검은모래 해변, 이순신공원 야외무대 등에서 열립니다. 전체 20곳은 원문 첨부 이미지에서 확인하세요.',
+    warning: '떡국 나눔 등 프로그램은 장소별로 다를 수 있습니다. 문화예술과 061-659-4744.',
+    source: '여수시 문화예술과', verified: '2026.12.24 확인',
+    url: 'https://www.yeosu.go.kr/www/govt/news/notice?idx=586430&mode=view', featured: true
+  },
+  {
+    id: 'pocha-11-202701', category: '모집', icon: '🍲', period: '1월 5일 9~18시', expiresAt: '2027-01-05T18:00:00+09:00',
+    title: '여수밤바다 낭만포차 운영자 18명 모집',
+    summary: '1월 5일 하루만 웅천임시청사 1층 회의실에서 본인이 접수합니다. 정오부터 오후 1시까지는 쉽니다.',
+    detail: '12월 22일 기준 여수에 6개월 이상 주민등록을 두고 계속 거주한 분이 대상입니다. 신분증과 신청 서류를 갖고 웅천11길 7로 방문하세요.',
+    warning: '공고일에 본인·배우자 명의 사업자등록이 있거나 접수일에 국세·지방세 체납이 있으면 제외됩니다. 가족 중복 신청 제한과 운영자 부담 비용은 공고문을 확인하세요. 문의 061-659-4553.',
+    source: '여수시 도시재생과', verified: '2026.12.24 확인',
+    url: 'https://www.yeosu.go.kr/www/govt/news/notice?idx=586434&mode=view'
+  },
+  {
+    id: 'yeondo-ferry-202701', category: '교통', icon: '⛴️', period: '1월 1일 운항 시작 예정', expiresAt: '2027-01-08T00:00:00+09:00',
+    title: '여수~연도 항로에 명가카페리호 투입 예정',
+    summary: '새 여객선은 승객 150명과 차량 20대를 실을 수 있습니다.',
+    detail: '여수시는 2027년 1월 1일부터 명가카페리호가 여수와 연도를 오갈 예정이라고 밝혔습니다.',
+    warning: '출항 시각과 운임, 차량 선적 가능 여부는 출발 전에 선사에 확인하세요.',
+    source: '여수시 거북선여수', verified: '2026.12.24 확인',
+    url: 'https://news.yeosu.go.kr/news/articleView.html?idxno=42311'
+  },
+  {
     id: 'winter-library-202701', category: '모집', icon: '📚', period: '12월 29~31일 선착순 접수', expiresAt: '2027-01-01T00:00:00+09:00',
     title: '작은도서관 5곳 겨울방학 독서 강좌',
     summary: '초등학생과 성인을 위한 12개 강좌가 1~2월에 열립니다. 강좌마다 10명씩 모집합니다.',
@@ -580,15 +625,6 @@ const YEOSU_LIFE_NEWS = [
     warning: '앱에서 사용 가능한 가맹점과 쿠폰별 한도, 남은 수량을 확인하세요.',
     source: '여수시 관광과', verified: '2026.12.17 확인',
     url: 'https://news.yeosu.go.kr/news/articleView.html?idxno=42078', featured: true
-  },
-  {
-    id: 'counselor-dec26', category: '모집', icon: '📋', period: '12월 23일 18시까지', expiresAt: '2026-12-23T18:00:00+09:00',
-    title: '여수여성상담센터 상담원 1명 모집',
-    summary: '가정폭력 피해자 상담과 행정 업무를 맡습니다.',
-    detail: '대학 졸업 또는 동등 이상 학력, 가정폭력 전문상담원 교육 100시간 수료, 사회복지사 자격이 필요합니다. 면접 일정은 서류 합격자에게 개별 안내합니다.',
-    warning: '마감 시각까지 도착해야 합니다. 공고 첨부파일에서 서류와 제출 방법을 확인하세요.',
-    source: '여수시 여성가족과', verified: '2026.12.17 확인',
-    url: 'https://www.yeosu.go.kr/www/govt/news/notice?idx=586039&mode=view'
   },
   {
     id: 'export-meet-202701', category: '모집', icon: '🌏', period: '2027년 1월 7일 18시까지', expiresAt: '2027-01-07T18:00:00+09:00',
