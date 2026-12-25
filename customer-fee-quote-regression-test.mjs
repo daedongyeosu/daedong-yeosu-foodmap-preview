@@ -62,3 +62,25 @@ assert.match(s,/window\.addEventListener\('daedong:delivery-address-changed', \(
 assert.match(s,/const inlineTerms = storeId === '6df173b638236d49'/);
 assert.match(s,/if \(!inlineTerms\) foldMenuConditions\(container\)/);
 assert.equal(menuFeeArea({address:'여수시 문수동',area:'문수동'}),'문수동');
+
+const hint = vm.runInNewContext(s.slice(s.indexOf('  function estimateMenuTotal('),s.indexOf('  function mountMenuTotals('))+'\nkongCostHint');
+const id='6df173b638236d49', day=Date.parse('2026-12-26T05:45:00+09:00');
+const mkOffer={key:'mukkebi',storeUrl:'http://mukkebi.com/shop.php?data=96830',unit:10000,minimum:13000};
+for (const [i,area] of ['여서동','미평동','봉산동','신월동','학동'].entries()) {
+  for (const [count,baseFee] of [[2,1900],[3,900],[4,0]]) {
+    const h=hint(id,area,mkOffer,count,day);
+    assert.equal(h.partial,count*10000+baseFee+i*1000);
+    assert.match(h.note,/시간대 요금 제외/);
+    assert.doesNotMatch(h.note,/무료/);
+    const dd=hint(id,area,{...mkOffer,key:'ddangyo',storeUrl:'https://fdofd.ddangyo.com/gateway1.html?PHtGX6h'},count,day);
+    assert.equal(dd.partial,undefined);
+    assert.match(dd.note,/참고 범위/);
+    for (const key of ['baemin','yogiyo','coupang']) assert.equal(hint(id,area,{...mkOffer,key},count,day),null);
+  }
+}
+for (const patch of [{closed:true},{storeUrl:'bad'},{unit:0},{minimum:14000}]) assert.equal(hint(id,'학동',{...mkOffer,...patch},3,day),null);
+assert.equal(hint(id,'학동',mkOffer,1,day),null);
+assert.equal(hint(id,'문수동',mkOffer,2,day),null);
+assert.equal(hint(id,'학동',mkOffer,2,day+7*86400000),null);
+assert.equal(hint('other','학동',mkOffer,2,day),null);
+console.log('PASS 75 kong cases and fallback guards');

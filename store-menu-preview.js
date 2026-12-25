@@ -1125,6 +1125,26 @@
   }
 
 
+  // An incomplete delivery subtotal must never be used as a final delivery quote.
+  function kongCostHint(storeId, area, offer, count, now = Date.now()) {
+    const extras = {여서동:0, 미평동:1000, 봉산동:2000, 신월동:3000, 학동:4000};
+    if (storeId !== '6df173b638236d49' || !Object.hasOwn(extras,area) ||
+        !Number.isSafeInteger(offer.unit) || offer.unit <= 0 || offer.closed ||
+        offer.minimum !== 13000 || !Number.isInteger(count) || count < 1 || count > 99 ||
+        !(now >= Date.parse('2026-12-26T00:00:00+09:00') && now < Date.parse('2027-01-02T00:00:00+09:00'))) return null;
+    const amount = offer.unit * count;
+    if (!Number.isSafeInteger(amount) || amount < 13000) return null;
+    if (offer.key === 'ddangyo' && offer.storeUrl === 'https://fdofd.ddangyo.com/gateway1.html?PHtGX6h') {
+      return {note:'배달 1,000~2,900원 · 지역 참고 범위',detail:'기준 지점 조회 범위 · 주문금액별 요금은 앱에서 확인'};
+    }
+    if (offer.key !== 'mukkebi' || !sameFeeShop('https://mukkebi.com/shop.php?data=96830',offer)) return null;
+    const base = amount >= 36000 ? 0 : amount >= 24000 ? 900 : 1900;
+    const extra = extras[area];
+    const money = n => n.toLocaleString('ko-KR') + '원';
+    return {partial:amount + base + extra, note:'배달 소계 ' + money(base + extra) + ' · 시간대 요금 제외',
+      detail:'기본 ' + money(base) + ' + 지역 ' + money(extra) + ' · 시간대 요금은 앱에서 확인'};
+  }
+
   function feeReference(storeId, area, key, mode, menu, unit, count, now = Date.now(), offer = {}) {
     const dd = area === '여서동' && key === 'ddangyo' && mode === '가게배달'
       ? yeoseoDdFees[storeId] : null;
@@ -1529,7 +1549,8 @@
       if (q.reason === '배달비 입력 필요') q.reason = !area ? '주소 설정 필요' :
         !records ? '배달비 확인 중' : '배달비 미확인';
       if (q.total != null && ref.ceiling > fee) q.max = q.total + ref.ceiling - fee;
-      return {...q,ref,method,fee,key,editable};
+      const hint = !ref && q.reason === '배달비 미확인' ? kongCostHint(storeId,area,o,count,now) : null;
+      return {...q,ref,method,fee,key,editable,hint};
     }
     function render() {
       const current = saved();
@@ -1546,6 +1567,11 @@
         const method = i === bm ? selected : o.key === 'coupang' ? '일반배달' : o.key === 'mukkebi' ? '배달' : '가게배달';
         const q = quote(o,method);
         const ref = q.ref;
+        if (q.hint) {
+          const rule = document.createElement('p');
+          rule.textContent = o.label + ' · ' + area + ' · 2026-12-26 확인\n' + q.hint.detail;
+          rules.push(rule);
+        }
         if (ref) {
           const rule = document.createElement('p');
           const extra = ref.extra ? ' · 지역 추가 ' + won(ref.extra) + ' 포함' : '';
@@ -1589,6 +1615,10 @@
         const row = line.closest('.menu-price-row');
         const price = row.querySelector('.menu-price-row-amount strong');
         const summary = menuCostSummary(o,count,q);
+        if (q.hint) {
+          if (q.hint.partial != null) summary.heading = '소계 ' + won(q.hint.partial);
+          summary.note = q.hint.note;
+        }
         if (q.entered) {
           summary.note = '음식 ' + won(q.unit * count) + ' + 배달 ' + won(q.fee) +
             (q.unknown ? ' · 최소주문 미확인' : '');
