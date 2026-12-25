@@ -510,13 +510,22 @@ const YEOSU_LIFE_CATEGORIES = ['전체', '혜택', '행사', '모집', '교통',
 // expiresAt is the exclusive end of display in Korea, not a promise of remaining stock.
 const YEOSU_LIFE_NEWS = [
   {
-    id: 'hanryeo-art-202612', category: '행사', icon: '🎨', period: '12월 24일 18시까지', expiresAt: '2026-12-24T18:00:00+09:00',
-    title: '한려복합커뮤니티센터 무료 미술전',
-    summary: '여수여성자활지원센터 참여자들이 그린 작품 약 50점을 전시합니다.',
-    detail: '「여수(麗水), 여수(女粹)전」은 12월 18~24일 공화북6길 14에서 열립니다. 관람 시간은 오전 9시부터 오후 6시까지입니다.',
-    warning: '낮 12시~오후 1시는 점심시간이며 일요일은 쉽니다. 문의 061-659-3743',
-    source: '여수시 여성가족과', verified: '2026.12.23 확인',
-    url: 'https://www.yeosu.go.kr/www/govt/news/notice?idx=586251&mode=view', featured: true
+    id: 'citizen-panel-202612', category: '모집', icon: '🙋', period: '12월 27일까지', expiresAt: '2026-12-28T00:00:00+09:00',
+    title: '여성친화도시 시민참여단 모집',
+    summary: '20세 이상 여수시민 약 30명을 모집합니다. 안심귀갓길과 공공시설을 점검하고 개선할 점을 제안합니다.',
+    detail: '활동 기간은 2027년 1월부터 2028년 12월까지입니다. 신청서와 개인정보 동의서를 공고문 양식에 맞춰 yeosu2026@naver.com으로 보내세요.',
+    warning: '마감 시각은 공고에 따로 나와 있지 않습니다. 여성가족과 061-659-3744',
+    source: '여수시 여성가족과', verified: '2026.12.25 확인',
+    url: 'https://www.yeosu.go.kr/www/govt/news/notice?idx=586256&mode=view', featured: true
+  },
+  {
+    id: 'library-instructors-202701', category: '모집', icon: '🤖', period: '12월 28일 9시~1월 4일 18시', expiresAt: '2027-01-04T18:00:00+09:00',
+    title: '이순신도서관 겨울방학 강사 5명 모집',
+    summary: 'AI 코딩·로봇·드론 등 5개 강좌를 맡을 강사를 모집합니다. 강사 수당은 1회 12만 원입니다.',
+    detail: '관련 전공·자격과 지도 경력 요건은 첨부 공고문을 확인하세요. 이순신도서관 4층 사무실(웅천6길 51)에 방문하거나 서명한 서류를 스캔해 aass2918@korea.kr로 보내세요.',
+    warning: '1월 4일 오후 6시 도착분까지 받습니다. 주말 방문은 불가하며 우편 접수는 본문과 첨부 안내가 달라 도서관에 먼저 확인하세요. 061-659-2859',
+    source: '여수시 도서관운영과', verified: '2026.12.25 확인',
+    url: 'https://www.yeosu.go.kr/www/govt/news/notify/new_notify?idx=81877&mode=view', featured: true
   },
   {
     id: 'jangcheok-sunset-202612', category: '행사', icon: '🌇', period: '12월 31일 15~19시', expiresAt: '2026-12-31T19:00:00+09:00',
@@ -526,6 +535,15 @@ const YEOSU_LIFE_NEWS = [
     warning: '날씨에 따라 관람 여건이 달라질 수 있습니다. 문화예술과 061-659-4744.',
     source: '여수시 문화예술과', verified: '2026.12.24 확인',
     url: 'https://www.yeosu.go.kr/www/govt/news/notice?idx=586430&mode=view', featured: true
+  },
+  {
+    id: 'dongbaek-senior-202701', category: '뉴스', icon: '🏡', period: '1월 4일부터 등록 예정', expiresAt: '2027-01-05T00:00:00+09:00',
+    title: '관문동 동백노인복지관 회원 등록 안내',
+    summary: '여수시는 1월 4일부터 동백노인복지관에서 회원 등록을 받고 자율이용시설을 열 예정입니다.',
+    detail: '복지관은 관문동 855번지에 있습니다. 평생학습·건강·여가 프로그램과 경로식당은 순차적으로 운영할 계획입니다.',
+    warning: '등록 대상과 준비물, 이용 시간과 비용은 방문 전에 복지관에 확인하세요.',
+    source: '여수시 거북선여수', verified: '2026.12.25 확인',
+    url: 'https://news.yeosu.go.kr/news/articleView.html?idxno=42331', featured: true
   },
   {
     id: 'yulchon-golf-202701', category: '혜택', icon: '⛳', period: '1월 1일 하루', expiresAt: '2027-01-02T00:00:00+09:00',
