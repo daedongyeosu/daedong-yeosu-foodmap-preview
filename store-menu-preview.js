@@ -1574,8 +1574,9 @@
       const basis = !area ? '홈에서 배달 주소를 선택해 주세요' : !records ? area + ' 배달비 확인 중' :
         !hasQuote ? area + ' · 확인된 요금만 합산해요' :
         area + (nearby ? ' · 참고 금액은 동네 한 지점 기준' : ' · 배달비 포함');
-      panel.querySelector('.mt-area').textContent = quotes.some(q => q.entered)
-        ? (hasQuote ? basis : area || '배달비 비교') + ' · 직접 입력 포함' : basis;
+      const addressLabel = storeId === '6df173b638236d49' && area ? '배달지 ' : '';
+      panel.querySelector('.mt-area').textContent = addressLabel + (quotes.some(q => q.entered)
+        ? (hasQuote ? basis : area || '배달비 비교') + ' · 직접 입력 포함' : basis);
       panel.querySelector('.mt-edit summary').textContent = editable.length ? '배달비 기준 · 입력' : '배달비 기준';
       const info = panel.querySelector('.mt-rules');
       info.replaceChildren(...rules);
@@ -1621,13 +1622,16 @@
     plus.onclick = () => change(1);
     panel.querySelector('.mt-edit').ontoggle = render;
     container.prepend(panel);
-    foldMenuConditions(container);
+    const inlineTerms = storeId === '6df173b638236d49';
+    container.classList.toggle('mt-inline-terms', inlineTerms);
+    if (!inlineTerms) foldMenuConditions(container);
     render();
     refreshAddressFees = () => { if (panel.isConnected) render(); };
     readAddressFees(storeId).then(data => { records = data; render(); });
   }
 
   if (typeof window !== 'undefined' && window.addEventListener) {
+    window.addEventListener('daedong:delivery-address-changed', () => refreshAddressFees?.());
     window.addEventListener('storage', () => refreshAddressFees?.());
     window.addEventListener('pageshow', () => refreshAddressFees?.());
     window.addEventListener('focus', () => refreshAddressFees?.());

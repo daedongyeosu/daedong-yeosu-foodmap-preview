@@ -54,3 +54,11 @@ assert.doesNotMatch(s.slice(s.indexOf('  function feeEditor('),s.indexOf('  let 
 console.log('PASS fee identity, coverage, distance, thresholds, manual estimates');
 assert.equal(menuFeeArea({address:'여수시 소라면 예시로 10 (죽림리)',area:'소라면'}),'소라면 죽림리');
 assert.equal(menuFeeArea({address:'여수시 소라면 예시로 10 (죽림리)',area:'여서동'}),'');
+
+const appSource = fs.readFileSync('app.js', 'utf8');
+const save = appSource.slice(appSource.indexOf('function saveLocationState('),appSource.indexOf('function addressAreas('));
+assert.match(save,/window\.dispatchEvent\(new Event\('daedong:delivery-address-changed'\)\)/);
+assert.match(s,/window\.addEventListener\('daedong:delivery-address-changed', \(\) => refreshAddressFees\?\.\(\)\)/);
+assert.match(s,/const inlineTerms = storeId === '6df173b638236d49'/);
+assert.match(s,/if \(!inlineTerms\) foldMenuConditions\(container\)/);
+assert.equal(menuFeeArea({address:'여수시 문수동',area:'문수동'}),'문수동');

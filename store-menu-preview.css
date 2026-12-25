@@ -1602,6 +1602,24 @@ body.store-menu-open {
 .mt-cost {font-size:14px;color:#495c77;text-align:left;line-height:1.5}
 .mt-quoted .mt-cost {color:#253e51}
 .mt-cost:empty {display:none}
+.mt-inline-terms .menu-price-row .menu-price-row-notes {
+  grid-area:auto / 1 / auto / -1;
+  text-align:left;
+}
+.mt-inline-terms .menu-price-row .menu-price-row-notes .menu-price-row-conditions {
+  display:flex;
+  flex-wrap:wrap;
+  gap:2px 12px;
+  border-top:1px solid #19365b18;
+  padding-top:6px;
+  margin-top:3px;
+  font-size:12px;
+  line-height:1.5;
+}
+.mt-inline-terms .menu-price-row-conditions span {
+  white-space:normal;
+  word-break:keep-all;
+}
 .mt-terms {word-break:keep-all;overflow-wrap:anywhere;text-align:left;color:#253e51;font-size:14px}
 .mt-terms > div {padding:10px;border-top:1px solid #dae6ef;line-height:1.55}
 .mt-terms small {display:block;font-size:14px}
