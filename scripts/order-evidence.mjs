@@ -96,3 +96,40 @@ export function budgetAnswer(rows,subject,when){
     '<p>기록된 가격으로 메뉴 한 개가 같은 앱의 최소주문금액 이상인 예시입니다. 배달비와 추가 옵션은 별도입니다.</p>'+
     lines.join('')+'<p>여수맛지도에서 가게 이름을 눌러 메뉴판을 보고, 가게 보기에서 주문앱을 선택하세요. 배달 가능 지역과 최종 금액은 앱에서 확인하세요.</p></section>';
 }
+
+// One menu, one app and one branch. A district tariff is an example only,
+// never a promise to deliver or a fee for the visitor's actual address.
+export function orderExample(rows,when,today,cutoff=today){
+  if(!today)return '';
+  const age=day=>(Date.parse(today)-Date.parse(day))/86400000;
+  const valid=day=>/^\d{4}-\d\d-\d\d$/.test(day)&&age(day)>=0&&new Date(day).toISOString().slice(0,10)===day;
+  let best;
+  for(const {store,item,district,prices} of rows){
+    if(!district||/추가|변경|사리|토핑|쿠폰|증정|옵션|포장전용|택일|배달비|할증|맥주|소주|주류/.test(item.name))continue;
+    for(const p of prices){
+      const f=store.orderFacts?.[p.label],day=when(p.checked);
+      if(!Number.isSafeInteger(p.price)||p.price<=0||!valid(day)||day>cutoff||
+         !Number.isSafeInteger(f?.minimum)||f.minimum<=0||!valid(f.checked))continue;
+      const gap=Math.max(0,f.minimum-p.price);
+      const rate=!gap&&p.label==='먹깨비'&&store.deliveryRate?.(district,p.price);
+      const known=rate&&!rate.point&&rate.minimum===f.minimum&&valid(rate.date)&&age(rate.date)<7&&
+        Number.isSafeInteger(rate.fee)&&rate.fee>=0;
+      const rank=known?2:gap?0:1;
+      if(!best||rank>best.rank||rank===best.rank&&day>best.day)
+        best={store,item,district,p,f,day,gap,rank,rate};
+    }
+  }
+  if(!best)return '';
+  const {store,item,district,p,f,day,gap,rank,rate}=best;
+  const intro=store.name+' · '+item.name+' 1개 · '+p.label;
+  const minimum='최소주문 '+won(f.minimum)+' ('+f.checked+' 확인)';
+  const amount='음식 '+won(p.price)+' ('+day+' 확인)';
+  const note=rank===2?district+' 배달 예시 · '+amount+' + 배달비 '+won(rate.fee)+' ('+rate.date+' 확인) = 예상 '+won(p.price+rate.fee)+
+    '. '+minimum+'. 실제 주소·옵션·할인에 따라 달라집니다.':
+    amount+' · '+minimum+' · '+(gap?won(gap)+' 부족. 배달비는 최소주문금액에 포함되지 않습니다.':'최소금액 충족. 배달비는 주소별로 확인하세요.');
+  // Use a GET form for a calculator state, not thousands of new crawlable URLs.
+  return '<section class="delivery-case"><h2>한 개 주문할 때</h2><p><b>'+esc(intro)+'</b><br>'+esc(note)+'</p>'+
+    '<form action="/compare/order/#estimate" method="get"><input type="hidden" name="store" value="'+esc(store.id)+'">'+
+    '<input type="hidden" name="menu" value="'+esc(item.anchor.slice(0,7)+'_'+item.anchor.slice(7))+'">'+
+    '<button type="submit">수량과 배달비로 예상 금액 계산</button></form></section>';
+}

@@ -126,7 +126,7 @@ export function renderMenu(store,rows,date,preview=false,legacy=false,related=[]
     (lead?'<p class="note">전체 '+rows.length+'개 중 '+rows.filter(r=>r.offers.length).length+'개 메뉴의 가격을 확인했습니다.<br>'+escape(lead)+(cited?' <a href="#m-'+cited.item.anchor+'">메뉴 가격 보기</a>':'')+'</p>':'')+
     notes+(legacy?'':storeGuide(id,rows))+
     (rows.length?'<p class="note">'+escape(range||'주문앱별 확인 가격')+'<br>옵션과 배달비는 별도입니다. 현재 가격과 주문 가능 여부는 주문앱에서 확인해 주세요.</p><ul>'+menu+'</ul>':'<p>아직 등록된 메뉴가 없습니다.</p>')+
-    relatedLinks+travel+'</main><footer>'+back+(legacy?'':'<p><a href="/">daedongmap.com</a> · <a href="/privacy/">개인정보처리방침</a></p>')+'<p>여수맛지도 · 목록 작성 '+escape(date)+'</p></footer>';
+    relatedLinks+(!legacy&&store.districtPath?'<p><a href="'+escape(store.districtPath)+'#district-shops">'+escape(area(district))+' 가게별 메뉴판 더 보기</a></p>':'')+travel+'</main><footer>'+back+(legacy?'':'<p><a href="/">daedongmap.com</a> · <a href="/privacy/">개인정보처리방침</a></p>')+'<p>여수맛지도 · 목록 작성 '+escape(date)+'</p></footer>';
   if(!legacy){
     info['@id']=url+'#restaurant';
     info.address={'@type':'PostalAddress',addressCountry:'KR',addressLocality:'여수시'};
@@ -236,6 +236,9 @@ export function build(folder,history=[]){
   const pages=new Map(),catalog=[],sources={},expectedOffers={};
   const conditions=Object.fromEntries([...'0123456789abcdef'].map(k=>
     [k,load('data/delivery-store-order-conditions/'+k+'.json').stores]));
+  const tariffs=new Map();
+  const feeDay=new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Seoul'}).format(new Date());
+  const at=Date.parse(feeDay+'T00:00:00+09:00');
   pages.set('index.html',directory(stores,preview));
   for(const store of stores){
     const {id}=store;
@@ -277,7 +280,13 @@ export function build(folder,history=[]){
     };
     const facts=orderFacts(conditions[id[0]][id],routes,apps,ctx.samePublicDeliveryStore,date,
       id==='ba870ddfedb99508'?ctx.pilots:undefined);
-    catalog.push({store:{...store,orderFacts:facts},items});
+    // Reuse the map's branch match, expiry, tier and area checks. No customer address.
+    const shard=id[0],filename='data/address-fees-v1/'+shard+'.json';
+    if(!tariffs.has(shard))tariffs.set(shard,fs.existsSync(path.join(root,filename))?load(filename):{});
+    const rule=tariffs.get(shard)[id]?.mukkebi;
+    const deliveryRate=rule&&routes.mukkebi&&facts['먹깨비']?(place,unit)=>ctx.areaRate(rule,place,
+      {key:'mukkebi',storeUrl:routes.mukkebi,minimum:facts['먹깨비'].minimum,unit},'배달',1,at):undefined;
+    catalog.push({store:{...store,orderFacts:facts,deliveryRate},items});
   }
   const related=new Map(), dishIndex=[],localIndex=[];
   const dest=path.join(root,'menus');
@@ -287,21 +296,22 @@ export function build(folder,history=[]){
     fs.writeFileSync(full,content);
   };
   const keep=new Set(stores.map(x=>x.id));
-  const today=new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Seoul'}).format(new Date());
+  const today=feeDay;
   const brief=stats.prices>10000?priceBrief(today,history):null;
   const guide=publishOffers(catalog,date,save,{when,price,area},brief);
   guide.asOf=today;
   if(brief)guide.brief=brief.finish(save);
   if(stats.prices>10000)assert(guide.chosen.length>=2&&guide.linked>0&&guide.comparable>0,'Missing verified examples');
   const topics=new Map();
-  const homeLinks={},moves=new Map();
-  const comparison=comparisons(catalog,preview,related,dishIndex,localIndex,guide,undefined,topics,homeLinks,moves);
+  const homeLinks={},moves=new Map(),districtPaths=new Map();
+  const comparison=comparisons(catalog,preview,related,dishIndex,localIndex,guide,undefined,topics,homeLinks,moves,districtPaths);
   const home=read('index.html');
   if(home.includes('<!-- price-directory:start -->')){
     if(stats.prices>10000)assert(comparison.has('order')&&homeLinks.foods.length&&homeLinks.districts.length,'Missing price navigation');
     fs.writeFileSync(path.join(root,'index.html'),priceDirectory(home,comparison,homeLinks));
   }
   for(const {store,items} of catalog){
+    store.districtPath=districtPaths.get(area(store.district));
     pages.set(store.id+'/index.html',renderMenu(store,items,date,preview,false,related.get(store.id),topics.get(store.id)));
   }
   if(fs.existsSync(dest))for(const dir of fs.readdirSync(dest,{withFileTypes:true})){
