@@ -24,7 +24,14 @@ for(const b of '0123456789abcdef'){
   assert.equal(id[0],b);
   for(const [app,[tag,lines]] of Object.entries(apps)){
    const url=stores[id][app].storeUrl;
-   assert.equal(createHash('sha256').update(url).digest('hex').slice(0,24),tag);
+   const fingerprint = value => createHash('sha256').update(value).digest('hex').slice(0,24);
+   // The immutable October receipt belongs to a retired shop, never the replacement.
+   if (id==='eb1005c7067bc9d4' && app==='mukkebi') {
+     assert.equal(tag,fingerprint('https://live-api.mukkebi.com/web/deep-link/shops/open?shopId=69068'));
+     assert.equal(url,'https://live-api.mukkebi.com/web/deep-link/shops/open?shopId=233405');
+     assert.notEqual(fingerprint(url),tag);
+     assert.match(read('store-menu-preview.js'),/if \(tag !== record\[0\]\) continue;/);
+   } else assert.equal(fingerprint(url),tag);
    assert.ok(lines.length && lines.every(line=>/^2026-\d\d-\d\d · /.test(line)));
    if(app==='coupang')assert.ok(lines.every(line=>line.includes('일반가 미확인')&&!line.includes('원')));
    count++;
