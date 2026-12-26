@@ -1,3 +1,4 @@
+import {menuFooterAd} from './menu-ad.mjs';
 import {foodPage,datedMinima} from './food-source.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -126,7 +127,9 @@ export function renderMenu(store,rows,date,preview=false,legacy=false,related=[]
     (lead?'<p class="note">전체 '+rows.length+'개 중 '+rows.filter(r=>r.offers.length).length+'개 메뉴의 가격을 확인했습니다.<br>'+escape(lead)+(cited?' <a href="#m-'+cited.item.anchor+'">메뉴 가격 보기</a>':'')+'</p>':'')+
     notes+(legacy?'':storeGuide(id,rows))+
     (rows.length?'<p class="note">'+escape(range||'주문앱별 확인 가격')+'<br>옵션과 배달비는 별도입니다. 현재 가격과 주문 가능 여부는 주문앱에서 확인해 주세요.</p><ul>'+menu+'</ul>':'<p>아직 등록된 메뉴가 없습니다.</p>')+
-    relatedLinks+(!legacy&&store.districtPath?'<p><a href="'+escape(store.districtPath)+'#district-shops">'+escape(area(district))+' 가게별 메뉴판 더 보기</a></p>':'')+travel+'</main><footer>'+back+(legacy?'':'<p><a href="/">daedongmap.com</a> · <a href="/privacy/">개인정보처리방침</a></p>')+'<p>여수맛지도 · 목록 작성 '+escape(date)+'</p></footer>';
+    relatedLinks+(!legacy&&store.districtPath?'<p><a href="'+escape(store.districtPath)+'#district-shops">'+escape(area(district))+' 가게별 메뉴판 더 보기</a></p>':'')+travel+'</main>'+
+    (legacy?'':menuFooterAd({url,preview,count:rows.filter(r=>r.offers.length).length}))+
+    '<footer>'+back+(legacy?'':'<p><a href="/">daedongmap.com</a> · <a href="/privacy/">개인정보처리방침</a></p>')+'<p>여수맛지도 · 목록 작성 '+escape(date)+'</p></footer>';
   if(!legacy){
     info['@id']=url+'#restaurant';
     info.address={'@type':'PostalAddress',addressCountry:'KR',addressLocality:'여수시'};
