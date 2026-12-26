@@ -1,3 +1,4 @@
+import {menuFooterAd} from './menu-ad.mjs';
 import {insightIndex} from './price-sample.mjs';
 import {mealExamples} from './meal-examples.mjs';
 import {foodPage} from './food-source.mjs';
@@ -285,7 +286,8 @@ export function comparisons(catalog,preview,related=new Map(),directory=[],local
       (exact?'':'<meta property="og:title" content="'+esc(title)+' | 여수맛지도"><meta property="og:description" content="'+esc(description)+'">')+'</head><body>'+
       '<nav id="top"><a href="/">여수맛지도</a> / <a href="/menus/">가게 목록</a>'+(slug?' / <a href="/compare/">가격 비교</a>':'')+'</nav>'+
       '<header><p>여수맛지도 · 주문앱별 메뉴 가격</p><h1>'+esc(title)+'</h1></header><main>'+body+
-      '</main><footer><p>메뉴 가격표는 배달비·쿠폰·추가 옵션을 제외한 금액입니다. 주문 전 앱에서 현재 가격과 최소 주문금액을 확인하세요.</p><a href="#top">위로 ↑</a> · <a href="/privacy/">개인정보처리방침</a></footer>'+
+      '</main>'+menuFooterAd({url,preview,count:rows.length})+
+      '<footer><p>메뉴 가격표는 배달비·쿠폰·추가 옵션을 제외한 금액입니다. 주문 전 앱에서 현재 가격과 최소 주문금액을 확인하세요.</p><a href="#top">위로 ↑</a> · <a href="/privacy/">개인정보처리방침</a></footer>'+
       '<script type="application/ld+json">'+JSON.stringify(list).replaceAll('<','\\u003c')+'</script></body></html>\n';
     assert(!pages.has(slug)&&/^[a-z0-9-]*$/.test(slug));
     pages.set(slug,html);
