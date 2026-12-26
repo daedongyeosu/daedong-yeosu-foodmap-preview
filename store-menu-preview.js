@@ -1240,6 +1240,103 @@
     };
   }
 
+  // A branch minimum remains useful even if a size or address is missing.
+  // Past observations never enter quote(), the editor or checkout arithmetic.
+  function visibleMenuTerms(o, q, note, record, area, now) {
+    const won = n => n.toLocaleString('ko-KR') + '원';
+    const money = n => Number.isSafeInteger(n) && n >= 0 && n <= 1000000;
+    const date = value => {
+      const ms = Date.parse(value);
+      if (!Number.isFinite(ms) || ms > now) return '';
+      return new Date(ms + 32400000).toISOString().slice(0,10);
+    };
+    const old = day => day && now - Date.parse(day + 'T00:00:00+09:00') >= 604800000;
+    const match = record && sameFeeShop(record.url,o) && money(record.min) && record.min > 0 &&
+      (!o.minimum || o.minimum === record.min) && /^\d{4}-\d\d-\d\d$/.test(record.day) &&
+      date(record.day + 'T00:00:00+09:00') === record.day;
+    const min = q.ref?.minimum ?? o.minimum ?? (match ? record.min : null);
+    const day = q.ref?.date || date(o.minimumCheckedAt) || (!o.minimum && match ? record.day : '');
+    const parts = [];
+    if (money(min) && min > 0) {
+      parts.push('최소주문 ' + won(min) + (old(day) ? ' (' + day + ' 과거 확인)' : ''));
+      if (note === '최소금액 미확인') note = '';
+    }
+    if (!q.entered && q.total == null) {
+      let hint = '';
+      const method = q.method;
+      const point = match && (record.services?.[method] ||
+        (method === '가게배달' && ['yogiyo','ddangyo'].includes(o.key) ? record : null));
+      const history = o.orderEvidence;
+      const active = history && history.storeUrl && history.storeUrl === o.storeUrl;
+      const observations = active && Array.isArray(history.observedFees) ? history.observedFees : [];
+      let recent = null;
+      for (const v of observations) {
+        if (v?.method !== method || !money(v.amount) || !date(v.checkedAt) ||
+            !['가게배달','한집배달','알뜰배달','배달','일반배달'].includes(method)) continue;
+        if (!recent || Date.parse(v.checkedAt) > Date.parse(recent.checkedAt)) recent = v;
+      }
+      if (point?.point && (!area || area === point.point) && money(point.low) && money(point.high) &&
+          point.high >= point.low && (!recent || record.day >= date(recent.checkedAt))) {
+        hint = point.point + ' 한 지점 배달비 ' + won(point.low) + (point.high > point.low ? '~' + won(point.high) : '') +
+          ' (' + record.day + (old(record.day) ? ' 과거 조회' : ' 조회') + ' · 합산 제외)';
+      } else if (recent && (!match || date(recent.checkedAt) >= record.day)) {
+        hint = (method === '배달' ? '' : method + ' · ') + '배달비 ' + won(recent.amount) + (recent.freeConditionUnknown ? ' · 무료 조건 미확인' : recent.discountUnknown ? ' · 할인 여부 미확인' : '') + ' (' + date(recent.checkedAt) + ' 과거 조회 · 주소별 상이 · 합산 제외)';
+      }
+      const dd = active && o.key === 'ddangyo' && history.pastPoint;
+      if (dd && !match && !hint && !recent && method === '가게배달' && dd.min === min &&
+          dd.area === '여서동' && (!area || area === dd.area) && money(dd.amount) &&
+          date(dd.day + 'T00:00:00+09:00') === dd.day && old(dd.day)) {
+        hint = '여서동 한 지점 가게배달비 ' + won(dd.amount) + ' (' + dd.day + ' 과거 조회 · 합산 제외)';
+      }
+      const archive = active && o.key === 'yogiyo' && history.archiveQuote;
+      if (archive && date(archive.checkedAt) && old(date(archive.checkedAt))) {
+        const samples = [];
+        if (!min && money(archive.minimum) && archive.minimum > 0) {
+          samples.push('최소주문 ' + won(archive.minimum));
+          if (note === '최소금액 미확인') note = '현재 최소주문은 앱에서 확인';
+        }
+        if (!match && !hint && !recent && money(archive.fee) && archive.fee > 0) {
+          samples.push((archive.method === '가게배달' ? '가게배달 ' : '') + '배달비 ' + won(archive.fee) +
+            (archive.method === '가게배달' ? ' (주소 미확인)' : ' (방식·주소 미확인)') +
+            (archive.freeConditionUnknown ? ' · 무료 조건 미확인' : ''));
+        }
+        if (!history.weekly && !history.publishedHours && typeof archive.hours === 'string' &&
+            /^[가-힣 0-9~]{7,45}$/.test(archive.hours)) samples.push('영업 ' + archive.hours);
+        if (samples.length) parts.push(date(archive.checkedAt) + ' 과거 조회 · ' + samples.join(' · ') + ' · 합산 제외');
+      }
+      const ex = active && history.areaExample;
+      if (o.key === 'mukkebi' && ex && ex.min === min && date(ex.checkedAt) && area && money(ex.fees?.[area]) &&
+          money(ex.nightExtra) && /^\d\d:\d\d$/.test(ex.nightStart) && /^\d\d:\d\d$/.test(ex.nightEnd) &&
+          (!match || date(ex.checkedAt) >= record.day)) {
+        hint = area + ' 배달비 ' + won(ex.fees[area]) + ' · ' + ex.nightStart + '~' + ex.nightEnd +
+          ' 추가 가능 ' + won(ex.nightExtra) + ' (' + date(ex.checkedAt) + ' 조회 · 합산 제외)';
+      }
+      if (!area && ex && o.key === 'mukkebi' && ex.min === min && date(ex.checkedAt) &&
+          ex.fees && typeof ex.fees === 'object' && Object.keys(ex.fees).length && Object.values(ex.fees).every(money) &&
+          (!match || date(ex.checkedAt) >= record.day)) {
+        const amounts = Object.values(ex.fees);
+        const low = Math.min(...amounts), high = Math.max(...amounts);
+        hint = '지역별 배달비 ' + won(low) + (high > low ? '~' + won(high) : '') +
+          ' (' + date(ex.checkedAt) + ' 조회 · 시간 할증 별도 · 합산 제외)';
+      }
+      if (!hint && match && o.key === 'mukkebi' && area && money(record.extra?.[area]) &&
+          Array.isArray(record.steps) && record.steps.length && record.steps[0]?.[0] === min &&
+          record.steps.every(t => money(t?.[0]) && money(t?.[1]))) {
+        const values = record.steps.map(t => t[1] + record.extra[area]);
+        const lo = Math.min(...values), hi = Math.max(...values);
+        hint = area + ' 배달비 ' + won(lo) + (hi > lo ? '~' + won(hi) + ' (주문액별)' : '') +
+          ' (' + record.day + (old(record.day) ? ' 과거 확인' : ' 확인') + ' · 합산 제외)';
+      }
+      if (hint) {
+        parts.push(hint);
+        if (['배달비 확인 필요','일반 배달비 확인 필요','배달비 확인 중','주소 설정 필요'].includes(note)) note = '';
+      }
+      if (note === '단가 확인 필요' && o.amount?.includes('~')) note = '옵션별 가격';
+    }
+    if (note) parts.push(note);
+    return parts.join(' · ');
+  }
+
   function foldMenuConditions(container) {
     const details = document.createElement('details');
     details.className = 'mt-terms';
@@ -1608,8 +1705,9 @@
         else price.textContent = o.amount || '앱에서 확인';
         row.classList.toggle('mt-quoted', q.total != null);
         row.classList.toggle('mt-range', Boolean(q.max));
-        line.textContent = q.entered ? summary.note : o.amount?.endsWith('부터') ? '옵션에 따라 달라져요' :
+        const costNote = q.entered ? summary.note : o.amount?.endsWith('부터') ? '옵션에 따라 달라져요' :
           (!o.unit && !o.amount) || q.reason === '주소 설정 필요' ? '' : summary.note;
+        line.textContent = visibleMenuTerms(o, q, costNote, records?.[o.key], area, Date.now());
       });
     }
     function change(delta) {
@@ -1651,6 +1749,7 @@
       if (offers && (href || reference) && item) {
         const unit = /^[\d,]+원$/.test(amount) ? Number(amount.replace(/[,원]/g, '')) : null;
         offers.push({key, label, amount, checked, storeUrl:channelUrl(channel), unit: unit ?? reference, minimum: facts?.minimum,
+          minimumCheckedAt: facts?.minimumCheckedAt, orderEvidence: channel?.deliveryConditions,
           verifiedUrl: channel?.deliveryConditions?.storeUrl === channelUrl(channel) ? channelUrl(channel) : '',
           reference: Boolean(reference), closed: facts?.hours === '정기휴무'});
       }
@@ -1665,6 +1764,10 @@
       const className = `menu-price-row${publicApp ? ' menu-price-row-public' : ''}`;
       const lines = (channelUrl(channel) || hasRoute || reference) && typeof rc3OrderConditionLines === 'function'
         ? rc3OrderConditionLines(facts) : [];
+      const checkedHours = Date.parse(facts?.hoursCheckedAt);
+      if (facts?.hours && lines[1] && Number.isFinite(checkedHours) && Date.now() - checkedHours >= 604800000) {
+        lines[1] = {...lines[1], text: lines[1].text + ' (' + new Date(checkedHours + 32400000).toISOString().slice(0,10) + ' 과거 확인)'};
+      }
       const conditions = lines.length ? `<small class="menu-price-row-conditions" data-menu-order-conditions>
         ${lines.map(line => `<span title="${escapeMenuHtml(line.title)}">${escapeMenuHtml(line.text)}</span>`).join('')}
       </small>` : '';
