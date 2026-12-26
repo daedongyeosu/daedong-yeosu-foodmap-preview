@@ -52,3 +52,9 @@ details summary { cursor:pointer; padding:14px; color:#00655e; font-weight:700 }
 .price-qa details[open] { padding-bottom:8px }
 .solo { padding:4px 16px; margin:7px 0 }
 main > p.note > a[href^="/menus/"][href*="#m-"] { display:inline-flex; align-items:center; min-height:44px; white-space:nowrap; padding-inline:4px }
+
+.delivery-case {padding:16px 18px;margin:16px 0;background:#f0faf6;border:1px solid #b5ded3;border-radius:17px}
+.delivery-case h2 {margin:0;color:#073d43;font-size:1.1rem}
+.delivery-case p {margin:6px 0 12px;font-size:.94rem}
+.delivery-case button {border:0;border-radius:10px;padding:10px 15px;min-height:44px;font:inherit;font-weight:700;cursor:pointer;color:white;background:#00655e}
+.delivery-case button:hover {background:#004e49}
