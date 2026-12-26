@@ -94,6 +94,32 @@ export function checkOffers(html,expected,previous){
   }
   return {proof,additive,priced,prices,items:rows.length};
 }
+// Only recover previously published URLs with a verified equivalent in this build.
+// No guessed fallback to the home page, alias chains, or retired fee entries.
+export function comparisonMoves(generated,prior,preview){
+  const known=new Set(['local-d3158a703c48','local-87edfc4bfa40','local-6c00c9eb220f',
+    'local-d051e9a12ea2','dish-2e8290229135','dish-221fa0c2f722']);
+  const result=new Map();
+  for(const [from,to] of generated.moves||[]){
+    if(!to||generated.comparison.has(from))continue;
+    assert(/^(local|dish)-[a-f0-9]{12}$/.test(from)&&/^(local|dish)-[a-f0-9]{12}(#g-[a-f0-9]{12})?$/.test(to));
+    if(!known.has(from)&&!prior?.comparison?.['compare/'+from+'/']&&!prior?.moves?.[from])continue;
+    const [slug,anchor]=to.split('#');
+    const target=generated.comparison.get(slug);
+    if(!target||(anchor&&!target.includes('id="'+anchor+'"')))continue;
+    const path='/compare/'+slug+'/';
+    const link=path+(anchor?'#'+anchor:'');
+    const html='<!doctype html><html lang="ko"><head><meta charset="utf-8">'+
+      '<meta name="viewport" content="width=device-width,initial-scale=1">'+
+      (preview?'<meta name="robots" content="noindex,follow">':'')+
+      '<link rel="canonical" href="https://daedongmap.com'+path+'">'+
+      '<meta http-equiv="refresh" content="0;url='+link+'">'+
+      '<title>가격 비교 주소 변경 | 여수맛지도</title></head><body><a href="'+link+'">현재 메뉴 가격 보기</a></body></html>';
+    result.set(from,{to,html});
+  }
+  return result;
+}
+
 export function summarize(root,prior,today,commit,preview,generated,additions=new Set()) {
   const read=f=>fs.readFileSync(path.join(root,f),'utf8');
   const write=(f,s)=>fs.writeFileSync(path.join(root,f),s);
@@ -127,6 +153,12 @@ export function summarize(root,prior,today,commit,preview,generated,additions=ne
     result.sources=sources;
     result.comparison={};
     const locations=[];
+    for(const [from,{to,html}] of comparisonMoves(generated,prior,preview)){
+      const folder='compare/'+from+'/';
+      fs.mkdirSync(path.join(root,folder),{recursive:true});
+      write(folder+'index.html',html);
+      (result.moves??={})[from]={to,hash:sha(html)};
+    }
     for(const [slug,html] of comparison){
       assert(/^[a-z0-9-]*$/.test(slug));
       const relative='compare/'+(slug?slug+'/':'');

@@ -294,8 +294,8 @@ export function build(folder,history=[]){
   if(brief)guide.brief=brief.finish(save);
   if(stats.prices>10000)assert(guide.chosen.length>=2&&guide.linked>0&&guide.comparable>0,'Missing verified examples');
   const topics=new Map();
-  const homeLinks={};
-  const comparison=comparisons(catalog,preview,related,dishIndex,localIndex,guide,undefined,topics,homeLinks);
+  const homeLinks={},moves=new Map();
+  const comparison=comparisons(catalog,preview,related,dishIndex,localIndex,guide,undefined,topics,homeLinks,moves);
   const home=read('index.html');
   if(home.includes('<!-- price-directory:start -->')){
     if(stats.prices>10000)assert(comparison.has('order')&&homeLinks.foods.length&&homeLinks.districts.length,'Missing price navigation');
@@ -327,6 +327,6 @@ export function build(folder,history=[]){
     fs.writeFileSync(path.join(root,'sitemap.xml'),xml.replace('</urlset>',loc+'\n</urlset>'));
   }
   console.log(JSON.stringify(stats));
-  return {sources,comparison,expectedOffers,stats};
+  return {sources,comparison,expectedOffers,stats,moves};
 }
 if(process.argv[1]&&path.resolve(process.argv[1])===fileURLToPath(import.meta.url))build(process.argv[2]);
