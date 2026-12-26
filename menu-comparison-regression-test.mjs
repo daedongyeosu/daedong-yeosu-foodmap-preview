@@ -45,7 +45,7 @@ if(process.argv.includes('--published')){
   const ld=s=>JSON.parse(s.match(/<script type="application\/ld\+json">(.+?)<\/script>/)[1]);
   const preview=read('CNAME').trim()==='preview.daedongmap.com';
   const xml=read('sitemap.xml');
-  const source=new Map();
+  const source=new Map(),originals=new Map();
   let count=0,priced=0;
   for(const [,id] of read('menus/index.html').matchAll(/href="\/menus\/([a-f0-9]{16})\/"/g)){
     const s=read('menus/'+id+'/index.html');
@@ -75,6 +75,7 @@ if(process.argv.includes('--published')){
         priced++;
       }
       source.set(data.url+item.url,exact);
+      originals.set(data.url+item.url,[r[2],values]);
       count++;
     }
   }
@@ -117,6 +118,19 @@ if(process.argv.includes('--published')){
       for(const entry of data.itemListElement)urls.add(entry.url);
       continue;
     }
+    if(s.includes('<ul class="source-prices">')){
+      assert.match(url,/\/compare\/dish-(?:1602878a4c1a|0e219ddeb916)\/$/);
+      const rows=[...s.matchAll(/<li><b><a href="([^"]+)">([^<]+)<\/a><\/b> <span>([^<]*)<\/span><\/li>/g)];
+      assert(rows.length>1&&rows.length===data.numberOfItems);
+      for(const [i,[,link,name,prices]] of rows.entries()){
+        const full='https://daedongmap.com'+link;
+        assert.equal(data.itemListElement[i].url,full);
+        const [original,values]=originals.get(full);
+        assert(name.endsWith(' · '+original)&&values.length>0);
+        assert.deepEqual(prices.replace(/ \(\d{4}-\d{2}-\d{2} 확인\)/g,'').split(' · '),values);
+      }
+      continue;
+    }
     const rows=[...s.matchAll(/<b><a href="([^"]+)">[^<]+<\/a><\/b> ?<strong>([\d,]+)원부터/g)];
     assert(rows.length>1&&rows.length===data.numberOfItems);
     for(const [i,[,link,amount]] of rows.entries()){
@@ -129,7 +143,21 @@ if(process.argv.includes('--published')){
       if(url.endsWith('/over-20000/'))assert(value>20000);
     }
   }
-  assert.equal(urls.size,fs.readdirSync(new URL('compare/',import.meta.url),{withFileTypes:true}).filter(f=>f.isDirectory()).length+1);
+  // Non-canonical legacy paths must resolve in one step to a real, indexed page.
+  for(const dir of fs.readdirSync(new URL('compare/',import.meta.url),{withFileTypes:true})){
+    if(!dir.isDirectory())continue;
+    const base='https://daedongmap.com/compare/'+dir.name+'/';
+    if(urls.has(base))continue;
+    assert.match(dir.name,/^(?:dish|local)-[a-f0-9]{12}$/);
+    assert(!sitemap.has(base));
+    const page=read('compare/'+dir.name+'/index.html');
+    const dest=page.match(/<meta http-equiv="refresh" content="0;url=(\/compare\/(?:dish|local)-[a-f0-9]{12}\/)(#g-[a-f0-9]{12})?">/);
+    assert(dest,base);
+    const canonical='https://daedongmap.com'+dest[1];
+    assert(urls.has(canonical)&&page.includes('rel="canonical" href="'+canonical+'"'));
+    assert.equal(page.includes('noindex,follow'),preview);
+    if(dest[2])assert(read(dest[1].slice(1)+'index.html').includes('id="'+dest[2].slice(1)+'"'));
+  }
   const localIndex=JSON.parse(read('menus/compare-local.json'));
   function indexHasStore(url){return read('menus/index.html').includes('href="'+new URL(url).pathname+'"')}
   assert.deepEqual(new Set(localIndex.map(([,p])=>'https://daedongmap.com'+p)),new Set([...urls].filter(u=>u.includes('/compare/local-'))));

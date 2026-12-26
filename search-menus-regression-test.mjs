@@ -31,7 +31,12 @@ for(const id of ids){
   assert.equal(info['@type'],'Restaurant');
   assert(info.name.trim());
   const anchorsInPage=new Set([...s.matchAll(/<li id="(m-[a-f0-9]{14})">/g)].map(m=>m[1]));
-  const checked=s.replace(/"url":"#(m-[a-f0-9]{14})"/g,(_,anchor)=>{
+  // Accept only the verified homepage item of a generated menu breadcrumb.
+  // Older checked-in HTML can lack a trail. Retain the URL guard everywhere else.
+  const trail=info.mainEntityOfPage?.breadcrumb?.itemListElement;
+  if(trail)assert.deepEqual(trail.map(row=>row.item),['https://daedongmap.com/',base,url]);
+  const guarded=trail?s.replace('"item":"https://daedongmap.com/"','"item":"/"'):s;
+  const checked=guarded.replace(/"url":"#(m-[a-f0-9]{14})"/g,(_,anchor)=>{
     assert(anchorsInPage.has(anchor));
     return '';
   });
