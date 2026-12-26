@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import {renderMenu} from './scripts/build-search-menus.mjs';
 import {comparisons} from './scripts/compare-search.mjs';
 import {comparisonMoves} from './scripts/menu-revision.mjs';
 
@@ -10,6 +11,10 @@ const catalog=[shop(1,'학동',...latte,'매운양념치킨','생딸기 쥬스',
   shop(2,'여서동',...latte,'매운양념치킨','생딸기쥬스','어니언소스닭껍질튀김','육계장'),
   shop(3,'미평/둔덕','육계장'),shop(4,'학동','볶짬')];
 for(const preview of [true,false]){
+  const menu=renderMenu(catalog[0].store,catalog[0].items,'2026-12-26',preview);
+  const data=JSON.parse(menu.split('<script type="application/ld+json">')[1].split('</script>')[0]);
+  assert.deepEqual(data.mainEntityOfPage.breadcrumb.itemListElement.map(e=>e.item),
+    ['https://daedongmap.com/','https://daedongmap.com/menus/',data.url]);
   const moves=new Map(),comparison=comparisons(catalog,preview,new Map(),[],[],undefined,undefined,new Map(),null,moves);
   const result=comparisonMoves({comparison,moves},null,preview);
   for(const slug of ['local-d3158a703c48','local-87edfc4bfa40','local-d051e9a12ea2','local-6c00c9eb220f','dish-2e8290229135','dish-221fa0c2f722']){

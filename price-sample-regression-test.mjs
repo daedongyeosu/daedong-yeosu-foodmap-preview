@@ -19,7 +19,15 @@ const town=[...pages.values()].find(h=>h.includes('<h1>여수 여서동 치킨 �
 assert.match(town,/중앙값 16,000원/);
 const metadata=html=>JSON.parse(html.split('<script type="application/ld+json">')[1].split('</script>')[0]).mainEntityOfPage;
 assert.equal(metadata(town).about.name,'여수 여서동 치킨');
-assert.equal(metadata(town).breadcrumb.itemListElement.at(-2).item,'/compare/chicken/');
+assert.equal(metadata(town).breadcrumb.itemListElement.at(-2).item,'https://daedongmap.com/compare/chicken/');
+for(const page of pages.values()){
+  const meta=metadata(page);
+  if(!meta)continue;
+  const trail=meta.breadcrumb.itemListElement;
+  assert.equal(trail[0].item,'https://daedongmap.com/');
+  assert.equal(trail.at(-1).item,meta.url);
+  for(const {item} of trail)assert.equal(new URL(item).origin,'https://daedongmap.com');
+}
 assert.equal(metadata(home).about.name,'여수 치킨');
 assert(!town.split('</details>')[0].includes('상점&lt;4&gt;'));
 const dest=home.match(/href="\/compare\/(dish-[a-f0-9]+)\/">후라이드치킨 /)[1];
