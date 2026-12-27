@@ -1125,6 +1125,39 @@
   }
 
 
+  // Never return a customer quote from a historical screen. Only a separate illustration.
+  function feeSample(record, offer, count, now, area = '') {
+    const s = record?.sample;
+    const methods = {baemin:['가게배달'],ddangyo:['가게배달'],yogiyo:['실속배달','가게배달','한집배달'],coupang:['한집배달']};
+    if (!s || !methods[offer.key]?.includes(s.method) || !s.url || s.url !== offer.storeUrl ||
+        offer.closed || !Number.isSafeInteger(offer.unit) || offer.unit <= 0 || !Number.isInteger(count) ||
+        count < 1 || count > 99 || !Number.isSafeInteger(s.min) || s.min < 1 ||
+        (offer.minimum != null && offer.minimum !== s.min) || !Array.isArray(s.steps) ||
+        s.steps[0]?.[0] !== s.min || !/^\d{4}-\d\d-\d\d$/.test(s.day) ||
+        (offer.key === 'ddangyo' && !s.area) || (s.area && area && s.area !== area)) return null;
+    const start = Date.parse(s.day + 'T00:00:00+09:00');
+    if (!(now >= start && now < start + 604800000) ||
+        new Date(start + 32400000).toISOString().slice(0,10) !== s.day) return null;
+    const amount = offer.unit * count;
+    if (!Number.isSafeInteger(amount) || amount < s.min) return null;
+    let fee;
+    for (let i = 0; i < s.steps.length; i++) {
+      if (!Array.isArray(s.steps[i]) || s.steps[i].length !== 3) return null;
+      const [lo,hi,value] = s.steps[i];
+      if (!Number.isSafeInteger(lo) || !Number.isSafeInteger(value) || value < 0 || value > 50000 ||
+          (i + 1 === s.steps.length ? hi !== null : !(hi > lo && hi === s.steps[i+1]?.[0]))) return null;
+      // Coupang intervals don't say which endpoint is included.
+      if (amount === lo && offer.key === 'coupang') return null;
+      if (amount >= lo && (hi == null || amount < hi)) fee = value;
+    }
+    if (!fee || !Number.isSafeInteger(amount + fee)) return null;
+    const place = s.area ? s.area + ' 한 지점 ' : '';
+    const method = place + s.method + (offer.key === 'coupang' ? ' (일반가 미확인)' : '');
+    const won = n => n.toLocaleString('ko-KR') + '원';
+    return {day:s.day,fee,amount,sum:amount+fee,method,
+      text:method + ' · 음식 ' + won(amount) + ' + 배달비 ' + won(fee) + ' = ' + won(amount+fee) + ' (' + s.day + ' 조회)'};
+  }
+
   function feeReference(storeId, area, key, mode, menu, unit, count, now = Date.now(), offer = {}) {
     const dd = area === '여서동' && key === 'ddangyo' && mode === '가게배달'
       ? yeoseoDdFees[storeId] : null;
@@ -1807,7 +1840,16 @@
         row.classList.toggle('mt-range', Boolean(q.max));
         const costNote = q.entered ? summary.note : o.amount?.endsWith('부터') ? '옵션에 따라 달라져요' :
           (!o.unit && !o.amount) || q.reason === '주소 설정 필요' ? '' : summary.note;
-        line.textContent = visibleMenuTerms(o, q, costNote, records?.[o.key], area, Date.now());
+        const example = !q.entered && q.total == null && !q.ref &&
+          (o.key !== 'baemin' || q.method === '가게배달') && feeSample(records?.[o.key],o,count,Date.now(),area);
+        if (example) {
+          const min = o.minimum ? '최소주문 ' + won(o.minimum) + ' · ' : '';
+          line.textContent = min + '조회 예시 · 내 주소 기준 아님\n' + example.text;
+          line.style.whiteSpace = 'pre-line';
+        } else {
+          line.style.whiteSpace = '';
+          line.textContent = visibleMenuTerms(o, q, costNote, records?.[o.key], area, Date.now());
+        }
       });
     }
     function change(delta) {
