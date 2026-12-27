@@ -11,7 +11,7 @@ import {chooseEvidence,evidence,area,structuredItem,comparisons,when,price} from
 import {priceBrief} from './price-brief.mjs';
 import {offerRef,publishOffers,storeGuide} from './order-guide.mjs';
 import {fingerprint,offerDigest,storeIdentity} from './menu-revision.mjs';
-import {orderFacts,orderNotes} from './order-evidence.mjs';
+import {orderFacts,orderNotes,orderExample} from './order-evidence.mjs';
 
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
 const read=f=>fs.readFileSync(path.join(root,f),'utf8');
@@ -111,9 +111,12 @@ export function renderMenu(store,rows,date,preview=false,legacy=false,related=[]
     }).join(' · ');
     return '<li id="m-'+anchor+'"><b>'+escape(name)+'</b>'+(legacy?'':' ')+'<span>'+(text||'가격은 주문앱에서 확인')+'</span></li>';
   }).join('\n');
+  const example=legacy||!store.feeDay?'':orderExample(rows.map(item=>({store,item,district:area(district),
+    prices:item.offers.map(o=>({...o,...price(o.amount)}))})),when,store.feeDay,date);
   const back='<a class="open" href="/?store='+id+'">맛지도에서 가게 보기 →</a>';
-  const relatedLinks=related.length?'<details><summary>다른 가게와 메뉴 가격 비교</summary><div class="chips">'+
-    related.map(link=>'<a href="'+escape(link.url)+'">'+escape(link.title)+'</a>').join('')+'</div></details>':'';
+  const uniqueLinks=[...new Map(related.map(link=>[link.url,link])).values()];
+  const relatedLinks=uniqueLinks.length?'<details><summary>다른 가게와 메뉴 가격 비교</summary><div class="chips">'+
+    uniqueLinks.map(link=>'<a href="'+escape(link.url)+'">'+escape(link.title)+'</a>').join('')+'</div></details>':'';
   const amounts=featured?featured.offers.map(o=>o.label+' '+o.amount+(when(o.checked)?' ('+when(o.checked)+' 확인)':'')).join(' · '):'';
   const lead=cited?cited.text:featured?name+' '+featured.name+' — '+amounts:'';
   const minimums=legacy?[]:datedMinima(store);
@@ -125,7 +128,7 @@ export function renderMenu(store,rows,date,preview=false,legacy=false,related=[]
     '<header><p>'+escape(where)+'</p><h1>'+escape(name)+'</h1>'+back+'</header>'+
     '<main id="menu"><h2'+(featured?' class="menu-question"':'')+'>'+(featured?escape(place+' '+name)+' 메뉴별 배달 가격은 얼마인가요?':'메뉴')+(rows.length&&!featured?' <small>'+rows.length+'개</small>':'')+'</h2>'+
     (lead?'<p class="note">전체 '+rows.length+'개 중 '+rows.filter(r=>r.offers.length).length+'개 메뉴의 가격을 확인했습니다.<br>'+escape(lead)+(cited?' <a href="#m-'+cited.item.anchor+'">메뉴 가격 보기</a>':'')+'</p>':'')+
-    notes+(legacy?'':storeGuide(id,rows))+
+    notes+example+(legacy?'':storeGuide(id,rows))+
     (rows.length?'<p class="note">'+escape(range||'주문앱별 확인 가격')+'<br>옵션과 배달비는 별도입니다. 현재 가격과 주문 가능 여부는 주문앱에서 확인해 주세요.</p><ul>'+menu+'</ul>':'<p>아직 등록된 메뉴가 없습니다.</p>')+
     relatedLinks+(!legacy&&store.districtPath?'<p><a href="'+escape(store.districtPath)+'#district-shops">'+escape(area(district))+' 가게별 메뉴판 더 보기</a></p>':'')+travel+'</main>'+
     (legacy?'':menuFooterAd({url,preview,count:rows.filter(r=>r.offers.length).length}))+
@@ -136,7 +139,12 @@ export function renderMenu(store,rows,date,preview=false,legacy=false,related=[]
     if(minimums.length)info.description=name+' 배달 최소주문금액 · '+minimums.join(' · ')+'. 주문 전 앱에서 확인하세요.';
     const districtName=area(district);
     if(districtName)info.containedInPlace={'@type':'Place',name:'전라남도 여수시 '+districtName};
-    if(rows.length)info.hasMenu.hasMenuItem=rows.map(structuredItem);
+    if(rows.length)info.hasMenu.hasMenuItem=rows.map(item=>{
+      const meal=structuredItem(item);
+      // Stable identity for a specific branch and portion, including across comparison pages.
+      meal['@id']=url+meal.url;
+      return meal;
+    });
   }
   const sample=featured&&featured.offers.find(o=>when(o.checked));
   const snippet=sample?featured.name+' '+sample.label+' '+sample.amount+' ('+when(sample.checked)+' 확인). ':'';
@@ -314,6 +322,7 @@ export function build(folder,history=[]){
     fs.writeFileSync(path.join(root,'index.html'),priceDirectory(home,comparison,homeLinks));
   }
   for(const {store,items} of catalog){
+    store.feeDay=feeDay;
     store.districtPath=districtPaths.get(area(store.district));
     pages.set(store.id+'/index.html',renderMenu(store,items,date,preview,false,related.get(store.id),topics.get(store.id)));
   }

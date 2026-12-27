@@ -36,7 +36,16 @@ for(const id of ids){
   const trail=info.mainEntityOfPage?.breadcrumb?.itemListElement;
   if(trail)assert.deepEqual(trail.map(row=>row.item),['https://daedongmap.com/',base,url]);
   const guarded=trail?s.replace('"item":"https://daedongmap.com/"','"item":"/"'):s;
-  const checked=guarded.replace(/"url":"#(m-[a-f0-9]{14})"/g,(_,anchor)=>{
+  // MenuItem IDs use the canonical store URL and the same validated hash as the visible row.
+  // Strip only this exact ID after checking it, since hexadecimal hashes can contain long digit sequences.
+  for(const item of info.hasMenu?.hasMenuItem||[]){
+    if(item['@id']!==undefined)assert.equal(item['@id'],url+item.url);
+  }
+  const checked=guarded.replace(/"@id":"(https:\/\/daedongmap\.com\/menus\/[0-9a-f]{16}\/)#(m-[a-f0-9]{14})"/g,(_,page,anchor)=>{
+    assert.equal(page,url);
+    assert(anchorsInPage.has(anchor));
+    return '';
+  }).replace(/"url":"#(m-[a-f0-9]{14})"/g,(_,anchor)=>{
     assert(anchorsInPage.has(anchor));
     return '';
   });

@@ -1090,24 +1090,33 @@ function analyticsChannelForElement(element) {
     element?.dataset?.routeKey ||
     element?.dataset?.communityOriginal ||
     element?.dataset?.detailOnly ||
+    element?.dataset?.menuOrder ||
+    element?.dataset?.menuExternalKey ||
+    element?.dataset?.menuStickyOrder ||
+    element?.dataset?.menuStickyExternal ||
     element?.dataset?.finalAppChannel ||
     (element?.hasAttribute?.('data-phone-route-store-id') || element?.hasAttribute?.('data-rc3-final-phone') ? 'phone' : '')
   );
-  return raw === 'happy' ? 'happyorder' : raw;
+  return raw === 'happy' ? 'happyorder' : raw === 'coupang-eats' ? 'coupang' : raw;
 }
+const analyticsRouteEvents = new WeakSet();
 function trackAnalyticsRouteClick(event) {
+  if (analyticsRouteEvents.has(event)) return;
   if (!(event.target instanceof Element)) return;
   const route = event.target.closest(
-    'a[data-route-key],a[data-community-original],a[data-final-app-channel],a[data-detail-only],a[data-phone-route-store-id],a[data-rc3-final-phone]'
+    'a[data-route-key],a[data-community-original],a[data-final-app-channel],a[data-detail-only],a[data-phone-route-store-id],a[data-rc3-final-phone],a[data-menu-order][href],a[data-menu-external-key][href],a[data-menu-sticky-order][href],a[data-menu-sticky-external][href]'
   );
   if (!route) return;
   const channel = analyticsChannelForElement(route);
   if (!channel) return;
+  analyticsRouteEvents.add(event);
   const store = analyticsStoreForElement(route);
+  const menuSurface = route.dataset.menuStickyOrder || route.dataset.menuStickyExternal ? 'menu_sticky'
+    : route.dataset.menuOrder || route.dataset.menuExternalKey ? 'menu_sheet' : '';
   sendAnalyticsEvent(['naver', 'chak'].includes(channel) ? 'utility_click' : 'order_click', {
     ...store,
     channel,
-    surface: route.closest('#feeGuidePanel') ? 'order_guide' : 'store_detail'
+    surface: menuSurface || (route.closest('#feeGuidePanel') ? 'order_guide' : 'store_detail')
   });
 }
 function selectedOrderSnapshot() {

@@ -181,6 +181,7 @@ export function comparisons(catalog,preview,related=new Map(),directory=[],local
       '<a href="'+x.url+'">'+esc(x.kind||x.name)+' 가격</a>').join('')+'</div>';
   }
   // Exact menu names can be useful even when they aren't the cheapest dish in a shop.
+  const alternativesByShop=new Map();
   const sameName=new Map(),nearby=new Map(),city=new Map();
   const pages=new Map(),regions=new Map(),topics=new Map(),budget=[],mid=[],upper=[];
   const areaMeals=new Map(),districtShops=new Map();
@@ -225,6 +226,12 @@ export function comparisons(catalog,preview,related=new Map(),directory=[],local
       for(const type of kinds){
         if(area(type)||!eligibleLocal(type,low))continue;
         if(!placeBest.has(type)||order(row,placeBest.get(type))<0)placeBest.set(type,row);
+      }
+      if(district&&prices.some(p=>p.price&&when(p.checked))){
+        const families=new Set(row.kinds);
+        if(dish)families.add(dish);
+        if(low>=8000&&/^[가-힣a-zA-Z0-9 ]{1,22}치킨$/.test(item.name)&&!/추가|증정|토핑|소스|반마리/.test(item.name))families.add('치킨');
+        for(const family of families)add(alternativesByShop,store.id+'|'+family,row);
       }
       // The original topic pages remain as browsing shortcuts, never eligibility gates.
       if(!dish||low<1000||(dish==='치킨'&&low<8000)||(dish==='피자'&&low<5000))continue;
@@ -333,12 +340,19 @@ export function comparisons(catalog,preview,related=new Map(),directory=[],local
         if(kind){
           const meal=structuredItem(item);
           meal.url=origin+url;
+          meal['@id']=meal.url;
           for(const o of meal.offers)o.seller={'@type':'Restaurant',name:store.name,url:meal.url.split('#')[0]};
           entry.item=meal;
         }
         items.push(entry);
         const apps=prices.slice().sort((a,b)=>(a.price??a.minPrice)-(b.price??b.minPrice)).map(o=>esc(o.label+' '+o.amount)+(when(o.checked)?' <small>('+when(o.checked)+' 확인)</small>':'')).join('<br>');
-        return '<li><small>'+esc(district||'여수시')+'</small> <b><a href="'+url+'">'+esc(name)+'</a></b> <strong>'+low.toLocaleString('ko-KR')+'원부터</strong> <span>'+apps+'</span></li>';
+        // Do not present a shop's cheapest dish as evidence for another product.
+        const variants=type==='topic'?
+          (alternativesByShop.get(store.id+'|'+kind)||[]).filter(r=>r.item.anchor!==item.anchor):[];
+        const more=variants.length?'<details><summary>같은 가게의 다른 '+esc(kind)+' 메뉴 '+variants.length+'개</summary><div class="chips">'+
+          variants.map(r=>'<a href="/menus/'+store.id+'/#m-'+r.item.anchor+'">'+esc((district?district+' ':'')+store.name+' · '+r.item.name)+'</a>').join('')+
+          '</div></details>':'';
+        return '<li><small>'+esc(district||'여수시')+'</small> <b><a href="'+url+'">'+esc(name)+'</a></b> <strong>'+low.toLocaleString('ko-KR')+'원부터</strong> <span>'+apps+'</span>'+more+'</li>';
       }).join('\n');
       if(type==='dish'&&entries.length===1&&!values[0].district)return '<ul>'+lis+'</ul>';
       const regionLink=type==='topic'&&nearby.get(label+' '+kind)?.length>=2?
