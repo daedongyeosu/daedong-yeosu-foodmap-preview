@@ -11,7 +11,7 @@ import {chooseEvidence,evidence,area,structuredItem,comparisons,when,price} from
 import {priceBrief} from './price-brief.mjs';
 import {offerRef,publishOffers,storeGuide} from './order-guide.mjs';
 import {fingerprint,offerDigest,storeIdentity} from './menu-revision.mjs';
-import {orderFacts,orderNotes,orderExample} from './order-evidence.mjs';
+import {orderFacts,orderNotes,orderExample,deliveryRates} from './order-evidence.mjs';
 
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
 const read=f=>fs.readFileSync(path.join(root,f),'utf8');
@@ -294,11 +294,7 @@ export function build(folder,history=[]){
     // Reuse the map's branch match, expiry, tier and area checks. No customer address.
     const shard=id[0],filename='data/address-fees-v1/'+shard+'.json';
     if(!tariffs.has(shard))tariffs.set(shard,fs.existsSync(path.join(root,filename))?load(filename):{});
-    const rule=tariffs.get(shard)[id]?.mukkebi;
-    const deliveryRate=rule&&routes.mukkebi&&facts['먹깨비']?(place,unit,count=1)=>ctx.areaRate(rule,place,
-      {key:'mukkebi',storeUrl:routes.mukkebi,minimum:facts['먹깨비'].minimum,unit},'배달',count,at):undefined;
-    // Only explicit destinations from the very same shop's verified tariff.
-    if(deliveryRate)deliveryRate.areas=Object.keys(rule.extra||{}).filter(a=>/^[가-힣]+(?:동|읍|면|리|[읍면] [가-힣]+리)$/.test(a)).sort();
+    const deliveryRate=deliveryRates(tariffs.get(shard)[id],routes,apps,facts,ctx.areaRate,at);
     catalog.push({store:{...store,orderFacts:facts,deliveryRate},items});
   }
   const related=new Map(), dishIndex=[],localIndex=[];

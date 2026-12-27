@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import {comparisons} from './scripts/compare-search.mjs';
 import {renderMenu} from './scripts/build-search-menus.mjs';
-import {orderExample} from './scripts/order-evidence.mjs';
+import {orderExample,deliveryRates} from './scripts/order-evidence.mjs';
 
 const store={name:'시험 & 가게',id:'ab'.repeat(8),district:'학동',category:'분식',
   orderFacts:{먹깨비:{minimum:12000,checked:'2026-12-19'},배민:{minimum:18000,checked:'2026-12-14'}}};
@@ -53,4 +53,19 @@ console.log('PASS related comparisons limited to common branches and distinct di
   assert.match(page(8000),/2개.*배달비 0원.*16,000원/);
   for(const html of [page(4500,false),page(14000,false),page(1500),page(4500,true,'사이드 소스')])
     assert.doesNotMatch(html,/ = 예상 /);
+}
+
+for(const [key,label] of Object.entries({coupang:'쿠팡이츠',baemin:'배민',ddangyo:'땡겨요',yogiyo:'요기요',mukkebi:'먹깨비'})){
+  const method=key==='coupang'?'일반배달':key==='mukkebi'?'배달':'가게배달';
+  const rates=patch=>deliveryRates({[key]:{tariffs:{[method]:{
+    verified:true,audience:'general',kind:'area',areas:['학동'],...patch
+  }}}},{[key]:'shop'},{[key]:label},{[label]:{minimum:12000}},(r,a,o,m,n)=>{
+    assert.equal(m,method);assert.equal(o.key,key);assert.equal(a,'학동');assert.equal(n,2);return fee;
+  },0);
+  assert.equal(rates({audience:'member'}).size,0);
+  assert.equal(rates({kind:'distance'}).size,0);
+  assert.equal(rates({verified:false}).size,0);
+  const row={store:{...store,orderFacts:{[label]:store.orderFacts.먹깨비},deliveryRate:rates({})},
+    district:'학동',item,prices:[{label,price:7000}]};
+  assert.match(orderExample([row],when,'2026-12-26','2026-12-26',true),/2개.*14,000원.*2,000원.*16,000원/);
 }
