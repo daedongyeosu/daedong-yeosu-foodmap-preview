@@ -97,9 +97,29 @@ export function budgetAnswer(rows,subject,when){
     lines.join('')+'<p>여수맛지도에서 가게 이름을 눌러 메뉴판을 보고, 가게 보기에서 주문앱을 선택하세요. 배달 가능 지역과 최종 금액은 앱에서 확인하세요.</p></section>';
 }
 
+// Never infer an address or reuse a quote from a different app or branch.
+export function deliveryRates(records,routes,apps,facts,areaRate,at){
+  const result=new Map();
+  for(const [key,label] of Object.entries(apps)){
+    const record=records?.[key],storeUrl=routes[key],minimum=facts[label]?.minimum;
+    if(!storeUrl||!minimum||!record)continue;
+    const method={mukkebi:'배달',coupang:'일반배달',baemin:'가게배달',ddangyo:'가게배달',yogiyo:'가게배달'}[key];
+    const rule=record.tariffs?.[method];
+    const legacy=key==='mukkebi'&&!record.tariffs&&record.steps&&record.extra;
+    if(!legacy&&!(rule?.verified===true&&rule.audience==='general'&&
+        ['area','fixed'].includes(rule.kind)&&Array.isArray(rule.areas)))continue;
+    const areas=(legacy?Object.keys(record.extra):[...rule.areas])
+      .filter(a=>typeof a==='string'&&/^[가-힣]+(?:동|읍|면|리|[읍면] [가-힣]+리)$/.test(a)).sort();
+    if(!areas.length)continue;
+    const quote=(place,unit,count)=>areaRate(record,place,{key,storeUrl,minimum,unit},method,count,at);
+    result.set(label,Object.assign(quote,{areas,method}));
+  }
+  return result;
+}
+
 // One menu, one app and one branch. A district tariff is an example only,
 // never a promise to deliver or a fee for the visitor's actual address.
-export function orderExample(rows,when,today,cutoff=today){
+export function orderExample(rows,when,today,cutoff=today,storePage=false){
   if(!today)return '';
   const age=day=>(Date.parse(today)-Date.parse(day))/86400000;
   const valid=day=>/^\d{4}-\d\d-\d\d$/.test(day)&&age(day)>=0&&new Date(day).toISOString().slice(0,10)===day;
@@ -111,25 +131,42 @@ export function orderExample(rows,when,today,cutoff=today){
       if(!Number.isSafeInteger(p.price)||p.price<=0||!valid(day)||day>cutoff||
          !Number.isSafeInteger(f?.minimum)||f.minimum<=0||!valid(f.checked))continue;
       const gap=Math.max(0,f.minimum-p.price);
-      const rate=!gap&&p.label==='먹깨비'&&store.deliveryRate?.(district,p.price);
-      const known=rate&&!rate.point&&rate.minimum===f.minimum&&valid(rate.date)&&age(rate.date)<7&&
-        Number.isSafeInteger(rate.fee)&&rate.fee>=0;
-      const rank=known?2:gap?0:1;
-      if(!best||rank>best.rank||rank===best.rank&&day>best.day)
-        best={store,item,district,p,f,day,gap,rank,rate};
+      let qty=1,place=district,rate;
+      const lookup=store.deliveryRate?.get?.(p.label)||
+        (p.label==='먹깨비'&&typeof store.deliveryRate==='function'?store.deliveryRate:null);
+      if(lookup){
+        const count=Math.ceil(f.minimum/p.price);
+        if(!gap||storePage&&count<=6&&!/사이드|소스|공기밥|수저|일회용|생수|콜라|사이다|음료/.test(item.name)){
+          const areas=storePage?lookup.areas:null;
+          // A service district can be a group. Never claim the whole group is covered.
+          if(areas?.length&&!areas.includes(district)){
+            const names=district.replace(/권$/,'').split('·');
+            place=areas.find(a=>names.some(n=>n&&a.startsWith(n)))||areas[0];
+          }
+          const quote=lookup(place,p.price,count);
+          if(quote&&!quote.point&&quote.minimum===f.minimum&&valid(quote.date)&&age(quote.date)<7&&
+            Number.isSafeInteger(quote.fee)&&quote.fee>=0&&Number.isSafeInteger(count*p.price+quote.fee)){
+            rate={...quote,method:lookup.method};qty=count;
+          }
+        }
+      }
+      const rank=rate?2:gap?0:1;
+      if(!best||rank>best.rank||rank===best.rank&&(qty<best.qty||qty===best.qty&&day>best.day))
+        best={store,item,district:place,p,f,day,gap,rank,rate,qty};
     }
   }
   if(!best)return '';
-  const {store,item,district,p,f,day,gap,rank,rate}=best;
-  const intro=store.name+' · '+item.name+' 1개 · '+p.label;
+  const {store,item,district,p,f,day,gap,rank,rate,qty}=best;
+  const intro=store.name+' · '+item.name+' '+qty+'개 · '+p.label+(rate?.method&&rate.method!=='배달'?' '+rate.method:'');
   const minimum='최소주문 '+won(f.minimum)+' ('+f.checked+' 확인)';
-  const amount='음식 '+won(p.price)+' ('+day+' 확인)';
-  const note=rank===2?district+' 배달 예시 · '+amount+' + 배달비 '+won(rate.fee)+' ('+rate.date+' 확인) = 예상 '+won(p.price+rate.fee)+
+  const amount='음식 '+won(p.price*qty)+' ('+(qty>1?'개당 '+won(p.price)+' · ':'')+day+' 확인)';
+  const note=rank===2?'배달지 예시 · '+district+' · '+amount+' + 배달비 '+won(rate.fee)+' ('+rate.date+' 확인) = 예상 '+won(p.price*qty+rate.fee)+
     '. '+minimum+'. 실제 주소·옵션·할인에 따라 달라집니다.':
     amount+' · '+minimum+' · '+(gap?won(gap)+' 부족. 배달비는 최소주문금액에 포함되지 않습니다.':'최소금액 충족. 배달비는 주소별로 확인하세요.');
   // Use a GET form for a calculator state, not thousands of new crawlable URLs.
-  return '<section class="delivery-case"><h2>한 개 주문할 때</h2><p><b>'+esc(intro)+'</b><br>'+esc(note)+'</p>'+
+  return '<section class="delivery-case"><h2>'+(qty===1?'한 개 주문할 때':qty+'개 주문할 때')+'</h2><p><b>'+esc(intro)+'</b><br>'+esc(note)+'</p>'+
     '<form action="/compare/order/#estimate" method="get"><input type="hidden" name="store" value="'+esc(store.id)+'">'+
     '<input type="hidden" name="menu" value="'+esc(item.anchor.slice(0,7)+'_'+item.anchor.slice(7))+'">'+
+    (qty>1?'<input type="hidden" name="qty" value="'+qty+'">':'')+
     '<button type="submit">수량과 배달비로 예상 금액 계산</button></form></section>';
 }
