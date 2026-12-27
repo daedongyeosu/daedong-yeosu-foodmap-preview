@@ -57,6 +57,7 @@ async function choose(anchor=''){
     if(v!==version)return;
     if(data.id!==row.id||data.version!==1)throw Error('different branch');
     current=data;
+    document.dispatchEvent(new CustomEvent('daedong:estimate-open',{detail:{storeId:row.id}}));
     menu.replaceChildren(new Option(data.menus.length?'메뉴를 선택하세요':'등록된 메뉴가 없습니다',''),
       ...data.menus.map(item=>new Option(item.name+(item.difference>0?' · '+won(item.difference)+' 차이':''),item.anchor)));
     menu.disabled=!data.menus.length;
@@ -84,6 +85,8 @@ async function attachRoutes(id,rows,v){
         if(await digest(raw)!==offer.ref)continue;
         const a=link(offer.app+'에서 메뉴 열기 ↗',raw);
         a.rel='noreferrer noopener';a.target='_blank';
+        a.dataset.estimateApp=key;
+        a.dataset.storeId=id;
         action.replaceChildren(a);break;
       }
     }
