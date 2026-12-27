@@ -112,7 +112,7 @@ export function renderMenu(store,rows,date,preview=false,legacy=false,related=[]
     return '<li id="m-'+anchor+'"><b>'+escape(name)+'</b>'+(legacy?'':' ')+'<span>'+(text||'가격은 주문앱에서 확인')+'</span></li>';
   }).join('\n');
   const example=legacy||!store.feeDay?'':orderExample(rows.map(item=>({store,item,district:area(district),
-    prices:item.offers.map(o=>({...o,...price(o.amount)}))})),when,store.feeDay,date);
+    prices:item.offers.map(o=>({...o,...price(o.amount)}))})),when,store.feeDay,date,true);
   const back='<a class="open" href="/?store='+id+'">맛지도에서 가게 보기 →</a>';
   const uniqueLinks=[...new Map(related.map(link=>[link.url,link])).values()];
   const relatedLinks=uniqueLinks.length?'<details><summary>다른 가게와 메뉴 가격 비교</summary><div class="chips">'+
@@ -295,8 +295,10 @@ export function build(folder,history=[]){
     const shard=id[0],filename='data/address-fees-v1/'+shard+'.json';
     if(!tariffs.has(shard))tariffs.set(shard,fs.existsSync(path.join(root,filename))?load(filename):{});
     const rule=tariffs.get(shard)[id]?.mukkebi;
-    const deliveryRate=rule&&routes.mukkebi&&facts['먹깨비']?(place,unit)=>ctx.areaRate(rule,place,
-      {key:'mukkebi',storeUrl:routes.mukkebi,minimum:facts['먹깨비'].minimum,unit},'배달',1,at):undefined;
+    const deliveryRate=rule&&routes.mukkebi&&facts['먹깨비']?(place,unit,count=1)=>ctx.areaRate(rule,place,
+      {key:'mukkebi',storeUrl:routes.mukkebi,minimum:facts['먹깨비'].minimum,unit},'배달',count,at):undefined;
+    // Only explicit destinations from the very same shop's verified tariff.
+    if(deliveryRate)deliveryRate.areas=Object.keys(rule.extra||{}).filter(a=>/^[가-힣]+(?:동|읍|면|리|[읍면] [가-힣]+리)$/.test(a)).sort();
     catalog.push({store:{...store,orderFacts:facts,deliveryRate},items});
   }
   const related=new Map(), dishIndex=[],localIndex=[];

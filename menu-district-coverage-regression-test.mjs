@@ -42,3 +42,15 @@ const small=compare.get(pathFor('탕수육(소)').split('/')[2]);
 assert.ok(small.includes('href="'+pathFor('탕수육(대)')+'"')&&small.includes('공통 2곳'));
 assert.ok(!small.includes('다른 동'));
 console.log('PASS related comparisons limited to common branches and distinct dishes');
+
+{
+  const tariff=Object.assign((place,unit,n)=>place==='문수동'&&unit*n>=12000?
+    {...fee,fee:unit*n>=15000?0:1500}:null,{areas:['광무동','문수동']});
+  const page=(price,storePage=true,name='김치찌개')=>orderExample([{
+    store:{...store,deliveryRate:tariff},district:'여서·문수권',item:{...item,name},prices:[{label:'먹깨비',price}]
+  }],when,'2026-12-26','2026-12-26',storePage);
+  assert.match(page(4500),/3개.*배달지 예시 · 문수동.*13,500원.*1,500원.*15,000원.*name="qty" value="3"/);
+  assert.match(page(8000),/2개.*배달비 0원.*16,000원/);
+  for(const html of [page(4500,false),page(14000,false),page(1500),page(4500,true,'사이드 소스')])
+    assert.doesNotMatch(html,/ = 예상 /);
+}

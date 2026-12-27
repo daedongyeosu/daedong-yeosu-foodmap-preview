@@ -63,7 +63,7 @@ async function choose(anchor=''){
     menu.disabled=!data.menus.length;
     if(anchor&&data.menus.some(m=>m.anchor===anchor)){
       menu.value=anchor;
-      if(param.get('qty')==='2')quantity.value='2';
+      if(/^[1-9]\d?$/.test(param.get('qty')))quantity.value=param.get('qty');
     }
     show();
     if(anchor&&!menu.value)summary.textContent='이 메뉴는 현재 목록에 없습니다. 다른 메뉴를 선택하세요.';
@@ -136,7 +136,7 @@ function show(){
   };
   updateTime();
   const calc=()=>{
-    if(quantity.value==='2')url.searchParams.set('qty','2');
+    if(/^[1-9]\d?$/.test(quantity.value)&&quantity.value!=='1')url.searchParams.set('qty',quantity.value);
     else url.searchParams.delete('qty');
     share.href=url.href;
     const totals=[];

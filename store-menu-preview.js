@@ -1337,6 +1337,106 @@
     return parts.join(' · ');
   }
 
+  function mountMethodHistory(container, offers, now) {
+    for (const o of offers) {
+      const source = o.orderEvidence;
+      const history = source?.methodHistory;
+      const methods = o.key === 'baemin' ? ['가게배달','알뜰배달','한집배달'] :
+        o.key === 'yogiyo' ? ['가게배달','실속배달'] :
+        o.key === 'coupang' ? ['한집배달','세이브배달'] : [];
+      if (!methods.length || !o.storeUrl || source?.storeUrl !== o.storeUrl ||
+          !Array.isArray(history?.rows) || !history.rows.length) continue;
+      const stamp = Date.parse(history.checkedAt);
+      if (!(stamp <= now && now - stamp < 30 * 86400000)) continue;
+      const day = new Date(stamp + 32400000).toISOString().slice(0,10);
+      const row = container.querySelector('.menu-price-row[data-price-key="' + o.key + '"]');
+      if (!row || new Set(history.rows.map(r => r?.method)).size !== history.rows.length ||
+          history.rows.some(r => !methods.includes(r?.method) || !Number.isSafeInteger(r.fee) ||
+          r.fee <= 0 || r.fee > 20000 || (r.high != null && (!Number.isSafeInteger(r.high) || r.high <= r.fee || r.high > 20000)) || !Number.isSafeInteger(r.minimum) ||
+          r.minimum < 1000 || r.minimum > 300000 || typeof r.freeUnknown !== 'boolean')) continue;
+      const bandsValid = r => r.bands == null || (
+        ['baemin','coupang','yogiyo'].includes(o.key) && r.high == null && Array.isArray(r.bands) &&
+        r.bands.length >= 2 && r.bands.length <= 10 &&
+        r.bands.every((pair, i, all) => Array.isArray(pair) && pair.length === 2 &&
+          Number.isSafeInteger(pair[0]) && pair[0] <= 1000000 &&
+          Number.isSafeInteger(pair[1]) && (pair[1] > 0 || (['coupang','yogiyo'].includes(o.key) && i === all.length - 1 && pair[1] === 0)) && pair[1] <= 20000 &&
+          (i ? pair[0] > all[i-1][0] : pair[0] === r.minimum && pair[1] === r.fee)));
+      if (!history.rows.every(bandsValid)) continue;
+      const panel = document.createElement('details');
+      panel.className = 'mt-terms mt-past-fees';
+      const summary = document.createElement('summary');
+      summary.textContent = o.label + ' 배달비 과거 조회 · ' + day;
+      const content = document.createElement('div');
+      if (o.key === 'coupang') {
+        const [one, save] = history.rows;
+        if (history.scope !== 'unlocated-display' || history.rows.length !== 2 ||
+            one.method !== '한집배달' || save.method !== '세이브배달' ||
+            !one.bands || one.bands.length !== save.bands?.length ||
+            one.minimum !== source.minimum || (o.minimum != null && o.minimum !== one.minimum) ||
+            (history.distanceIncluded ?? 0) !== one.bands.at(-1)[1] ||
+            !one.bands.every(([start, fee], i) => save.bands[i][0] === start && save.bands[i][1] <= fee)) continue;
+        const table = document.createElement('table');
+        table.style.cssText = 'width:100%;border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums';
+        table.setAttribute('aria-label','주문금액별 과거 배달비');
+        function line(values, header) {
+          const tr = table.insertRow();
+          values.forEach((text, i) => {
+            const cell = document.createElement(header ? 'th' : 'td');
+            if (header) cell.scope = 'col';
+            cell.style.cssText = 'padding:5px 0;border-bottom:1px solid #dce5ef;text-align:' + (i ? 'right' : 'left');
+            cell.textContent = text;
+            tr.append(cell);
+          });
+        }
+        const won = n => n.toLocaleString('ko-KR') + '원';
+        line(['주문금액','한집배달','세이브배달'], true);
+        one.bands.forEach(([start, fee], i) => line([won(start) + ' 이상',won(fee),won(save.bands[i][1])], false));
+        content.append(table);
+        if (history.distanceIncluded) {
+          const extra = document.createElement('small');
+          extra.textContent = '당시 거리 추가비 ' + won(history.distanceIncluded) + ' 포함';
+          content.append(extra);
+        }
+      } else for (const r of history.rows) {
+        const label = document.createElement('b');
+        if (r.bands) {
+          label.textContent = r.method + ' · 주문금액별 배달비';
+          content.append(label);
+          for (const [start, fee] of r.bands) {
+            const step = document.createElement('small');
+            step.textContent = formatMenuAppAmount(start) + ' 이상 → ' + (fee === 0 ? '0원' : formatMenuAppAmount(fee));
+            content.append(step);
+          }
+          if (r.freeUnknown) {
+            const hint = document.createElement('small');
+            hint.textContent = '무료 적용 조건은 주문앱에서 확인하세요.';
+            content.append(hint);
+          }
+          continue;
+        }
+        label.textContent = r.method + ' ' + formatMenuAppAmount(r.fee) + (r.high ? '~' + formatMenuAppAmount(r.high) : '');
+        const terms = document.createElement('small');
+        terms.textContent = '당시 최소주문 ' + formatMenuAppAmount(r.minimum) +
+          (r.freeUnknown ? ' · 무료 조건 미확인' : '');
+        content.append(label, terms);
+      }
+      if (o.key === 'yogiyo' && history.timeLabel != null) {
+        if (typeof history.timeLabel !== 'string' || !/^\d{2}:\d{2} ~ \d{2}:\d{2} 추가요금 [\d,]+원 포함$/.test(history.timeLabel)) continue;
+        const time = document.createElement('div');
+        time.textContent = history.timeLabel;
+        content.append(time);
+      }
+      const note = document.createElement('small');
+      note.textContent = o.key === 'coupang' ? '조회 주소와 회원 혜택 적용 여부는 미확인입니다. 예상 합계에서 제외했어요.' : '주소와 계정에 따라 달라져요. 예상 합계에서 제외했어요.';
+      content.append(note);
+      panel.append(summary, content);
+      const anchor = row.closest('.mt-card') || row;
+      let after = anchor;
+      while (after.nextElementSibling?.matches('.mt-baemin,.mt-bm-link')) after = after.nextElementSibling;
+      after.after(panel);
+    }
+  }
+
   function foldMenuConditions(container) {
     const details = document.createElement('details');
     details.className = 'mt-terms';
@@ -2692,6 +2792,7 @@
           {...knownLinks, ...priceLinks}, comparisonItem, offers);
         mountMenuTotals(comparison, offers, store.id, comparisonItem?.name);
         mountCostReports(comparison, store, comparisonItem);
+        mountMethodHistory(comparison, offers, Date.now());
         if (comparisonItem?.id && offers.some(o => o.amount && !o.reference)) {
           const slot = document.createElement('div');
           slot.className = 'pb-sheet';
