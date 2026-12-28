@@ -118,9 +118,18 @@ const RC3_CARD_PRIMARY_CHANNELS = Object.freeze([
   ['yogiyo', 'yogiyo']
 ]);
 
+// The first catalog can omit short links. Use the checked menu snapshot until detail loads.
+const RC3_CARD_APP_BITS = Object.freeze({baemin:1, coupang:2, yogiyo:4});
+const RC3_CARD_APP_FLAGS = JSON.parse(globalThis.document?.getElementById?.('card-order-apps')?.textContent || '{}');
+
 function rc3CardChannelFallback(store, key) {
   if (key === 'phone' && RC3_BLOCKED_PHONE_ROUTE_STORES.has(String(store?.id || ''))) return null;
   if (key === 'phone' && fxPhoneByStore.has(String(store?.id || ''))) {
+    return {key, name: APP_META[key]?.label || key};
+  }
+  if (['baemin', 'coupang', 'yogiyo'].includes(key) && !store?.__secureDetailReady &&
+      Object.hasOwn(RC3_CARD_APP_FLAGS, store?.id)) {
+    if (storeRouteIsBlocked(store, key) || !(RC3_CARD_APP_FLAGS[store.id] & RC3_CARD_APP_BITS[key])) return null;
     return {key, name: APP_META[key]?.label || key};
   }
   if (!storeHasChannel(store, key)) return null;

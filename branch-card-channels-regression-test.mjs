@@ -28,6 +28,7 @@ const builder = read('scripts/build-search-menus.mjs');
 const projection = section(builder, 'const routes={};\n    for(const key of [id,...store.aliases])', 'let items=[];');
 env.records = new Map([munsu,alias,yeoseo].map(x=>[x.id,{routes:{coupang:x.routes[0].url}}]));
 env.forbidden = new Set();
+env.cardApps = Object.create(null);
 env.idPattern = /^[a-f0-9]{16}$/;
 env.assert = assert;
 env.ctx = {excludedAliasRoute: env.excludedAliasRoute,safeHref:x=>x,isCustomerUsableExternalRoute:()=>true};
@@ -35,9 +36,13 @@ const project = vm.runInContext('(id,store)=>{'+projection+'return routes}',env)
 assert.equal(project(munsu.id,{aliases:[alias.id]}).coupang,'715233');
 assert.equal(project(yeoseo.id,{aliases:[]}).coupang,'887934');
 
+assert.equal(env.cardApps[munsu.id],2);
+assert.match(builder,/schema\(cardApps\)/);
 const card = read('rc3-fixes.js');
 const apps=['baemin','coupang','yogiyo'];
 Object.assign(env,{
+  document:{getElementById:()=>({textContent:'{"short":1,"blocked":1,"invalid":0}'})},
+  storeRouteIsBlocked:store=>store.id==='blocked',
   RC3_BLOCKED_PHONE_ROUTE_STORES:new Set(),fxPhoneByStore:new Map(),
   APP_META:Object.fromEntries(apps.map(key=>[key,{label:key}])),
   escapeHtml:String,appIcon:key=>'<span>'+key+'</span>',
@@ -46,6 +51,10 @@ Object.assign(env,{
 });
 vm.runInContext(section(card,'const RC3_EXTERNAL_ORDER_LOGOS =','const RC3_BONJUK_DELIVERY_DETAILS =')+
   section(card,'const RC3_CARD_PRIMARY_CHANNELS =','miniRoutes = function rc3MiniRoutes'),env);
+assert.match(env.rc3PrimaryCardIcons({id:'short',channelKeys:[]}),/alt="baemin"/);
+assert.equal(env.rc3PrimaryCardIcons({id:'blocked',channelKeys:[]}), '');
+assert.equal(env.rc3PrimaryCardIcons({id:'invalid',channelKeys:['yogiyo']}), '');
+assert.equal(env.rc3PrimaryCardIcons({id:'short',channelKeys:[],__secureDetailReady:true}), '');
 for (let mask=0;mask<8;mask++) {
   const channelKeys=['mukkebi','ddangyo','phone',...apps.filter((key,i)=>mask&(1<<i))];
   for(const cls of ['miniapp-icon','rail-channel-icon']){

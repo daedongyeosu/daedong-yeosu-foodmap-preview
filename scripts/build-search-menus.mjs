@@ -252,6 +252,8 @@ export function build(folder,history=[]){
   const feeDay=new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Seoul'}).format(new Date());
   const at=Date.parse(feeDay+'T00:00:00+09:00');
   pages.set('index.html',directory(stores,preview));
+  // Only eligibility flags are published. No store links or menu data go in the homepage.
+  const cardApps=Object.create(null);
   for(const store of stores){
     const {id}=store;
     assert(idPattern.test(id)&&visible.has(id)&&!forbidden.has(id)&&store.visible&&store.name.trim(),id);
@@ -266,6 +268,7 @@ export function build(folder,history=[]){
         else delete routes[provider];
       }
     }
+    cardApps[id]=(routes.baemin?1:0)|(routes.coupang?2:0)|(routes.yogiyo?4:0);
     let items=[];
     if(store.hasMenu){
       assert(rec.items?.length,'Missing menu '+id);
@@ -316,7 +319,8 @@ export function build(folder,history=[]){
   const topics=new Map();
   const homeLinks={},moves=new Map(),districtPaths=new Map();
   const comparison=comparisons(catalog,preview,related,dishIndex,localIndex,guide,undefined,topics,homeLinks,moves,districtPaths);
-  const home=read('index.html');
+  const home=read('index.html').replace('</head>',
+    `<script id="card-order-apps" type="application/json">${schema(cardApps)}</script>\n</head>`);
   if(home.includes('<!-- price-directory:start -->')){
     if(stats.prices>10000)assert(comparison.has('order')&&homeLinks.foods.length&&homeLinks.districts.length,'Missing price navigation');
     fs.writeFileSync(path.join(root,'index.html'),priceDirectory(home,comparison,homeLinks));
