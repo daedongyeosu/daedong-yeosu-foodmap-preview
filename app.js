@@ -510,13 +510,13 @@ const YEOSU_LIFE_CATEGORIES = ['전체', '혜택', '행사', '모집', '교통',
 // expiresAt is the exclusive end of display in Korea, not a promise of remaining stock.
 const YEOSU_LIFE_NEWS = [
   {
-    id: 'citizen-panel-202612', category: '모집', icon: '🙋', period: '12월 27일까지', expiresAt: '2026-12-28T00:00:00+09:00',
-    title: '여성친화도시 시민참여단 모집',
-    summary: '20세 이상 여수시민 약 30명을 모집합니다. 안심귀갓길과 공공시설을 점검하고 개선할 점을 제안합니다.',
-    detail: '활동 기간은 2027년 1월부터 2028년 12월까지입니다. 신청서와 개인정보 동의서를 공고문 양식에 맞춰 yeosu2026@naver.com으로 보내세요.',
-    warning: '마감 시각은 공고에 따로 나와 있지 않습니다. 여성가족과 061-659-3744',
-    source: '여수시 여성가족과', verified: '2026.12.25 확인',
-    url: 'https://www.yeosu.go.kr/www/govt/news/notice?idx=586256&mode=view', featured: true
+    id: 'folk-saturday-202701', category: '행사', icon: '🐑', period: '1월 11일부터 전화 예약', expiresAt: '2027-01-30T14:00:00+09:00',
+    title: '여수민속전시관 무료 토요 체험',
+    summary: '1월 23일에는 미니 양을, 30일에는 복조리를 만듭니다. 두 체험 모두 토요일 오후 2시에 시작합니다.',
+    detail: '여수민속전시관(율촌면 서부로 1442)에서 진행합니다. 1월 11일부터 061-683-2231로 선착순 예약을 받습니다.',
+    warning: '접수 시작 시각과 남은 자리는 전화로 확인하세요. 1월 휴관일은 1·3·4·10·11·17·18·25일입니다.',
+    source: '여수시 문화유산과', verified: '2026.12.28 확인',
+    url: 'https://www.yeosu.go.kr/www/govt/news/notice?idx=586555&mode=view', featured: true
   },
   {
     id: 'library-instructors-202701', category: '모집', icon: '🤖', period: '12월 28일 9시~1월 4일 18시', expiresAt: '2027-01-04T18:00:00+09:00',
@@ -618,13 +618,13 @@ const YEOSU_LIFE_NEWS = [
     url: 'https://news.yeosu.go.kr/news/articleView.html?idxno=42066', featured: true, guide: 'chak'
   },
   {
-    id: 'city-office-dec26', category: '뉴스', icon: '🏢', period: '12월 26~27일 이전 예정', expiresAt: '2026-12-28T00:00:00+09:00',
-    title: '시청 AI혁신과·시민자치과 이전 안내',
-    summary: '두 부서가 허재영정형외과 건물로 옮길 예정입니다.',
-    detail: 'AI혁신과에는 AI정책팀·데이터전략팀·스마트시티팀이, 시민자치과에는 행정팀·대외협력팀·고향사랑팀·자원봉사팀이 들어섭니다.',
-    warning: '방문 전 해당 부서에 업무 시작일과 사무실 위치를 확인하세요.',
-    source: '여수시 회계과', verified: '2026.12.21 확인',
-    url: 'https://news.yeosu.go.kr/news/articleView.html?idxno=42248', featured: true
+    id: 'water-jobs-202701', category: '모집', icon: '💧', period: '1월 11~13일 18시까지', expiresAt: '2027-01-13T18:00:00+09:00',
+    title: '여수시 정수장 시설관리원 3명 모집',
+    summary: '2~9월 근무할 기간제 직원으로 둔덕·학용 2명(하루 8시간, 일급 94,080원), 개도 1명(4시간, 일급 47,040원)을 모집합니다.',
+    detail: '접수일까지 여수시에 주민등록을 둔 만 18세 이상이 대상입니다. 개도 근무는 화정면 개도리 주민만 지원할 수 있습니다. 남성은 병역을 마쳤거나 면제받아야 합니다.',
+    warning: '신월로 648 임시별관 상수도과에 방문(9~18시, 12~13시 제외)하거나 등기로 보내세요. 1월 13일 18시 도착분까지 인정합니다. 서류·자격 문의 061-659-4936',
+    source: '여수시 상수도과', verified: '2026.12.28 확인',
+    url: 'https://www.yeosu.go.kr/www/govt/news/notify?idx=81911&mode=view', featured: true
   },
   {
     id: 'child-morning-202701', category: '뉴스', icon: '🏥', period: '2027년 1월 4일부터', expiresAt: '2027-02-01T00:00:00+09:00',
