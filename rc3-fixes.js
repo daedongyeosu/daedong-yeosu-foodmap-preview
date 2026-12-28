@@ -112,7 +112,10 @@ const RC3_CARD_PRIMARY_CHANNELS = Object.freeze([
   ['mukkebi', 'mukkebi'],
   ['ddangyo', 'ddangyo'],
   ['ondongne', 'ondongne'],
-  ['phone', 'phoneOrder']
+  ['phone', 'phoneOrder'],
+  ['baemin', 'baemin'],
+  ['coupang', 'coupangEats'],
+  ['yogiyo', 'yogiyo']
 ]);
 
 function rc3CardChannelFallback(store, key) {
@@ -126,7 +129,7 @@ function rc3CardChannelFallback(store, key) {
 
 function rc3PrimaryCardChannels(store) {
   const channels = resolveStoreChannels(store);
-  const primary = {...channels.primaryOrder};
+  const primary = {...channels.primaryOrder, ...channels.externalOrder};
   if (!primary.brandApp) primary.brandApp = routeFor(store, 'brand') || null;
   return RC3_CARD_PRIMARY_CHANNELS
     .map(([key, field]) => ({key, channel: primary[field] || rc3CardChannelFallback(store, key)}))
@@ -135,6 +138,10 @@ function rc3PrimaryCardChannels(store) {
 
 function rc3PrimaryChannelIcon(key, channel, className) {
   const cls = escapeHtml(className);
+  if (Object.hasOwn(RC3_EXTERNAL_ORDER_LOGOS, key)) {
+    const label = escapeHtml(APP_META[key].label);
+    return `<img class="${cls}" src="${RC3_EXTERNAL_ORDER_LOGOS[key]}" alt="${label}" title="${label}" width="24" height="24">`;
+  }
   if (key === 'brand') {
     if (channel?.icon) return `<img class="${cls}" src="${escapeHtml(mobilePhotoPath(channel.icon))}" alt="브랜드앱" title="브랜드앱">`;
     return `<svg class="${cls} rc3-order-channel-svg" role="img" aria-label="브랜드앱"><use href="assets/ui/ui-icons.svg#store"></use></svg>`;
@@ -157,7 +164,7 @@ function rc3RailCard(store, spec) {
   const distance=spec?.kind==='near'&&Number.isFinite(store.distance)?`약 ${store.distance<1?`${Math.round(store.distance*1000)}m`:`${store.distance.toFixed(1)}km`}`:'';
   const locationLabel=spec?.kind==='near'?(distance||store.proximityLabel||''):'';
   const channelIcons=rc3PrimaryCardIcons(store);
-  return `<article class="rail-card" data-rail-card-store="${escapeHtml(store.id)}" data-rc3-rail-open="${escapeHtml(store.id)}"><button type="button" class="rail-card-open rc3-rail-card-open glass-action">${fxCardPhoto(store)}<span class="rail-card-copy"><h3>${escapeHtml(store.name)}</h3><p>${locationLabel?`${escapeHtml(locationLabel)} · `:''}${escapeHtml(store.area || RC3_REGION_NAME)} · ${escapeHtml(store.cat)}</p></span></button><footer><span class="rail-channel-icons" aria-label="이용 가능한 기본 주문방법">${channelIcons||'<span class="rail-method">주문방법 확인</span>'}</span></footer></article>`;
+  return `<article class="rail-card" data-rail-card-store="${escapeHtml(store.id)}" data-rc3-rail-open="${escapeHtml(store.id)}"><button type="button" class="rail-card-open rc3-rail-card-open glass-action">${fxCardPhoto(store)}<span class="rail-card-copy"><h3>${escapeHtml(store.name)}</h3><p>${locationLabel?`${escapeHtml(locationLabel)} · `:''}${escapeHtml(store.area || RC3_REGION_NAME)} · ${escapeHtml(store.cat)}</p></span></button><footer><span class="rail-channel-icons" aria-label="이용 가능한 주문방법">${channelIcons||'<span class="rail-method">주문방법 확인</span>'}</span></footer></article>`;
 }
 let rc3RailRenderVersion = 0;
 let rc3CancelDeferredRail = null;

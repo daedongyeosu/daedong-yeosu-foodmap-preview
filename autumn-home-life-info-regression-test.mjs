@@ -37,8 +37,10 @@ assert.match(css, /autumn-continuous-shell \.yeosu-night-shell \.order-section\{
 assert.match(css, /autumn-continuous-shell \.yeosu-night-shell\{[^}]*background:[^}]*!important/);
 assert.doesNotMatch(css, /autumn-continuous-shell \.yeosu-night-shell\{[^}]*rgba\(242,246,244,\.96\)/,
   '주문 버튼 구역을 불투명한 흰색으로 덮으면 안 됩니다.');
-assert.match(html, /<div class="autumn-post-banner-shell">\s*<section class="hero"/,
-  '가을 배경은 메인배너 시작선에서 정확히 끝나야 합니다.');
+assert.match(html, /<p class="brand-return-slogan">[^\n]+<\/p>\s*<section class="hero"[^>]*>[\s\S]*?<\/section>\s*<section class="search-row main-search-row"/,
+  '로고 소개 문구 바로 아래 배너와 검색창이 이어져야 합니다.');
+assert.match(html, /<div class="autumn-post-banner-shell">\s*<section class="rider-evergreen-strip"/,
+  '배송기사 모집 배너는 기존 배경에 남겨야 합니다.');
 assert.match(css, /\.autumn-post-banner-shell\{[^}]*background:#f6f9fc/,
   '메인배너와 배송기사 광고 뒤에는 원래의 불투명 배경을 복원해야 합니다.');
 assert.match(css, /autumn-continuous-shell \.autumn-post-banner-shell\{[^}]*padding-top:0[^}]*background:#f6f9fc/,
@@ -51,7 +53,7 @@ assert.match(experienceCss, /\.yeosu-gage-home-entry\{[^}]*background:rgba\(255,
   '여수가게 안내 캡슐도 다른 홈 유리 캡슐과 같은 맑은 유리를 사용해야 합니다.');
 assert.match(experienceCss, /\.yeosu-gage-home-title-row>strong\{[^}]*font-size:27px/,
   '여수가게 이름은 모바일에서 즉시 눈에 띄는 크기여야 합니다.');
-assert.match(messageCss, /autumn-continuous-shell \.main-search-row\{margin-top:72px\}/);
+assert.match(messageCss, /autumn-continuous-shell \.hero \+ \.main-search-row\{margin-top:6px\}/);
 assert.match(messageCss, /community-order-message p strong/);
 assert.match(messageCss, /community-order-message h2\{[\s\S]*?color:#fff[\s\S]*?-webkit-text-stroke:1px #073653[\s\S]*?text-shadow:0 1px 2px #073653/,
   '주문방법 제목은 상단 슬로건과 같은 흰 글자·진남색 외곽선·어두운 그림자를 사용해야 합니다.');

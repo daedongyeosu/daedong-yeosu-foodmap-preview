@@ -904,6 +904,25 @@
       const action = target?.querySelector('.store-entry-action');
       if (action && badge.nextElementSibling !== action) action.before(badge);
       else if (target && badge.parentElement !== target) target.append(badge);
+      if (target && !card.matches('.rail-card, .rc5-category-card') && typeof rc3PrimaryCardIcons === 'function') {
+        const store = storeById(storeId);
+        const icons = store ? rc3PrimaryCardIcons(store, 'compact-order-icon') : '';
+        let row = target.querySelector('.compact-order-icons');
+        if (!icons) {
+          row?.remove();
+          return;
+        }
+        if (!row) {
+          row = document.createElement('span');
+          row.className = 'compact-order-icons';
+          row.setAttribute('aria-label', '이용 가능한 주문방법');
+          badge.before(row);
+        }
+        if (row.orderIconMarkup !== icons) {
+          row.orderIconMarkup = icons;
+          row.innerHTML = icons;
+        }
+      }
     });
     if (typeof fxRestoreDownstreamAnchor === 'function') fxRestoreDownstreamAnchor(viewportAnchor);
   }
@@ -1373,6 +1392,8 @@ function overviewMenuContextText(entry) {
     const storeImageSource = storeImage === matchedMenuImage
       ? 'verified-menu-search-fallback'
       : String(resolvedPhoto?.source || (rawImage ? 'verified-legacy-direct-file' : '')).trim();
+    const orderIcons = entry.store && typeof rc3PrimaryCardIcons === 'function'
+      ? rc3PrimaryCardIcons(entry.store, 'compact-order-icon') : '';
     const hoursSummary = entry.status.label === '영업시간 확인' ? entry.status.detail : entry.status.today;
     const menuMarkup = menuMatches.length ? `
       <section class="store-service-menu-matches" aria-label="${escapeHtml(formatStoreDisplayName(entry.store?.name || '가게'))} 일치 메뉴">
@@ -1409,6 +1430,7 @@ function overviewMenuContextText(entry) {
           <span class="store-service-overview-card-main">
             <strong>${escapeHtml(formatStoreDisplayName(entry.store?.name))}</strong>
             <small>${escapeHtml(entry.area)} · ${escapeHtml(formatCustomerHours24(hoursSummary))}</small>
+            ${orderIcons ? `<span class="compact-order-icons" aria-label="이용 가능한 주문방법">${orderIcons}</span>` : ''}
           </span>
           <span class="store-service-status is-${escapeHtml(entry.status.state)}">
             <i aria-hidden="true"></i>${escapeHtml(entry.status.label)}

@@ -253,8 +253,11 @@
   text-shadow:0 1px 2px #073653,0 3px 7px rgba(0,20,38,.78);
 }
 
-.autumn-continuous-shell .main-search-row{margin-top:46px}
-@media(max-width:760px){.autumn-continuous-shell .main-search-row{margin-top:72px}}
+.autumn-continuous-shell .brand-return-slogan + .hero{
+  position:relative;z-index:2;margin:10px auto 0;padding:0 16px;width:100%;box-sizing:border-box;
+}
+.autumn-continuous-shell .hero + .main-search-row{margin-top:6px}
+@media(max-width:360px){.brand-return-slogan{font-size:clamp(11px,3.6vw,13px)}}
 
 .order-section .community-order-message h2{
   display:inline-block;

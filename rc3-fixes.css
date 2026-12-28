@@ -272,6 +272,20 @@
 .rail-channel-icon.miniemoji{display:grid!important;place-items:center;font-size:14px}
 .rc3-order-channel-svg{padding:3px;color:#164d72;fill:none}
 .store-card .miniapps{gap:4px}
+.compact-order-icons{display:flex!important;align-items:center;gap:3px;flex-wrap:wrap;margin-top:4px}
+.compact-order-icons .compact-order-icon{
+  display:block!important;position:static!important;flex:0 0 20px!important;
+  width:20px!important;height:20px!important;min-width:0!important;object-fit:contain!important;
+  border-radius:5px!important;margin:0!important;
+}
+/* Keep all routes in the card even when a compact rail has nine icons. */
+.rail-channel-icons:has(> :nth-child(7)),
+.store-card .miniapps:has(> :nth-child(7)){gap:2px}
+.rail-channel-icons:has(> :nth-child(7)) > .rail-channel-icon,
+.store-card .miniapps:has(> :nth-child(7)) > .miniapp-icon{
+  flex:0 1 22px!important;min-width:0!important;max-width:22px;
+  height:auto!important;aspect-ratio:1;object-fit:contain!important;
+}
 .store-card .miniapps .miniapp-icon,.store-card .miniapps .miniemoji{width:22px!important;height:22px!important;min-width:22px!important;flex-basis:22px!important}
 
 

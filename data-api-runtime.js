@@ -43,6 +43,9 @@
       }
       for (const route of Array.isArray(detail.routes) ? detail.routes : []) {
         const key = String(route?.key || route?.name || '').trim();
+        if (detail !== primary && globalThis.window?.daedongDataApi?.excludedAliasRoute?.(
+          primary.id || primary.store_id, detail.id || detail.store_id, key
+        )) continue;
         if (key && (key !== 'naver_order' || detail === primary)) routeMap.set(key, route);
       }
     }

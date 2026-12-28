@@ -260,6 +260,7 @@ export function build(folder,history=[]){
     for(const key of [id,...store.aliases]){
       assert(idPattern.test(key)&&!forbidden.has(key)&&records.has(key),key);
       for(const [provider,address] of Object.entries(records.get(key).routes)){
+        if(ctx.excludedAliasRoute(id,key,provider))continue;
         const url=ctx.safeHref(address);
         if(url!=='#'&&ctx.isCustomerUsableExternalRoute(provider,url))routes[provider]=url;
         else delete routes[provider];
