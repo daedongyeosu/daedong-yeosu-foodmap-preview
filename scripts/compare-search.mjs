@@ -1,3 +1,4 @@
+import {portionGuide} from './price-study.mjs';
 import {menuFooterAd} from './menu-ad.mjs';
 import {insightIndex} from './price-sample.mjs';
 import {mealExamples} from './meal-examples.mjs';
@@ -108,7 +109,7 @@ function answerLine(row,showArea){
   return '<p class="quote"><a href="/menus/'+store.id+'/#m-'+item.anchor+'">'+esc(place+store.name)+'</a>'+
     '<span>'+esc(mealLabel(row))+'</span><strong>'+esc(o.label+' '+o.amount)+'</strong> <small>'+esc(asOf(o))+'</small></p>';
 }
-function answers(type,title,kind,sorted,count,demand){
+function answers(type,title,kind,sorted,count,demand,portions){
   const local=type==='local',dish=type==='dish',budget=type==='budget';
   const subject=budget?title:dish?'여수 '+sorted[0].variant.title:title.replace(/ 가격 비교$/u,'');
   const q=subject+(budget?' 중 어떤 메뉴가 있나요?':' 배달 가격은 얼마인가요?');
@@ -150,7 +151,7 @@ function answers(type,title,kind,sorted,count,demand){
   const labels=[...new Set(sorted.flatMap(r=>r.prices.filter(o=>o.price).map(o=>o.label)))].sort((a,b)=>a.localeCompare(b,'ko'));
   const scope=labels.length>1?'<p>'+esc(subject)+' · '+esc(labels.join('·'))+'에서 확인한 배달 메뉴 가격입니다. 가게마다 확인된 앱이 다릅니다.</p>':'';
   const byApp=multi?multi.prices.slice().sort((a,b)=>(a.price??Infinity)-(b.price??Infinity)):[];
-  const apps=multi?detail('주문앱별 가격은 어떻게 되나요?',
+  const apps=multi&&!portions?detail('주문앱별 가격은 어떻게 되나요?',
     '<p>'+esc(multi.store.name+' · '+mealLabel(multi))+'</p>'+
     byApp.map(o=>'<p><strong>'+esc(o.label+' '+o.amount)+'</strong> <small>'+esc(asOf(o))+'</small></p>').join('')+
     '<p>가격 확인일과 옵션에 따라 결제 금액은 달라질 수 있습니다.</p>'):'';
@@ -315,10 +316,11 @@ export function comparisons(catalog,preview,related=new Map(),directory=[],local
       return type==='dish'?area:area+' · '+r.variant.title;
     });
     const entries=[...buckets].sort(([a],[b])=>a.localeCompare(b,'ko'));
-    const answer=answers(type,title,kind,sorted,shops.size,demand);
+    const example=type==='local'||type==='topic'?meals?.section(kind,type==='local'?sorted[0].district:''):null;
+    const portions=focused&&!example&&guide?.chosen?.length>=2?portionGuide(sorted,when,guide.date):'';
+    const answer=answers(type,title,kind,sorted,shops.size,demand,portions);
     const extra=(type==='local'||type==='topic')?
       budgetAnswer(sorted,title.replace(/ 가격 비교$/u,''),when):'';
-    const example=type==='local'||type==='topic'?meals?.section(kind,type==='local'?sorted[0].district:''):null;
     const cited=focused||type==='topic'?chooseEvidence(sorted.map(r=>evidence(r.store,r.item,guide?.date))):null;
     const proof=cited?'<p class="note">'+esc(cited.text)+' <a href="'+cited.url+'">가격 출처 보기</a></p>':'';
     // Set the subject only from the actual group. Never attach itinerary or unrelated food terms.
@@ -326,7 +328,7 @@ export function comparisons(catalog,preview,related=new Map(),directory=[],local
       subject:title.replace(/ 가격 비교$/u,''),
       city:type==='local'&&!exactCity&&guides.has(kind)?{name:'여수 '+kind+' 가격 비교',url:href(guides.get(kind).slug)}:null
     }:null;
-    const delivery=focused&&guide?.chosen?.length>=2?orderExample(sorted,when,guide.asOf,guide.date):'';
+    const delivery=portions||(focused&&guide?.chosen?.length>=2?orderExample(sorted,when,guide.asOf,guide.date):'');
     const lead=insights(type,kind,sorted,exactCity)+proof+(example?.html||'')+answer.lead+delivery+extra;
     const desc=cited?title+' · '+shops.size+'곳 중 한 예. '+cited.text:example?.desc||answer.desc;
     const note=type==='dish'?'<p class="note">메뉴명과 표시 조건이 일치하는 '+shops.size+'곳입니다. 미표기된 양·구성은 다를 수 있습니다. 단일 가격 기준이며 범위는 참고용입니다.</p>':'<p class="note">가게마다 음식 종류별로 비교 가능한 메뉴 중 표시 가격이 가장 낮은 한 가지를 골랐습니다. 서로 다른 상품을 포함한 목록입니다. 같은 메뉴 비교는 가게 메뉴판에서 확인하세요.</p>';
@@ -530,8 +532,10 @@ export function comparisons(catalog,preview,related=new Map(),directory=[],local
   let tools='';
   if(guide?.chosen.length>=2){
     const page=orderGuide(guide);
+    if(homeLinks)homeLinks.study=guide.study;
     render('order',page.title,page.description,page.body,page.rows);
     tools='<p>여수맛지도에서 같은 가게의 같은 메뉴를 선택하면 배달앱별 메뉴값과 확인일을 비교하고 주문앱으로 이동할 수 있습니다. 배달비·할인 적용 전 가격입니다.</p><p class="note"><a href="/compare/order/">여수맛지도 배달앱 가격 차이와 예상 결제금액 계산 →</a></p>';
+    if(guide.study)tools+='<p><a href="/compare/order/#field-report">같은 날 조사한 메뉴값과 배달비 비교 사례</a> · '+esc(guide.study.intro)+'</p>';
     browse.push({name:page.title,url:'/compare/order/'});
   }
   if(travel.link)browse.push(travel.link);
