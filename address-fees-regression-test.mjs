@@ -47,6 +47,8 @@ for(const b of '0123456789abcdef'){
         const x=r.sample,hosts={baemin:['s.baemin.com','www.baemin.com'],coupang:['web.coupangeats.com'],
           ddangyo:['fdofd.ddangyo.com'],yogiyo:['ws.yogiyo.co.kr']};
         assert.deepEqual(Object.keys(x).sort(),['day','method','min','steps','url',...(key==='ddangyo'?['area']:[])].sort());
+        if(key==='coupang')assert.equal(x.method,'세이브배달');
+        assert.doesNotMatch(x.method,/한집배달|알뜰배달/);
         assert.ok(hosts[key]?.includes(new URL(x.url).hostname)&&x.url.startsWith('https://'));
         const t=Date.parse(x.day+'T00:00:00+09:00');
         let paid=false;

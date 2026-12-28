@@ -111,7 +111,7 @@ export function feeExamples(rows,when,today,cutoff) {
         if(found.has(p.label)&&found.get(p.label).count<=count)break;
         const sample=lookup(p.price,count);
         if(!sample)continue;
-        found.set(p.label,{count,text:p.label+' · '+item.name+' '+count+'개 (가격 '+date+' 확인) · '+sample.text});
+        found.set(p.label,{count,text:p.label+' · '+item.name+' × '+count+'개 (가격 '+date+' 확인) · '+sample.text});
         break;
       }
     }

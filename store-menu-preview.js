@@ -1128,7 +1128,7 @@
   // Never return a customer quote from a historical screen. Only a separate illustration.
   function feeSample(record, offer, count, now, area = '') {
     const s = record?.sample;
-    const methods = {baemin:['가게배달'],ddangyo:['가게배달'],yogiyo:['실속배달','가게배달','한집배달'],coupang:['한집배달']};
+    const methods = {baemin:['가게배달'],ddangyo:['가게배달'],yogiyo:['실속배달','가게배달'],coupang:['세이브배달']};
     if (!s || !methods[offer.key]?.includes(s.method) || !s.url || s.url !== offer.storeUrl ||
         offer.closed || !Number.isSafeInteger(offer.unit) || offer.unit <= 0 || !Number.isInteger(count) ||
         count < 1 || count > 99 || !Number.isSafeInteger(s.min) || s.min < 1 ||
@@ -1152,7 +1152,7 @@
     }
     if (!fee || !Number.isSafeInteger(amount + fee)) return null;
     const place = s.area ? s.area + ' 한 지점 ' : '';
-    const method = place + s.method + (offer.key === 'coupang' ? ' (일반가 미확인)' : '');
+    const method = place + s.method + (offer.key === 'coupang' ? ' (할인 표시가·일반가 미확인)' : '');
     const won = n => n.toLocaleString('ko-KR') + '원';
     return {day:s.day,fee,amount,sum:amount+fee,method,
       text:method + ' · 음식 ' + won(amount) + ' + 배달비 ' + won(fee) + ' = ' + won(amount+fee) + ' (' + s.day + ' 조회)'};
