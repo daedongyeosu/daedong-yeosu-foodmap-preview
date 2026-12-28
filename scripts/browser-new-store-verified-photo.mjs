@@ -32,7 +32,10 @@ try{
   await page.waitForSelector('[data-rail="new"] [data-rail-card-store]',{timeout:20000});
   const result = await page.locator('[data-rail="new"]').evaluate(rail=>({
     names:[...rail.querySelectorAll('.rail-card h3')].map(node=>node.textContent.trim()),
-    imageCount:rail.querySelectorAll('.rail-card img').length,
+    imageCount:rail.querySelectorAll('.rail-card .rail-card-open img').length,
+    verifiedCards:[...rail.querySelectorAll('.rail-card')].every(card =>
+      card.querySelectorAll('.rail-card-open img[src*="0121fe7f8b97d8"]').length===1 &&
+      card.querySelectorAll('.rail-channel-icons img[src*="coupang"]').length===1),
     placeholderCount:rail.querySelectorAll('.app-browser-photo-placeholder').length,
     documentWidth:document.documentElement.scrollWidth,
     viewportWidth:innerWidth
@@ -41,7 +44,7 @@ try{
   check(!result.names.includes('사진 미확인 신규가게'),'사진 없는 신규 가게가 추천 카드에서 제외됨');
   check(!result.names.includes('공식앱 아이콘 신규가게'),'공식 앱 아이콘 대체 가게가 추천 카드에서 제외됨');
   check(result.names.length>0&&result.names.every(name=>name.startsWith('정상사진 신규가게')),'검증 사진 신규 가게만 추천 카드에 표시됨');
-  check(result.imageCount===result.names.length&&result.placeholderCount===0,'표시된 신규 가게 카드가 모두 실제 사진을 사용함');
+  check(result.verifiedCards&&result.imageCount===result.names.length&&result.placeholderCount===0,'표시된 신규 가게 카드가 모두 실제 사진을 사용함');
   check(result.documentWidth<=result.viewportWidth,'390×844 화면에 가로 넘침이 없음');
   report.result=result;
   await page.screenshot({path:'browser-new-store-verified-photo.png',fullPage:false});

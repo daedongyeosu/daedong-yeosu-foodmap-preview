@@ -79,6 +79,11 @@
     } catch { return ''; }
   }
 
+  // BBQ 여수문수점 must never inherit the Coupang Eats destination of 여수여서점.
+  function excludedAliasRoute(storeId, aliasId, key) {
+    return key === 'coupang' && storeId === 'f400a1ddbb30d59c' && aliasId === '28485eb47514f1a3';
+  }
+
   function samePublicDeliveryStore(key, verifiedUrl, currentUrl) {
     if (verifiedUrl && verifiedUrl === currentUrl) return true;
     if (key !== 'mukkebi') return false;
@@ -604,6 +609,7 @@
     regionCode: ACTIVE_REGION.code,
     isCustomerHiddenStoreId,
     isDirectOrderStoreId,
+    excludedAliasRoute,
     catalogBootstrap,
     catalog,
     services,
