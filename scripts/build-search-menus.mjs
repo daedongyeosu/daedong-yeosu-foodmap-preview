@@ -205,7 +205,7 @@ export function saveStoreIndex(catalog,save){
   save('compare-stores.json',JSON.stringify(stores.sort((a,b)=>a[0].localeCompare(b[0],'ko'))));
 }
 // Only link to public HTML pages produced in this build. Never copy menu data to the home page.
-export function priceDirectory(html,pages,{districts,foods}){
+export function priceDirectory(html,pages,{districts,foods,study}){
   const start='<!-- price-directory:start -->',end='<!-- price-directory:end -->';
   if(!pages.has('order'))html=html.replace('href="/compare/order/">배달앱 비교','href="/compare/">가격 비교');
   const left=html.indexOf(start),right=html.indexOf(end);
@@ -218,7 +218,8 @@ export function priceDirectory(html,pages,{districts,foods}){
     }).join('');
     return links?'<details><summary>'+label+'</summary><nav aria-label="'+label+'">'+links+'</nav></details>':'';
   };
-  const nav=group('음식별 가격 보기',foods)+group('동네별 가격 보기',districts);
+  const report=study&&pages.has('order')?'<p>'+escape(study.intro)+'</p><a href="/compare/order/#field-report">배달비가 다르면 어느 쪽이 쌀까? 실제 메뉴로 계산하기</a>':'';
+  const nav=report+group('음식별 가격 보기',foods)+group('동네별 가격 보기',districts);
   return html.slice(0,left+start.length)+'\n      '+nav+'\n      '+html.slice(right);
 }
 

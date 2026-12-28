@@ -1,3 +1,4 @@
+import {priceStudy} from './price-study.mjs';
 import {createHash} from 'node:crypto';
 import assert from 'node:assert/strict';
 import {spread,menuRoute} from '../menus/order-logic.js';
@@ -10,7 +11,7 @@ export function offerRef(label,route,matched){
   return matched&&menuRoute(label,route,true)?digest(route):undefined;
 }
 export function publishOffers(catalog,date,save,{when,price,area},brief){
-  const stores=[],candidates=[];
+  const stores=[],candidates=[],study=priceStudy(date);
   let comparable=0,different=0,linked=0;
   for(const {store,items} of catalog){
     const {id,name,orderFacts={}}=store;
@@ -37,6 +38,7 @@ export function publishOffers(catalog,date,save,{when,price,area},brief){
       }
       return {anchor:item.anchor,name:item.name,offers,difference};
     });
+    for(const menu of menus)study.add(store,menu,district);
     brief?.add(store,items,menus,district);
     const payload=JSON.stringify({version:1,id,name,district,orderFacts,menus})+'\n';
     const hash=digest(payload);
@@ -51,7 +53,7 @@ export function publishOffers(catalog,date,save,{when,price,area},brief){
     chosen.push(c);used.add(c.id);
     if(chosen.length===6)break;
   }
-  return {date,hash:digest(index),chosen,comparable,different,linked,stores:stores.length};
+  return {date,study:study.finish(),hash:digest(index),chosen,comparable,different,linked,stores:stores.length};
 }
 
 export function storeGuide(id,rows){
@@ -82,7 +84,7 @@ export function orderGuide(data){
     '<p id="summary" role="status"></p><div id="price-actions"></div><div id="costs"></div><p id="total" aria-live="polite"></p><p id="jump"></p></section>'+
     '<noscript>아래 사례와 메뉴판은 바로 볼 수 있습니다. 계산기를 쓰려면 자바스크립트를 켜 주세요.</noscript>'+
     '<script type="module" src="/menus/order-tools.js?v=6"></script>'+
-    '<h2>앱마다 메뉴값이 다른 실제 사례</h2><p>표시 가격은 확인일 기준입니다. 규격과 필수 옵션을 주문앱에서 대조하세요. 날짜가 다를 수 있으며 차액이 실제 절약액을 보장하지 않습니다.</p><ul>'+examples+'</ul>'+
+    ''+(data.study?.html||'')+'<h2>앱마다 메뉴값이 다른 실제 사례</h2><p>표시 가격은 확인일 기준입니다. 규격과 필수 옵션을 주문앱에서 대조하세요. 날짜가 다를 수 있으며 차액이 실제 절약액을 보장하지 않습니다.</p><ul>'+examples+'</ul>'+
     '<h2>여수맛지도는 어떻게 비교하나요?</h2><p>지점별 같은 메뉴에 연결된 공개 가격을 사용합니다. 확인일이 없거나 가격이 범위인 항목은 차액 계산에서 뺍니다. 메뉴값 차이는 최고가에서 최저가를 뺀 값입니다. 배달비와 혜택은 고객이 입력한 경우에만 계산하며 입력값을 서버에 저장하지 않습니다.</p>'+
     '<p>정규 시간표는 한국시간 기준입니다. 임시 휴무와 주문 마감, 배달 가능 구역은 주문앱에서 확인해 주세요. 여수맛지도는 주문 경로를 안내하며 최종 주문과 결제는 해당 서비스에서 진행합니다.</p>'+
     '<details><summary>공개 가격 데이터 이용 방법</summary><p><a href="/menus/offers.json">가게 목록 JSON</a>에서 지점을 확인한 뒤 /menus/{가게 ID}/offers.json을 조회하세요. 가격 단위는 원이며 확인일은 한국 날짜입니다. 미확인값은 0원이 아닙니다.</p><p>예시 <a href="/menus/'+data.chosen[0].id+'/offers.json">'+esc(data.chosen[0].name)+' 가격 데이터</a> · <a href="/menus/order-api.html">데이터 명세와 이용 예시</a></p></details>'+
