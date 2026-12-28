@@ -98,10 +98,37 @@ export function budgetAnswer(rows,subject,when){
 }
 
 // Never infer an address or reuse a quote from a different app or branch.
-export function deliveryRates(records,routes,apps,facts,areaRate,at){
+// Keep observed amounts out of rankings, structured offers and destination quotes.
+export function feeExamples(rows,when,today,cutoff) {
+  const found=new Map();
+  for(const {item,store,prices} of rows){
+    if(!store.deliveryRate?.samples?.size)break;
+    if(/추가|변경|사리|토핑|쿠폰|증정|옵션|포장전용|택일|배달비|할증|맥주|소주|주류|사이드|소스|공기밥|수저|일회용|생수|콜라|사이다|음료/.test(item.name))continue;
+    for(const p of prices){
+      const lookup=store.deliveryRate.samples.get(p.label),date=when(p.checked);
+      if(!lookup||!Number.isSafeInteger(p.price)||p.price<=0||!date||date>today||date>cutoff)continue;
+      for(let count=1;count<=6;count++){
+        if(found.has(p.label)&&found.get(p.label).count<=count)break;
+        const sample=lookup(p.price,count);
+        if(!sample)continue;
+        found.set(p.label,{count,text:p.label+' · '+item.name+' × '+count+'개 (가격 '+date+' 확인) · '+sample.text});
+        break;
+      }
+    }
+  }
+  if(!found.size)return '';
+  return '<details class="fee-examples"><summary>앱별 배달비 포함 조회 예시</summary><p>조회한 곳의 예시입니다. 내 주소의 요금은 거리·시간·혜택에 따라 달라집니다.</p>'+
+    [...found.values()].map(v=>'<p>'+esc(v.text)+'</p>').join('')+'</details>';
+}
+
+export function deliveryRates(records,routes,apps,facts,areaRate,at,feeSample){
   const result=new Map();
   for(const [key,label] of Object.entries(apps)){
     const record=records?.[key],storeUrl=routes[key],minimum=facts[label]?.minimum;
+    if(storeUrl&&record?.sample&&feeSample){
+      result.samples??=new Map();
+      result.samples.set(label,(unit,count)=>feeSample(record,{key,storeUrl,minimum,unit},count,at));
+    }
     if(!storeUrl||!minimum||!record)continue;
     const method={mukkebi:'배달',coupang:'일반배달',baemin:'가게배달',ddangyo:'가게배달',yogiyo:'가게배달'}[key];
     const rule=record.tariffs?.[method];

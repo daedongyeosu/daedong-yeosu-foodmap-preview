@@ -11,7 +11,7 @@ import {chooseEvidence,evidence,area,structuredItem,comparisons,when,price} from
 import {priceBrief} from './price-brief.mjs';
 import {offerRef,publishOffers,storeGuide} from './order-guide.mjs';
 import {fingerprint,offerDigest,storeIdentity} from './menu-revision.mjs';
-import {orderFacts,orderNotes,orderExample,deliveryRates} from './order-evidence.mjs';
+import {orderFacts,orderNotes,orderExample,feeExamples,deliveryRates} from './order-evidence.mjs';
 
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
 const read=f=>fs.readFileSync(path.join(root,f),'utf8');
@@ -111,8 +111,9 @@ export function renderMenu(store,rows,date,preview=false,legacy=false,related=[]
     }).join(' · ');
     return '<li id="m-'+anchor+'"><b>'+escape(name)+'</b>'+(legacy?'':' ')+'<span>'+(text||'가격은 주문앱에서 확인')+'</span></li>';
   }).join('\n');
-  const example=legacy||!store.feeDay?'':orderExample(rows.map(item=>({store,item,district:area(district),
-    prices:item.offers.map(o=>({...o,...price(o.amount)}))})),when,store.feeDay,date,true);
+  const cases=legacy||!store.feeDay?[]:rows.map(item=>({store,item,district:area(district),
+    prices:item.offers.map(o=>({...o,...price(o.amount)}))}));
+  const example=cases.length?orderExample(cases,when,store.feeDay,date,true)+feeExamples(cases,when,store.feeDay,date):'';
   const back='<a class="open" href="/?store='+id+'">맛지도에서 가게 보기 →</a>';
   const uniqueLinks=[...new Map(related.map(link=>[link.url,link])).values()];
   const relatedLinks=uniqueLinks.length?'<details><summary>다른 가게와 메뉴 가격 비교</summary><div class="chips">'+
@@ -294,7 +295,7 @@ export function build(folder,history=[]){
     // Reuse the map's branch match, expiry, tier and area checks. No customer address.
     const shard=id[0],filename='data/address-fees-v1/'+shard+'.json';
     if(!tariffs.has(shard))tariffs.set(shard,fs.existsSync(path.join(root,filename))?load(filename):{});
-    const deliveryRate=deliveryRates(tariffs.get(shard)[id],routes,apps,facts,ctx.areaRate,at);
+    const deliveryRate=deliveryRates(tariffs.get(shard)[id],routes,apps,facts,ctx.areaRate,at,ctx.feeSample);
     catalog.push({store:{...store,orderFacts:facts,deliveryRate},items});
   }
   const related=new Map(), dishIndex=[],localIndex=[];
