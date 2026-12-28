@@ -316,11 +316,11 @@ export function comparisons(catalog,preview,related=new Map(),directory=[],local
       return type==='dish'?area:area+' · '+r.variant.title;
     });
     const entries=[...buckets].sort(([a],[b])=>a.localeCompare(b,'ko'));
-    const portions=focused&&guide?.chosen?.length>=2?portionGuide(sorted,when,guide.date):'';
+    const example=type==='local'||type==='topic'?meals?.section(kind,type==='local'?sorted[0].district:''):null;
+    const portions=focused&&!example&&guide?.chosen?.length>=2?portionGuide(sorted,when,guide.date):'';
     const answer=answers(type,title,kind,sorted,shops.size,demand,portions);
     const extra=(type==='local'||type==='topic')?
       budgetAnswer(sorted,title.replace(/ 가격 비교$/u,''),when):'';
-    const example=type==='local'||type==='topic'?meals?.section(kind,type==='local'?sorted[0].district:''):null;
     const cited=focused||type==='topic'?chooseEvidence(sorted.map(r=>evidence(r.store,r.item,guide?.date))):null;
     const proof=cited?'<p class="note">'+esc(cited.text)+' <a href="'+cited.url+'">가격 출처 보기</a></p>':'';
     // Set the subject only from the actual group. Never attach itinerary or unrelated food terms.
