@@ -141,6 +141,31 @@
 
   function menuWithoutQuarantinedImages(menu) {
     if (!menu || typeof menu !== 'object') return menu;
+    // Match reviewed distance rows only. Preserve corrected labels and other stores.
+    if (Array.isArray(menu.items)) {
+      const distanceRows = new Set([
+        "5deb911df92c645a|coupang-987703-1|· 0.5km",
+        "5deb911df92c645a|coupang-987703-8|· 4.0km",
+        "5deb911df92c645a|coupang-987703-22|· 4.6km",
+        "5deb911df92c645a|coupang-987703-36|· 4.5km",
+        "5deb911df92c645a|coupang-987703-42|· 3.5km",
+        "2cccd02c50e16e55|coupang-1007507-5|· 3.5km",
+        "2cccd02c50e16e55|coupang-1007507-11|· 2.8km",
+        "2cccd02c50e16e55|coupang-1007507-15|· 4.9km",
+        "8bc468a9baa551b4|coupang-608808-27|· 4.6km",
+        "8bc468a9baa551b4|coupang-608808-35|· 5.0km",
+        "13632d0b9e0b3d6a|coupang-695129-9|· 4.6km",
+        "13632d0b9e0b3d6a|coupang-695129-15|· 5.1km",
+        "13632d0b9e0b3d6a|coupang-695129-24|· 4.8km",
+        "13632d0b9e0b3d6a|coupang-695129-30|· 5.3km",
+        "13632d0b9e0b3d6a|coupang-695129-36|· 0.5km",
+        "13632d0b9e0b3d6a|coupang-695129-45|· 1.3km",
+        "13632d0b9e0b3d6a|coupang-695129-48|· 3.4km",
+      ]);
+      menu = {...menu, items: menu.items.filter(item =>
+        !distanceRows.has([menu.storeId, item?.id, item?.name].join("|"))
+      )};
+    }
     if (window.daedongMenuFamilies?.project) {
       const projected = window.daedongMenuFamilies.project(menu, {store: storeById(menu.storeId)});
       return {
