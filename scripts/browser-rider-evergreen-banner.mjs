@@ -36,12 +36,16 @@ try {
   await check(page.locator('.yeosu-night-shell').evaluate(element => {
     const style = getComputedStyle(element);
     return style.backgroundImage.includes('dolsan-day-mobile.webp') &&
-      style.backgroundImage.includes('rgb(242, 247, 250) 189px') && style.backgroundRepeat.includes('no-repeat');
-  }), '여수 풍경은 로고 아래에서 단색으로 전환');
+      style.backgroundImage.includes('rgb(226, 206, 177) 189px') && style.backgroundRepeat.includes('no-repeat');
+  }), '여수 풍경은 로고 아래에서 모래 베이지로 전환');
   await check(orderSection.locator('[data-order-key]').evaluateAll(buttons =>
     buttons.length === 7 && buttons.every(button => getComputedStyle(button).backgroundColor ===
-      (button.dataset.orderKey === 'direct' ? 'rgb(221, 245, 239)' : 'rgb(255, 255, 255)'))
+      (button.dataset.orderKey === 'direct' ? 'rgb(209, 245, 233)' : 'rgb(255, 255, 255)'))
   ), '가게바로주문은 민트색, 나머지 여섯 버튼은 불투명한 흰색');
+  await check(page.locator('.matjido-commerce-entries').evaluate(row =>
+    getComputedStyle(row.querySelector('.matjido-online-store-entry-wrap')).backgroundColor === 'rgb(226, 241, 255)' &&
+    getComputedStyle(row.querySelector('.matjido-neighbor-entry--home')).backgroundColor === 'rgb(220, 245, 233)'
+  ), '온라인상점 하늘색과 이웃 장터 민트색 구분');
   await page.locator('.bottom-nav').evaluate(element => { element.style.display = 'none'; });
   await orderSection.screenshot({path: 'browser-order-sea-to-hero.png'});
   await page.locator('.bottom-nav').evaluate(element => { element.style.display = ''; });
