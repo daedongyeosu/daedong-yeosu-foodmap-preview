@@ -36,6 +36,7 @@ export function orderFacts(facts,routes,apps,matches,cutoff,pilots={},sharedHour
     });
     if(grouped.size){
       row.schedule=[...grouped].map(([v,d])=>(d===weekdays?'매일':[...d].join('·'))+' '+v).join(' / ');
+      if(data.closedPublicHolidays===true) row.schedule+=' / 법정공휴일 휴무';
       if(data.closedSundays?.length) row.schedule+=' / 매월 '+data.closedSundays.map(i=>i+'번째').join('·')+' 일요일 휴무';
       row.scheduleDate=weeklyDate;
     }else if(hours(data.publishedHours)&&day(data.publishedHoursCheckedAt,cutoff)){

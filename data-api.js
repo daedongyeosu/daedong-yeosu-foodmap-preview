@@ -91,23 +91,29 @@
     return Boolean(id && id === publicMukkebiStoreId(currentUrl));
   }
 
-  // Rotating share keys can refer to the same branch. Reuse only its hours.
+  // Same provider and branch only. Never transfer fees or replace a target value.
   function mergedOrderHours(primary, route) {
     const key = route.key;
-    if (route.enabled === false || route.deliveryConditions?.weekly ||
-        route.deliveryConditions?.publishedHours) return route;
+    if (route.enabled === false) return route;
     const source = primary?.routes?.find(r => r.key === key && r.enabled !== false);
     const facts = source?.deliveryConditions;
-    if (!facts?.weekly && !facts?.publishedHours) return route;
-    if (!samePublicDeliveryStore(key, source.url, route.url) &&
-        !sharedCoupangHours(key, {...facts, storeUrl:source.url}, route.url)) return route;
-    const {weekly, weeklyCheckedAt, closedSundays, publishedHours, publishedHoursCheckedAt} = facts;
-    return {...route, deliveryConditions: {...route.deliveryConditions,
-      weekly, weeklyCheckedAt, closedSundays, publishedHours, publishedHoursCheckedAt}};
+    if (!facts || (!samePublicDeliveryStore(key, source.url, route.url) &&
+        !sharedCoupangHours(key, {...facts, storeUrl:source.url}, route.url))) return route;
+    const current = route.deliveryConditions || {};
+    const extra = {};
+    if (!current.weekly && !current.publishedHours && (facts.weekly || facts.publishedHours)) {
+      const {weekly, weeklyCheckedAt, closedSundays, closedPublicHolidays, publishedHours, publishedHoursCheckedAt} = facts;
+      Object.assign(extra, {weekly, weeklyCheckedAt, closedSundays, closedPublicHolidays, publishedHours, publishedHoursCheckedAt});
+    }
+    if (current.minimum == null && Number.isSafeInteger(facts.minimum) && facts.minimum > 0 && facts.minimumCheckedAt) {
+      extra.minimum = facts.minimum;
+      extra.minimumCheckedAt = facts.minimumCheckedAt;
+    }
+    return Object.keys(extra).length ? {...route, deliveryConditions:{...current, ...extra}} : route;
   }
 
   function sharedCoupangHours(key, facts, currentUrl) {
-    if (key !== 'coupang' || !facts?.weekly || !facts.weeklyCheckedAt) return null;
+    if (key !== 'coupang' || !facts) return null;
     function storeId(value) {
       try {
         const u = new URL(value);
@@ -122,7 +128,18 @@
     }
     const id = storeId(facts.storeUrl);
     if (!id || id !== storeId(currentUrl)) return null;
-    return {weekly: facts.weekly, weeklyCheckedAt: facts.weeklyCheckedAt};
+    const result = {};
+    if (facts.weekly && facts.weeklyCheckedAt) {
+      result.weekly = facts.weekly;
+      result.weeklyCheckedAt = facts.weeklyCheckedAt;
+      if (facts.closedPublicHolidays === true) result.closedPublicHolidays = true;
+      if (facts.closedSundays) result.closedSundays = facts.closedSundays;
+    }
+    if (Number.isSafeInteger(facts.minimum) && facts.minimum > 0 && facts.minimumCheckedAt) {
+      result.minimum = facts.minimum;
+      result.minimumCheckedAt = facts.minimumCheckedAt;
+    }
+    return Object.keys(result).length ? result : null;
   }
 
 

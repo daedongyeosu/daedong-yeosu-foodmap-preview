@@ -430,7 +430,7 @@ function rc3StoreOrderDetails(store, key, at = Date.now()) {
   return {
     minimum: pilot?.minimum || appFacts?.minimum,
     minimumCheckedAt: pilot?.minimum ? pilot.minimumCheckedAt : appFacts?.minimumCheckedAt,
-    hours: regularHours || publishedHours || null, weekly, exceptions,
+    hours: regularHours || publishedHours || null, weekly, exceptions, closedPublicHolidays: appFacts?.closedPublicHolidays === true,
     day: '일월화수목금토'[today.index], carry: carry ? carry[1] + ':' + carry[2] : '',
     hoursCheckedAt: weekly ? pilot?.hoursCheckedAt || appFacts?.weeklyCheckedAt : appFacts?.publishedHoursCheckedAt,
     recordedHoursOnly: Boolean(publishedHours)
@@ -448,7 +448,8 @@ function rc3WeekMarkup(store) {
         '일월화수목금토'[i] + '요일</dt><dd>' + escapeHtml(label === '휴무' ? '정기휴무' : label || '미확인') + '</dd></div>';
     }).join('');
     const note = facts.exceptions.length ? '<p>매월 ' + facts.exceptions.map(i => i + '번째').join('·') + ' 일요일 휴무</p>' : '';
-    const content = facts.weekly ? '<dl>' + rows + '</dl>' + note :
+    const content = facts.weekly ? '<dl>' + rows + '</dl>' + note +
+      (facts.closedPublicHolidays ? '<p>법정공휴일 휴무</p>' : '') :
       '<p>확인 당시 ' + escapeHtml(facts.hours) + ' · 요일 미확인</p>';
     return '<section data-week-app="' + key + '"><strong>' + RC3_APP_NAMES[key] + '</strong><small>' +
       escapeHtml(rc3OrderFactDate(facts.hoursCheckedAt)) + '</small>' + content + '</section>';
@@ -460,7 +461,8 @@ function rc3WeekMarkup(store) {
 function rc3HoursLine(details) {
   if (details?.recordedHoursOnly) return '영업시간 기록 ' + details.hours + ' · 요일 미확인';
   const prefix = details?.carry ? '전날 영업 ' + details.carry + '까지 · ' : '';
-  return prefix + (details?.weekly ? details.day + '요일 영업시간 ' : '영업시간 ') + (details?.hours || '미확인');
+  return prefix + (details?.weekly ? details.day + '요일 영업시간 ' : '영업시간 ') + (details?.hours || '미확인') +
+    (details?.closedPublicHolidays ? ' · 법정공휴일 휴무' : '');
 }
 
 function rc3OrderFactDate(value) {
