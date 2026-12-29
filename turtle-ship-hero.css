@@ -641,3 +641,24 @@
   .brand-domain-label{bottom:2px;font-size:15px}
   .order-section .community-order-message h2{font-size:20px;letter-spacing:-.075em}
 }
+
+.order-section .brand-app-icon{
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  grid-template-rows:repeat(2,minmax(0,1fr));
+}
+.order-section .brand-app-icon img{
+  width:100%!important;
+  height:100%!important;
+  border-radius:0;
+}
+@media(max-width:359px){
+  .order-section .community-order-message h2{font-size:5.45vw}
+  .autumn-continuous-shell .order-section .text-btn{font-size:14px}
+  .autumn-continuous-shell .order-section .order-item strong{
+    font-size:clamp(11px,3.5vw,12px)!important;
+    letter-spacing:-.045em;
+  }
+}
+@media(min-width:768px){
+  .brand-return-slogan{margin-top:16px}
+}
