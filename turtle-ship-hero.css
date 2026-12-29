@@ -662,3 +662,95 @@
 @media(min-width:768px){
   .brand-return-slogan{margin-top:16px}
 }
+
+/* Yeosu daylight — the logo fades into a solid reading surface. */
+html[data-region="yeosu"] #app .autumn-continuous-shell {
+  background:#f2f7fa;
+}
+html[data-region="yeosu"] #app .yeosu-night-shell {
+  background:linear-gradient(#f4fcff33,#ebf8ffad 95px,#f2f7fa 189px) no-repeat,
+    #f2f7fa url("assets/yeosu-rc6/dolsan-day-mobile.webp") center -29vw / 100% auto no-repeat!important;
+}
+@media (min-width:768px) {
+  html[data-region="yeosu"] #app .yeosu-night-shell {
+    background-image:linear-gradient(#f4fcff66,#ebf8ffbf 58px,#f2f7fa 113px),
+      url("assets/yeosu-rc6/dolsan-day-desktop.webp")!important;
+    background-position:center top,center -145px!important;
+    background-size:100% 100%,100% auto!important;
+  }
+}
+html[data-region="yeosu"] #app .rc6-gulls {height:115px}
+html[data-region="yeosu"] #app .topbar {background:transparent}
+html[data-region="yeosu"] #app .brand-wordmark,
+html[data-region="yeosu"] #app .brand-wordmark * {filter:none}
+html[data-region="yeosu"] #app :is(.brand-domain-label,.brand-return-slogan,.brand-return-slogan strong) {
+  color:#143954;
+  border:0;
+}
+html[data-region="yeosu"] #app .brand-domain-label {font-size:14px}
+html[data-region="yeosu"] #app .brand-return-slogan {font-weight:600;padding-bottom:9px}
+html[data-region="yeosu"] #app :is(.topbar button,.brand-domain-label,.brand-return-slogan,.brand-return-slogan strong,.order-item strong,.order-section .text-btn,.community-order-message *) {
+  text-shadow:none!important;
+  -webkit-text-stroke:0;
+}
+html[data-region="yeosu"] #app :is(.topbar button,.order-section .order-item,.main-search-row .searchbox,.main-search-row .top-quick-btn) {
+  -webkit-backdrop-filter:none!important;
+  backdrop-filter:none!important;
+}
+html[data-region="yeosu"] #app .topbar button {
+  color:#133b54!important;
+  background:#ffffffed!important;
+  border:1px solid #d7e5ec!important;
+  box-shadow:none!important;
+}
+html[data-region="yeosu"] #app .order-section {padding:10px 14px 6px}
+html[data-region="yeosu"] #app .order-section .section-head {row-gap:6px}
+html[data-region="yeosu"] #app .community-order-message h2 {
+  color:#122e45;
+  border:0;
+  padding:2px 0 1px;
+  letter-spacing:-.055em;
+  font-size:clamp(17px,5.4vw,21px);
+}
+html[data-region="yeosu"] #app .order-section .text-btn {
+  color:#166584!important;
+  font-size:14px;
+  font-weight:700;
+}
+html[data-region="yeosu"] #app .community-order-message p {
+  margin:0 0 10px;
+  background:none;
+  border:0;
+  padding:0;
+}
+html[data-region="yeosu"] #app .community-order-message p :is(strong,.order-secondary-line) {
+  color:#435767;
+  font-size:15px;
+  font-weight:550;
+  letter-spacing:-.03em;
+}
+html[data-region="yeosu"] #app .main-search-row :is(.searchbox,.top-quick-btn),
+html[data-region="yeosu"] #app .order-section .order-item {
+  background:#fff!important;
+  border:1px solid #d8e4eb!important;
+  box-shadow:0 2px 4px #182c4606!important;
+}
+html[data-region="yeosu"] #app .order-section .order-item {border-radius:16px;padding-inline:1px}
+html[data-region="yeosu"] #app .order-section .order-item strong {
+  color:#173043!important;
+  font-size:clamp(11px,3.55vw,14px)!important;
+  white-space:nowrap;
+  letter-spacing:-.05em;
+}
+html[data-region="yeosu"] #app .order-item[data-order-key="direct"] {
+  background:#ddf5ef!important;
+  border-color:#83ccbc!important;
+}
+html[data-region="yeosu"] #app .order-item[data-order-key="direct"] :is(strong,svg) {color:#005d53!important}
+html[data-region="yeosu"] #app .main-search-row .primary-btn {
+  background-color:#bd4117!important;
+  text-shadow:none;
+}
+html[data-region="yeosu"] #app :is(.topbar button,.order-section .order-item,.main-search-row button):is(:active,.pressing) {
+  filter:brightness(.92)!important;
+}

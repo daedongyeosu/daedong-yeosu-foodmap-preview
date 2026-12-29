@@ -32,7 +32,16 @@ try {
   await orderSection.evaluate(element => element.scrollIntoView({block: 'start'}));
   await page.waitForTimeout(250);
   await check(orderSection.evaluate(element => getComputedStyle(element).backgroundImage === 'none'), '주문방법 영역에 중복 돌산대교 사진 없음');
-  await check(page.locator('.autumn-continuous-shell').evaluate(element => getComputedStyle(element).backgroundImage.includes('autumn-dolsan-bridge-2026-tall.webp')), '홈 상단부터 메인배너 직전까지 실제 긴 가을 사진 한 장 적용');
+  await check(page.locator('.autumn-continuous-shell').evaluate(element => getComputedStyle(element).backgroundImage === 'none'), '여수 전체 화면 뒤에 긴 배경 사진 없음');
+  await check(page.locator('.yeosu-night-shell').evaluate(element => {
+    const style = getComputedStyle(element);
+    return style.backgroundImage.includes('dolsan-day-mobile.webp') &&
+      style.backgroundImage.includes('rgb(242, 247, 250) 189px') && style.backgroundRepeat.includes('no-repeat');
+  }), '여수 풍경은 로고 아래에서 단색으로 전환');
+  await check(orderSection.locator('[data-order-key]').evaluateAll(buttons =>
+    buttons.length === 7 && buttons.every(button => getComputedStyle(button).backgroundColor ===
+      (button.dataset.orderKey === 'direct' ? 'rgb(221, 245, 239)' : 'rgb(255, 255, 255)'))
+  ), '가게바로주문은 민트색, 나머지 여섯 버튼은 불투명한 흰색');
   await page.locator('.bottom-nav').evaluate(element => { element.style.display = 'none'; });
   await orderSection.screenshot({path: 'browser-order-sea-to-hero.png'});
   await page.locator('.bottom-nav').evaluate(element => { element.style.display = ''; });
