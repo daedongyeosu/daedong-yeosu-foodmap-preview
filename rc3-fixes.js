@@ -400,23 +400,67 @@ const RC3_BONJUK_DELIVERY_DETAILS = {
 const RC3_DELIVERY_DETAIL_APPS = ['baemin', 'coupang', 'mukkebi', 'ddangyo', 'yogiyo'];
 const RC3_ORDER_FACT_DATE = new Intl.DateTimeFormat('ko-KR', {timeZone: 'Asia/Seoul', dateStyle: 'medium'});
 
-function rc3StoreOrderDetails(store, key) {
+const RC3_DAYS = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+const RC3_APP_NAMES = {baemin:'배민', coupang:'쿠팡이츠', yogiyo:'요기요', ddangyo:'땡겨요', mukkebi:'먹깨비'};
+function rc3KoreanDay(at = Date.now()) {
+  const date = new Date(at + 9 * 3600000);
+  return {index: date.getUTCDay(), nth: Math.ceil(date.getUTCDate() / 7),
+    minute: date.getUTCHours() * 60 + date.getUTCMinutes()};
+}
+function rc3StoreOrderDetails(store, key, at = Date.now()) {
   const channel = routeFor(store, key);
   const appFacts = channel?.deliveryConditions;
   const baseline = store?.id === 'ba870ddfedb99508' ? RC3_BONJUK_DELIVERY_DETAILS[key] : null;
   const pilot = baseline?.storeUrl === channel?.url ? baseline : null;
   if (!appFacts && !pilot) return null;
-  const day = new Date().toLocaleDateString('en-US', {weekday: 'short', timeZone: 'Asia/Seoul'});
-  const pilotHours = day === 'Sun' ? pilot?.sunday : day === 'Sat' ? pilot?.saturday : pilot?.weekday;
-  const regularHours = pilotHours || appFacts?.weekly?.[day];
-  const publishedHours = regularHours ? null : appFacts?.publishedHours;
+  const weekly = pilot?.weekday ? Object.fromEntries(RC3_DAYS.map((day, i) =>
+    [day, i === 0 ? pilot.sunday : i === 6 ? pilot.saturday : pilot.weekday])) : appFacts?.weekly;
+  const exceptions = appFacts?.closedSundays || [];
+  const value = day => {
+    if (!day.index && exceptions.includes(day.nth)) return '정기휴무';
+    const label = weekly?.[RC3_DAYS[day.index]];
+    return label === '휴무' ? '정기휴무' : label;
+  };
+  const today = rc3KoreanDay(at);
+  const yesterday = value(rc3KoreanDay(at - 86400000));
+  const carry = [...(yesterday || '').matchAll(/~익일 (\d\d):(\d\d)/g)]
+    .find(m => today.minute < Number(m[1]) * 60 + Number(m[2]));
+  const regularHours = value(today);
+  const publishedHours = !weekly && appFacts?.publishedHours;
   return {
     minimum: pilot?.minimum || appFacts?.minimum,
     minimumCheckedAt: pilot?.minimum ? pilot.minimumCheckedAt : appFacts?.minimumCheckedAt,
-    hours: regularHours === '휴무' ? '정기휴무' : regularHours || publishedHours,
-    hoursCheckedAt: pilotHours ? pilot.hoursCheckedAt : regularHours ? appFacts?.weeklyCheckedAt : appFacts?.publishedHoursCheckedAt,
+    hours: regularHours || publishedHours || null, weekly, exceptions,
+    day: '일월화수목금토'[today.index], carry: carry ? carry[1] + ':' + carry[2] : '',
+    hoursCheckedAt: weekly ? pilot?.hoursCheckedAt || appFacts?.weeklyCheckedAt : appFacts?.publishedHoursCheckedAt,
     recordedHoursOnly: Boolean(publishedHours)
   };
+}
+
+function rc3WeekMarkup(store) {
+  const today = rc3KoreanDay().index;
+  const cards = RC3_DELIVERY_DETAIL_APPS.map(key => {
+    const facts = rc3StoreOrderDetails(store, key);
+    if (!facts?.weekly && !facts?.recordedHoursOnly) return '';
+    const rows = [1,2,3,4,5,6,0].map(i => {
+      const label = i === today ? facts.hours : facts.weekly?.[RC3_DAYS[i]];
+      return '<div' + (i === today ? ' aria-current="date"' : '') + '><dt>' +
+        '일월화수목금토'[i] + '요일</dt><dd>' + escapeHtml(label === '휴무' ? '정기휴무' : label || '미확인') + '</dd></div>';
+    }).join('');
+    const note = facts.exceptions.length ? '<p>매월 ' + facts.exceptions.map(i => i + '번째').join('·') + ' 일요일 휴무</p>' : '';
+    const content = facts.weekly ? '<dl>' + rows + '</dl>' + note :
+      '<p>확인 당시 ' + escapeHtml(facts.hours) + ' · 요일 미확인</p>';
+    return '<section data-week-app="' + key + '"><strong>' + RC3_APP_NAMES[key] + '</strong><small>' +
+      escapeHtml(rc3OrderFactDate(facts.hoursCheckedAt)) + '</small>' + content + '</section>';
+  }).join('');
+  return cards ? '<details class="rc3-week"><summary>주문앱별 요일 영업시간</summary>' + cards +
+    '<p>시간표가 확인된 앱만 표시합니다. 임시 휴무와 실제 주문 가능 여부는 앱에서 확인해 주세요.</p></details>' : '';
+}
+
+function rc3HoursLine(details) {
+  if (details?.recordedHoursOnly) return '영업시간 기록 ' + details.hours + ' · 요일 미확인';
+  const prefix = details?.carry ? '전날 영업 ' + details.carry + '까지 · ' : '';
+  return prefix + (details?.weekly ? details.day + '요일 영업시간 ' : '영업시간 ') + (details?.hours || '미확인');
 }
 
 function rc3OrderFactDate(value) {
@@ -429,7 +473,7 @@ function rc3OrderConditionLines(details) {
   return [
     {text: '배달 최소 ' + (Number.isSafeInteger(minimum) && minimum > 0 ? minimum.toLocaleString('ko-KR') + '원' : '미확인'),
       title: '배달 최소주문금액' + rc3OrderFactDate(details?.minimumCheckedAt)},
-    {text: '영업시간 ' + (details?.recordedHoursOnly ? '기록 ' : '') + (details?.hours || '미확인'),
+    {text: rc3HoursLine(details),
       title: (details?.recordedHoursOnly ? '확인 당시 주문시간' : '오늘 정규 주문시간') +
         rc3OrderFactDate(details?.hoursCheckedAt)}
   ];
@@ -944,11 +988,45 @@ const rc3RestoredControlsObserver = rc3RestoredControlsRoot && typeof MutationOb
 rc3RestoredControlsObserver?.observe(rc3RestoredControlsRoot, {childList: true, subtree: true});
 rc3QueueRestoredOrderControlsRebind();
 
+let rc3HoursTimer;
+function rc3WatchHours(detail, store) {
+  clearTimeout(rc3HoursTimer);
+  if (!detail.querySelector('.rc3-week')) return;
+  const refresh = () => {
+    if (!detail.isConnected || detail.dataset.storeId !== String(store.id)) return;
+    const week = detail.querySelector('.rc3-week');
+    if (!week) return;
+    const open = week.open;
+    week.outerHTML = rc3WeekMarkup(store);
+    const next = detail.querySelector('.rc3-week');
+    if (next) next.open = open;
+    for (const item of detail.querySelectorAll('[data-store-order-details]')) {
+      const facts = rc3StoreOrderDetails(store, item.dataset.storeOrderDetails);
+      const line = rc3OrderConditionLines(facts)[1];
+      const span = item.querySelector('span:last-child');
+      if (span && line) {
+        span.textContent = line.text;
+        span.title = line.title;
+      }
+    }
+    rc3WatchHours(detail, store);
+  };
+  const local = rc3KoreanDay();
+  const remaining = (1440 - local.minute) * 60000;
+  const closes = RC3_DELIVERY_DETAIL_APPS.map(key => rc3StoreOrderDetails(store, key)?.carry)
+    .filter(Boolean).map(time => {
+      const [h, m] = time.split(':').map(Number);
+      return (h * 60 + m - local.minute) * 60000;
+    });
+  rc3HoursTimer = setTimeout(refresh, Math.min(remaining, ...closes) - Date.now() % 60000 + 50);
+}
+
 function rc3EnhanceStoreDetail(store) {
   const detail = $('#modalContent .store-detail');
   if (!detail) return;
   const channels = resolveStoreChannels(store);
   detail.querySelector('.detail-quick-links')?.remove();
+  detail.querySelector('.rc3-week')?.remove();
   detail.querySelector('.local-detail-routes')?.remove();
   detail.querySelectorAll('.brand-store-actions').forEach(node => node.remove());
   detail.querySelector('.store-other-wrap')?.remove();
@@ -978,9 +1056,10 @@ function rc3EnhanceStoreDetail(store) {
   const orderStatus = !direct && !apps && !community && !phone && !orderMethodsMode.hasExternal
     ? '<p class="muted">등록된 주문방법을 확인 중입니다.</p>'
     : '';
-  orderAnchor?.insertAdjacentHTML('afterend', `<div class="detail-routes local-detail-routes"><h3 class="detail-order-store-name">${escapeHtml(store.name)}</h3>${direct}${apps}${community}${phone}${orderStatus}</div>${other}`);
+  orderAnchor?.insertAdjacentHTML('afterend', `<div class="detail-routes local-detail-routes"><h3 class="detail-order-store-name">${escapeHtml(store.name)}</h3>${direct}${apps}${community}${phone}${orderStatus}</div>${other}${rc3WeekMarkup(store)}`);
   rc3BindOrderMethodsTrigger(detail);
   rc3BindExternalOrderRoutes(detail);
+  rc3WatchHours(detail, store);
 }
 
 const rc3OpenStoreBase = openStore;
