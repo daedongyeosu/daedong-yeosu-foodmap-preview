@@ -8,10 +8,16 @@ const brandCss = fs.readFileSync(new URL('./rc7-address-map.css', import.meta.ur
 
 assert.doesNotMatch(html, /rel="preload"[^>]+images\/01\.png/,
   '현재 홈에서 사용하지 않는 1MB 이미지를 선다운로드하면 안 됩니다.');
-assert.match(html, /data-deferred-src="images\/burgerking\.mobile\.webp"[^>]+loading="lazy"[^>]+decoding="async"/,
-  '화면 아래 브랜드 아이콘은 가게목록 뒤에 지연 로딩해야 합니다.');
-assert.match(html, /data-deferred-src="assets\/ondongne\.mobile\.webp"[^>]+loading="lazy"[^>]+decoding="async"/,
-  '화면 아래 주문앱 아이콘은 가게목록 뒤에 지연 로딩해야 합니다.');
+const homeOrders = html.match(/<section class="section order-section">([\s\S]*?)<\/section>/)?.[1] || '';
+const visibleIcons = ['images/momstouch.mobile.webp', 'images/ajukeo.mobile.webp',
+  'images/burgerking.mobile.webp', 'assets/ondongne.mobile.webp'];
+for (const icon of visibleIcons) {
+  const image = homeOrders.match(/<img [^>]*>/g)?.find(tag => tag.includes(' src="' + icon + '"'));
+  assert.ok(image && image.includes('loading="eager"') && image.includes('decoding="async"'),
+    '첫 화면의 주문 아이콘은 목록 로딩을 기다리지 않습니다: ' + icon);
+}
+const iconBytes = visibleIcons.reduce((sum, icon) => sum + fs.statSync(new URL(icon, import.meta.url)).size, 0);
+assert.ok(iconBytes < 24 * 1024, '첫 화면에 추가된 주문 아이콘은 합계 24 KiB 미만으로 유지합니다.');
 assert.match(app, /function hydrateDeferredHomeImages\(\)[\s\S]*image\.src = image\.dataset\.deferredSrc/);
 assert.match(app, /finishCatalogReady\(result\);[\s\S]{0,120}window\.setTimeout\(hydrateDeferredHomeImages, 6000\)/,
   '지연 이미지는 반드시 가게목록을 먼저 표시한 뒤 요청해야 합니다.');

@@ -37,8 +37,18 @@ assert.match(css, /autumn-continuous-shell \.yeosu-night-shell \.order-section\{
 assert.match(css, /autumn-continuous-shell \.yeosu-night-shell\{[^}]*background:[^}]*!important/);
 assert.doesNotMatch(css, /autumn-continuous-shell \.yeosu-night-shell\{[^}]*rgba\(242,246,244,\.96\)/,
   '주문 버튼 구역을 불투명한 흰색으로 덮으면 안 됩니다.');
-assert.match(html, /<p class="brand-return-slogan">[^\n]+<\/p>\s*<section class="hero"[^>]*>[\s\S]*?<\/section>\s*<section class="search-row main-search-row"/,
-  '로고 소개 문구 바로 아래 배너와 검색창이 이어져야 합니다.');
+const orderSections = [...html.matchAll(/<section class="section order-section">([\s\S]*?)<\/section>/g)];
+assert.equal(orderSections.length, 1, '주문방법 영역은 한 번만 표시합니다.');
+const [orderMarkup, orderContent] = orderSections[0];
+assert.match(html.slice(0, html.indexOf(orderMarkup)), /<p class="brand-return-slogan">[^\n]+<\/p>\s*$/,
+  '주문방법은 여수맛지도 슬로건 바로 다음에 와야 합니다.');
+assert.deepEqual([...orderContent.matchAll(/data-order-key="([^"]+)"/g)].map(match => match[1]),
+  ['direct', 'mukkebi', 'ddangyo', 'brand', 'ondongne', 'phone', 'other']);
+assert.match(orderContent, /data-open="guide"/);
+assert.match(orderContent, /id="moreAppsPopover"/);
+assert.match(html.slice(html.indexOf(orderMarkup) + orderMarkup.length), /^\s*<section class="hero"[^>]*>[\s\S]*?<\/section>\s*<section class="search-row main-search-row"/,
+  '주문방법 바로 아래에 메인 슬라이드와 검색창이 이어져야 합니다.');
+assert.match(messageCss, /\.autumn-continuous-shell \.order-section \+ \.hero\s*\{/);
 assert.match(html, /<div class="autumn-post-banner-shell">\s*<section class="rider-evergreen-strip"/,
   '배송기사 모집 배너는 기존 배경에 남겨야 합니다.');
 assert.match(css, /\.autumn-post-banner-shell\{[^}]*background:#f6f9fc/,
