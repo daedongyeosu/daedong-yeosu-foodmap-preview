@@ -664,16 +664,20 @@
 }
 
 /* Yeosu daylight — the logo fades into a solid reading surface. */
+html[data-region="yeosu"] {
+  --yeosu-sand:#e2ceb1;
+}
+html[data-region="yeosu"] #app,
 html[data-region="yeosu"] #app .autumn-continuous-shell {
-  background:#f2f7fa;
+  background:var(--yeosu-sand);
 }
 html[data-region="yeosu"] #app .yeosu-night-shell {
-  background:linear-gradient(#f4fcff33,#ebf8ffad 95px,#f2f7fa 189px) no-repeat,
-    #f2f7fa url("assets/yeosu-rc6/dolsan-day-mobile.webp") center -29vw / 100% auto no-repeat!important;
+  background:linear-gradient(#f4fcff33,#ebf8ffad 95px,var(--yeosu-sand) 189px) no-repeat,
+    var(--yeosu-sand) url("assets/yeosu-rc6/dolsan-day-mobile.webp") center -29vw / 100% auto no-repeat!important;
 }
 @media (min-width:768px) {
   html[data-region="yeosu"] #app .yeosu-night-shell {
-    background-image:linear-gradient(#f4fcff66,#ebf8ffbf 58px,#f2f7fa 113px),
+    background-image:linear-gradient(#f4fcff66,#ebf8ffbf 58px,var(--yeosu-sand) 113px),
       url("assets/yeosu-rc6/dolsan-day-desktop.webp")!important;
     background-position:center top,center -145px!important;
     background-size:100% 100%,100% auto!important;
@@ -713,7 +717,7 @@ html[data-region="yeosu"] #app .community-order-message h2 {
   font-size:clamp(17px,5.4vw,21px);
 }
 html[data-region="yeosu"] #app .order-section .text-btn {
-  color:#166584!important;
+  color:#12516b!important;
   font-size:14px;
   font-weight:700;
 }
@@ -724,7 +728,7 @@ html[data-region="yeosu"] #app .community-order-message p {
   padding:0;
 }
 html[data-region="yeosu"] #app .community-order-message p :is(strong,.order-secondary-line) {
-  color:#435767;
+  color:#374e5e;
   font-size:15px;
   font-weight:550;
   letter-spacing:-.03em;
@@ -732,8 +736,8 @@ html[data-region="yeosu"] #app .community-order-message p :is(strong,.order-seco
 html[data-region="yeosu"] #app .main-search-row :is(.searchbox,.top-quick-btn),
 html[data-region="yeosu"] #app .order-section .order-item {
   background:#fff!important;
-  border:1px solid #d8e4eb!important;
-  box-shadow:0 2px 4px #182c4606!important;
+  border:1px solid #a2b9cb!important;
+  box-shadow:0 3px 5px #24496112!important;
 }
 html[data-region="yeosu"] #app .order-section .order-item {border-radius:16px;padding-inline:1px}
 html[data-region="yeosu"] #app .order-section .order-item strong {
@@ -743,8 +747,8 @@ html[data-region="yeosu"] #app .order-section .order-item strong {
   letter-spacing:-.05em;
 }
 html[data-region="yeosu"] #app .order-item[data-order-key="direct"] {
-  background:#ddf5ef!important;
-  border-color:#83ccbc!important;
+  background:#d1f5e9!important;
+  border-color:#419e90!important;
 }
 html[data-region="yeosu"] #app .order-item[data-order-key="direct"] :is(strong,svg) {color:#005d53!important}
 html[data-region="yeosu"] #app .main-search-row .primary-btn {
@@ -753,4 +757,58 @@ html[data-region="yeosu"] #app .main-search-row .primary-btn {
 }
 html[data-region="yeosu"] #app :is(.topbar button,.order-section .order-item,.main-search-row button):is(:active,.pressing) {
   filter:brightness(.92)!important;
+}
+
+/* The same reading surface continues past the banner and into store search. */
+html[data-region="yeosu"] #app :is(.autumn-post-banner-shell,#yeosuLifeSection,.category-section,#recommendSection,#recommendRails,.recommend-rail) {
+  background:var(--yeosu-sand)!important;
+}
+html[data-region="yeosu"] :is(.store-service-overview,.store-service-overview > header) {
+  background:var(--yeosu-sand);
+}
+html[data-region="yeosu"] .store-detail .store-service-detail-panel {
+  background:#fcf6ec;
+  border-color:#c2ae90;
+}
+html[data-region="yeosu"] #app :is(.yeosu-life-gateway:not(.is-accident),.category:not(.active),.store-card,.store-finder-quick,.matjido-errand-home-entry,.yeosu-gage-home-entry) {
+  background:#fff!important;
+  border:1px solid #a2b9cb!important;
+  box-shadow:0 3px 5px #24496112!important;
+}
+html[data-region="yeosu"] #app .yeosu-life-gateway.is-accident {border-color:#d9a89f}
+html[data-region="yeosu"] #app .yeosu-life-kicker {background:#f1f9ff}
+html[data-region="yeosu"] #app :is(.category-section,#yeosuLifeSection,.recommend-rail) .section-head p {color:#374e5e}
+html[data-region="yeosu"] #app .yeosu-life-gateway-copy small {word-break:keep-all}
+
+/* Separate the shop and second-hand market on the warm home background. */
+html[data-region="yeosu"] #app .matjido-online-store-entry-wrap {
+  background:#e2f1ff;
+  border-color:#719aba;
+}
+html[data-region="yeosu"] #app .matjido-alley-entry {
+  background:#f5faff;
+  border-color:#a2bfd8;
+  color:#164870;
+}
+html[data-region="yeosu"] #app .matjido-alley-entry small {color:#455e73}
+html[data-region="yeosu"] #app .matjido-online-store-action {background:#c74414}
+html[data-region="yeosu"] #app .matjido-neighbor-entry--home {
+  background:#dcf5e9;
+  border-color:#639a83;
+}
+html[data-region="yeosu"] #app .matjido-neighbor-entry-label {
+  background:#f7fffb;
+  border-color:#59927a;
+  color:#215740;
+}
+html[data-region="yeosu"] .store-service-overview > header span {color:#89310e}
+html[data-region="yeosu"] #storeServiceOverviewTitle {word-break:keep-all;text-wrap:balance}
+html[data-region="yeosu"] #app .store-finder-quick nav button {
+  background:#f3f7fc;
+  border-color:#adc0cd;
+  word-break:keep-all;
+}
+html[data-region="yeosu"] #app .store-finder-quick nav button:first-child {
+  background:#ebfaf2;
+  border-color:#73b38c;
 }

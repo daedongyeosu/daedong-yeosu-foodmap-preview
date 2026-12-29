@@ -37,13 +37,19 @@ assert.match(css, /autumn-continuous-shell \.yeosu-night-shell \.order-section\{
 assert.match(css, /autumn-continuous-shell \.yeosu-night-shell\{[^}]*background:[^}]*!important/);
 assert.doesNotMatch(css, /autumn-continuous-shell \.yeosu-night-shell\{[^}]*rgba\(242,246,244,\.96\)/,
   '주문 버튼 구역을 불투명한 흰색으로 덮으면 안 됩니다.');
-assert.match(html, /turtle-ship-hero\.css\?v=[^"]+-yeosu-daylight-1"/);
+assert.match(html, /turtle-ship-hero\.css\?v=[^"]+-yeosu-daylight-1-sand-1"/);
 const daylight = messageCss.slice(messageCss.indexOf('/* Yeosu daylight'));
-assert.match(daylight, /html\[data-region="yeosu"\] #app \.autumn-continuous-shell\s*\{[^}]*background:#f2f7fa/);
-assert.match(daylight, /\.yeosu-night-shell\s*\{[^}]*linear-gradient\([^}]*#f2f7fa 189px\)[^}]*dolsan-day-mobile\.webp/);
+assert.match(daylight, /html\[data-region="yeosu"\] #app \.autumn-continuous-shell\s*\{[^}]*background:var\(--yeosu-sand\)/);
+assert.match(daylight, /\.yeosu-night-shell\s*\{[^}]*linear-gradient\([^}]*var\(--yeosu-sand\) 189px\)[^}]*dolsan-day-mobile\.webp/);
+assert.match(daylight, /html\[data-region="yeosu"\]\s*\{[^}]*--yeosu-sand:#e2ceb1/);
+for (const surface of ['#yeosuLifeSection', '.category-section', '#recommendSection', '#recommendRails', '.recommend-rail', '.store-service-overview']) {
+  assert.ok(daylight.split('}').some(rule => rule.includes(surface) && rule.includes('background:var(--yeosu-sand)')), surface);
+}
+assert.match(daylight, /\.matjido-online-store-entry-wrap\s*\{[^}]*background:#e2f1ff/);
+assert.match(daylight, /\.matjido-neighbor-entry--home\s*\{[^}]*background:#dcf5e9/);
 assert.match(daylight, /@media\s*\(min-width:768px\)[^}]*dolsan-day-desktop\.webp/);
 assert.match(daylight, /\.order-item\s*\{[^}]*background:#fff!important/);
-assert.match(daylight, /\.order-item\[data-order-key="direct"\]\s*\{[^}]*background:#ddf5ef!important/);
+assert.match(daylight, /\.order-item\[data-order-key="direct"\]\s*\{[^}]*background:#d1f5e9!important/);
 assert.match(daylight, /\.community-order-message h2\s*\{[^}]*color:#122e45/);
 for (const device of ['mobile', 'desktop']) assert.ok(fs.existsSync('assets/yeosu-rc6/dolsan-day-' + device + '.webp'));
 const orderSections = [...html.matchAll(/<section class="section order-section">([\s\S]*?)<\/section>/g)];
