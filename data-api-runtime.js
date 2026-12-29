@@ -71,6 +71,8 @@
       const route = (primary.routes || []).find(route => route.key === key);
       if (route) result.routes.push(route);
     }
+    const restoreHours = globalThis.window?.daedongDataApi?.mergedOrderHours;
+    if (restoreHours) result.routes = result.routes.map(route => restoreHours(primary, route));
     return result;
   }
 

@@ -296,7 +296,7 @@ export function build(folder,history=[]){
       digest:offerDigest(items.map(item=>[item.anchor,escape(item.name),item.offers.map(o=>o.label+' '+o.amount)]))
     };
     const facts=orderFacts(conditions[id[0]][id],routes,apps,ctx.samePublicDeliveryStore,date,
-      id==='ba870ddfedb99508'?ctx.pilots:undefined);
+      id==='ba870ddfedb99508'?ctx.pilots:undefined,ctx.sharedCoupangHours);
     // Reuse the map's branch match, expiry, tier and area checks. No customer address.
     const shard=id[0],filename='data/address-fees-v1/'+shard+'.json';
     if(!tariffs.has(shard))tariffs.set(shard,fs.existsSync(path.join(root,filename))?load(filename):{});

@@ -54,6 +54,8 @@ const context = {
   escapeHtml: String,
   rc3RouteButton: (_store, route) => '<button>' + route.key + '</button>',
   externalAppNoticeMarkup: () => '',
+  rc3WeekMarkup: () => '',
+  rc3WatchHours: () => {},
   rc3BindOrderMethodsTrigger: () => {},
   rc3BindExternalOrderRoutes: () => {}
 };

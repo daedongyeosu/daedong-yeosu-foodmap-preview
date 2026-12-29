@@ -16,13 +16,13 @@ function hours(value){
   if(typeof value!=='string'||value.length>96)return '';
   return value.split(', ').every(v=>/^(?:[01]\d|2[0-3]):[0-5]\d~(?:익일 )?(?:(?:[01]\d|2[0-3]):[0-5]\d|24:00)$/.test(v))?value:'';
 }
-export function orderFacts(facts,routes,apps,matches,cutoff,pilots={}){
+export function orderFacts(facts,routes,apps,matches,cutoff,pilots={},sharedHours=()=>null){
   const result={};
   for(const [key,label] of Object.entries(apps)){
     const url=routes[key];
     if(!url)continue;
     const record=facts?.[key];
-    const data=record&&matches(key,record.storeUrl,url)?record:{};
+    const data=record&&matches(key,record.storeUrl,url)?record:(sharedHours(key,record,url)||{});
     const pilot=pilots[key]?.storeUrl===url?pilots[key]:null;
     const minimum=pilot?.minimum??data.minimum;
     const checked=day(pilot?.minimum?pilot.minimumCheckedAt:data.minimumCheckedAt,cutoff);
@@ -36,6 +36,7 @@ export function orderFacts(facts,routes,apps,matches,cutoff,pilots={}){
     });
     if(grouped.size){
       row.schedule=[...grouped].map(([v,d])=>(d===weekdays?'매일':[...d].join('·'))+' '+v).join(' / ');
+      if(data.closedSundays?.length) row.schedule+=' / 매월 '+data.closedSundays.map(i=>i+'번째').join('·')+' 일요일 휴무';
       row.scheduleDate=weeklyDate;
     }else if(hours(data.publishedHours)&&day(data.publishedHoursCheckedAt,cutoff)){
       row.recorded=hours(data.publishedHours);
