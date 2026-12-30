@@ -49,6 +49,7 @@ for(const preview of [true,false]){
   assert(pages.get('').includes('/compare/order/'));
   assert(pages.get('order').includes(guide.hash)&&pages.get('order').includes('3,000원'));
   assert(!pages.get('order').includes('<0>'));
+  for (const slug of ['jjajang','gimbap','chicken']) assert(pages.get('order').includes('https://mcp.daedongmap.com/yeosu/'+slug+'/'));
   assert.equal(pages.get('order').includes('noindex,follow'),preview);
 }
 for(const f of ['order-tools.js','order-api.html','order-guide.css'])assert(fs.statSync(new URL('./menus/'+f,import.meta.url)).size>0);
