@@ -1556,6 +1556,14 @@ body.store-menu-open {
 .menu-totals {display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:4px 8px;color:#18354a;font-size:14px;text-align:left;min-width:0}
 .menu-totals summary,.mt-terms summary {padding:12px 0;color:#08665e;cursor:pointer;font-weight:700;font-size:14px}
 .mt-edit {display:contents}
+.mt-edit[hidden],
+.menu-price-rows:not([data-fees-ready]) :is(.mt-history,.mt-past-fees,.mt-body > p,.mt-rules,.menu-price-row-notes > small:not([data-menu-order-conditions])),
+.menu-price-rows:not([data-fees-ready]) .mt-bm-grid:first-child,
+.menu-price-rows:not([data-fees-ready]) .mt-bm-grid > span {display:none}
+.menu-price-rows:not([data-fees-ready]) .mt-baemin:not([hidden]) {
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;
+}
+.menu-price-rows:not([data-fees-ready]) .mt-bm-grid {grid-template-columns:1fr}
 .mt-edit > summary {justify-self:end}
 .mt-body {grid-column:1/-1;background:#f3f8fa;border-radius:12px;padding:12px}
 .menu-totals .mt-body p {display:block;margin:10px 0;font-size:12px;color:#435e70;line-height:1.55}
