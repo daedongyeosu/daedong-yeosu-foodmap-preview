@@ -9,10 +9,11 @@ const now=Date.parse('2026-12-27T12:00:00+09:00'),checkedAt='2026-12-16T11:46:39
 const o={storeUrl:'shop',key:'yogiyo',minimum:29000,minimumCheckedAt:checkedAt,orderEvidence:{storeUrl:'shop',observedFees:[{method:'가게배달',amount:1500,checkedAt}]}};
 const f=(patch={},q={},n='',r=null,a='여서동')=>{
   const {minimum, detail} = note({...o,...patch},{method:'가게배달',...q},n,r,a,now);
+  assert.doesNotMatch(minimum + detail, /\d{4}-\d{2}-\d{2}/);
   assert.doesNotMatch(detail, /^최소주문 [0-9]/);
   return [minimum,detail].filter(Boolean).join(' · ');
 };
-assert.match(f(),/최소주문 29,000원 .*2026-12-16 과거 확인.*1,500원.*과거 조회.*합산 제외/);
+assert.match(f(),/최소주문 29,000원 .*과거 확인.*1,500원.*과거 조회.*합산 제외/);
 assert.doesNotMatch(f({storeUrl:'other'}),/1,500/);
 assert.doesNotMatch(f({},{method:'한집배달'}),/1,500/);
 assert.doesNotMatch(f({},{total:32500}),/1,500/);
@@ -29,7 +30,7 @@ assert.equal(f({orderEvidence:null,minimum:null},{},'최소금액 미확인'), '
 console.log('13 display checks OK');
 const archiveQuote = {minimum:17000, fee:2500, hours:'오전 11시 ~ 오후 9시',checkedAt:'2026-08-15T08:00:00+09:00'};
 const oldRecord = {minimum:null,orderEvidence:{storeUrl:'shop',archiveQuote}};
-assert.match(f(oldRecord), /2026-08-15 과거 조회.*최소주문 17,000원.*배달비 2,500원.*방식·주소 미확인.*영업 오전 11시.*합산 제외/);
+assert.match(f(oldRecord), /과거 조회.*최소주문 17,000원.*배달비 2,500원.*방식·주소 미확인.*영업 오전 11시.*합산 제외/);
 assert.doesNotMatch(f({...oldRecord,storeUrl:'other'}),/17,000|2,500/);
 assert.doesNotMatch(f(oldRecord,{total:30000}),/17,000|2,500/);
 assert.doesNotMatch(f(oldRecord,{entered:true}),/17,000|2,500/);
