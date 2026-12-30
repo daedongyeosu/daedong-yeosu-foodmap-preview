@@ -1315,8 +1315,9 @@
     const min = q.ref?.minimum ?? o.minimum ?? (match ? record.min : null);
     const day = q.ref?.date || date(o.minimumCheckedAt) || (!o.minimum && match ? record.day : '');
     const parts = [];
+    let minimum = '';
     if (money(min) && min > 0) {
-      parts.push('최소주문 ' + won(min) + (old(day) ? ' (' + day + ' 과거 확인)' : ''));
+      minimum = '최소주문 ' + won(min) + (old(day) ? ' (' + day + ' 과거 확인)' : '');
       if (note === '최소금액 미확인') note = '';
     }
     if (!q.entered && q.total == null) {
@@ -1392,7 +1393,7 @@
       if (note === '단가 확인 필요' && o.amount?.includes('~')) note = '옵션별 가격';
     }
     if (note) parts.push(note);
-    return parts.join(' · ');
+    return {minimum, detail:parts.join(' · ')};
   }
 
   function mountMethodHistory(container, offers, now) {
@@ -1495,25 +1496,13 @@
     }
   }
 
-  function foldMenuConditions(container) {
-    const details = document.createElement('details');
-    details.className = 'mt-terms';
-    details.innerHTML = '<summary>최소주문 · 영업시간</summary>';
-    for (const row of container.querySelectorAll('.menu-price-row')) {
-      const conditions = row.querySelector('.menu-price-row-conditions');
-      if (!conditions) continue;
-      const group = document.createElement('div');
-      const name = document.createElement('b');
-      name.textContent = row.querySelector('.menu-price-row-label b').textContent;
-      group.append(name);
-      if (conditions) {
-        const notes = conditions.parentElement;
-        group.append(conditions);
-        if (!notes.childElementCount) notes.remove();
-      }
-      details.append(group);
-    }
-    if (details.childElementCount > 1) container.append(details);
+  // Never infer a zero fee or a payable total from a missing quote.
+  function menuFeeStatus(q, area) {
+    if (q.total != null) return '';
+    if (q.reason === '오늘 정기휴무') return '오늘 정기휴무 · 합계 미정';
+    if (q.reason?.endsWith('더 담아야 해요')) return '배달비·합계는 최소주문 충족 후 확인';
+    if (!area) return '배달비는 주소 설정 후 확인 · 합계 미정';
+    return (q.reason === '배달비 확인 중' ? '배달비 확인 중' : '배달비 미확인') + ' · 합계 미정';
   }
 
   function costReport(store, item, app, row, issue, amount) {
@@ -1727,15 +1716,13 @@
     const methods = [];
     const row = cards[bm]?.closest('.menu-price-row');
     if (row && offers[bm].unit) {
-      const head = document.createElement('button');
-      head.type = 'button';
+      const head = document.createElement('div');
       head.className = 'menu-price-row mt-bm-head';
       Object.assign(head.dataset,row.dataset);
       head.append(...row.childNodes);
       const display = head.querySelector('.mt-target');
       const choices = document.createElement('div');
       choices.className = 'mt-baemin';
-      choices.hidden = true;
       choices.innerHTML = '<div class="mt-bm-grid"><span>배달 방식</span><span>배달비</span><span>합계</span></div>';
       row.replaceWith(head,choices);
       if (row.matches('a[href]')) {
@@ -1744,14 +1731,8 @@
         row.setAttribute('aria-label','배달의민족 ' + display.textContent);
         choices.after(row);
       }
-      function toggle(open) {
-        choices.hidden = !open;
-        head.setAttribute('aria-expanded', String(open));
-        head.dataset.method = selected;
-        display.textContent = selected + (open ? ' · 접기 ▴' : ' · 비교 ▾');
-      }
-      head.onclick = () => { toggle(choices.hidden); render(); };
-      toggle(false);
+      head.dataset.method = selected;
+      display.textContent = selected;
       for (const name of ['가게배달','알뜰배달','한집배달']) {
         const line = document.createElement('div');
         line.className = 'mt-bm-grid';
@@ -1762,9 +1743,9 @@
         methods.push({name,button,cost,output});
         button.onclick = () => {
           selected = name;
-          toggle(false);
+          head.dataset.method = selected;
+          display.textContent = selected;
           render();
-          head.focus({preventScroll:true});
         };
       }
     }
@@ -1863,18 +1844,17 @@
         else price.textContent = o.amount || '앱에서 확인';
         row.classList.toggle('mt-quoted', q.total != null);
         row.classList.toggle('mt-range', Boolean(q.max));
+        const status = menuFeeStatus(q, area);
+        const hideReason = ['주소 설정 필요','배달비 미확인','배달비 확인 중','최소금액 미확인','오늘 정기휴무'].includes(q.reason);
         const costNote = q.entered ? summary.note : o.amount?.endsWith('부터') ? '옵션에 따라 달라져요' :
-          (!o.unit && !o.amount) || q.reason === '주소 설정 필요' ? '' : summary.note;
+          (!o.unit && !o.amount) || (hideReason && !summary.note.startsWith('오늘 정기휴무 · 영업일 예상')) ? '' : summary.note;
+        const terms = visibleMenuTerms(o, q, costNote, records?.[o.key], area, Date.now());
+        const minimum = row.querySelector('[data-menu-order-conditions] span');
+        if (minimum) minimum.textContent = terms.minimum || '최소주문 미확인';
         const example = !q.entered && q.total == null && !q.ref &&
           (o.key !== 'baemin' || q.method === '가게배달') && feeSample(records?.[o.key],o,count,Date.now(),area);
-        if (example) {
-          const min = o.minimum ? '최소주문 ' + won(o.minimum) + ' · ' : '';
-          line.textContent = min + '조회 예시 · 내 주소 기준 아님\n' + example.text;
-          line.style.whiteSpace = 'pre-line';
-        } else {
-          line.style.whiteSpace = '';
-          line.textContent = visibleMenuTerms(o, q, costNote, records?.[o.key], area, Date.now());
-        }
+        const detail = example ? '조회 예시 · 내 주소 기준 아님\n' + example.text : terms.detail;
+        line.textContent = [!minimum && terms.minimum, status, detail].filter(Boolean).join('\n');
       });
     }
     function change(delta) {
@@ -1886,7 +1866,6 @@
     plus.onclick = () => change(1);
     panel.querySelector('.mt-edit').ontoggle = render;
     container.prepend(panel);
-    foldMenuConditions(container);
     render();
     refreshAddressFees = () => { if (panel.isConnected) render(); };
     readAddressFees(storeId).then(data => { records = data; render(); });
@@ -1929,7 +1908,7 @@
       const appIcon = channelIcon(key, channel) || (appAssets[key] ? `<img src="assets/${appAssets[key]}" alt="">` : '');
       const publicApp = key === 'mukkebi' || key === 'ddangyo';
       const className = `menu-price-row${publicApp ? ' menu-price-row-public' : ''}`;
-      const lines = (channelUrl(channel) || hasRoute || reference) && typeof rc3OrderConditionLines === 'function'
+      const lines = (amount || channelUrl(channel) || hasRoute || reference) && typeof rc3OrderConditionLines === 'function'
         ? rc3OrderConditionLines(facts) : [];
       const checkedHours = Date.parse(facts?.hoursCheckedAt);
       if (facts?.hours && lines[1] && Number.isFinite(checkedHours) && Date.now() - checkedHours >= 604800000) {
