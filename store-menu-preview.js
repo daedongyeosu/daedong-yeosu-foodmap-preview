@@ -1180,7 +1180,7 @@
     const method = place + s.method + (offer.key === 'coupang' ? ' (할인 표시가·일반가 미확인)' : '');
     const won = n => n.toLocaleString('ko-KR') + '원';
     return {day:s.day,fee,amount,sum:amount+fee,method,
-      text:method + ' · 음식 ' + won(amount) + ' + 배달비 ' + won(fee) + ' = ' + won(amount+fee) + ' (' + s.day + ' 조회)'};
+      text:method + ' · 음식 ' + won(amount) + ' + 배달비 ' + won(fee) + ' = ' + won(amount+fee)};
   }
 
   function feeReference(storeId, area, key, mode, menu, unit, count, now = Date.now(), offer = {}) {
@@ -1256,7 +1256,7 @@
           lines.push(title);
           for (const text of record[1]) {
             const p = document.createElement('p');
-            p.textContent = text;
+            p.textContent = text.replace(/^\d{4}-\d{2}-\d{2} · /, '');
             lines.push(p);
           }
         }
@@ -1317,7 +1317,7 @@
     const parts = [];
     let minimum = '';
     if (money(min) && min > 0) {
-      minimum = '최소주문 ' + won(min) + (old(day) ? ' (' + day + ' 과거 확인)' : '');
+      minimum = '최소주문 ' + won(min) + (old(day) ? ' (과거 확인)' : '');
       if (note === '최소금액 미확인') note = '';
     }
     if (!q.entered && q.total == null) {
@@ -1337,15 +1337,15 @@
       if (point?.point && (!area || area === point.point) && money(point.low) && money(point.high) &&
           point.high >= point.low && (!recent || record.day >= date(recent.checkedAt))) {
         hint = point.point + ' 한 지점 배달비 ' + won(point.low) + (point.high > point.low ? '~' + won(point.high) : '') +
-          ' (' + record.day + (old(record.day) ? ' 과거 조회' : ' 조회') + ' · 합산 제외)';
+          (old(record.day) ? ' (과거 조회 · 합산 제외)' : ' (합산 제외)');
       } else if (recent && (!match || date(recent.checkedAt) >= record.day)) {
-        hint = (method === '배달' ? '' : method + ' · ') + '배달비 ' + won(recent.amount) + (recent.freeConditionUnknown ? ' · 무료 조건 미확인' : recent.discountUnknown ? ' · 할인 여부 미확인' : '') + ' (' + date(recent.checkedAt) + ' 과거 조회 · 주소별 상이 · 합산 제외)';
+        hint = (method === '배달' ? '' : method + ' · ') + '배달비 ' + won(recent.amount) + (recent.freeConditionUnknown ? ' · 무료 조건 미확인' : recent.discountUnknown ? ' · 할인 여부 미확인' : '') + ' (과거 조회 · 주소별 상이 · 합산 제외)';
       }
       const dd = active && o.key === 'ddangyo' && history.pastPoint;
       if (dd && !match && !hint && !recent && method === '가게배달' && dd.min === min &&
           dd.area === '여서동' && (!area || area === dd.area) && money(dd.amount) &&
           date(dd.day + 'T00:00:00+09:00') === dd.day && old(dd.day)) {
-        hint = '여서동 한 지점 가게배달비 ' + won(dd.amount) + ' (' + dd.day + ' 과거 조회 · 합산 제외)';
+        hint = '여서동 한 지점 가게배달비 ' + won(dd.amount) + ' (과거 조회 · 합산 제외)';
       }
       const archive = active && o.key === 'yogiyo' && history.archiveQuote;
       if (archive && date(archive.checkedAt) && old(date(archive.checkedAt))) {
@@ -1361,14 +1361,14 @@
         }
         if (!history.weekly && !history.publishedHours && typeof archive.hours === 'string' &&
             /^[가-힣 0-9~]{7,45}$/.test(archive.hours)) samples.push('영업 ' + archive.hours);
-        if (samples.length) parts.push(date(archive.checkedAt) + ' 과거 조회 · ' + samples.join(' · ') + ' · 합산 제외');
+        if (samples.length) parts.push('과거 조회 · ' + samples.join(' · ') + ' · 합산 제외');
       }
       const ex = active && history.areaExample;
       if (o.key === 'mukkebi' && ex && ex.min === min && date(ex.checkedAt) && area && money(ex.fees?.[area]) &&
           money(ex.nightExtra) && /^\d\d:\d\d$/.test(ex.nightStart) && /^\d\d:\d\d$/.test(ex.nightEnd) &&
           (!match || date(ex.checkedAt) >= record.day)) {
         hint = area + ' 배달비 ' + won(ex.fees[area]) + ' · ' + ex.nightStart + '~' + ex.nightEnd +
-          ' 추가 가능 ' + won(ex.nightExtra) + ' (' + date(ex.checkedAt) + ' 조회 · 합산 제외)';
+          ' 추가 가능 ' + won(ex.nightExtra) + ' (합산 제외)';
       }
       if (!area && ex && o.key === 'mukkebi' && ex.min === min && date(ex.checkedAt) &&
           ex.fees && typeof ex.fees === 'object' && Object.keys(ex.fees).length && Object.values(ex.fees).every(money) &&
@@ -1376,7 +1376,7 @@
         const amounts = Object.values(ex.fees);
         const low = Math.min(...amounts), high = Math.max(...amounts);
         hint = '지역별 배달비 ' + won(low) + (high > low ? '~' + won(high) : '') +
-          ' (' + date(ex.checkedAt) + ' 조회 · 시간 할증 별도 · 합산 제외)';
+          ' (시간 할증 별도 · 합산 제외)';
       }
       if (!hint && match && o.key === 'mukkebi' && area && money(record.extra?.[area]) &&
           Array.isArray(record.steps) && record.steps.length && record.steps[0]?.[0] === min &&
@@ -1384,7 +1384,7 @@
         const values = record.steps.map(t => t[1] + record.extra[area]);
         const lo = Math.min(...values), hi = Math.max(...values);
         hint = area + ' 배달비 ' + won(lo) + (hi > lo ? '~' + won(hi) + ' (주문액별)' : '') +
-          ' (' + record.day + (old(record.day) ? ' 과거 확인' : ' 확인') + ' · 합산 제외)';
+          (old(record.day) ? ' (과거 확인 · 합산 제외)' : ' (합산 제외)');
       }
       if (hint) {
         parts.push(hint);
@@ -1407,7 +1407,6 @@
           !Array.isArray(history?.rows) || !history.rows.length) continue;
       const stamp = Date.parse(history.checkedAt);
       if (!(stamp <= now && now - stamp < 30 * 86400000)) continue;
-      const day = new Date(stamp + 32400000).toISOString().slice(0,10);
       const row = container.querySelector('.menu-price-row[data-price-key="' + o.key + '"]');
       if (!row || new Set(history.rows.map(r => r?.method)).size !== history.rows.length ||
           history.rows.some(r => !methods.includes(r?.method) || !Number.isSafeInteger(r.fee) ||
@@ -1424,7 +1423,7 @@
       const panel = document.createElement('details');
       panel.className = 'mt-terms mt-past-fees';
       const summary = document.createElement('summary');
-      summary.textContent = o.label + ' 배달비 과거 조회 · ' + day;
+      summary.textContent = o.label + ' 배달비 과거 조회';
       const content = document.createElement('div');
       if (o.key === 'coupang') {
         const [one, save] = history.rows;
@@ -1511,7 +1510,8 @@
     const quantity = row.closest('.menu-price-rows')?.querySelector('.mt-count b')?.textContent || '1';
     const shown = plain(row.querySelector('.menu-price-row-amount strong')?.textContent);
     const breakdown = plain(row.querySelector('.mt-cost')?.textContent);
-    const checked = plain(row.querySelector('.mt-stamp')?.textContent);
+    const date = row.querySelector('[data-price-key]')?.dataset?.checked;
+    const checked = date ? '가격 확인 ' + plain(date).replace(/ 확인$/, '') : '가격 확인일 미상';
     const lines = [
       '메뉴 · ' + menu,
       '수량 ' + quantity + '개 · 표시 금액 ' + shown,
@@ -1538,16 +1538,12 @@
       card.className = 'mt-card';
       const action = document.createElement('div');
       action.className = 'mt-action';
-      const stamp = document.createElement('span');
-      stamp.className = 'mt-stamp';
-      const date = row.dataset.checked;
-      stamp.textContent = date ? '가격 확인 ' + date.replace(/ 확인$/, '') : '가격 확인일 미상';
       const toggle = document.createElement('button');
       toggle.type = 'button';
       toggle.textContent = '오류 신고';
       toggle.setAttribute('aria-label', label + ' 가격·배달비 오류 신고');
       toggle.setAttribute('aria-expanded', 'false');
-      action.append(stamp,toggle);
+      action.append(toggle);
       const choices = row.nextElementSibling?.matches('.mt-baemin') ? row.nextElementSibling : null;
       const link = choices?.nextElementSibling;
       if (link?.matches('.mt-bm-link')) action.prepend(link);
@@ -1716,7 +1712,8 @@
     const methods = [];
     const row = cards[bm]?.closest('.menu-price-row');
     if (row && offers[bm].unit) {
-      const head = document.createElement('div');
+      const head = document.createElement('button');
+      head.type = 'button';
       head.className = 'menu-price-row mt-bm-head';
       Object.assign(head.dataset,row.dataset);
       head.append(...row.childNodes);
@@ -1731,8 +1728,14 @@
         row.setAttribute('aria-label','배달의민족 ' + display.textContent);
         choices.after(row);
       }
-      head.dataset.method = selected;
-      display.textContent = selected;
+      function showMethods(open) {
+        choices.hidden = !open;
+        head.setAttribute('aria-expanded', String(open));
+        head.dataset.method = selected;
+        display.textContent = selected + (open ? ' · 접기 ▴' : ' · 비교 ▾');
+      }
+      head.onclick = () => showMethods(choices.hidden);
+      showMethods(false);
       for (const name of ['가게배달','알뜰배달','한집배달']) {
         const line = document.createElement('div');
         line.className = 'mt-bm-grid';
@@ -1743,9 +1746,9 @@
         methods.push({name,button,cost,output});
         button.onclick = () => {
           selected = name;
-          head.dataset.method = selected;
-          display.textContent = selected;
+          showMethods(false);
           render();
+          head.focus({preventScroll:true});
         };
       }
     }
@@ -1788,7 +1791,7 @@
           const desc = Array.isArray(ref.rule) ? ref.rule.map(([min,cost]) =>
             won(min) + ' 이상 ' + won(cost + (ref.extra || 0))).join(' / ') :
             q.fee == null ? '해당 수량 요금 미확인' : won(q.fee) + (q.max ? ' ~ ' + won(ref.ceiling) : '');
-          rule.textContent = o.label + ' · ' + method + ' · ' + ref.date + ' 확인\n' +
+          rule.textContent = o.label + ' · ' + method + '\n' +
             area + (ref.basis ? ' ' + ref.basis : ref.extra != null ? ' 요금표' : ' 한 지점 조회') + extra + '\n' + desc +
             (ref.freeAt != null ? ' · ' + won(ref.freeAt) + ' 이상 무료' : '');
           rules.push(rule);
@@ -1912,21 +1915,20 @@
         ? rc3OrderConditionLines(facts) : [];
       const checkedHours = Date.parse(facts?.hoursCheckedAt);
       if (facts?.hours && lines[1] && Number.isFinite(checkedHours) && Date.now() - checkedHours >= 604800000) {
-        lines[1] = {...lines[1], text: lines[1].text + ' (' + new Date(checkedHours + 32400000).toISOString().slice(0,10) + ' 과거 확인)'};
+        lines[1] = {...lines[1], text: lines[1].text + ' (과거 확인)'};
       }
       const conditions = lines.length ? `<small class="menu-price-row-conditions" data-menu-order-conditions>
-        ${lines.map(line => `<span title="${escapeMenuHtml(line.title)}">${escapeMenuHtml(line.text)}</span>`).join('')}
+        ${lines.map(line => `<span title="${escapeMenuHtml(line.title.split(" · ")[0])}">${escapeMenuHtml(line.text)}</span>`).join('')}
       </small>` : '';
       const benefitText = benefitVisible ? `<small>${escapeMenuHtml(benefit.label)}</small>` : '';
       const notes = conditions || benefitText
         ? `<span class="menu-price-row-notes">${conditions}${benefitText}</span>` : '';
-      const reportable = Boolean(offers && item?.id && (amount || reference));
       const verifiedDate = checked || (reference && !amount ? '2026. 12. 14. 확인' : '');
       const meta = `${amount || reference ? '' : 'data-price-missing '}data-price-key="${key}" data-checked="${escapeMenuHtml(verifiedDate)}"`;
       const content = `
         ${appIcon ? `<span class="menu-price-row-icon">${appIcon}</span>` : ''}
         <span class="menu-price-row-label"><b>${label}</b></span>
-        <span class="menu-price-row-amount"><strong>${price}</strong>${!reportable && verifiedDate ? `<small class="mt-checked">${verifiedDate}</small>` : ''}</span>
+        <span class="menu-price-row-amount"><strong>${price}</strong></span>
         <span class="mt-sub">
           ${offers && item && (amount || reference || href) ? `<span class="mt-cost" data-app-cost="${key}" aria-live="polite"></span>` : ''}
           ${note ? `<small class="mt-price-basis">${escapeMenuHtml(note)}</small>` : ''} <small class="mt-target">${target}</small>

@@ -1583,7 +1583,7 @@ body.store-menu-open {
 .menu-price-row-label > b {grid-area:1/2;font-size:16px}
 .menu-price-row-amount strong {grid-area:1/3;text-align:right;font-size:16px;max-width:46vw}
 .mt-quoted .menu-price-row-amount strong {font-size:19px;color:#006352;font-weight:800}
-.menu-price-row .mt-target,.menu-price-row .mt-checked {
+.menu-price-row .mt-target {
   grid-column:1/-1;
   font-size:13px;
   text-align:right;
@@ -1597,7 +1597,6 @@ body.store-menu-open {
 }
 .menu-price-row .mt-target {margin-left:auto;color:#2e5577;font-weight:650}
 .menu-price-heading p {word-break:keep-all;overflow-wrap:anywhere}
-.menu-price-row .mt-checked {grid-row:3}
 .menu-price-row .menu-price-row-notes {
   grid-column:1/-1;
   grid-row:auto;
@@ -1633,7 +1632,6 @@ body.store-menu-open {
   .mt-edit > summary {grid-column:1/-1;justify-self:start}
   .menu-price-row-amount strong {grid-area:2/1/3/-1;max-width:none;text-align:left}
   .mt-sub {grid-row:3}
-  .menu-price-row .mt-checked {grid-row:4}
 }
 
 .mt-history {color:#435e70;font-size:13px;line-height:1.6;text-align:left;overflow-wrap:anywhere}
@@ -1667,7 +1665,6 @@ body.store-menu-open {
 .mt-card:has(.menu-price-row-public) {border-color:#b7d9cd;background:#f2faf6}
 .mt-card .menu-price-row {border:none;padding-bottom:3px}
 .mt-action {display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:0 10px;gap:2px 6px}
-.mt-stamp {font-size:14px;color:#475e72;line-height:1.45;word-break:keep-all}
 .mt-action button,.mt-report button {
   min-height:44px;
   padding:0 4px;
@@ -1678,7 +1675,7 @@ body.store-menu-open {
   font-weight:700;
   cursor:pointer;
 }
-.mt-action button {text-decoration:underline;text-underline-offset:3px}
+.mt-action button {margin-left:auto;text-decoration:underline;text-underline-offset:3px}
 .mt-report {text-align:left;padding:12px;background:#f4f7fc;color:#142f4c;overflow-wrap:anywhere;border-radius:0 0 12px 12px;font-size:16px}
 .mt-report[hidden] {display:none}
 .mt-report strong {display:block;margin:0 0 10px;line-height:1.5}
@@ -1709,13 +1706,14 @@ body.store-menu-open {
 }
 
 .menu-price-rows .mt-bm-head {
-  width:100%;box-sizing:border-box;font:inherit;text-align:left;background:transparent;
+  width:100%;box-sizing:border-box;font:inherit;text-align:left;background:transparent;cursor:pointer;
 }
 .mt-bm-head .mt-target {padding:4px 7px;background:#eaf3fb;border-radius:7px;font-size:14px}
 .mt-action .mt-bm-link {
   display:inline-flex;align-items:center;min-height:44px;font-weight:700;
   font-size:15px;color:#0b567b;text-decoration:none;
 }
+.mt-baemin[hidden] {display:none}
 .mt-baemin {margin:5px 6px;padding:8px;background:#f2f7fb;border-radius:10px;color:#183d5a}
 .mt-bm-grid {
   display:grid;grid-template-columns:minmax(0,0.94fr) minmax(0,1fr) minmax(0,1.16fr);
