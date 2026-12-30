@@ -27,7 +27,18 @@ for (const summary of [show(''), show('oops'), show('0','30000'), show('0','',2,
   assert.doesNotMatch(summary.heading + summary.note, /예상|무료배달/);
 }
 assert.match(source,/data-menu-price-app=/);
-assert.match(source,/foldMenuConditions\(container\);/);
+assert.doesNotMatch(source,/foldMenuConditions|<summary>최소주문 · 영업시간/);
+assert.match(source,/class="menu-price-row-conditions" data-menu-order-conditions/);
+assert.match(source,/class="menu-price-row-notes">\$\{conditions\}\$\{benefitText\}/);
+const css = fs.readFileSync('store-menu-preview.css','utf8');
+assert.match(css,/\.menu-price-row \.menu-price-row-notes\s*\{[^}]*grid-row:auto/);
+const status = vm.runInNewContext(read('menuFeeStatus') + '\nmenuFeeStatus');
+assert.equal(status({total:12000, fee:0},'여서동'),'');
+assert.equal(status({reason:'주소 설정 필요'},''),'배달비는 주소 설정 후 확인 · 합계 미정');
+assert.equal(status({reason:'배달비 미확인'},'여서동'),'배달비 미확인 · 합계 미정');
+assert.equal(status({reason:'배달비 확인 중'},'여서동'),'배달비 확인 중 · 합계 미정');
+assert.equal(status({reason:'4,000원 더 담아야 해요',fee:1500},'여서동'),'배달비·합계는 최소주문 충족 후 확인');
+assert.equal(status({reason:'오늘 정기휴무'},'여서동'),'오늘 정기휴무 · 합계 미정');
 console.log('Mobile order totals and unavailable conditions OK');
 
 // Basic delivery never substitutes membership promos. Only an explicit zero is free.
@@ -37,7 +48,8 @@ assert.equal(show('0','',2,cp).note,'음식 20,000원 + 일반 배달비 0원');
 assert.equal(menuCostSummary({...cp,unit:10000},2,{reason:'배달비 미확인'}).note,'일반 배달비 확인 필요');
 assert.match(source, /o.key === 'coupang' \? '일반배달'/);
 assert.match(source, /\['가게배달','알뜰배달','한집배달'\]/);
-assert.match(source, /head.onclick = .*toggle\(choices.hidden\)/);
+assert.doesNotMatch(source, /choices\.hidden|toggle\(choices|head\.onclick/);
+assert.match(source, /head\.dataset\.method = selected/);
 assert.match(source, /const q = quote\(offers\[bm\],m.name\)/);
 assert.match(source, /choices.after\(row\)/);
 assert.match(source, /count = Math.min\(99,[^\n]+\n\s+render\(\)/);

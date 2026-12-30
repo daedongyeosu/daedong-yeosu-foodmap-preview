@@ -1598,14 +1598,32 @@ body.store-menu-open {
 .menu-price-row .mt-target {margin-left:auto;color:#2e5577;font-weight:650}
 .menu-price-heading p {word-break:keep-all;overflow-wrap:anywhere}
 .menu-price-row .mt-checked {grid-row:3}
-.menu-price-row .menu-price-row-notes {grid-column:1/-1;min-width:0}
-.mt-cost {font-size:14px;color:#495c77;text-align:left;line-height:1.5}
+.menu-price-row .menu-price-row-notes {
+  grid-column:1/-1;
+  grid-row:auto;
+  min-width:0;
+  text-align:left;
+}
+.menu-price-row .menu-price-row-notes .menu-price-row-conditions {
+  grid-template-columns:minmax(0,1fr);
+  gap:2px;
+  margin:2px 0;
+  padding-top:5px;
+  border-top:1px solid #d5e2e7;
+  font-size:14px;
+  line-height:1.45;
+  color:#27455e;
+  font-weight:500;
+  word-break:keep-all;
+  text-wrap:pretty;
+}
+.menu-price-row-conditions span:first-child {font-weight:700;color:#183d53}
+.mt-cost {white-space:pre-line;font-size:14px;color:#495c77;text-align:left;line-height:1.5}
 .mt-quoted .mt-cost {color:#253e51}
 .mt-cost:empty {display:none}
 .mt-terms {word-break:keep-all;overflow-wrap:anywhere;text-align:left;color:#253e51;font-size:14px}
 .mt-terms > div {padding:10px;border-top:1px solid #dae6ef;line-height:1.55}
 .mt-terms small {display:block;font-size:14px}
-.mt-terms .menu-price-row-conditions span {display:block}
 @media(max-width:340px) {
   .mt-count {gap:3px}
   .menu-price-rows .menu-price-row {padding:8px;column-gap:5px}
@@ -1691,7 +1709,7 @@ body.store-menu-open {
 }
 
 .menu-price-rows .mt-bm-head {
-  width:100%;box-sizing:border-box;cursor:pointer;font:inherit;text-align:left;background:transparent;
+  width:100%;box-sizing:border-box;font:inherit;text-align:left;background:transparent;
 }
 .mt-bm-head .mt-target {padding:4px 7px;background:#eaf3fb;border-radius:7px;font-size:14px}
 .mt-action .mt-bm-link {
@@ -1699,7 +1717,6 @@ body.store-menu-open {
   font-size:15px;color:#0b567b;text-decoration:none;
 }
 .mt-baemin {margin:5px 6px;padding:8px;background:#f2f7fb;border-radius:10px;color:#183d5a}
-.mt-baemin[hidden] {display:none}
 .mt-bm-grid {
   display:grid;grid-template-columns:minmax(0,0.94fr) minmax(0,1fr) minmax(0,1.16fr);
   gap:4px;align-items:center;text-align:center;font-size:14px;line-height:1.4;overflow-wrap:anywhere;

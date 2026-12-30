@@ -4,10 +4,14 @@ import assert from 'node:assert/strict';
 const dir = new URL('.',import.meta.url);
 const src=fs.readFileSync(new URL('store-menu-preview.js',dir),'utf8');
 const part=(a,b)=>src.slice(src.indexOf('  function '+a+'('),src.indexOf('  function '+b+'('));
-const note=vm.runInNewContext(part('sameFeeShop','tariffRate')+part('visibleMenuTerms','foldMenuConditions')+'\nvisibleMenuTerms');
+const note=vm.runInNewContext(part('sameFeeShop','tariffRate')+part('visibleMenuTerms','mountMethodHistory')+'\nvisibleMenuTerms');
 const now=Date.parse('2026-12-27T12:00:00+09:00'),checkedAt='2026-12-16T11:46:39+09:00';
 const o={storeUrl:'shop',key:'yogiyo',minimum:29000,minimumCheckedAt:checkedAt,orderEvidence:{storeUrl:'shop',observedFees:[{method:'가게배달',amount:1500,checkedAt}]}};
-const f=(patch={},q={},n='',r=null,a='여서동')=>note({...o,...patch},{method:'가게배달',...q},n,r,a,now);
+const f=(patch={},q={},n='',r=null,a='여서동')=>{
+  const {minimum, detail} = note({...o,...patch},{method:'가게배달',...q},n,r,a,now);
+  assert.doesNotMatch(detail, /^최소주문 [0-9]/);
+  return [minimum,detail].filter(Boolean).join(' · ');
+};
 assert.match(f(),/최소주문 29,000원 .*2026-12-16 과거 확인.*1,500원.*과거 조회.*합산 제외/);
 assert.doesNotMatch(f({storeUrl:'other'}),/1,500/);
 assert.doesNotMatch(f({},{method:'한집배달'}),/1,500/);
