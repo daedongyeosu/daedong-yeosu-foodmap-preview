@@ -1763,3 +1763,10 @@ body.store-menu-open {
 .mt-calc input,.mt-calc select {box-sizing:border-box;min-width:0;width:100%;height:44px;border:1px solid #b5cdd2;background:#fff;color:#18354a;border-radius:10px;font-size:16px;padding:0 10px}
 .mt-calc input[aria-invalid=true] {border-color:#b13126}
 .mt-calc output {color:#07655b;font-size:14px;line-height:1.5;overflow-wrap:anywhere}
+
+.menu-price-rows[data-delivery-example] .mt-area {font-size:15px;color:#075c54;font-weight:750}
+.menu-price-rows[data-delivery-example] .menu-price-row-amount strong {color:#006352;font-weight:800;max-width:49vw}
+.mt-example-info,.mt-other-point {grid-column:1/-1;line-height:1.5;word-break:keep-all}
+.mt-example-info {font-size:13px;color:#42596b}
+.mt-example-switch {justify-self:end;grid-column:2;grid-row:1;word-break:keep-all;border:0;background:transparent;font:inherit;color:#075c54;text-decoration:underline;min-height:40px;padding:0}
+.mt-other-point {white-space:pre-line;border-top:1px dashed #aa906a;padding-top:7px;color:#704518;font-size:14px}
