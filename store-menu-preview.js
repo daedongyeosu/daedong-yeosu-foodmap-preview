@@ -1692,7 +1692,31 @@
     return linked.length > 0 && offers.every((o,i) => !o.linked || confirmedMenuFee(quotes[i]));
   }
 
-  function mountMenuTotals(container, offers, storeId, menu) {
+  // A fixed destination is a comparison example, never a customer quote.
+  function deliveryExample(prices, item, offers, count, method, now) {
+    const sample = prices?.deliveryExamples?.[item?.id];
+    if (!sample || sample.name !== item.name || count !== 1 || method !== '가게배달' ||
+        !sample.destination || !sample.rows || offers.length < 2) return null;
+    const rows = Object.entries(sample.rows);
+    if (!offers.every(o => o.linked && !o.closed && Object.hasOwn(sample.rows,o.key))) return null;
+    for (const [key,r] of rows) {
+      const time = Date.parse(r.checkedAt);
+      const offer = offers.find(o => o.key === key);
+      if (!Number.isFinite(time) || time > now || !r.method ||
+          !Number.isSafeInteger(r.fee) || r.fee < 0 || r.fee > 100000 ||
+          !Number.isSafeInteger(r.minimum) || r.minimum <= 0 ||
+          !Number.isSafeInteger(r.unit) || r.unit < r.minimum) return null;
+      // A different destination is allowed only as a separate, unlinked note.
+      if (r.otherDestination) {
+        if (offer || r.otherDestination === sample.destination) return null;
+      } else if (!offer || offer.unit !== r.unit || !offer.storeUrl ||
+                 offer.storeUrl !== prices.catalogPrices?.[key]?.storeUrl ||
+                 (offer.minimum && offer.minimum !== r.minimum)) return null;
+    }
+    return sample;
+  }
+
+  function mountMenuTotals(container, offers, storeId, menu, prices, item) {
     container.removeAttribute('data-fees-ready');
     if (!offers.length) {
       if (!menu) return;
@@ -1765,6 +1789,30 @@
       }
     }
     const editor = feeEditor(panel, render);
+    const exampleToggle = document.createElement('button');
+    exampleToggle.type = 'button';
+    exampleToggle.className = 'mt-example-switch';
+    let useExample = true;
+    exampleToggle.onclick = () => { useExample = !useExample; render(); };
+    const exampleInfo = document.createElement('div');
+    exampleInfo.className = 'mt-example-info';
+    if (prices?.deliveryExamples?.[item?.id]) {
+      panel.append(exampleInfo);
+      panel.querySelector('.mt-area').before(exampleToggle);
+    }
+    const extraRows = [];
+    for (const [key,r] of Object.entries(prices?.deliveryExamples?.[item?.id]?.rows || {})) {
+      if (!r.otherDestination) continue;
+      const row = [...container.querySelectorAll('[data-price-key]')].find(el => el.dataset.priceKey === key);
+      if (!row || row.matches('a')) continue;
+      const note = document.createElement('span');
+      note.className = 'mt-other-point';
+      note.hidden = true;
+      row.append(note);
+      const header = row.querySelector('.menu-price-row-amount strong');
+      const target = row.querySelector('.mt-target');
+      extraRows.push({note,key,header,target,title:header.textContent,original:target.textContent});
+    }
     const inputKey = (o,method) => o.key + '/' + method;
     function quote(o,method) {
       const now = Date.now();
@@ -1800,6 +1848,26 @@
       // an address, quantity or Baemin delivery-method change.
       const ready = canCompareMenuFees(offers,quotes);
       container.toggleAttribute('data-fees-ready',ready);
+      const sample = !ready && !quotes.some(q => q.entered) &&
+        deliveryExample(prices,item,offers,count,selected,Date.now());
+      const example = useExample && sample ? sample : null;
+      exampleToggle.hidden = !sample;
+      exampleToggle.textContent = example ? '내 주소 기준으로 보기' : (sample?.destination || '') + ' 기준으로 보기';
+      exampleInfo.hidden = !example;
+      container.toggleAttribute('data-delivery-example',Boolean(example));
+      if (example) {
+        const past = Object.values(example.rows).some(r => Date.now() - Date.parse(r.checkedAt) >= 604800000);
+        exampleInfo.textContent = [past && '과거 조회', '주소에 따라 달라져요. 쿠폰·회원 혜택 제외',example.notice].filter(Boolean).join(' · ');
+      }
+      for (const {note,key,header,target,title,original} of extraRows) {
+        const r = example?.rows[key];
+        note.hidden = !r;
+        header.textContent = r ? r.otherDestination + ' ' + won(r.unit+r.fee) : title;
+        target.textContent = r ? '여수시청 배달 미확인 · 비교 제외' : original;
+        note.textContent = r ? r.otherDestination + ' 별도 참고 · ' + r.method + '\n음식 ' + won(r.unit) +
+          ' + 배달비 ' + won(r.fee) + ' = ' + won(r.unit+r.fee) + '\n최소주문 ' + won(r.minimum) +
+          ' · 금요일 ' + example.fridayHours : '';
+      }
       const rules = [];
       if (ready) quotes.forEach((q,i) => {
         const o = offers[i];
@@ -1829,7 +1897,8 @@
       panel.querySelector('.mt-area').textContent = ready ? area + ' · 배달비 포함' :
         '음식 가격만 비교해요 · 배달비 별도';
       panel.querySelector('.mt-edit summary').textContent = ready ? '배달비 기준' : '직접 계산';
-      panel.querySelector('.mt-edit').hidden = !ready && !editable.length;
+      panel.querySelector('.mt-edit').hidden = Boolean(example) || (!ready && !editable.length);
+      if (example) panel.querySelector('.mt-area').textContent = example.destination + ' 배달 기준 · 1개 주문 시 예상 합계';
       panel.querySelector('.mt-rules').replaceChildren(...rules);
       quotes.forEach((q,i) => {
         const line = cards[i];
@@ -1849,6 +1918,20 @@
         const terms = visibleMenuTerms(o,q,'',records?.[o.key],area,Date.now());
         const minimum = row.querySelector('[data-menu-order-conditions] span');
         if (minimum) minimum.textContent = terms.minimum || '최소주문 미확인';
+        const r = example?.rows[o.key];
+        const info = prices?.deliveryExamples?.[item?.id] && row.querySelector('[data-menu-order-conditions] span + span');
+        if (info) {
+          info.dataset.originalHours ??= info.textContent;
+          info.textContent = r && info.dataset.originalHours.includes('미확인') ?
+            '금요일 영업시간 ' + example.fridayHours : info.dataset.originalHours;
+        }
+        if (r) {
+          const estimate = estimateMenuTotal(r,1,String(r.fee),'');
+          price.textContent = example.destination + ' ' + won(estimate.total);
+          line.textContent = '음식 ' + won(r.unit) + ' + ' + (r.method === '배달' ? '배달비' : r.method) + ' ' + won(r.fee);
+          if (minimum) minimum.textContent = '최소주문 ' + won(r.minimum);
+          return;
+        }
         const foodNote = q.reason === '오늘 정기휴무' || q.reason?.endsWith('더 담아야 해요')
           ? q.reason : o.amount?.endsWith('부터') ? '옵션에 따라 달라져요' : '';
         line.textContent = [!minimum && terms.minimum,includeFee ? summary.note : foodNote].filter(Boolean).join('\n');
@@ -2833,7 +2916,7 @@
         const offers = [];
         comparison.innerHTML = menuPriceComparisonMarkup(store, {...links, ...knownLinks}, prices, false,
           {...knownLinks, ...priceLinks}, comparisonItem, offers);
-        mountMenuTotals(comparison, offers, store.id, comparisonItem?.name);
+        mountMenuTotals(comparison, offers, store.id, comparisonItem?.name, prices, comparisonItem);
         mountCostReports(comparison, store, comparisonItem);
         mountMethodHistory(comparison, offers, Date.now());
         if (comparisonItem?.id && offers.some(o => o.amount && !o.reference)) {
