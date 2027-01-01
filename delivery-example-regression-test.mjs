@@ -30,4 +30,3 @@ for (const [id,totals] of [['215d025987786df2',[20900,21600,22400,21800,19900]],
   assert.equal(get(),null);
 }
 console.log('Fixed destination, menu, app, amount and method guards passed');
-
