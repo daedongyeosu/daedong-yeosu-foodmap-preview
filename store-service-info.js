@@ -1507,7 +1507,7 @@ function overviewMenuContextText(entry) {
     ];
     renderedSourceCount = allEntries.length;
 
-    return `
+    const html = `
       <section class="store-service-overview" role="dialog" aria-modal="true" aria-labelledby="storeServiceOverviewTitle">
         <header>
           <div>
@@ -1577,6 +1577,7 @@ function overviewMenuContextText(entry) {
           </nav>
         </section>
 
+        <div data-search-feedback hidden></div>
         <div class="store-service-overview-list">
           ${overviewListMarkup(entries)}
         </div>
@@ -1586,6 +1587,16 @@ function overviewMenuContextText(entry) {
         </footer>
       </section>
     `;
+    return {html, entries};
+  }
+
+  function reportOverviewResults(entries) {
+    if (!overviewQuery.trim() || overviewQueryComposing) return;
+    const benefit = Boolean(benefitDefinitionForQuery(overviewQuery));
+    const menuDone = menuSearchState === 'ready' && normalize(menuSearchQuery) === normalize(overviewQuery);
+    // A connection failure is not evidence that a search has no matches.
+    const ready = catalogLoadState !== 'loading' && (entries.length > 0 || (catalogLoadState === 'ready' && (benefit || menuDone)));
+    globalThis.daedongSearchPath?.results(overviewQuery, entries, ready, benefit);
   }
 
   function refreshOverviewQueryResults({scrollToResults = false} = {}) {
@@ -1608,6 +1619,7 @@ function overviewMenuContextText(entry) {
       result.querySelector('span').textContent = locationDescription();
     }
     if (list) list.innerHTML = overviewListMarkup(entries);
+    reportOverviewResults(entries);
     if (clear) clear.hidden = !String(overviewQuery || '').trim();
     if (recent) recent.hidden = Boolean(String(overviewQuery || '').trim());
     if (scrollToResults) {
@@ -1651,7 +1663,9 @@ function overviewMenuContextText(entry) {
     }
     const overlay = ensureOverviewOverlay();
     const scrollTop = overlay.querySelector('.store-service-overview')?.scrollTop || 0;
-    overlay.innerHTML = overviewMarkup();
+    const {html, entries} = overviewMarkup();
+    overlay.innerHTML = html;
+    reportOverviewResults(entries);
     const panel = overlay.querySelector('.store-service-overview');
     if (panel) panel.scrollTop = scrollTop;
     if (focusQuery) {
@@ -1672,6 +1686,8 @@ function overviewMenuContextText(entry) {
     activeBenefit = options.benefit || 'all';
     locationMode = options.locationMode || 'nearby';
     overviewQuery = String(options.query || '').trim();
+    globalThis.daedongSearchPath?.reset();
+    globalThis.daedongSearchPath?.input(overviewQuery, true);
     overviewVisibleCount = OVERVIEW_RENDER_BATCH_SIZE;
     renderOverview();
     overlay.hidden = false;
@@ -1691,6 +1707,7 @@ function overviewMenuContextText(entry) {
   }
 
   function hideOverview({restoreFocus = true} = {}) {
+    if (restoreFocus) globalThis.daedongSearchPath?.reset();
     const overlay = document.querySelector('[data-store-service-overview-overlay]');
     if (overlay) {
       overlay.hidden = true;
@@ -1877,6 +1894,7 @@ function overviewMenuContextText(entry) {
 document.addEventListener('compositionstart', event => {
   if (!event.target.matches('[data-store-service-query]')) return;
   overviewQueryComposing = true;
+  globalThis.daedongSearchPath?.reset();
   window.clearTimeout(overviewQueryTimer);
 });
 
@@ -1884,6 +1902,7 @@ document.addEventListener('compositionend', event => {
   if (!event.target.matches('[data-store-service-query]')) return;
   overviewQueryComposing = false;
   overviewQuery = event.target.value;
+  globalThis.daedongSearchPath?.input(overviewQuery);
   scheduleOverviewQueryRefresh({immediate: true});
 });
 
@@ -1891,6 +1910,7 @@ document.addEventListener('input', event => {
   if (!event.target.matches('[data-store-service-query]')) return;
   overviewQuery = event.target.value;
   if (overviewQueryComposing || event.isComposing) return;
+  globalThis.daedongSearchPath?.input(overviewQuery);
   scheduleOverviewQueryRefresh();
 });
 
@@ -1901,6 +1921,7 @@ document.addEventListener('input', event => {
     const input = form.querySelector('[data-store-service-query]');
     overviewQueryComposing = false;
     overviewQuery = input?.value || '';
+    globalThis.daedongSearchPath?.input(overviewQuery, true);
     scheduleOverviewQueryRefresh({scrollToResults: true, immediate: true});
   });
 
@@ -1954,6 +1975,7 @@ document.addEventListener('input', event => {
       return;
     }
     if (event.target.closest('[data-store-service-query-clear]')) {
+      globalThis.daedongSearchPath?.reset();
       overviewQuery = '';
       const input = document.querySelector('[data-store-service-query]');
       if (input) input.value = '';
@@ -2013,6 +2035,7 @@ document.addEventListener('input', event => {
     }
     const menuCard = event.target.closest('[data-store-service-menu-open]');
     if (menuCard) {
+      globalThis.daedongSearchPath?.pick(menuCard.dataset.storeServiceMenuStoreId);
       if (String(overviewQuery || '').trim()) rememberRecentSearchStore(menuCard.dataset.storeServiceMenuStoreId, overviewQuery);
       pendingMenuOpen = {
         storeId: menuCard.dataset.storeServiceMenuStoreId || '',
@@ -2035,6 +2058,7 @@ document.addEventListener('input', event => {
     }
     const storeCard = event.target.closest('[data-store-service-store-id]');
     if (storeCard) {
+      globalThis.daedongSearchPath?.pick(storeCard.dataset.storeServiceStoreId);
       if (String(overviewQuery || '').trim()) rememberRecentSearchStore(storeCard.dataset.storeServiceStoreId, overviewQuery);
       pendingStoreId = storeCard.dataset.storeServiceStoreId || '';
       if (history.state?.[HISTORY_KEY]) {

@@ -725,6 +725,34 @@ body.store-service-overview-open {
   border-radius: 11px;
 }
 
+.search-path-feedback {
+  margin: 0 0 10px;
+  color: #173957;
+  font-size: 15px;
+  line-height: 1.45;
+}
+.search-path-feedback summary {
+  padding: 10px 4px;
+  cursor: pointer;
+  font-weight: 700;
+}
+.search-path-feedback small { font-size: 13px; color: #4f6476; }
+.search-path-feedback p { margin: 0 0 8px; }
+.search-path-feedback div { display: flex; flex-wrap: wrap; gap: 7px; }
+.search-path-feedback button {
+  border: 1px solid #abbfc9;
+  border-radius: 10px;
+  min-height: 44px;
+  padding: 8px 12px;
+  font: inherit;
+  font-weight: 600;
+  color: #0a5054;
+  background: white;
+  cursor: pointer;
+}
+.search-path-feedback button:active { background: #d8f2ec; }
+[data-search-feedback], [data-path-comparison] { font-size: 15px; color: #173957; }
+
 .store-service-overview-result b {
   color: #173357;
   font-size: 15px;
