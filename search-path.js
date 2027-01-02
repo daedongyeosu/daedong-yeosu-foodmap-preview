@@ -114,6 +114,8 @@
   function results(text, entries, ready, benefit) {
     const f = active;
     if (!current(f) || compact(text) !== f.key) return;
+    // Keep the first result for the report. Filters can later reveal stores in this search.
+    f.canPick = ready && entries.length > 0;
     if (f.committed) {
       if (!slot()?.childNodes.length) feedback(slot(),f);
       return;
@@ -133,7 +135,7 @@
 
   function pick(id) {
     const f = active;
-    if (!current(f) || !id || f.outcome !== 'search') return;
+    if (!current(f) || !id || !f.canPick) return;
     commit(f);
     f.picked = String(id);
   }
