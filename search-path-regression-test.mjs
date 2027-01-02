@@ -89,4 +89,15 @@ for (const where of ['owner','preview','other-region']){
   path.reset();path.input('국밥',true);path.results('국밥',entries,true,false);
 }
 assert.equal(requests.length,9);
+excluded=false;
+context.ACTIVE_REGION.code='yeosu';
+path.reset();path.input('짜장면',true);path.results('짜장면',[],true,false);
+path.pick(storeId);path.opened(storeId);
+assert.deepEqual(events().slice(9),['no_result']);
+path.results('짜장면',entries,true,false);
+path.pick(storeId);path.opened(storeId);path.order(storeId,'ddangyo');
+path.results('짜장면',[],true,false);path.results('짜장면',entries,true,false);
+path.pick(storeId);path.opened(storeId);path.order(storeId,'ddangyo');
+assert.deepEqual(events().slice(9),['no_result','store_open','order_click']);
+assert.equal(new Set(requests.slice(9).map(r=>r.flow)).size,1);
 console.log('검색별 중복 방지·확인 대기·최소 주문·선택 응답·연결 오류·개인정보 최소화·미리보기 격리 검사 통과');
